@@ -5264,7 +5264,7 @@
   "home.alltools.myfonts.use_button": "Use in all tools",
   "home.alltools.myfonts.use_status": "“{name}” is now the font in every tool — reload any open tool to see it.",
   "home.alltools.no_data_alert": "This file has no all-tools data. Try importing it on its own tool's page instead.",
-  "home.alltools.note": "Back up <b>all</b> presets, saved schedules, settings, and saved fonts from the Generator, Dashboard, Flash Cards, Dictionary, Torah Trainer, Trope Tutor, Letter Learner, Parsha Emojis, and Font Maker together. <b>Automatic Input</b> saves and restores a single <b>.ivrit</b> file; <b>Manual Input</b> uses a copy-and-paste text block.",
+  "home.alltools.note": "Back up <b>all</b> presets, saved schedules, class lists, settings, and saved fonts from the Generator, Dashboard, Name Tags, Flash Cards, Dictionary, Letter Learner, Tefillah Trainer, Torah Trainer, Trope Tutor, Trope Atlas, Parsha Emojis, Holiday Guide, and Font Maker together. <b>Automatic Input</b> saves and restores a single <b>.ivrit</b> file; <b>Manual Input</b> uses a copy-and-paste text block.",
   "home.alltools.note_signed_in": "You are signed in, so every tool's presets, settings and saved items live in your account and follow you to any device. This file is for sharing them or keeping an offline copy: <b>Automatic Input</b> saves and restores a single <b>.ivrit</b> file; <b>Manual Input</b> uses a copy-and-paste text block. Restoring a file merges its items into your account.",
   "home.alltools.open_button": "Import / Export All Settings",
   "home.alltools.restore_reload": "Restored successfully. Reload any open tool pages to apply.",
