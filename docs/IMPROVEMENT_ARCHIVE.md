@@ -99731,3 +99731,19 @@ _(prior)_ **Next session (S693):** **Branch `claude/hopeful-gauss-84xtgn` (S687�
 ### from Discovery-pass rotation (run one per session, stalest first)
 
 - P accounts & cloud (one surface): 2026-11-28 (**S694 — 30th P, `torah_trainer.html` (S602 → S694, 63 commits)**: arm 1 smoke-tools `--sdk` 249 / 249 after the one fix (the page's check F stale since S678); arm 2 sync 264, migration 63, assignments 150; arms 3–7 static 52 / 52 behind 4 / 4 plants; page-drops-a-field 15 / 15 by a real click behind a plant; arm 8 read-only clean (14 = 14 migrations, advisors as before, both functions v9 unchanged, keep-alive green). FOUND 1, FIXED 1. P-next: dictionary, trope_tutor, name_tags)
+
+
+<!-- archived by compact-ledger at the S696 boundary, 2026-11-28 -->
+## Compaction (S696, 2026-11-28) — moved verbatim from the live ledger
+
+### from Done
+
+- [x] 2026-11-28 | (S690 close-out) | branch/deploy note | **S690 = D on `trope_tutor.html` + `hebrew_dictionary.html` (S598 / S605 → S690): FOUND 0 on both (a clean surface bought the second) + 2 from the queue.** Branch `claude/hopeful-gauss-84xtgn`, continuing draft PR #433; `sw.js` v1580; nothing live.
+
+### from Per-session log (one line per session)
+
+- 2026-11-23 | **S675** | iters: 5 | tools: tefillah_trainer ×2, torah_trainer ×2, classroom_dashboard ×2, trope_tutor, flash_cards, sw ×4, probes S675 ×4 | patterns fixed: auto-hidden-bar-takes-focus-unseen ×3, logical-inset… ×3, selected-state-lost… ×1, button-focus-lost… ×1 | pass run: C …[full text: IMPROVEMENT_ARCHIVE.md]
+
+### from Discovery-pass rotation (run one per session, stalest first)
+
+_(prior)_ **Next session (S695):** **Branch `claude/hopeful-gauss-84xtgn` (S687–S694, draft PR #433): open → continue; merged → fresh branch off `origin/main`.** `sw.js` **v1588**, FM **6.0**, corpus ?v=**9**, catalog ?v=**9**. ⚑ drift: main=e1636db sw=v1588 fm=6.0 migration=0014_saves_tool_tefillah_trainer.sql live=yes functions=eb3e7ad sdk=2.116.0 config=58edf33 keepalive=aed4e7b ⚑ Stalest next: M chrome (S603; pointer: M); then G dashboard (S604), H chrome (S606), N dashboard (S608). ⚑ Suite passes are aging: E S621, K S623, I S628, F S630, B S631 — the Font Maker 6.0 and the self-hosted OpenSiddur faces are still unseen by E, K, I, F, B. ⚑ A commit that changes a page's contract updates the smoke that asserts the old one in the same commit: smoke-tools sat red on the Trainer for 16 sessions (S694). ⚑ Queue: the credits-only last sheet on the Tutor (S689) and the Trainer (S684); the FM Width dialog's 1.9 s scan @4× (S688 P3); the dictionary's Filter by Letter tiles (ask first); the failed-locale raw keys (S685). ⚑ Awaiting: S681, S662, S653, S652.

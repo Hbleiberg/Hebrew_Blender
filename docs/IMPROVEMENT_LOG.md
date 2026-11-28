@@ -68,7 +68,7 @@ printed/exported artifact a student receives, (3) dual-audience (Hebrew + secula
 
 - [ ] P3 (**NEW 2026-09-26**) | torah_trainer.html | **The karaoke highlight likely runs a word off in the 19 TIMING_SLIPS stretches** (Shemini 6 from Leviticus 11:8 on), where a timing file slips while its count still matches. | found 2026-09-26
 
-- [ ] P4 | classroom_dashboard.html | In Windows High Contrast the drawer's `?` tip badges lose their circle and read as a bare `?` beside a setting's name (still a named, focusable button) | found S692
+- [ ] P4 (**NEW S695 M — gate 3: the dark `--border` token is shared by 21 pages**) | resources.html | **In dark mode an unchosen pill's outline is 1.19:1 on its ground** (Suggest a Resource's category / format / age pills and the filter chips: `#2a3349` on `#1e2535`; light 1.84:1), so the choices read as loose words until hovered. | found S695
 
 - [ ] P4 (**NEW S688 N — gate 2, copy**) | Hebrew_Font_Maker.html | **Edit points' hint says "? for all shortcuts" on a phone**: its ? opens the keyboard-shortcuts sheet, which a touch device has no use for. | found S688
 
@@ -380,6 +380,12 @@ _(none)_
 
 ## Done
 
+- [x] 2026-11-28 | (S695 close-out) | branch/deploy note | **S695 = M on chrome (S603 → S695, 56 commits to the bundle: the grouped hub, the lockup, the navy footer, the cracks): FOUND 2 — 1 FIXED, 1 P4 (gate 3) — + the S692 dashboard P4 from the queue.** Branch `claude/hopeful-gauss-84xtgn`, continuing draft PR #433; `sw.js` v1590; nothing live.
+
+- [x] 2026-11-28 | 4e285c5c | classroom_dashboard.html | **The settings drawer's `?` tip badges keep their circle in Windows High Contrast** (a 1px CanvasText edge, border-box) | probe S695 `tipfc.mjs`: forced EN light / HE dark 1px edge, 15 × 15; `ROOT=` HEAD 0px; outside HC unchanged; by eye
+
+- [x] 2026-11-28 | a294ce69 | index.html | **The AllTools window's My IvritSuite Fonts heading spaces its icon like Your account** (0 → 5px, centred; in Hebrew with a count the title no longer splits around "IvritSuite") | probe S695 `gap.mjs` EN / HE, HEAD 0px; `fixshot.mjs` 4 cells HEAD vs fix by eye
+
 - [x] 2026-11-28 | (S694 close-out) | branch/deploy note | **S694 = P on `torah_trainer.html` (S602 → S694, 63 commits to the page): FOUND 1 (a stale smoke check), FIXED 1; every account arm clean behind its plants.** Branch `claude/hopeful-gauss-84xtgn`, continuing draft PR #433; `sw.js` v1588 (no precached file changed); nothing live. The open account candidates are shared-module changes, not …[full text: IMPROVEMENT_ARCHIVE.md]
 
 - [x] 2026-11-28 | 7fd2582b | torah_trainer.html | **Chant all on the whole parsha starts at the aliyah the reader is in** (the jump bar's gold chip; PocketTorah and Total Torah chains; gate 2 approved) | probe S691 6 / 6, `ROOT=` HEAD 2 FAIL; Total Torah by hand (aliyah 3 opens on 32:31)
@@ -400,11 +406,11 @@ _(none)_
 
 - [x] 2026-11-28 | (S692 close-out) | branch/deploy note | **S692 = C on chrome (S600 → S692) + `classroom_dashboard.html` (S607 → S692): FOUND 5 — 4 FIXED, 1 P4 logged, 1 measurement.** Branch `claude/hopeful-gauss-84xtgn`, continuing draft PR #433; `sw.js` v1586; nothing live.
 
-- [x] 2026-11-28 | (S690 close-out) | branch/deploy note | **S690 = D on `trope_tutor.html` + `hebrew_dictionary.html` (S598 / S605 → S690): FOUND 0 on both (a clean surface bought the second) + 2 from the queue.** Branch `claude/hopeful-gauss-84xtgn`, continuing draft PR #433; `sw.js` v1580; nothing live.
-
 ## Metrics
 
 ### Per-session log (one line per session)
+
+- 2026-11-28 | **S695** | iters: 3 | tools: index, classroom_dashboard, sw ×2 | patterns fixed: none | pass run: M (chrome, S603 → S695; FOUND 2, FIXED 1) + 1 queue fix | gates: none (1 gate-3 item logged)
 
 - 2026-11-28 | **S694** | iters: 2 | tools: scripts/smoke-tools ×1 | patterns fixed: none (page-drops-a-field-it-cannot-apply swept clean) | pass run: P (torah_trainer, S602 → S694; FOUND 1, FIXED 1) | gates: none
 
@@ -444,11 +450,9 @@ _(none)_
 
 - 2026-11-23 | **S676** | iters: 4 | tools: tefillah_trainer ×2, torah_trainer, classroom_dashboard, 1 doc, sw ×3, probes ×3 | patterns fixed: selected-state-lost-in-forced-colors ×2 | pass run: G (tefillah_trainer, first; FOUND 3, FIXED 2) + the S675 pills on two …[full text: IMPROVEMENT_ARCHIVE.md]
 
-- 2026-11-23 | **S675** | iters: 5 | tools: tefillah_trainer ×2, torah_trainer ×2, classroom_dashboard ×2, trope_tutor, flash_cards, sw ×4, probes S675 ×4 | patterns fixed: auto-hidden-bar-takes-focus-unseen ×3, logical-inset… ×3, selected-state-lost… ×1, button-focus-lost… ×1 | pass run: C …[full text: IMPROVEMENT_ARCHIVE.md]
-
 ### Tool coverage (last-touched date per tool)
 
-- **Snapshot S694 (2026-11-28):** scripts/smoke-tools.mjs · S693: hebrew_dictionary ×2, sw.js ×2
+- **Snapshot S695 (2026-11-28):** index.html, classroom_dashboard.html, sw.js ×2 · S694: scripts/smoke-tools.mjs
 
 ### Pattern health (one status line per pattern — shape, owner, detection and record: docs/reference/loop-patterns.md)
 
@@ -830,7 +834,7 @@ _(none)_
 
 - N mobile & touch-device (one surface): 2026-11-28 (**S693 — 49th N, `hebrew_dictionary.html` (S601 → S693, 42 commits: the Last Letter row, Word Lists from a selection, Save as Word List's proposed name, the gematria badge's list, the lockup, the footer, the cracks)**: arm 1 by real taps, 10 descriptors (SE, 13 ×4, Pixel 7 ×2, both landscapes) × 15 views — 150 views, 0 sideways scroll (a 2000px …[full text: IMPROVEMENT_ARCHIVE.md]
 
-- M aesthetics & visual design (one surface): 2026-11-24 (**S683 — 48th M, `flash_cards.html` (S588 → S683): ~30 screens × 4 cells, real fonts; alignment, dark-parity and font arms (plants fired). FOUND 1 + gate 3, both FIXED; 4 P4. M-next: chrome (S603), dashboard (S610), parsha_emojis (S616).**)
+- M aesthetics & visual design (one surface): 2026-11-28 (**S695 — 49th M, chrome (S603 → S695): 84 full pages + the AllTools window, Resources' Fonts view and Suggest form; header, Hebrew-tracking and clipping arms. FOUND 2: 1 FIXED, 1 P4 (gate 3). M-next: dashboard (S610), parsha_emojis (S616), letter_learner (S625).**)
 
 - K i18n / localization audit: 2026-11-06 (**S623 — 37th K, `843984b3..2d9e7e23` (525 commits; the Trope Atlas', Name Tags', the assignments and review pages' and the `parsha/` pages' first K): CSV +925 / −2 / 67 reworded (parity, arrows, plurals read); static 5,956 refs (0 missing) + 3,460 fallback sites; blind 0/12,102 added lines; 42 live-switch cells on the tree and the base (raw keys 0, …[full text: IMPROVEMENT_ARCHIVE.md]
 
@@ -858,4 +862,4 @@ _(none)_
 
 - F cross-tool consistency: 2026-11-08 (**S630 — 41st F, long-build progress (S542's F-next; the affordance's first F): 13 presses that build before they answer, by real clicks with an animation-frame recorder, real PDF libraries from a cache, a held CDN, double presses at raw points. FOUND 2, FIXED 2 (+1 P4). F-next: destructive-action confirms.**)
 
-**Next session (S695):** **Branch `claude/hopeful-gauss-84xtgn` (S687–S694, draft PR #433): open → continue; merged → fresh branch off `origin/main`.** `sw.js` **v1588**, FM **6.0**, corpus ?v=**9**, catalog ?v=**9**. ⚑ drift: main=e1636db sw=v1588 fm=6.0 migration=0014_saves_tool_tefillah_trainer.sql live=yes functions=eb3e7ad sdk=2.116.0 config=58edf33 keepalive=aed4e7b ⚑ Stalest next: M chrome (S603; pointer: M); then G dashboard (S604), H chrome (S606), N dashboard (S608). ⚑ Suite passes are aging: E S621, K S623, I S628, F S630, B S631 — the Font Maker 6.0 and the self-hosted OpenSiddur faces are still unseen by E, K, I, F, B. ⚑ A commit that changes a page's contract updates the smoke that asserts the old one in the same commit: smoke-tools sat red on the Trainer for 16 sessions (S694). ⚑ Queue: the credits-only last sheet on the Tutor (S689) and the Trainer (S684); the FM Width dialog's 1.9 s scan @4× (S688 P3); the dictionary's Filter by Letter tiles (ask first); the failed-locale raw keys (S685). ⚑ Awaiting: S681, S662, S653, S652.
+**Next session (S696):** **Branch `claude/hopeful-gauss-84xtgn` (S687–S695, draft PR #433): open → continue; merged → fresh branch off `origin/main`.** `sw.js` **v1590**, FM **6.0**, corpus ?v=**9**, catalog ?v=**9**. ⚑ drift: main=e1636db sw=v1590 fm=6.0 migration=0014_saves_tool_tefillah_trainer.sql live=yes functions=eb3e7ad sdk=2.116.0 config=58edf33 keepalive=aed4e7b ⚑ Stalest next: G dashboard (S604; pointer: G); then H chrome (S606), N dashboard (S608), M dashboard (S610). ⚑ Suite passes are aging: E S621, K S623, I S628, F S630, B S631 — the Font Maker 6.0 and the self-hosted OpenSiddur faces are still unseen by E, K, I, F, B. ⚑ Re-read trap 798 before a hub harness: a missing `hebrewBlender_whatsNewSeen` shows the What's-new card and its 295px reserve under the footer (S695 spent a lead on it). ⚑ Queue: the credits-only last sheet on the Tutor (S689) and the Trainer (S684); the FM Width dialog's 1.9 s scan @4× (S688 P3); the failed-locale raw keys (S685); the dark pill outline (S695, gate 3). ⚑ Awaiting: S681, S662, S653, S652.
