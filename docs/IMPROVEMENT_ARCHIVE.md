@@ -99799,3 +99799,29 @@ _(prior)_ **Next session (S696):** **Branch `claude/hopeful-gauss-84xtgn` (S687�
 - H teacher walkthrough / paper-cuts (one tool): 2026-11-28 (**S697 — the chrome bundle (index, resources, contact, privacy + terms, 404, account signed out; S606 → S697, 51 commits)**: 4 lessons by real clicks — a Chanukah coloring page from the hub (2 clicks), a backup before a new laptop (Save All → a fresh profile → Replace: every seeded key equal), a bug report through contact with the check blocked (the mailto fallback shown), a Chanukah resource for K–2 on Resources; the student cell has no drill or Present mode on the chrome. FOUND 2: 1 FIXED (`aacc9d87`), 1 seed. H-next: generator (S613), letter_learner (S619), trope (S629).)
 
 _(prior)_ **Next session (S697):** **Branch `claude/hopeful-gauss-84xtgn` (S687–S696, draft PR #433): open → continue; merged → fresh branch off `origin/main`.** `sw.js` **v1591**, FM **6.0**, corpus ?v=**9**, catalog ?v=**9**. ⚑ drift: main=e1636db sw=v1591 fm=6.0 migration=0014_saves_tool_tefillah_trainer.sql live=yes functions=eb3e7ad sdk=2.116.0 config=58edf33 keepalive=aed4e7b ⚑ Stalest next: H chrome (S606; pointer: H); then N dashboard (S608), P dictionary (S609), M dashboard (S610). ⚑ Suite passes are aging: E S621, K S623, I S628, F S630, B S631 — the Font Maker 6.0 and the self-hosted OpenSiddur faces are still unseen by E, K, I, F, B. ⚑ A print harness on a page whose print dress lasts one job (the dashboard's week sheet): trap 802 — `page.pdf` fires afterprint, re-press Print before each paper size. ⚑ Queue: the credits-only last sheet on the Tutor (S689) and the Trainer (S684); the FM Width dialog's 1.9 s scan @4× (S688 P3); the failed-locale raw keys (S685); the dark pill outline (S695, gate 3). ⚑ Awaiting: S681, S662, S653, S652.
+
+
+<!-- archived by compact-ledger at the S699 boundary, 2026-11-28 -->
+## Compaction (S699, 2026-11-28) — moved verbatim from the live ledger
+
+### from Candidates — aged P4 (found more than 90 sessions before S699)
+
+- [ ] P4 (**NEW S608 N — verify on an iPhone first**) | classroom_dashboard.html | **The board's text editor and Bulk preset edit's five message editors are contenteditable at 15.2px under a finger** (`.editor` 0.95rem): if iOS zooms into a focused editor as into a field, 1.05×; the coarse rule covers inputs only. | found S608
+
+### from Done
+
+- [x] 2026-11-28 | (S698 close-out) | branch/deploy note | **S698 = N on `classroom_dashboard.html` (S608 → S698, 55 commits: the shared classes in the picker, Schedule Sync's sticky column, Bulk edit's grid, the fullscreen bars, the lockup, the footer, the cracks): FOUND 1 + 1 open carrier (S649's P4), FIXED 2; every arm otherwise clean.** Branch `claude/hopeful-gauss-84xtgn`, continuing draft PR #433; `sw.js` v1594; nothing live. Decisions deferred to maintainer: none (no gated work). Receipts: findings S698.
+
+- [x] 2026-11-28 | 55e29e11 | classroom_dashboard.html | **On a phone the text editors' font box shows "Source Sans 3" whole** (the coarse rule's 16px kept the 112px cap; now 144px under a finger; S649's P4) | probe S698 `font.mjs`: 18 / 18 phone cells uncut (HEAD 9 / 9 cut), the drawer's rows = HEAD, Bulk edit +1 row on the SE only; desktop 112px in 12 / 12; before/after `n698/fix2-before-after.png`
+
+- [x] 2026-11-28 | a4ba5915 | classroom_dashboard.html | **On a phone the Student Picker's class menu shows a class's whole name** ("3rd Grade (1" → "3rd Grade (12)": the coarse rule's 16px kept the 128px cap; the card's menu fits its name up to 188px; pattern text-field-under-16px-zooms-on-ios-focus, the fix's side effect) | probe S698 `sel.mjs`: 6 / 6 phone cells uncut (HEAD 6 / 6 cut), 0 sideways scroll; `fix1b.mjs`: desktop and the fullscreen pop = HEAD; before/after `n698/fix1-before-after.png`
+
+- [x] 2026-11-28 | (S693 close-out) | branch/deploy note | **S693 = N on `hebrew_dictionary.html` (S601 → S693, 42 commits to the page): FOUND 2 carriers of one pattern, FIXED 2; 0 P4.** Branch `claude/hopeful-gauss-84xtgn`, continuing draft PR #433; `sw.js` v1588; nothing live. The queue's items were not small (the credits-only sheet reverted S689; the locale fallback a shared-script question), …[full text: IMPROVEMENT_ARCHIVE.md]
+
+### from Per-session log (one line per session)
+
+- 2026-11-23 | **S678** | iters: 4 | tools: tefillah_trainer ×2, torah_trainer ×2, trope_tutor, 2 docs, sw ×3, probes ×2 | patterns fixed: pinned-english-without-lang ×1 (both trainers), contrast-below-AA-on-a-tinted-or-coloured-plate ×1 | pass run: D (tefillah_trainer, first; FOUND 1 = the S570 …[full text: IMPROVEMENT_ARCHIVE.md]
+
+### from Discovery-pass rotation (run one per session, stalest first)
+
+- N mobile & touch-device (one surface): 2026-11-28 (**S698 — 50th N, `classroom_dashboard.html` (S608 → S698, 55 commits)**: arm 1 by real taps, 10 descriptors × 25 views = 250, 0 sideways scroll, every dialog and its close in reach, 0 page errors; arms 2–3 as S608; arm 4 tips 10 / 10 by tap; arm 5 16 fields, only the S608 contenteditable P4 under 16px; arm 6 20 / 20 rotations; arm 7 @4× one ~270 ms first-layout task (a deferred mount moved it, refuted); a menu census found the picker's class menu cut (FIXED `a4ba5915`) and S649's font box (FIXED `55e29e11`). N-next: name_tags (S615), letter_learner (S632), parsha_emojis (S632))

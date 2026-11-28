@@ -102,8 +102,6 @@ printed/exported artifact a student receives, (3) dual-audience (Hebrew + secula
 
 - [ ] P4 (**NEW S653 — what `d707bc8a` leaves; G's, gate 3**) | hebrew_blend_generator.html | **A landscape Inverse sheet exports seven columns where paper prints ten** (the capture is the 760px screen sheet). | found S653
 
-- [ ] P4 (**NEW S649 H**) | classroom_dashboard.html | **The editor toolbars' font menu clips its own default, "Source Sans 3"** (the drawer's two toolbars and Bulk preset edit's: the 3 under the arrow in English, the S cut in Hebrew). | found S649
-
 - [ ] P4 (**NEW S646 P — attribute first**) | Hebrew_Font_Maker.html | **On a project of 8 phone photos the local snapshot still makes long tasks after every edit**: 4 of 51–77 ms @1× (the S565 probe) and, in a cloud autosave's window (two snapshots), ~25 of 200–290 ms @4× on HEAD and the tree alike — the gzip stream over 29 M chars is the likely source (findings S646). | found S646
 
 - [ ] P4 (**NEW S644 H**) | Hebrew_Font_Maker.html | **At 1366×768 a tile pick leaves the canvas below the fold** (stage 555–1025). | found S644
@@ -121,8 +119,6 @@ printed/exported artifact a student receives, (3) dual-audience (Hebrew + secula
 - [ ] P4 (**NEW S613 H — gate 2, copy**) | hebrew_blend_generator.html | **Real Words Bingo's too-few note never names a grid that fits**: 14 words at 5×5 says "Need at least 24…"; 3×3 builds 30 cards from them, and the Grid size select sits in Bingo Options below. | found S613
 
 - [ ] P4 (**NEW S611 G — the picture's own call**) | letter_learner.html | **The hello picture's sleeve (a cuff drawn to y 103 of its 0–100 frame) touches שָׁלוֹם under it on the cursive coloring sheets** (3–8px of ink at 60 dpi, cursive landscape and portrait at 100%; 0.1–0.6px clear in Block). | found S611
-
-- [ ] P4 (**NEW S608 N — verify on an iPhone first**) | classroom_dashboard.html | **The board's text editor and Bulk preset edit's five message editors are contenteditable at 15.2px under a finger** (`.editor` 0.95rem): if iOS zooms into a focused editor as into a field, 1.05×; the coarse rule covers inputs only. | found S608
 
 - [ ] P4 (**NEW S685 D**) | js/i18n.js, 10 tool pages | **A failed locale fetch leaves every JS-built string a raw key until a retry lands** (the census's failed arm: 25 cells on the tool pages — quick-start chips, nusach names, filter heads; static text keeps its English, the retry heals on `online` / a visible tab / 3 tries): an English fallback for JS strings is a shared-script question …[full text: IMPROVEMENT_ARCHIVE.md]
 
@@ -382,6 +378,10 @@ _(none)_
 
 ## Done
 
+- [x] 2026-11-28 | (S698 close-out) | branch/deploy note | **S698 = N on `classroom_dashboard.html` (S608 → S698, 55 commits: the shared classes in the picker, Schedule Sync's sticky column, Bulk edit's grid, the fullscreen bars, the lockup, the footer, the cracks): FOUND 1 + 1 open carrier (S649's P4), FIXED 2; every arm otherwise clean.** Branch `claude/hopeful-gauss-84xtgn`, continuing draft …[full text: IMPROVEMENT_ARCHIVE.md]
+
+- [x] 2026-11-28 | a4ba5915 | classroom_dashboard.html | **On a phone the Student Picker's class menu shows a class's whole name** ("3rd Grade (1" → "3rd Grade (12)": the coarse rule's 16px kept the 128px cap; the card's menu fits its name up to 188px; pattern text-field-under-16px-zooms-on-ios-focus, the fix's side effect) | probe S698 `sel.mjs`: 6 / 6 phone cells uncut (HEAD 6 / 6 cut), 0 …[full text: IMPROVEMENT_ARCHIVE.md]
+
 - [x] 2026-11-28 | (S697 close-out) | branch/deploy note | **S697 = H on the chrome bundle (S606 → S697, 51 commits): FOUND 2, FIXED 1, 1 Feature seed; the hub's coloring path, the AllTools round trip and the contact form's blocked-check path otherwise clean.** Branch `claude/hopeful-gauss-84xtgn`, continuing draft PR #433; `sw.js` v1592; nothing live. Decisions deferred to maintainer: none (no …[full text: IMPROVEMENT_ARCHIVE.md]
 
 - [x] 2026-11-28 | aacc9d87 | index.html, locales | **The hub's backup note names every tool the file saves** (+ Name Tags, Tefillah Trainer, Trope Atlas, Holiday Guide, class lists; EN + HE) | probe S697 `fix1.mjs`: the four names present 4 / 4 cells (EN / HE × light / dark × 1280 / 800), HEAD 0 / 4; no overflow, 0 page errors; check-i18n clean
@@ -398,11 +398,11 @@ _(none)_
 
 - [x] 2026-11-28 | (S694 close-out) | branch/deploy note | **S694 = P on `torah_trainer.html` (S602 → S694, 63 commits to the page): FOUND 1 (a stale smoke check), FIXED 1; every account arm clean behind its plants.** Branch `claude/hopeful-gauss-84xtgn`, continuing draft PR #433; `sw.js` v1588 (no precached file changed); nothing live. The open account candidates are shared-module changes, not …[full text: IMPROVEMENT_ARCHIVE.md]
 
-- [x] 2026-11-28 | (S693 close-out) | branch/deploy note | **S693 = N on `hebrew_dictionary.html` (S601 → S693, 42 commits to the page): FOUND 2 carriers of one pattern, FIXED 2; 0 P4.** Branch `claude/hopeful-gauss-84xtgn`, continuing draft PR #433; `sw.js` v1588; nothing live. The queue's items were not small (the credits-only sheet reverted S689; the locale fallback a shared-script question), …[full text: IMPROVEMENT_ARCHIVE.md]
-
 ## Metrics
 
 ### Per-session log (one line per session)
+
+- 2026-11-28 | **S698** | iters: 3 | tools: classroom_dashboard ×2, sw ×2 | patterns fixed: text-field-under-16px-zooms-on-ios-focus ×1 | pass run: N (dashboard, S608 → S698; FOUND 2, FIXED 2) | gates: none
 
 - 2026-11-28 | **S697** | iters: 2 | tools: index, sw ×1 | patterns fixed: none | pass run: H (chrome, S606 → S697; FOUND 2, FIXED 1, 1 seed) | gates: none
 
@@ -442,11 +442,9 @@ _(none)_
 
 - 2026-11-23 | **S679** | iters: 4 | tools: tefillah_trainer ×2, torah_trainer, trope_atlas, tefillah-trainer.md, sw ×3, probes ×2 | patterns fixed: — (live-region-display-none-while-empty kept) | pass run: M (tefillah_trainer, first; FOUND 3, FIXED 2 + 1 from the queue; 1 logged, gate 3) | SW: …[full text: IMPROVEMENT_ARCHIVE.md]
 
-- 2026-11-23 | **S678** | iters: 4 | tools: tefillah_trainer ×2, torah_trainer ×2, trope_tutor, 2 docs, sw ×3, probes ×2 | patterns fixed: pinned-english-without-lang ×1 (both trainers), contrast-below-AA-on-a-tinted-or-coloured-plate ×1 | pass run: D (tefillah_trainer, first; FOUND 1 = the S570 …[full text: IMPROVEMENT_ARCHIVE.md]
-
 ### Tool coverage (last-touched date per tool)
 
-- **Snapshot S697 (2026-11-28):** index.html, sw.js ×1 · S696: classroom_dashboard.html, sw.js ×1
+- **Snapshot S698 (2026-11-28):** classroom_dashboard.html ×2, sw.js ×2 · S697: index.html, sw.js ×1
 
 ### Pattern health (one status line per pattern — shape, owner, detection and record: docs/reference/loop-patterns.md)
 
@@ -626,7 +624,7 @@ _(none)_
 
 - `aria-disabled-lock-no-handler-checks` | ACTIVE | owner P | det: recipe | last S407 | streak 0
 
-- `text-field-under-16px-zooms-on-ios-focus` | ACTIVE | owner N | det: recipe | last S693 | streak 0 | hits 2
+- `text-field-under-16px-zooms-on-ios-focus` | ACTIVE | owner N | det: recipe | last S698 | streak 0 | hits 1
 
 - `textContent-rewrite-erases-a-control-icon` | ACTIVE | owner K | det: recipe | last S623 | streak 1
 
@@ -826,7 +824,7 @@ _(none)_
 
 - O deslop — AI-design-tell sweep (one surface): SKIP since S403 — the sandbox refuses to execute the third-party detector ("Code from External"); runs again once the maintainer commits a `.claude/settings.json` permission rule for it (`docs/reference/deslop-detector.md`). Last run 2026-09-08 (S346, `flash_cards.html`, 6th O; the S399/S403 refusals are in the archive).
 
-- N mobile & touch-device (one surface): 2026-11-28 (**S693 — 49th N, `hebrew_dictionary.html` (S601 → S693, 42 commits: the Last Letter row, Word Lists from a selection, Save as Word List's proposed name, the gematria badge's list, the lockup, the footer, the cracks)**: arm 1 by real taps, 10 descriptors (SE, 13 ×4, Pixel 7 ×2, both landscapes) × 15 views — 150 views, 0 sideways scroll (a 2000px …[full text: IMPROVEMENT_ARCHIVE.md]
+- N mobile & touch-device (one surface): 2026-11-28 (**S698 — 50th N, `classroom_dashboard.html` (S608 → S698, 55 commits)**: arm 1 by real taps, 10 descriptors × 25 views = 250, 0 sideways scroll, every dialog and its close in reach, 0 page errors; arms 2–3 as S608; arm 4 tips 10 / 10 by tap; arm 5 16 fields, only the S608 contenteditable P4 under 16px; arm 6 20 / 20 rotations; arm 7 @4× one …[full text: IMPROVEMENT_ARCHIVE.md]
 
 - M aesthetics & visual design (one surface): 2026-11-28 (**S695 — 49th M, chrome (S603 → S695): 84 full pages + the AllTools window, Resources' Fonts view and Suggest form; header, Hebrew-tracking and clipping arms. FOUND 2: 1 FIXED, 1 P4 (gate 3). M-next: dashboard (S610), parsha_emojis (S616), letter_learner (S625).**)
 
@@ -856,4 +854,4 @@ _(none)_
 
 - F cross-tool consistency: 2026-11-08 (**S630 — 41st F, long-build progress (S542's F-next; the affordance's first F): 13 presses that build before they answer, by real clicks with an animation-frame recorder, real PDF libraries from a cache, a held CDN, double presses at raw points. FOUND 2, FIXED 2 (+1 P4). F-next: destructive-action confirms.**)
 
-**Next session (S698):** **Branch `claude/hopeful-gauss-84xtgn` (S687–S697, draft PR #433): open → continue; merged → fresh branch off `origin/main`.** `sw.js` **v1592**, FM **6.0**, corpus ?v=**9**, catalog ?v=**9**. ⚑ drift: main=e1636db sw=v1592 fm=6.0 migration=0014_saves_tool_tefillah_trainer.sql live=yes functions=eb3e7ad sdk=2.116.0 config=58edf33 keepalive=aed4e7b ⚑ Stalest next: N dashboard (S608; pointer: N); then P dictionary (S609), M dashboard (S610), D letter_learner (S612). ⚑ Suite passes are aging: E S621, K S623, I S628, F S630, B S631 — the Font Maker 6.0 and the self-hosted OpenSiddur faces are still unseen by E, K, I, F, B. ⚑ Queue: the credits-only last sheet on the Tutor (S689) and the Trainer (S684); the FM Width dialog's 1.9 s scan @4× (S688 P3); the failed-locale raw keys (S685); the dark pill outline (S695, gate 3); the Resources search seed (S697, gate 1). ⚑ Awaiting: S681, S662, S653, S652.
+**Next session (S699):** **Branch `claude/hopeful-gauss-84xtgn` (S687–S698, draft PR #433): open → continue; merged → fresh branch off `origin/main`.** `sw.js` **v1594**, FM **6.0**, corpus ?v=**9**, catalog ?v=**9**. ⚑ drift: main=e1636db sw=v1594 fm=6.0 migration=0014_saves_tool_tefillah_trainer.sql live=yes functions=eb3e7ad sdk=2.116.0 config=58edf33 keepalive=aed4e7b ⚑ Stalest next: P dictionary (S609; pointer: P), then M dashboard (S610), D letter_learner (S612), G letter_learner (S611). ⚑ Suite passes are aging: E S621, K S623, I S628, F S630, B S631 — the Font Maker 6.0 and the self-hosted OpenSiddur faces are still unseen by E, K, I, F, B. ⚑ Queue: the credits-only last sheet on the Tutor (S689) and the Trainer (S684); the FM Width dialog's 1.9 s scan @4× (S688 P3); the failed-locale raw keys (S685); the dark pill outline (S695, gate 3); the Resources search seed (S697, gate 1). ⚑ Awaiting: S681, S662, S653, S652.
