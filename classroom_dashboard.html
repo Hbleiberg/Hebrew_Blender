@@ -1597,6 +1597,9 @@ html[lang="he"] .hk-subhead{letter-spacing:normal;text-transform:none;}
     /* The card's class switcher fits its name (the bare select rule stretches it to its cap), and the cap grows with its
        font (×16/10.88): at 128px a short name lost its count ("3rd Grade (1"). The fullscreen pop's 200px still fits one. */
     #pickerColTitle .picker-class-switch { width: auto; max-width: 188px; }
+    /* The editors' font box at 16px needs 140px for its own default, "Source Sans 3" (112px showed "Source Sans", or
+       "ource Sans 3" in Hebrew); 144px still leaves Size beside it on an iPhone SE, and longer names ellipsize as above. */
+    .ed-font-select { max-width: 144px; }
     #presetBackupBox { font-size: 16px !important; }
   }
   .editor {
