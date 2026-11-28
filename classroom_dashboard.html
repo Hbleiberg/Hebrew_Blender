@@ -2784,6 +2784,8 @@ html.dark-early body .hol-ico, body.dark .hol-ico {
   /* The chosen pill of a segmented choice (the header language, the colour mode…) is a white fill on a tinted track. */
   .radio-group input:checked + label, body.dark .radio-group input:checked + label { background: Highlight; color: HighlightText; box-shadow: none; forced-color-adjust: none; }
   .swm-chip.armed, body.dark .swm-chip.armed { outline: 3px solid Highlight; outline-offset: 1px; }
+  /* A tip's ? badge is a filled disc, and the fill is forced to Canvas: an edge keeps the circle (it read as a bare ?). */
+  .tip-icon { border: 1px solid CanvasText; box-sizing: border-box; }
   /* An on / off switch is a filled track and a white knob, both forced to Canvas on Canvas: the drawer's switches vanished,
      on and off alike. The Torah Trainer's rules: an edged track and a ButtonText knob; on, the selection pair. */
   .slider { forced-color-adjust: none; background: Canvas; border: 1px solid ButtonText; }
