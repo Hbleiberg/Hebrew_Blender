@@ -2482,7 +2482,10 @@ button:focus-visible, a:focus-visible { outline:2px solid var(--focus-ring); out
        drop-backgrounds default (the flash-cards card-sheet precedent, S162). */
     body.swm-printing .swm-cell {
       -webkit-print-color-adjust: exact; print-color-adjust: exact;
-      break-inside: avoid; page-break-inside: avoid; }
+      break-inside: avoid; page-break-inside: avoid;
+      /* The screen cell ends a long name in "…" (the editor's title and label hold the rest); paper has neither, so
+         "Kitah Alef — Morning …" was all a printed week said. The name wraps and the row grows instead. */
+      white-space: normal; overflow-wrap: break-word; text-overflow: clip; }
     /* A missing-class cell has no inline color to outrank the dark theme, so `body.dark .swm-cell`'s
        navy-deep — which color-adjust faithfully ships to paper — buried the hatch stripe AND its
        label (remapped-navy text on #0d1220, 1.1:1). Re-assert the hatch over a remapped light base;
