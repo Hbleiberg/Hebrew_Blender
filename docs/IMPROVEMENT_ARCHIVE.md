@@ -99747,3 +99747,27 @@ _(prior)_ **Next session (S693):** **Branch `claude/hopeful-gauss-84xtgn` (S687�
 ### from Discovery-pass rotation (run one per session, stalest first)
 
 _(prior)_ **Next session (S695):** **Branch `claude/hopeful-gauss-84xtgn` (S687–S694, draft PR #433): open → continue; merged → fresh branch off `origin/main`.** `sw.js` **v1588**, FM **6.0**, corpus ?v=**9**, catalog ?v=**9**. ⚑ drift: main=e1636db sw=v1588 fm=6.0 migration=0014_saves_tool_tefillah_trainer.sql live=yes functions=eb3e7ad sdk=2.116.0 config=58edf33 keepalive=aed4e7b ⚑ Stalest next: M chrome (S603; pointer: M); then G dashboard (S604), H chrome (S606), N dashboard (S608). ⚑ Suite passes are aging: E S621, K S623, I S628, F S630, B S631 — the Font Maker 6.0 and the self-hosted OpenSiddur faces are still unseen by E, K, I, F, B. ⚑ A commit that changes a page's contract updates the smoke that asserts the old one in the same commit: smoke-tools sat red on the Trainer for 16 sessions (S694). ⚑ Queue: the credits-only last sheet on the Tutor (S689) and the Trainer (S684); the FM Width dialog's 1.9 s scan @4× (S688 P3); the dictionary's Filter by Letter tiles (ask first); the failed-locale raw keys (S685). ⚑ Awaiting: S681, S662, S653, S652.
+
+
+<!-- archived by compact-ledger at the S697 boundary, 2026-11-28 -->
+## Compaction (S697, 2026-11-28) — moved verbatim from the live ledger
+
+### from Done
+
+- [x] 2026-11-28 | (S696 close-out) | branch/deploy note | **S696 = G on `classroom_dashboard.html` (S604 → S696, 54 commits to the page): FOUND 1, FIXED 1; the board, the week sheet, the holiday countdown and the `.ivrit` round trip otherwise clean.** Branch `claude/hopeful-gauss-84xtgn`, continuing draft PR #433; `sw.js` v1591; nothing live. The queued print items (the credits-only last sheets) stay refuted-not-small; no gate asked.
+
+- [x] 2026-11-28 | 7fd2582b | torah_trainer.html | **Chant all on the whole parsha starts at the aliyah the reader is in** (the jump bar's gold chip; PocketTorah and Total Torah chains; gate 2 approved) | probe S691 6 / 6, `ROOT=` HEAD 2 FAIL; Total Torah by hand (aliyah 3 opens on 32:31)
+
+- [x] 2026-11-28 | a9363eb6 | torah_trainer.html | **Another week's parasha names the special Shabbat of its next date** ("Dec 5: Shabbat Chanukah — day 1" + Open it; gate 2 approved, 3 strings EN + HE) | probe S691 2 / 2 with 3 controls, `ROOT=` HEAD 2 FAIL; check-i18n, check-inline-js clean
+
+- [x] 2026-11-28 | (S691 close-out) | branch/deploy note | **S691 = H on `torah_trainer.html` (S599 → S691): FOUND 3 — 2 FIXED by gate 2 answers, 1 seed.** Branch `claude/hopeful-gauss-84xtgn`, continuing draft PR #433; `sw.js` v1582; nothing live.
+
+### from Per-session log (one line per session)
+
+- 2026-11-23 | **S676** | iters: 4 | tools: tefillah_trainer ×2, torah_trainer, classroom_dashboard, 1 doc, sw ×3, probes ×3 | patterns fixed: selected-state-lost-in-forced-colors ×2 | pass run: G (tefillah_trainer, first; FOUND 3, FIXED 2) + the S675 pills on two …[full text: IMPROVEMENT_ARCHIVE.md]
+
+### from Discovery-pass rotation (run one per session, stalest first)
+
+- G print & export fidelity (one tool): 2026-11-28 (**S696 — `classroom_dashboard.html` (S604 → S696, 54 commits to the page): the board 8 PDFs (EN / HE × light / dark × Letter / A4) + a light-vs-dark ink census, the holiday countdown on paper, the week sheet by its real Print button × 4 variants × 4 cells × Letter / A4 = 32 PDFs, the `.ivrit` round trip (Replace, Merge). FOUND 1, FIXED 1.** G-next: letter_learner (S611), dictionary (S617), parsha_emojis (S626).)
+
+_(prior)_ **Next session (S696):** **Branch `claude/hopeful-gauss-84xtgn` (S687–S695, draft PR #433): open → continue; merged → fresh branch off `origin/main`.** `sw.js` **v1590**, FM **6.0**, corpus ?v=**9**, catalog ?v=**9**. ⚑ drift: main=e1636db sw=v1590 fm=6.0 migration=0014_saves_tool_tefillah_trainer.sql live=yes functions=eb3e7ad sdk=2.116.0 config=58edf33 keepalive=aed4e7b ⚑ Stalest next: G dashboard (S604; pointer: G); then H chrome (S606), N dashboard (S608), M dashboard (S610). ⚑ Suite passes are aging: E S621, K S623, I S628, F S630, B S631 — the Font Maker 6.0 and the self-hosted OpenSiddur faces are still unseen by E, K, I, F, B. ⚑ Re-read trap 798 before a hub harness: a missing `hebrewBlender_whatsNewSeen` shows the What's-new card and its 295px reserve under the footer (S695 spent a lead on it). ⚑ Queue: the credits-only last sheet on the Tutor (S689) and the Trainer (S684); the FM Width dialog's 1.9 s scan @4× (S688 P3); the failed-locale raw keys (S685); the dark pill outline (S695, gate 3). ⚑ Awaiting: S681, S662, S653, S652.
