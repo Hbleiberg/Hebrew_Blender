@@ -99707,3 +99707,27 @@ _(prior)_ **Next session (S692):** **Branch `claude/hopeful-gauss-84xtgn` (S687�
 - N mobile & touch-device (one surface): 2026-11-28 (**S693 — 49th N, `hebrew_dictionary.html` (S601 → S693, 42 commits: the Last Letter row, Word Lists from a selection, Save as Word List's proposed name, the gematria badge's list, the lockup, the footer, the cracks)**: arm 1 by real taps, 10 descriptors (SE, 13 ×4, Pixel 7 ×2, both landscapes) × 15 views — 150 views, 0 sideways scroll (a 2000px plant fired in portrait and, read inside `.content`, in landscape), 0 escapes, every window fits with its × hit-testable, the tour's 7 steps on screen, 0 errors; arms 2–3 unchanged (one viewport shape; the `vh` sites S601 listed + the keyboard panel's `min(46vh,340px)` cap); arm 4: 5 / 5 tips by tap, both sliders by a finger; arm 5: 3 fields under 16px — the Save as Word List name box and list menu (FIXED `81d83cd5`) and Bulk Copy's read-only box a tap focuses (FIXED `7b74de43`), a census of every field now 0; arm 6: a typed search keeps value, caret and cards across two turns, the card window fits after one; arm 7 @4×: first cards 1.92 s (2 long tasks over 200 ms), search 956 ms, the gematria list 839 ms. FOUND 2, FIXED 2.) N-next: dashboard (S608), name_tags (S615), letter_learner (S632).
 
 _(prior)_ **Next session (S693):** **Branch `claude/hopeful-gauss-84xtgn` (S687–S692, draft PR #433): open → continue; merged → fresh branch off `origin/main`.** `sw.js` **v1586**, FM **6.0**, corpus ?v=**9**, catalog ?v=**9**. ⚑ drift: main=e1636db sw=v1586 fm=6.0 migration=0014_saves_tool_tefillah_trainer.sql live=yes functions=eb3e7ad sdk=2.116.0 config=58edf33 keepalive=aed4e7b ⚑ Stalest next: N dictionary (S601; pointer: N); then P torah (S602), M chrome (S603), G dashboard (S604). ⚑ Suite passes are aging: E S621, K S623, I S628, F S630, B S631 — the Font Maker 6.0 and the self-hosted OpenSiddur faces are still unseen by E, K, I, F, B. ⚑ The switch fix in forced colours now covers all six switch pages (S692); a new page with a `.slider` switch joins `scripts/loop/probes/S692-switches-show-in-forced-colours.mjs`. ⚑ Queue: the credits-only last sheet on the Tutor (S689) and the Trainer (S684); the FM Width dialog's 1.9 s scan @4× (S688 P3); the dictionary's Filter by Letter tiles (ask first); the failed-locale raw keys (S685). ⚑ Awaiting: S681, S662, S653, S652.
+
+
+<!-- archived by compact-ledger at the S695 boundary, 2026-11-28 -->
+## Compaction (S695, 2026-11-28) — moved verbatim from the live ledger
+
+### from Done
+
+- [x] 2026-11-28 | 9919cfc6 | scripts/smoke-tools.mjs | **smoke-tools' Torah Trainer check F expects the English translation cell's `lang="en"`** (S678's `7565dc4e` marked English too and left the check red: 26 / 27 on the page since) | tree 27 / 27 `--sdk`, all pages 249 / 249; a copy with English unmarked again 26 / 27, this check
+
+- [x] 2026-11-28 | (S694 close-out) | branch/deploy note | **S694 = P on `torah_trainer.html` (S602 → S694, 63 commits to the page): FOUND 1 (a stale smoke check), FIXED 1; every account arm clean behind its plants.** Branch `claude/hopeful-gauss-84xtgn`, continuing draft PR #433; `sw.js` v1588 (no precached file changed); nothing live. The open account candidates are shared-module changes, not small.
+
+- [x] 2026-11-28 | (S689 close-out) | branch/deploy note | **S689 = G on `trope_tutor.html` (S597 → S689, 34 commits to the page and the staff engine): FOUND 2, FIXED 1 (+1 P4) + 1 from the queue; 1 attempt reverted.** Branch `claude/hopeful-gauss-84xtgn`, continuing draft PR #433; `sw.js` v1578; nothing live.
+
+- [x] 2026-11-28 | — (reverted) | trope_tutor.html | (S689 G) attempted `break-before: avoid` on the printed footer to keep a last card with the credits: no sheet changed in 24 PDFs (6 credits-only before and after) — logged P4 | `g689/chart.mjs` + `scan.py`
+
+- [x] 2026-11-28 | `9ac0ed4d` | trope_tutor.html, sw.js, probe | (S689 G) **A dark-theme print draws the trope families in the light palette** (the Phrases bars and chip edges printed in the pale screen inks, 3% less ink a sheet) | probe `S689-trope-tutor-print-takes-light-family-colours.mjs` (before: both dark cells 7 / 7 families off); dark / light ink 53 / 53 PDFs equal (before 26 off)
+
+### from Per-session log (one line per session)
+
+- 2026-11-23 | **S674** | iters: 5 | tools: tefillah_trainer ×2, trope_atlas ×2, 2 reference docs, sw ×4, probes S674 ×4 | patterns fixed: logical-inset-mirrors-onto-pinned-content ×1 | pass run: H (tefillah_trainer, first; FOUND 5, FIXED 2) + the atlas's S669 / S671 P4s | gates: none | SW: …[full text: IMPROVEMENT_ARCHIVE.md]
+
+### from Discovery-pass rotation (run one per session, stalest first)
+
+- P accounts & cloud (one surface): 2026-11-28 (**S694 — 30th P, `torah_trainer.html` (S602 → S694, 63 commits)**: arm 1 smoke-tools `--sdk` 249 / 249 after the one fix (the page's check F stale since S678); arm 2 sync 264, migration 63, assignments 150; arms 3–7 static 52 / 52 behind 4 / 4 plants; page-drops-a-field 15 / 15 by a real click behind a plant; arm 8 read-only clean (14 = 14 migrations, advisors as before, both functions v9 unchanged, keep-alive green). FOUND 1, FIXED 1. P-next: dictionary, trope_tutor, name_tags)

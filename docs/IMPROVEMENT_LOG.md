@@ -380,6 +380,8 @@ _(none)_
 
 ## Done
 
+- [x] 2026-11-28 | (S694 close-out) | branch/deploy note | **S694 = P on `torah_trainer.html` (S602 → S694, 63 commits to the page): FOUND 1 (a stale smoke check), FIXED 1; every account arm clean behind its plants.** Branch `claude/hopeful-gauss-84xtgn`, continuing draft PR #433; `sw.js` v1588 (no precached file changed); nothing live. The open account candidates are shared-module changes, not …[full text: IMPROVEMENT_ARCHIVE.md]
+
 - [x] 2026-11-28 | 7fd2582b | torah_trainer.html | **Chant all on the whole parsha starts at the aliyah the reader is in** (the jump bar's gold chip; PocketTorah and Total Torah chains; gate 2 approved) | probe S691 6 / 6, `ROOT=` HEAD 2 FAIL; Total Torah by hand (aliyah 3 opens on 32:31)
 
 - [x] 2026-11-28 | a9363eb6 | torah_trainer.html | **Another week's parasha names the special Shabbat of its next date** ("Dec 5: Shabbat Chanukah — day 1" + Open it; gate 2 approved, 3 strings EN + HE) | probe S691 2 / 2 with 3 controls, `ROOT=` HEAD 2 FAIL; check-i18n, check-inline-js clean
@@ -400,15 +402,11 @@ _(none)_
 
 - [x] 2026-11-28 | (S690 close-out) | branch/deploy note | **S690 = D on `trope_tutor.html` + `hebrew_dictionary.html` (S598 / S605 → S690): FOUND 0 on both (a clean surface bought the second) + 2 from the queue.** Branch `claude/hopeful-gauss-84xtgn`, continuing draft PR #433; `sw.js` v1580; nothing live.
 
-- [x] 2026-11-28 | (S689 close-out) | branch/deploy note | **S689 = G on `trope_tutor.html` (S597 → S689, 34 commits to the page and the staff engine): FOUND 2, FIXED 1 (+1 P4) + 1 from the queue; 1 attempt reverted.** Branch `claude/hopeful-gauss-84xtgn`, continuing draft PR #433; `sw.js` v1578; nothing live.
-
-- [x] 2026-11-28 | — (reverted) | trope_tutor.html | (S689 G) attempted `break-before: avoid` on the printed footer to keep a last card with the credits: no sheet changed in 24 PDFs (6 credits-only before and after) — logged P4 | `g689/chart.mjs` + `scan.py`
-
-- [x] 2026-11-28 | `9ac0ed4d` | trope_tutor.html, sw.js, probe | (S689 G) **A dark-theme print draws the trope families in the light palette** (the Phrases bars and chip edges printed in the pale screen inks, 3% less ink a sheet) | probe `S689-trope-tutor-print-takes-light-family-colours.mjs` (before: both dark cells 7 / 7 families off); dark / light ink 53 / 53 PDFs equal (before 26 off)
-
 ## Metrics
 
 ### Per-session log (one line per session)
+
+- 2026-11-28 | **S694** | iters: 2 | tools: scripts/smoke-tools ×1 | patterns fixed: none (page-drops-a-field-it-cannot-apply swept clean) | pass run: P (torah_trainer, S602 → S694; FOUND 1, FIXED 1) | gates: none
 
 - 2026-11-28 | **S693** | iters: 3 | tools: hebrew_dictionary ×2, sw ×2 | patterns fixed: text-field-under-16px-zooms-on-ios-focus ×2 | pass run: N (dictionary, S601 → S693; FOUND 2, FIXED 2) | gates: none
 
@@ -448,11 +446,9 @@ _(none)_
 
 - 2026-11-23 | **S675** | iters: 5 | tools: tefillah_trainer ×2, torah_trainer ×2, classroom_dashboard ×2, trope_tutor, flash_cards, sw ×4, probes S675 ×4 | patterns fixed: auto-hidden-bar-takes-focus-unseen ×3, logical-inset… ×3, selected-state-lost… ×1, button-focus-lost… ×1 | pass run: C …[full text: IMPROVEMENT_ARCHIVE.md]
 
-- 2026-11-23 | **S674** | iters: 5 | tools: tefillah_trainer ×2, trope_atlas ×2, 2 reference docs, sw ×4, probes S674 ×4 | patterns fixed: logical-inset-mirrors-onto-pinned-content ×1 | pass run: H (tefillah_trainer, first; FOUND 5, FIXED 2) + the atlas's S669 / S671 P4s | gates: none | SW: …[full text: IMPROVEMENT_ARCHIVE.md]
-
 ### Tool coverage (last-touched date per tool)
 
-- **Snapshot S693 (2026-11-28):** hebrew_dictionary ×2, sw.js ×2 · S692: 404, classroom_dashboard ×2, flash_cards, hebrew_blend_generator, trope_tutor, sw.js, probes ×3
+- **Snapshot S694 (2026-11-28):** scripts/smoke-tools.mjs · S693: hebrew_dictionary ×2, sw.js ×2
 
 ### Pattern health (one status line per pattern — shape, owner, detection and record: docs/reference/loop-patterns.md)
 
@@ -520,7 +516,7 @@ _(none)_
 
 - `header-ink-on-a-plate-print-drops` | ACTIVE | owner G | det: scripts/loop/probes/S669-header-title-prints-in-ink.mjs | last S670 | streak 0 | hits 8
 
-- `page-drops-a-field-it-cannot-apply` | ACTIVE | owner P | det: recipe | last S507 | streak 0
+- `page-drops-a-field-it-cannot-apply` | ACTIVE | owner P | det: recipe | last S694 | streak 1
 
 - `theme-token-on-an-always-dark-surface` | ACTIVE | owner N | det: recipe | last S572 | streak 2
 
@@ -828,7 +824,7 @@ _(none)_
 
 ### Discovery-pass rotation (run one per session, stalest first)
 
-- P accounts & cloud (one surface): 2026-11-23 (**S672 — 29th P, `tefillah_trainer.html` (its first: a page that landed outside the loop, registered as the twelfth tool surface): arm 1 16 / 16 behind 2 / 2 plants; arm 2 by real input on a fake account with fixture texts, eight scenarios 43 / 43; the save-and-restore census (45 controls, 15 more fields, a reload, a file on a fresh profile); arms …[full text: IMPROVEMENT_ARCHIVE.md]
+- P accounts & cloud (one surface): 2026-11-28 (**S694 — 30th P, `torah_trainer.html` (S602 → S694, 63 commits)**: arm 1 smoke-tools `--sdk` 249 / 249 after the one fix (the page's check F stale since S678); arm 2 sync 264, migration 63, assignments 150; arms 3–7 static 52 / 52 behind 4 / 4 plants; page-drops-a-field 15 / 15 by a real click behind a plant; arm 8 read-only clean (14 = 14 …[full text: IMPROVEMENT_ARCHIVE.md]
 
 - O deslop — AI-design-tell sweep (one surface): SKIP since S403 — the sandbox refuses to execute the third-party detector ("Code from External"); runs again once the maintainer commits a `.claude/settings.json` permission rule for it (`docs/reference/deslop-detector.md`). Last run 2026-09-08 (S346, `flash_cards.html`, 6th O; the S399/S403 refusals are in the archive).
 
@@ -862,4 +858,4 @@ _(none)_
 
 - F cross-tool consistency: 2026-11-08 (**S630 — 41st F, long-build progress (S542's F-next; the affordance's first F): 13 presses that build before they answer, by real clicks with an animation-frame recorder, real PDF libraries from a cache, a held CDN, double presses at raw points. FOUND 2, FIXED 2 (+1 P4). F-next: destructive-action confirms.**)
 
-**Next session (S694):** **Branch `claude/hopeful-gauss-84xtgn` (S687–S693, draft PR #433): open → continue; merged → fresh branch off `origin/main`.** `sw.js` **v1588**, FM **6.0**, corpus ?v=**9**, catalog ?v=**9**. ⚑ drift: main=e1636db sw=v1588 fm=6.0 migration=0014_saves_tool_tefillah_trainer.sql live=yes functions=eb3e7ad sdk=2.116.0 config=58edf33 keepalive=aed4e7b ⚑ Stalest next: P torah (S602; pointer: P); then M chrome (S603), G dashboard (S604), H chrome (S606). ⚑ Suite passes are aging: E S621, K S623, I S628, F S630, B S631 — the Font Maker 6.0 and the self-hosted OpenSiddur faces are still unseen by E, K, I, F, B. ⚑ A field built inside a script (a window's input, a sized-inline select) escapes a page's `(pointer:coarse)` rule until someone names it: the census is every field in the DOM after the states that build them, never a grep (S693, twice on one page). ⚑ Queue: the credits-only last sheet on the Tutor (S689) and the Trainer (S684); the FM Width dialog's 1.9 s scan @4× (S688 P3); the dictionary's Filter by Letter tiles (ask first); the failed-locale raw keys (S685). ⚑ Awaiting: S681, S662, S653, S652.
+**Next session (S695):** **Branch `claude/hopeful-gauss-84xtgn` (S687–S694, draft PR #433): open → continue; merged → fresh branch off `origin/main`.** `sw.js` **v1588**, FM **6.0**, corpus ?v=**9**, catalog ?v=**9**. ⚑ drift: main=e1636db sw=v1588 fm=6.0 migration=0014_saves_tool_tefillah_trainer.sql live=yes functions=eb3e7ad sdk=2.116.0 config=58edf33 keepalive=aed4e7b ⚑ Stalest next: M chrome (S603; pointer: M); then G dashboard (S604), H chrome (S606), N dashboard (S608). ⚑ Suite passes are aging: E S621, K S623, I S628, F S630, B S631 — the Font Maker 6.0 and the self-hosted OpenSiddur faces are still unseen by E, K, I, F, B. ⚑ A commit that changes a page's contract updates the smoke that asserts the old one in the same commit: smoke-tools sat red on the Trainer for 16 sessions (S694). ⚑ Queue: the credits-only last sheet on the Tutor (S689) and the Trainer (S684); the FM Width dialog's 1.9 s scan @4× (S688 P3); the dictionary's Filter by Letter tiles (ask first); the failed-locale raw keys (S685). ⚑ Awaiting: S681, S662, S653, S652.

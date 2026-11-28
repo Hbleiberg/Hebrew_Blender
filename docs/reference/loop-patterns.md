@@ -300,7 +300,8 @@
 - **Record (S669, G atlas, NEW):** found by the atlas's G (its key line's crop showed "Trope Atlas" in pale grey); the census then read 9 pages. FIXED 7 in one commit — account, contact, privacy, terms, resources, the Holiday Guide and reading assignments (the last two also printed Home / Torah Trainer / Dark): the title's darkest ink 135–171 → 38 in 56 PDFs (EN/HE × light/dark × Letter/A4), sheets unchanged; the probe 22 / 22 (the tree before 15 / 22). Open: `trope_atlas.html` (queued P3: the atlas had spent its two touches that session) and `Hebrew_Font_Maker.html` (P4: the app has no print design at all). Earlier carriers fixed outside this record: the Letter Learner (S509, "the trope's header note") and the Trope Tutor.
 
 ## `page-drops-a-field-it-cannot-apply`
-- **Status:** ACTIVE · **Owner:** P · **Consequence:** normal · **Last:** S507 · **Streak:** 0 · **Detector:** recipe
+- **Status:** ACTIVE · **Owner:** P · **Consequence:** normal · **Last:** S694 · **Streak:** 1 · **Detector:** recipe
+- **Record (S694):** torah_trainer clean: a newer build's values in 14 settings fields (an unknown object, 12 unknown enum values, an unknown font) survive a real click on one control; a planted layout normaliser fired. Recipe: seed the blob, change one control by a real click, compare every seeded field in the store.
 - **Shape:** A page rebuilds a synced blob from its known fields, dropping a newer build's field from the account.
 - **Detection:** `p507/trope.mjs` T6. — `p507/trope.mjs` is a scratchpad path that was never committed: port it to `scripts/loop/detect-<id>.mjs` (with `--plant`) at the next A, or the row goes DRAFT.
 - **Record (ledger row at S544):** - **`page-drops-a-field-it-cannot-apply`** (NEW S507 P; trope `3b9915b9`): ACTIVE, streak 0. A page rebuilds a synced blob from its known fields, dropping a newer build's field from the account. Detection: `p507/trope.mjs` T6.
