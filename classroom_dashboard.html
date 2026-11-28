@@ -1594,6 +1594,9 @@ html[lang="he"] .hk-subhead{letter-spacing:normal;text-transform:none;}
   @media (pointer: coarse) {
     input[type="text"], input[type="url"], input[type="date"], select, input[type="number"], textarea,
     .picker-class-switch, .fs-pop .picker-class-switch, .ed-select { font-size: 16px; }
+    /* The card's class switcher fits its name (the bare select rule stretches it to its cap), and the cap grows with its
+       font (×16/10.88): at 128px a short name lost its count ("3rd Grade (1"). The fullscreen pop's 200px still fits one. */
+    #pickerColTitle .picker-class-switch { width: auto; max-width: 188px; }
     #presetBackupBox { font-size: 16px !important; }
   }
   .editor {
