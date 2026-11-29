@@ -4,6 +4,11 @@
 > previous session already refuted. Never read it whole. Entries are moved here verbatim from the ledger's Candidates
 > by `scripts/compact-ledger.mjs`; they are records, not open work. Full history: `docs/IMPROVEMENT_ARCHIVE.md`.
 
+## S743 (2026-11-29) — pass P on the generator and the Atlas (FOUND 0)
+
+- [ ] P4 (**NEW S743 Pass P — receipts**) | hebrew_blend_generator.html, trope_atlas.html |
+  - **Static:** a `grep -c ivrit-account.js` reads 2 on the Atlas from the analytics snippet's comment; match the `<script src=` instead.
+
 ## S742 (2026-11-29) — pass N on the Torah Trainer (FOUND 0)
 
 - [ ] P4 (**NEW S742 Pass N — receipts**) | torah_trainer.html |

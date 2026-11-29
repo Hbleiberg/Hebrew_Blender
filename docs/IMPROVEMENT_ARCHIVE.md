@@ -100783,3 +100783,29 @@ _(prior)_ **Next session (S741):** **Branch `claude/hopeful-gauss-84xtgn` (S687�
 - N mobile & touch (one tool): 2026-11-29 (**S742 — `torah_trainer.html` (S662 → S742; its phone full screen's first N)**: `n742/n.mjs` × 320 SE (HE dark), iPhone 13, iPhone 13 landscape (HE), Pixel 7 (dark), Galaxy S8 (HE) by taps — load, the next parasha, aliyah 2, the drawer → Colors → trope Highlight, Escape, a word (it chants from there), Full Screen, its next-aliyah chip: 0 sideways scroll, nothing past the edge, the drawer fits with × in view (32×32), the closed backdrop transparent and tap-through, 0 errors; `n742/fs.mjs` full screen idle 5 s: the bar fades (opacity 0), the chanted word highlighted in view above the open audio panel (252 / 131 px; it folds by ▼). FOUND 0. N-next: atlas (S667), chrome (S667).)
 
 _(prior)_ **Next session (S742):** **Branch `claude/hopeful-gauss-84xtgn` (S687–S741, draft PR #433): open → continue; merged → fresh branch off `origin/main`.** `sw.js` **v1608**, FM **6.0**, corpus ?v=**9**, catalog ?v=**9**. ⚑ drift: main=e1636db sw=v1608 fm=6.0 migration=0014_saves_tool_tefillah_trainer.sql live=yes functions=eb3e7ad sdk=2.116.0 config=58edf33 keepalive=aed4e7b ⚑ Stalest next (coverage): N torah (S662; pointer: N), then P generator / atlas (S663), D generator / atlas (S664), C atlas (S665). ⚑ Open for the maintainer: the dictionary's "2L" badge in Hebrew and the Font Maker's guide labels (wording), the dictionary's gold header buttons (gate 3). ⚑ Harnesses `g728/`, `h727/`, `h726/`, `s719/`, `m721/`, `n723/`, `v722/`. ⚑ `g741/print.mjs`, `m740/`, `l738/`, `n737/`. ⚑ S610's last five glyph strings on the dashboard need new shared icons. ⚑ Queue: the credits-only last sheet on the Tutor (S689) and the Trainer (S684); the FM Width dialog's 1.9 s scan @4× (S688 P3); the failed-locale raw keys (S685, a shared script); the Hebrew collapsed-panel triangle (S637, a design call); the dark pill outline (S695, gate 3); the Resources search seed (S697, gate 1). ⚑ Awaiting: S681, S662, S653, S652.
+
+
+<!-- archived by compact-ledger at the S744 boundary, 2026-11-29 -->
+## Compaction (S744, 2026-11-29) — moved verbatim from the live ledger
+
+### from Candidates — aged P4 (found more than 90 sessions before S744)
+
+- [ ] P4 (**NEW S653 M; S671: the rows FIXED `40ac2bb1`**) | torah_trainer.html | **Page view's selected or looping verse still meets its ring at its number** (the wrapped `.tt-bverse` spans: an inline padding would move the line's words — an outer ring may do); a wrapped holiday chip centres its second line. | found S653
+
+- [ ] P4 (**NEW S653 M; S678: the bar's half FIXED `590cf879`**) | torah_trainer.html | **With vowel colours on, a hovered word's gold fill drops its coloured letters to 1.5–2.5:1**. | found S653
+
+- [ ] P4 (**NEW S653 — what `d707bc8a` leaves; G's, gate 3**) | hebrew_blend_generator.html | **A landscape Inverse sheet exports seven columns where paper prints ten** (the capture is the 760px screen sheet). | found S653
+
+### from Done
+
+- [x] 2026-11-29 | (S738 close-out) | branch/deploy note | **S738 = L (suite, S658 → S737): FOUND 0.** Branch `claude/hopeful-gauss-84xtgn`, continuing draft PR #433; `sw.js` v1608; nothing live.
+
+### from Per-session log (one line per session)
+
+- 2026-11-29 | **S723** | iters: 1 | tools: none | patterns fixed: none | pass run: N (flash; FOUND 1, FIXED 0) | gates: 1 deferred (gate 4)
+
+### from Discovery-pass rotation (run one per session, stalest first)
+
+- P accounts & cloud (one surface): 2026-11-29 (**S743 — 37th P, `hebrew_blend_generator.html` + `trope_atlas.html` (both S663 → S743)**: the generator — arm 1 smoke-tools `--sdk` `--only` 23 / 23; arm 2 S733's smoke-sync / smoke-migration on the same modules; arm 3 its three rows (presets, their folder tree, `lastState`) at the hub's export / import / erase and the page's `IVRIT_CFG`; arm 4 the three `confirm()` sites without a `_cloud` twin are a folder delete that moves its items out, the file-tool mismatch and Clear the imported word list (memory only, never stored); the Atlas offers no account (its two hits are the `page_location` snippet's comment) — no CSP origin, the snippet present; suite-wide arm 5: every page that loads `js/ivrit-account.js` carries the project origin and no other page does. FOUND 0. P-next: chrome (S668), tefillah (S672).)
+
+_(prior)_ **Next session (S743):** **Branch `claude/hopeful-gauss-84xtgn` (S687–S742, draft PR #433): open → continue; merged → fresh branch off `origin/main`.** `sw.js` **v1608**, FM **6.0**, corpus ?v=**9**, catalog ?v=**9**. ⚑ drift: main=e1636db sw=v1608 fm=6.0 migration=0014_saves_tool_tefillah_trainer.sql live=yes functions=eb3e7ad sdk=2.116.0 config=58edf33 keepalive=aed4e7b ⚑ Stalest next (coverage): P generator / atlas (S663; pointer: P), then D generator / atlas (S664), C atlas (S665), A (S666, suite). ⚑ Open for the maintainer: the dictionary's "2L" badge in Hebrew and the Font Maker's guide labels (wording), the dictionary's gold header buttons (gate 3). ⚑ Harnesses `g728/`, `h727/`, `h726/`, `s719/`, `m721/`, `n723/`, `v722/`. ⚑ `n742/` (`n.mjs`, `fs.mjs`), `g741/`, `m740/`, `l738/`. ⚑ S610's last five glyph strings on the dashboard need new shared icons. ⚑ Queue: the credits-only last sheet on the Tutor (S689) and the Trainer (S684); the FM Width dialog's 1.9 s scan @4× (S688 P3); the failed-locale raw keys (S685, a shared script); the Hebrew collapsed-panel triangle (S637, a design call); the dark pill outline (S695, gate 3); the Resources search seed (S697, gate 1). ⚑ Awaiting: S681, S662, S653, S652.

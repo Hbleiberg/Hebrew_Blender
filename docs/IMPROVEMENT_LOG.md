@@ -108,12 +108,6 @@ printed/exported artifact a student receives, (3) dual-audience (Hebrew + secula
 
 - [ ] P4 (**NEW S660 M**) | hebrew_blend_generator.html | **A blend Self-Check in an 800px window keeps five 47px cards**: two-digit numbers run into the Hebrew, every hint wraps, and the controls row wraps to three lines (the sheet is 363px beside the sidebar). | found S660
 
-- [ ] P4 (**NEW S653 M; S671: the rows FIXED `40ac2bb1`**) | torah_trainer.html | **Page view's selected or looping verse still meets its ring at its number** (the wrapped `.tt-bverse` spans: an inline padding would move the line's words — an outer ring may do); a wrapped holiday chip centres its second line. | found S653
-
-- [ ] P4 (**NEW S653 M; S678: the bar's half FIXED `590cf879`**) | torah_trainer.html | **With vowel colours on, a hovered word's gold fill drops its coloured letters to 1.5–2.5:1**. | found S653
-
-- [ ] P4 (**NEW S653 — what `d707bc8a` leaves; G's, gate 3**) | hebrew_blend_generator.html | **A landscape Inverse sheet exports seven columns where paper prints ten** (the capture is the 760px screen sheet). | found S653
-
 - [ ] P4 (**NEW S685 D**) | js/i18n.js, 10 tool pages | **A failed locale fetch leaves every JS-built string a raw key until a retry lands** (the census's failed arm: 25 cells on the tool pages — quick-start chips, nusach names, filter heads; static text keeps its English, the retry heals on `online` / a visible tab / 3 tries): an English fallback for JS strings is a shared-script question …[full text: IMPROVEMENT_ARCHIVE.md]
 
 - [ ] P4 (**NEW S672 P — verify first; pattern `synced-reading-follows-the-other-tab`**) | flash_cards.html, name_tags.html, letter_learner.html, hebrew_dictionary.html | **A synced settings row that names what is open may follow the other tab, as the two trainers' did**: run smoke-sync's `readingStays` shape on the deck or profile in use, the open list, the mode and card, the filters. | found …[full text: IMPROVEMENT_ARCHIVE.md]
@@ -372,6 +366,8 @@ _(none)_
 
 ## Done
 
+- [x] 2026-11-29 | (S743 close-out) | branch/deploy note | **S743 = P on `hebrew_blend_generator.html` + `trope_atlas.html` (both S663 → S743): FOUND 0.** Branch `claude/hopeful-gauss-84xtgn`, continuing draft PR #433; `sw.js` v1608; nothing live.
+
 - [x] 2026-11-29 | (S742 close-out) | branch/deploy note | **S742 = N on `torah_trainer.html` (S662 → S742): FOUND 0.** Branch `claude/hopeful-gauss-84xtgn`, continuing draft PR #433; `sw.js` v1608; nothing live.
 
 - [x] 2026-11-29 | (S741 close-out) | branch/deploy note | **S741 = G on the chrome bundle (S661 → S741): FOUND 0.** Branch `claude/hopeful-gauss-84xtgn`, continuing draft PR #433; `sw.js` v1608; nothing live.
@@ -380,11 +376,11 @@ _(none)_
 
 - [x] 2026-11-29 | (S739 close-out) | branch/deploy note | **S739 = P on `flash_cards.html` (S659 → S739): FOUND 0.** Branch `claude/hopeful-gauss-84xtgn`, continuing draft PR #433; `sw.js` v1608; nothing live.
 
-- [x] 2026-11-29 | (S738 close-out) | branch/deploy note | **S738 = L (suite, S658 → S737): FOUND 0.** Branch `claude/hopeful-gauss-84xtgn`, continuing draft PR #433; `sw.js` v1608; nothing live.
-
 ## Metrics
 
 ### Per-session log (one line per session)
+
+- 2026-11-29 | **S743** | iters: 1 | tools: none | patterns fixed: none | pass run: P (generator + atlas; FOUND 0) | gates: none
 
 - 2026-11-29 | **S742** | iters: 1 | tools: none | patterns fixed: none | pass run: N (torah; FOUND 0) | gates: none
 
@@ -424,11 +420,9 @@ _(none)_
 
 - 2026-11-29 | **S724** | iters: 2 | tools: flash | patterns fixed: none | pass run: M (dictionary; FOUND 2, FIXED 0) | gates: 1 asked (gate 4) → yes
 
-- 2026-11-29 | **S723** | iters: 1 | tools: none | patterns fixed: none | pass run: N (flash; FOUND 1, FIXED 0) | gates: 1 deferred (gate 4)
-
 ### Tool coverage (last-touched date per tool)
 
-- **Snapshot S742 (2026-11-29):** none (ledger only) · S741: none (ledger only)
+- **Snapshot S743 (2026-11-29):** none (ledger only) · S742: none (ledger only)
 
 ### Pattern health (one status line per pattern — shape, owner, detection and record: docs/reference/loop-patterns.md)
 
@@ -804,7 +798,7 @@ _(none)_
 
 ### Discovery-pass rotation (run one per session, stalest first)
 
-- P accounts & cloud (one surface): 2026-11-29 (**S739 — 36th P, `flash_cards.html` (S659 → S739; the class-linked profiles' first P)**: arm 1 smoke-tools `--sdk` `--only flash_cards.html` 23 / 23; arm 2 S733's smoke-sync 264 / 264 and smoke-migration 63 / 63 on the same modules; arm 3 the six FlashCards rows (presets, settings, `pbStreak`, profiles, both folder trees) at the hub's export / erase …[full text: IMPROVEMENT_ARCHIVE.md]
+- P accounts & cloud (one surface): 2026-11-29 (**S743 — 37th P, `hebrew_blend_generator.html` + `trope_atlas.html` (both S663 → S743)**: the generator — arm 1 smoke-tools `--sdk` `--only` 23 / 23; arm 2 S733's smoke-sync / smoke-migration on the same modules; arm 3 its three rows (presets, their folder tree, `lastState`) at the hub's export / import / erase and the page's `IVRIT_CFG`; arm 4 the …[full text: IMPROVEMENT_ARCHIVE.md]
 
 - O deslop — AI-design-tell sweep (one surface): SKIP since S403 — the sandbox refuses to execute the third-party detector ("Code from External"); runs again once the maintainer commits a `.claude/settings.json` permission rule for it (`docs/reference/deslop-detector.md`). Last run 2026-09-08 (S346, `flash_cards.html`, 6th O; the S399/S403 refusals are in the archive).
 
@@ -838,4 +832,4 @@ _(none)_
 
 - F cross-tool consistency: 2026-11-29 (**S717 — 42nd F, destructive-action confirms (S630's F-next; the affordance's first F)**: 93 `confirm()` sites on 14 pages by their keys — every item delete and every reset of a synced store asks its `_cloud` twin while a session is stored (generator, dashboard × 9, flash × 4, dictionary × 2, Trainer, Tefillah, Tutor × 2, Name Tags × 3, the hub's My Fonts, …[full text: IMPROVEMENT_ARCHIVE.md]
 
-**Next session (S743):** **Branch `claude/hopeful-gauss-84xtgn` (S687–S742, draft PR #433): open → continue; merged → fresh branch off `origin/main`.** `sw.js` **v1608**, FM **6.0**, corpus ?v=**9**, catalog ?v=**9**. ⚑ drift: main=e1636db sw=v1608 fm=6.0 migration=0014_saves_tool_tefillah_trainer.sql live=yes functions=eb3e7ad sdk=2.116.0 config=58edf33 keepalive=aed4e7b ⚑ Stalest next (coverage): P generator / atlas (S663; pointer: P), then D generator / atlas (S664), C atlas (S665), A (S666, suite). ⚑ Open for the maintainer: the dictionary's "2L" badge in Hebrew and the Font Maker's guide labels (wording), the dictionary's gold header buttons (gate 3). ⚑ Harnesses `g728/`, `h727/`, `h726/`, `s719/`, `m721/`, `n723/`, `v722/`. ⚑ `n742/` (`n.mjs`, `fs.mjs`), `g741/`, `m740/`, `l738/`. ⚑ S610's last five glyph strings on the dashboard need new shared icons. ⚑ Queue: the credits-only last sheet on the Tutor (S689) and the Trainer (S684); the FM Width dialog's 1.9 s scan @4× (S688 P3); the failed-locale raw keys (S685, a shared script); the Hebrew collapsed-panel triangle (S637, a design call); the dark pill outline (S695, gate 3); the Resources search seed (S697, gate 1). ⚑ Awaiting: S681, S662, S653, S652.
+**Next session (S744):** **Branch `claude/hopeful-gauss-84xtgn` (S687–S743, draft PR #433): open → continue; merged → fresh branch off `origin/main`.** `sw.js` **v1608**, FM **6.0**, corpus ?v=**9**, catalog ?v=**9**. ⚑ drift: main=e1636db sw=v1608 fm=6.0 migration=0014_saves_tool_tefillah_trainer.sql live=yes functions=eb3e7ad sdk=2.116.0 config=58edf33 keepalive=aed4e7b ⚑ Stalest next (coverage): D generator / atlas (S664; pointer: D), then C atlas (S665), A (S666, suite), N atlas / chrome (S667). ⚑ Open for the maintainer: the dictionary's "2L" badge in Hebrew and the Font Maker's guide labels (wording), the dictionary's gold header buttons (gate 3). ⚑ Harnesses `g728/`, `h727/`, `h726/`, `s719/`, `m721/`, `n723/`, `v722/`. ⚑ `n742/`, `g741/`, `m740/`, `l738/`. ⚑ S610's last five glyph strings on the dashboard need new shared icons. ⚑ Queue: the credits-only last sheet on the Tutor (S689) and the Trainer (S684); the FM Width dialog's 1.9 s scan @4× (S688 P3); the failed-locale raw keys (S685, a shared script); the Hebrew collapsed-panel triangle (S637, a design call); the dark pill outline (S695, gate 3); the Resources search seed (S697, gate 1). ⚑ Awaiting: S681, S662, S653, S652.
