@@ -4,6 +4,12 @@
 > previous session already refuted. Never read it whole. Entries are moved here verbatim from the ledger's Candidates
 > by `scripts/compact-ledger.mjs`; they are records, not open work. Full history: `docs/IMPROVEMENT_ARCHIVE.md`.
 
+## S742 (2026-11-29) — pass N on the Torah Trainer (FOUND 0)
+
+- [ ] P4 (**NEW S742 Pass N — receipts**) | torah_trainer.html |
+  - **Harness `n742/` (scratchpad):** `n.mjs` (`n737`'s census; the trope switch is on the drawer's Colors tab, `#ttTabColors`), `fs.mjs`.
+  - **Traps:** the census lists `#settingsBackdrop` as a full-height fixed box at every step — it is `opacity:0; pointer-events:none` until open (the census reads `display` / `visibility` only); an `elementFromPoint` count of "uncovered" words read 7 in every state and meant nothing — judge the phone full screen by its screenshots.
+
 ## S741 (2026-11-29) — pass G on the chrome bundle (FOUND 0)
 
 - [ ] P4 (**NEW S741 Pass G — receipts**) | index.html, resources.html, contact.html, privacy.html, terms.html, 404.html, account.html |
