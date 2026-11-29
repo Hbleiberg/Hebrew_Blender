@@ -4,6 +4,11 @@
 > previous session already refuted. Never read it whole. Entries are moved here verbatim from the ledger's Candidates
 > by `scripts/compact-ledger.mjs`; they are records, not open work. Full history: `docs/IMPROVEMENT_ARCHIVE.md`.
 
+## S751 (2026-11-29) — pass P on the Tefillah and Torah Trainers (FOUND 0)
+
+- [ ] P4 (**NEW S751 Pass P — receipts**) | tefillah_trainer.html, torah_trainer.html |
+  - **Run:** the smokes one at a time (they share port 8080); smoke-sync takes about 8 minutes in this container.
+
 ## S750 (2026-11-29) — pass H on the Atlas and the Tefillah Trainer (FOUND 0)
 
 - [ ] P4 (**NEW S750 Pass H — receipts**) | trope_atlas.html, tefillah_trainer.html, scripts/loop/coverage.mjs |
