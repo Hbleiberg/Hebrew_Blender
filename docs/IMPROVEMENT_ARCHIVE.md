@@ -99899,3 +99899,33 @@ _(prior)_ **Next session (S697):** **Branch `claude/hopeful-gauss-84xtgn` (S687�
 - M aesthetics & visual design (one surface): 2026-11-29 (**S701 — 50th M, `classroom_dashboard.html` (S610 → S701, 61 commits: the lockup, the navy footer, the shared classes in the picker, Schedule Sync, Bulk edit's grid): 19 views × 8 cells = 152 shots, 0 page errors; census arms (small, contrast composited, Hebrew tracking / italic, clipping, UA face) + judged by eye. FOUND 2 (the dark off switch on the dashboard and the generator), FIXED 2; the day-badge words refuted (5.40–8.65:1 composited). M-next: parsha_emojis (S616), letter_learner (S625), name_tags (S637).**)
 
 _(prior)_ **Next session (S701):** **Branch `claude/hopeful-gauss-84xtgn` (S687–S700, draft PR #433): open → continue; merged → fresh branch off `origin/main`.** `sw.js` **v1597**, FM **6.0**, corpus ?v=**9**, catalog ?v=**9**. ⚑ drift: main=e1636db sw=v1597 fm=6.0 migration=0014_saves_tool_tefillah_trainer.sql live=yes functions=eb3e7ad sdk=2.116.0 config=58edf33 keepalive=aed4e7b ⚑ Stalest next: M dashboard (S610; pointer: M), then G letter_learner (S611), D letter_learner (S612), H generator (S613). ⚑ Suite passes are aging: E S621, K S623, I S628, F S630, B S631 — the Font Maker 6.0 and the self-hosted OpenSiddur faces are still unseen by E, K, I, F, B. ⚑ page-drops-a-field: the next A could sweep every page that rebuilds a synced blob with S699's `drops.mjs` recipe (the Trope Tutor clean S700). ⚑ Queue: the credits-only last sheet on the Tutor (S689) and the Trainer (S684); the FM Width dialog's 1.9 s scan @4× (S688 P3); the failed-locale raw keys (S685); the dark pill outline (S695, gate 3); the Resources search seed (S697, gate 1). ⚑ Awaiting: S681, S662, S653, S652.
+
+
+<!-- archived by compact-ledger at the S703 boundary, 2026-11-29 -->
+## Compaction (S703, 2026-11-29) — moved verbatim from the live ledger
+
+### from Candidates — aged P4 (found more than 90 sessions before S703)
+
+- [ ] P4 (**NEW S610 M — CLAUDE.md's header-icons rule; pattern `decorative-glyph-carrier-exposed-to-assistive-tech`; S702: 4 of 9 FIXED `fb8e6907`**) | classroom_dashboard.html, locales | **Five control strings still lead with a glyph**: ↔ Move panels, 📍 Current Location (drawer + setup card), ✨ Quick-start layouts…, 🔀 Reshuffle; each needs a new shared icon (a pin, a two-way arrow, a sparkle, a shuffle). | found S610
+
+### from Done
+
+- [x] 2026-11-29 | (S702 close-out) | branch/deploy note | **S702 = G on `letter_learner.html` (S611 → S702, 18 commits) + `hebrew_dictionary.html` (S617 → S702, 37 commits; the clean first surface bought the second): 152 + 32 PDFs, 24 font prints, 24 bulk runs — FOUND 0 on both; 2 fixes from the queue.** Branch `claude/hopeful-gauss-84xtgn`, continuing draft PR #433; `sw.js` v1601; nothing live. Decisions deferred to maintainer: none (no gated work).
+
+- [x] 2026-11-29 | fb8e6907 | classroom_dashboard.html, locales | **Pick Again, New round, Everyone's here and Add period draw the shared hi-dice / hi-retry / hi-check / hi-plus icon; their strings (EN + HE) are words only** (4 of S610's 9; Pick Again's icon 1em beside its large label) | probe S702 `ico.mjs` by real clicks × 8 cells (EN / HE × light / dark × 1280 / 800): 32 / 32 icon + glyph-free label + icon colour = text, absences cleared, a period added; recipe 8 / 8; check-i18n, check-inline-js clean
+
+- [x] 2026-11-28 | (S697 close-out) | branch/deploy note | **S697 = H on the chrome bundle (S606 → S697, 51 commits): FOUND 2, FIXED 1, 1 Feature seed; the hub's coloring path, the AllTools round trip and the contact form's blocked-check path otherwise clean.** Branch `claude/hopeful-gauss-84xtgn`, continuing draft PR #433; `sw.js` v1592; nothing live. Decisions deferred to maintainer: none (no …[full text: IMPROVEMENT_ARCHIVE.md]
+
+- [x] 2026-11-28 | aacc9d87 | index.html, locales | **The hub's backup note names every tool the file saves** (+ Name Tags, Tefillah Trainer, Trope Atlas, Holiday Guide, class lists; EN + HE) | probe S697 `fix1.mjs`: the four names present 4 / 4 cells (EN / HE × light / dark × 1280 / 800), HEAD 0 / 4; no overflow, 0 page errors; check-i18n clean
+
+### from Per-session log (one line per session)
+
+- 2026-11-29 | **S702** | iters: 3 | tools: tefillah_trainer ×1, torah_trainer ×1, trope_tutor ×1, classroom_dashboard ×1, locales ×1, sw ×2 | patterns fixed: dark-navy-fill-matches-its-ground ×1 (3 pages), decorative-glyph-carrier-exposed-to-assistive-tech ×1 | pass run: G (letter_learner + dictionary; FOUND 0) | gates: none
+
+- 2026-11-24 | **S682** | iters: 5 | tools: torah_trainer ×2, tefillah_trainer ×2, trope_atlas, sw ×4, probes ×2 | patterns fixed: contrast-below-AA-on-a-tinted-or-coloured-plate ×1 (both trainers), button-focus-lost-to-its-own-rebuild ×1 | pass run: C (torah_trainer, S586 → S682; FOUND 2 + 2 P4, …[full text: IMPROVEMENT_ARCHIVE.md]
+
+### from Discovery-pass rotation (run one per session, stalest first)
+
+- G print & export fidelity (one tool): 2026-11-29 (**S702 — `letter_learner.html` + `hebrew_dictionary.html` (S611 / S617 → S702, 18 / 37 commits: the navy footer, the cracks, the self-hosted faces): the grid × 3 modes and 4 cards × every tab × EN / HE × light / dark × Letter / A4 = 152 PDFs one sheet each, 0 junk, 0 footer / crack boxes on paper; every picker face on a sheet by the real Print × Block / Cursive (24 / 24 embedded); the bulk popup 24 runs at the right sheets and size; the dictionary 4 views × 8 cells = 32 PDFs as S617's counts, dark = light 24 / 24. FOUND 0, 0.** G-next: parsha_emojis (S626), name_tags (S636), generator (S648).)
+
+_(prior)_ **Next session (S702):** **Branch `claude/hopeful-gauss-84xtgn` (S687–S701, draft PR #433): open → continue; merged → fresh branch off `origin/main`.** `sw.js` **v1599**, FM **6.0**, corpus ?v=**9**, catalog ?v=**9**. ⚑ drift: main=e1636db sw=v1599 fm=6.0 migration=0014_saves_tool_tefillah_trainer.sql live=yes functions=eb3e7ad sdk=2.116.0 config=58edf33 keepalive=aed4e7b ⚑ Stalest next: G letter_learner (S611; pointer: G), then D letter_learner (S612), H generator (S613), C fontmaker (S614). ⚑ Suite passes are aging: E S621, K S623, I S628, F S630, B S631 — the Font Maker 6.0 and the self-hosted OpenSiddur faces are still unseen by E, K, I, F, B. ⚑ The S701 P3: the trainers' dark off-switch track (tefillah, torah, trope — one commit can take all three; the fix is the dashboard's two lines). ⚑ Queue: the credits-only last sheet on the Tutor (S689) and the Trainer (S684); the FM Width dialog's 1.9 s scan @4× (S688 P3); the failed-locale raw keys (S685); the dark pill outline (S695, gate 3); the Resources search seed (S697, gate 1). ⚑ Awaiting: S681, S662, S653, S652.
