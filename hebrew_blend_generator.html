@@ -2201,6 +2201,17 @@ header{--kin-pt:14px;--kin-pb:14px;--kin-gap:16px;}   /* this header's block pad
   }
   /* Horizontal cut between sequential pages */
   .bingo-page-break { border-top: 2px dashed #bbb; padding-top: 20px; margin-top: 8px; }
+  /* On screen a card is as wide as the preview leaves it (121 px at 800, 111 on a 320 phone, against
+     360 at 1280 and 359-624 on paper), and a cell's fixed size clips its blend to a sliver of ink.
+     Screen only: the blend never grows past the chosen size and shrinks to fit its cell's width;
+     paper keeps the chosen size (--bingo-n = the grid's columns, --bingo-em = its widest blend in ems,
+     both set by the builders). */
+  @media screen {
+    .bingo-card { container-type: inline-size; }
+    .bingo-cell .heb { font-size: min(var(--bingo-heb-size), calc((100cqi / var(--bingo-n, 5) - 10px) / var(--bingo-em, 1.9))); }
+    .bingo-card.two-up .bingo-cell .heb, .bingo-card.four-up .bingo-cell .heb { font-size: min(calc(var(--bingo-heb-size) * 0.8), calc((100cqi / var(--bingo-n, 5) - 10px) / var(--bingo-em, 1.9))); }
+    .bingo-cell.free-space span { font-size: min(1rem, calc((100cqi / var(--bingo-n, 5) - 8px) / 2.6)) !important; }
+  }
   @media print {
     .bingo-card.four-up .bingo-cell { height: 56px; }
   }
@@ -9134,7 +9145,7 @@ function renderNumberPracticeBingo(ws) {
 
       const gridEl = document.createElement('div');
       gridEl.className = 'bingo-grid';
-      gridEl.style.gridTemplateColumns = `repeat(${gridSize}, 1fr)`;
+      gridEl.style.gridTemplateColumns = `repeat(${gridSize}, 1fr)`; gridEl.style.setProperty('--bingo-n', gridSize);
 
       card.cells.forEach((cell, cellIdx) => {
         const row = Math.floor(cellIdx / gridSize);
@@ -9160,6 +9171,7 @@ function renderNumberPracticeBingo(ws) {
         }
         gridEl.appendChild(cellEl);
       });
+      bingoFitEm(gridEl);
       cardEl.appendChild(gridEl);
       page.appendChild(cardEl);
     }
@@ -9337,6 +9349,14 @@ function generateBingoBlendThree(firstPool, secondPool, thirdPool, vowelKeys, vo
 // not reliably honour stylesheet overrides for ::before / ::after, so any
 // CSS-based cut line ends up baked into the PNG alongside the vector lines
 // the exporter draws on top.
+// A grid's widest blend, in ems: about 0.6em a letter (measured: 1 letter 0.63, 2 1.21, 3 1.82, 4 with a vav 2.03),
+// the marks taking no width and a vav or yod half a letter. The screen-only rule above shrinks a blend only when
+// its cell is narrower than this.
+function bingoFitEm(gridEl) {
+  let m = 1;
+  gridEl.querySelectorAll('.heb').forEach(h => { const t = h.textContent.replace(/[\u0591-\u05C7]/g, ''); const n = t.length - (t.match(/[\u05D5\u05D9]/g) || []).length / 2; if (n > m) m = n; });
+  gridEl.style.setProperty('--bingo-em', (0.6 * m + 0.05).toFixed(2));
+}
 function addBingoCutLines(page, twoUp, fourUp) {
   if (twoUp || fourUp) {
     const vCut = document.createElement('div');
@@ -9375,7 +9395,7 @@ function makeBingoPhantom(gridSize, fourUp, twoUp) {
   cardEl.appendChild(headerEl);
   const gridEl = document.createElement('div');
   gridEl.className = 'bingo-grid';
-  gridEl.style.gridTemplateColumns = `repeat(${gridSize}, 1fr)`;
+  gridEl.style.gridTemplateColumns = `repeat(${gridSize}, 1fr)`; gridEl.style.setProperty('--bingo-n', gridSize);
   for (let r = 0; r < gridSize; r++) {
     for (let col = 0; col < gridSize; col++) {
       const cellEl = document.createElement('div');
@@ -9386,6 +9406,7 @@ function makeBingoPhantom(gridSize, fourUp, twoUp) {
       gridEl.appendChild(cellEl);
     }
   }
+  bingoFitEm(gridEl);
   cardEl.appendChild(gridEl);
   return cardEl;
 }
@@ -9533,7 +9554,7 @@ function renderBingo(ws) {
       // Grid
       const gridEl = document.createElement('div');
       gridEl.className = 'bingo-grid';
-      gridEl.style.gridTemplateColumns = `repeat(${gridSize}, 1fr)`;
+      gridEl.style.gridTemplateColumns = `repeat(${gridSize}, 1fr)`; gridEl.style.setProperty('--bingo-n', gridSize);
 
       card.cells.forEach((cell, cellIdx) => {
         const row = Math.floor(cellIdx / gridSize);
@@ -9551,6 +9572,7 @@ function renderBingo(ws) {
         }
         gridEl.appendChild(cellEl);
       });
+      bingoFitEm(gridEl);
       cardEl.appendChild(gridEl);
       page.appendChild(cardEl);
     }
@@ -13941,7 +13963,7 @@ function generateRealWordsBingo(pool) {
 
       const gridEl = document.createElement('div');
       gridEl.className = 'bingo-grid';
-      gridEl.style.gridTemplateColumns = `repeat(${gridSize}, 1fr)`;
+      gridEl.style.gridTemplateColumns = `repeat(${gridSize}, 1fr)`; gridEl.style.setProperty('--bingo-n', gridSize);
 
       card.cells.forEach((cell, cellIdx) => {
         const row = Math.floor(cellIdx / gridSize);
@@ -13959,6 +13981,7 @@ function generateRealWordsBingo(pool) {
         }
         gridEl.appendChild(cellEl);
       });
+      bingoFitEm(gridEl);
       cardEl.appendChild(gridEl);
       page.appendChild(cardEl);
     }
