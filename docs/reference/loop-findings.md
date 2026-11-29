@@ -4,6 +4,11 @@
 > previous session already refuted. Never read it whole. Entries are moved here verbatim from the ledger's Candidates
 > by `scripts/compact-ledger.mjs`; they are records, not open work. Full history: `docs/IMPROVEMENT_ARCHIVE.md`.
 
+## S748 (2026-11-29) — pass P on the chrome bundle (FOUND 0)
+
+- [ ] P4 (**NEW S748 Pass P — receipts**) | index.html, account.html |
+  - **Run:** the four smokes one at a time (smoke-account, smoke-saves and smoke-tools share port 8080).
+
 ## S747 (2026-11-29) — pass N on the Atlas and the chrome bundle (FOUND 0)
 
 - [ ] P4 (**NEW S747 Pass N — receipts**) | trope_atlas.html, index.html, resources.html, contact.html, privacy.html, account.html, 404.html |

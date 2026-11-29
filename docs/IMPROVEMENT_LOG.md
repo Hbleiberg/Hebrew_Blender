@@ -366,6 +366,8 @@ _(none)_
 
 ## Done
 
+- [x] 2026-11-29 | (S748 close-out) | branch/deploy note | **S748 = P on the chrome bundle (the hub and `account.html`; S668 → S748): FOUND 0.** Branch `claude/hopeful-gauss-84xtgn`, continuing draft PR #433; `sw.js` v1608; nothing live.
+
 - [x] 2026-11-29 | (S747 close-out) | branch/deploy note | **S747 = N on `trope_atlas.html` + the chrome bundle (both S667 → S747): FOUND 0.** Branch `claude/hopeful-gauss-84xtgn`, continuing draft PR #433; `sw.js` v1608; nothing live.
 
 - [x] 2026-11-29 | (S746 close-out) | branch/deploy note | **S746 = A (suite, S666 → S745; 483 commits, 40,323 added lines in pages and `js/`): FOUND 0 on five static arms.** Branch `claude/hopeful-gauss-84xtgn`, continuing draft PR #433; `sw.js` v1608; nothing live.
@@ -374,11 +376,11 @@ _(none)_
 
 - [x] 2026-11-29 | (S744 close-out) | branch/deploy note | **S744 = D on `hebrew_blend_generator.html` + `trope_atlas.html` (both S664 → S744): FOUND 0.** Branch `claude/hopeful-gauss-84xtgn`, continuing draft PR #433; `sw.js` v1608; nothing live.
 
-- [x] 2026-11-29 | (S743 close-out) | branch/deploy note | **S743 = P on `hebrew_blend_generator.html` + `trope_atlas.html` (both S663 → S743): FOUND 0.** Branch `claude/hopeful-gauss-84xtgn`, continuing draft PR #433; `sw.js` v1608; nothing live.
-
 ## Metrics
 
 ### Per-session log (one line per session)
+
+- 2026-11-29 | **S748** | iters: 1 | tools: none | patterns fixed: none | pass run: P (chrome; FOUND 0) | gates: none
 
 - 2026-11-29 | **S747** | iters: 1 | tools: none | patterns fixed: none | pass run: N (atlas + chrome; FOUND 0) | gates: none
 
@@ -418,11 +420,9 @@ _(none)_
 
 - 2026-11-29 | **S729** | iters: 1 | tools: none | patterns fixed: none | pass run: P (fontmaker + letter_learner; FOUND 0) | gates: none
 
-- 2026-11-29 | **S728** | iters: 1 | tools: none | patterns fixed: none | pass run: G (generator; FOUND 0) | gates: none
-
 ### Tool coverage (last-touched date per tool)
 
-- **Snapshot S747 (2026-11-29):** none (ledger only) · S746: none (ledger only)
+- **Snapshot S748 (2026-11-29):** none (ledger only) · S747: none (ledger only)
 
 ### Pattern health (one status line per pattern — shape, owner, detection and record: docs/reference/loop-patterns.md)
 
@@ -798,7 +798,7 @@ _(none)_
 
 ### Discovery-pass rotation (run one per session, stalest first)
 
-- P accounts & cloud (one surface): 2026-11-29 (**S743 — 37th P, `hebrew_blend_generator.html` + `trope_atlas.html` (both S663 → S743)**: the generator — arm 1 smoke-tools `--sdk` `--only` 23 / 23; arm 2 S733's smoke-sync / smoke-migration on the same modules; arm 3 its three rows (presets, their folder tree, `lastState`) at the hub's export / import / erase and the page's `IVRIT_CFG`; arm 4 the …[full text: IMPROVEMENT_ARCHIVE.md]
+- P accounts & cloud (one surface): 2026-11-29 (**S748 — 38th P, the chrome bundle: `index.html`'s account block and `account.html` (S668 → S748)**: with the `--sdk` fixture smoke-tools `--only index.html` 25 / 25, smoke-account 112 / 112, smoke-saves 15 / 15, smoke-account-page 65 / 65; `account.html` precached, its frame refusal in its inline script; arms 3–8 as S729 / S733 / S743 (the …[full text: IMPROVEMENT_ARCHIVE.md]
 
 - O deslop — AI-design-tell sweep (one surface): SKIP since S403 — the sandbox refuses to execute the third-party detector ("Code from External"); runs again once the maintainer commits a `.claude/settings.json` permission rule for it (`docs/reference/deslop-detector.md`). Last run 2026-09-08 (S346, `flash_cards.html`, 6th O; the S399/S403 refusals are in the archive).
 
@@ -832,4 +832,4 @@ _(none)_
 
 - F cross-tool consistency: 2026-11-29 (**S717 — 42nd F, destructive-action confirms (S630's F-next; the affordance's first F)**: 93 `confirm()` sites on 14 pages by their keys — every item delete and every reset of a synced store asks its `_cloud` twin while a session is stored (generator, dashboard × 9, flash × 4, dictionary × 2, Trainer, Tefillah, Tutor × 2, Name Tags × 3, the hub's My Fonts, …[full text: IMPROVEMENT_ARCHIVE.md]
 
-**Next session (S748):** **Branch `claude/hopeful-gauss-84xtgn` (S687–S747, draft PR #433): open → continue; merged → fresh branch off `origin/main`.** `sw.js` **v1608**, FM **6.0**, corpus ?v=**9**, catalog ?v=**9**. ⚑ drift: main=e1636db sw=v1608 fm=6.0 migration=0014_saves_tool_tefillah_trainer.sql live=yes functions=eb3e7ad sdk=2.116.0 config=58edf33 keepalive=aed4e7b ⚑ Stalest next (coverage): P chrome (S668; pointer: P), then G atlas (S669), H atlas (S671), P tefillah (S672). ⚑ Open for the maintainer: the dictionary's "2L" badge in Hebrew and the Font Maker's guide labels (wording), the dictionary's gold header buttons (gate 3). ⚑ Harnesses `g728/`, `h727/`, `h726/`, `s719/`, `m721/`, `n723/`, `v722/`. ⚑ `n747/`, `c745/`, `d744/`. ⚑ S610's last five glyph strings on the dashboard need new shared icons. ⚑ Queue: the credits-only last sheet on the Tutor (S689) and the Trainer (S684); the FM Width dialog's 1.9 s scan @4× (S688 P3); the failed-locale raw keys (S685, a shared script); the Hebrew collapsed-panel triangle (S637, a design call); the dark pill outline (S695, gate 3); the Resources search seed (S697, gate 1). ⚑ Awaiting: S681, S662, S653, S652.
+**Next session (S749):** **Branch `claude/hopeful-gauss-84xtgn` (S687–S748, draft PR #433): open → continue; merged → fresh branch off `origin/main`.** `sw.js` **v1608**, FM **6.0**, corpus ?v=**9**, catalog ?v=**9**. ⚑ drift: main=e1636db sw=v1608 fm=6.0 migration=0014_saves_tool_tefillah_trainer.sql live=yes functions=eb3e7ad sdk=2.116.0 config=58edf33 keepalive=aed4e7b ⚑ Stalest next (coverage): G atlas (S669; pointer: G), then H atlas (S671), P tefillah (S672), N tefillah (S673). ⚑ Open for the maintainer: the dictionary's "2L" badge in Hebrew and the Font Maker's guide labels (wording), the dictionary's gold header buttons (gate 3). ⚑ Harnesses `g728/`, `h727/`, `h726/`, `s719/`, `m721/`, `n723/`, `v722/`. ⚑ `n747/`, `c745/`, `d744/`. ⚑ S610's last five glyph strings on the dashboard need new shared icons. ⚑ Queue: the credits-only last sheet on the Tutor (S689) and the Trainer (S684); the FM Width dialog's 1.9 s scan @4× (S688 P3); the failed-locale raw keys (S685, a shared script); the Hebrew collapsed-panel triangle (S637, a design call); the dark pill outline (S695, gate 3); the Resources search seed (S697, gate 1). ⚑ Awaiting: S681, S662, S653, S652.
