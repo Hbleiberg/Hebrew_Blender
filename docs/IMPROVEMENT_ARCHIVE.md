@@ -99929,3 +99929,31 @@ _(prior)_ **Next session (S701):** **Branch `claude/hopeful-gauss-84xtgn` (S687�
 - G print & export fidelity (one tool): 2026-11-29 (**S702 — `letter_learner.html` + `hebrew_dictionary.html` (S611 / S617 → S702, 18 / 37 commits: the navy footer, the cracks, the self-hosted faces): the grid × 3 modes and 4 cards × every tab × EN / HE × light / dark × Letter / A4 = 152 PDFs one sheet each, 0 junk, 0 footer / crack boxes on paper; every picker face on a sheet by the real Print × Block / Cursive (24 / 24 embedded); the bulk popup 24 runs at the right sheets and size; the dictionary 4 views × 8 cells = 32 PDFs as S617's counts, dark = light 24 / 24. FOUND 0, 0.** G-next: parsha_emojis (S626), name_tags (S636), generator (S648).)
 
 _(prior)_ **Next session (S702):** **Branch `claude/hopeful-gauss-84xtgn` (S687–S701, draft PR #433): open → continue; merged → fresh branch off `origin/main`.** `sw.js` **v1599**, FM **6.0**, corpus ?v=**9**, catalog ?v=**9**. ⚑ drift: main=e1636db sw=v1599 fm=6.0 migration=0014_saves_tool_tefillah_trainer.sql live=yes functions=eb3e7ad sdk=2.116.0 config=58edf33 keepalive=aed4e7b ⚑ Stalest next: G letter_learner (S611; pointer: G), then D letter_learner (S612), H generator (S613), C fontmaker (S614). ⚑ Suite passes are aging: E S621, K S623, I S628, F S630, B S631 — the Font Maker 6.0 and the self-hosted OpenSiddur faces are still unseen by E, K, I, F, B. ⚑ The S701 P3: the trainers' dark off-switch track (tefillah, torah, trope — one commit can take all three; the fix is the dashboard's two lines). ⚑ Queue: the credits-only last sheet on the Tutor (S689) and the Trainer (S684); the FM Width dialog's 1.9 s scan @4× (S688 P3); the failed-locale raw keys (S685); the dark pill outline (S695, gate 3); the Resources search seed (S697, gate 1). ⚑ Awaiting: S681, S662, S653, S652.
+
+
+<!-- archived by compact-ledger at the S704 boundary, 2026-11-29 -->
+## Compaction (S704, 2026-11-29) — moved verbatim from the live ledger
+
+### from Candidates — aged P4 (found more than 90 sessions before S704)
+
+- [ ] P4 (**NEW S613 H — gate 2, copy**) | hebrew_blend_generator.html | **Real Words Bingo's too-few note never names a grid that fits**: 14 words at 5×5 says "Need at least 24…"; 3×3 builds 30 cards from them, and the Grid size select sits in Bingo Options below. | found S613
+
+### from Done
+
+- [x] 2026-11-29 | (S703 close-out) | branch/deploy note | **S703 = D on `letter_learner.html` (S612 → S703, 18 commits) + `flash_cards.html` (S618 → S703, 26 commits; the clean first surface bought the second): cold 1× / 4× × EN / HE × light / dark, 40 + 26 interactions by real input @4× and @1×. FOUND 0 on both; 1 fix from the queue (the S321 P4).** Branch `claude/hopeful-gauss-84xtgn`, continuing draft PR #433; `sw.js` v1602; nothing live. Decisions deferred to maintainer: none asked.
+
+- [x] 2026-11-29 | b2572d53 | classroom_dashboard.html | **The timer's Custom field opens a keyboard that can type its MM:SS colon** (`inputmode="numeric"` dropped: the iOS and Gboard number pads have no colon; the S321 P4) | `d703/timer.mjs` by real typing × EN / HE × light / dark × 1280 / 800: 5:30 → 5:30, 7 → 7:00, 12:05 → 12:05, 0 and ab → the inline note, 20 / 20; recipe 8 / 8
+
+- [x] 2026-11-28 | (S698 close-out) | branch/deploy note | **S698 = N on `classroom_dashboard.html` (S608 → S698, 55 commits: the shared classes in the picker, Schedule Sync's sticky column, Bulk edit's grid, the fullscreen bars, the lockup, the footer, the cracks): FOUND 1 + 1 open carrier (S649's P4), FIXED 2; every arm otherwise clean.** Branch `claude/hopeful-gauss-84xtgn`, continuing draft …[full text: IMPROVEMENT_ARCHIVE.md]
+
+- [x] 2026-11-28 | a4ba5915 | classroom_dashboard.html | **On a phone the Student Picker's class menu shows a class's whole name** ("3rd Grade (1" → "3rd Grade (12)": the coarse rule's 16px kept the 128px cap; the card's menu fits its name up to 188px; pattern text-field-under-16px-zooms-on-ios-focus, the fix's side effect) | probe S698 `sel.mjs`: 6 / 6 phone cells uncut (HEAD 6 / 6 cut), 0 …[full text: IMPROVEMENT_ARCHIVE.md]
+
+### from Per-session log (one line per session)
+
+- 2026-11-24 | **S683** | iters: 5 | tools: flash_cards ×2, ivrit-classes.js (4 pages), tefillah_trainer ×2, torah_trainer, sw ×4, probes ×2 | patterns fixed: pinned-english-without-lang ×2 | pass run: M (flash_cards; FOUND 1 + gate 3, both FIXED; 4 P4) | gate 3 answered
+
+### from Discovery-pass rotation (run one per session, stalest first)
+
+- D performance (one tool): 2026-11-29 (**S703 — `letter_learner.html` (S612 → S703) + `flash_cards.html` (S618 → S703): cold 1× / 4× × EN / HE × light / dark (0 tasks over 200 ms on a plain load; the LL's `?letter=bet&tab=coloring` boot task 191–254 @4×, ~60 @1×), 40 LL + 26 FC interactions by real input. FOUND 0, 0; the bulk popup's copies rebuild at 4 a sheet 228–399 @4× (S612's left item).** D-next: parsha_emojis (S627), name_tags (S635), fontmaker (S650).)
+
+_(prior)_ **Next session (S703):** **Branch `claude/hopeful-gauss-84xtgn` (S687–S702, draft PR #433): open → continue; merged → fresh branch off `origin/main`.** `sw.js` **v1601**, FM **6.0**, corpus ?v=**9**, catalog ?v=**9**. ⚑ drift: main=e1636db sw=v1601 fm=6.0 migration=0014_saves_tool_tefillah_trainer.sql live=yes functions=eb3e7ad sdk=2.116.0 config=58edf33 keepalive=aed4e7b ⚑ Stalest next: D letter_learner (S612; pointer: D), then H generator (S613), C fontmaker (S614), N name_tags (S615). ⚑ Suite passes are aging: E S621, K S623, I S628, F S630, B S631 — the Font Maker 6.0 and the self-hosted OpenSiddur faces are still unseen by E, K, I, F, B. ⚑ S610's last five glyph strings on the dashboard need new shared icons (pin, two-way arrow, sparkle, shuffle) — a small icon-drawing task, then the S702 recipe (`ico.mjs`). ⚑ Queue: the credits-only last sheet on the Tutor (S689) and the Trainer (S684) — `break-before: avoid` refuted; the FM Width dialog's 1.9 s scan @4× (S688 P3); the failed-locale raw keys (S685); the dark pill outline (S695, gate 3); the Resources search seed (S697, gate 1). ⚑ Awaiting: S681, S662, S653, S652.
