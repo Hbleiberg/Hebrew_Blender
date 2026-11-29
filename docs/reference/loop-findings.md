@@ -4,6 +4,13 @@
 > previous session already refuted. Never read it whole. Entries are moved here verbatim from the ledger's Candidates
 > by `scripts/compact-ledger.mjs`; they are records, not open work. Full history: `docs/IMPROVEMENT_ARCHIVE.md`.
 
+## S718 (2026-11-29) — pass B over S631 → S717 (the 43rd B; FOUND 0)
+
+- [ ] P4 (**NEW S718 Pass B — receipts, so the next B starts here**) | the whole suite |
+  - **Harness `b718/crawl.mjs` (scratchpad, `g702/lib.mjs` route; `PAGES=`, `PLANT=1` a button that throws, `DBG=1`):** per page × EN light 1280 / HE dark 800 (`?lang=he`), two rounds: tag every visible enabled `button`, `[role=button]`, `[role=tab]`, checkbox, radio and `summary`, press each by a real click (an `evaluate` click when the locator refuses), Escape after each; labels matching delete / remove / erase / reset / sign out / import / upload (EN + HE) skipped; dialogs dismissed; `window.print`, `window.open` and `HTMLAnchorElement.click` stubbed; a press that leaves the page reloads it and re-tags; `pageerror` and console errors (network and CSP lines excluded) attributed to the control pressed.
+  - **Receipts:** 1,509 presses on 25 pages, 0 page errors, 0 console errors; the plant read 1 error per cell (2 / 2). Per page (EN / HE): dictionary 309 / 309, Holiday Guide 56 / 56, FM 46 / 46, Parsha Emojis 42 / 42, flash 38 / 38, Tutor 33 / 33, Trainer 31 / 31, Letter Learner 31 / 27, Name Tags 29 / 30, Atlas 22 / 24, Resources 21 / 21, dashboard 18 / 18 (its first-run screen up), the hub 10 / 12 (six buttons; its tiles are links), contact 12, the coloring hub 12, Tefillah 10, generator 6, `letter_discrimination` 6, `reading_assignments` 6, account 6, 404 / privacy / terms / the generated pages 2. The load cells: S715's 87, 0 errors.
+  - **Not reached:** the generator's, the Tefillah Trainer's and the dashboard's controls behind their folds and first-run screens (B-next).
+
 ## S717 (2026-11-29) — pass F on destructive-action confirms (the 42nd F; FOUND 1, P3 gate 2, logged)
 
 - [ ] P4 (**NEW S717 Pass F — the census, so the next F on confirms starts here**) | 14 pages |
