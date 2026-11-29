@@ -53,7 +53,9 @@ const surfacesOf = head => {
   let core = head.replace(/^[\s\S]*?\*\*S\d+/, '');
   for (let i = 0; i < 3; i++) core = core.replace(/\([^()]*\)/g, ' ');   // parentheses first: a colon inside one ("(14 commits to the page: …)") is not the row's
   core = core.split(':')[0];
-  for (const m of core.matchAll(/\+\s*`?([A-Za-z_]+(?:\.html)?)`?/g)) { const s = surfaceOf(m[1]); if (s && !out.includes(s)) out.push(s); }
+  // " and `b.html`" joins a second audited page as " + " does (S708's heading); a bare "and" is prose, so only a
+  // backticked page file counts after it.
+  for (const m of core.matchAll(/\+\s*`?([A-Za-z_]+(?:\.html)?)`?|\band\s+`([A-Za-z_]+\.html)`/g)) { const s = surfaceOf(m[1] || m[2]); if (s && !out.includes(s)) out.push(s); }
   return out;
 };
 const note = (pass, text, s, date, src) => {
