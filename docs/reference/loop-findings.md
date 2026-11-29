@@ -4,6 +4,11 @@
 > previous session already refuted. Never read it whole. Entries are moved here verbatim from the ledger's Candidates
 > by `scripts/compact-ledger.mjs`; they are records, not open work. Full history: `docs/IMPROVEMENT_ARCHIVE.md`.
 
+## S749 (2026-11-29) — pass G on the Atlas (FOUND 0)
+
+- [ ] P4 (**NEW S749 Pass G — receipts**) | trope_atlas.html |
+  - **Harness `g749/print.mjs` (scratchpad).** **Trap:** `emulateMedia({ media: 'print' })` does not fire `beforeprint`, so the Grid's table measures 3,315 px past an 1,280 window there, while `page.pdf` (which fires it) prints the cards — compare the PDFs, not the emulated layout.
+
 ## S748 (2026-11-29) — pass P on the chrome bundle (FOUND 0)
 
 - [ ] P4 (**NEW S748 Pass P — receipts**) | index.html, account.html |
