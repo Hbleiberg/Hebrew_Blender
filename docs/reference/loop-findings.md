@@ -4,6 +4,12 @@
 > previous session already refuted. Never read it whole. Entries are moved here verbatim from the ledger's Candidates
 > by `scripts/compact-ledger.mjs`; they are records, not open work. Full history: `docs/IMPROVEMENT_ARCHIVE.md`.
 
+## S708 (2026-11-29) — pass C on `parsha_emojis.html` + `parsha/` (S620 → S708) and `letter_learner.html` (S620 → S708); FOUND 0 on both
+
+- [ ] P4 (**NEW S708 Pass C — receipts, so the next C on either page starts here**) | parsha_emojis.html, parsha/*.html, letter_learner.html |
+  - **Harness `c708/a11y.mjs` (scratchpad, `g702/lib.mjs` `openP`), per page × EN light 1280 / HE dark 800:** a census (named, under 24px with a neighbour inside 12px, `onclick` without a role, duplicate ids), a Tab walk to the first repeat (a ring — outline or box-shadow — and in view at every stop), on Parsha Emojis the view bar by Tab + Enter and the coloring popup opened by Enter (role, `aria-modal`, name, focus inside, 60 Tabs, Escape, focus back), reduced motion (elements still animating or transitioning > 0.01s; the control without it), forced colours (the pressed view's computed paint vs an unpressed one).
+  - **Receipts:** Parsha Emojis 96 controls, 98 stops; `parsha/bereshit.html` 36 / 36; the Letter Learner 122–124 / 125–127; 0 nameless, 0 click-only, 0 duplicate ids, 0 ringless or out-of-view stops; Genesis pressed by Enter; the popup a named modal ("Print coloring sheets" / "הדפסת דפי צביעה"), focus on Close, 0 / 60 escapes, Escape closes and returns focus to `#etCsOpen`; reduced motion 0 (the Letter Learner's control: 43 animated nodes without it; Parsha Emojis animates nothing either way); forced colours: the pressed view differs from its siblings. Small: only `#llSidebarHide` 16×52, the S620-triaged edge tab. 0 page errors.
+
 ## S707 (2026-11-29) — pass M on `parsha_emojis.html` (its 3rd: S522 → S616 → S707) + `letter_learner.html` (its 3rd: S536 → S625 → S707); FOUND 0 on both
 
 - [ ] P4 (**NEW S707 Pass M — receipts, so the next M on either page starts here**) | parsha_emojis.html, parsha/*.html, letter_learner.html |
