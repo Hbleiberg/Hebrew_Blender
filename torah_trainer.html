@@ -4403,8 +4403,10 @@ async function fetchCurrentParshah(diaspora) {
 /* ══════════════════════════════════════════════════════
    PARSHA / SCOPE → REF RESOLVER
    ══════════════════════════════════════════════════════ */
-function resolveRef() {
-  // Returns { ref, label, parshahEntry, aliyahNum, isHaftarah }
+function resolveRef(opt) {
+  // Returns { ref, label, parshahEntry, aliyahNum, isHaftarah }. opt.he: a weekly reading's label in Hebrew (the parasha's
+  // Hebrew name, a Hebrew reference) for the Hebrew interface's header only — every other reader keeps the English label.
+  const he = !!(opt && opt.he), PN = x => he ? x.he : x.en, RF = s => he ? heRef(s) : s;
   if (settings.scope === 'custom' && settings.customRef) {
     // A HOLIDAY_READINGS entry, whole: its label follows the UI's language, and its haftarah part (holidayPart) is a
     // reading of its own — no parsha behind it, so no recording; the staff draws its tune (readingTutorMelody).
@@ -4431,22 +4433,22 @@ function resolveRef() {
   const cycAl = cyc && !cyc.pending && cyc.aliyot && cyc.aliyot[1] ? cyc.aliyot : null;
   const cycLabel = cyc ? (cyc.cycle === 'weekday' ? I18n.t('torah.schedule.label_weekday') : I18n.t('torah.schedule.label_triennial', { n: cyc.tri ? cyc.tri.yearNum : '?' })) : '';
   const cycPair = cyc && cyc.tri && triennialPartner(p, cyc.tri) ? [p, triennialPartner(p, cyc.tri)].sort((a, b) => a.n - b.n) : [p];
-  const cycName = cycPair.map(x => x.en).join('-');   // `named`: the parshiyot a Triennial label names (their icons lead the header)
+  const cycName = cycPair.map(PN).join('-');   // `named`: the parshiyot a Triennial label names (their icons lead the header)
   if (scope === 'parsha-full') {
     if (cycAl) {
       const nums = Object.keys(cycAl).filter(k => /^\d$/.test(k)).map(Number).sort((a, b) => a - b);
       const first = cycAl[nums[0]], last = cycAl[nums[nums.length - 1]];
       const ref = `${p.book} ${first.startC}:${first.startV}-${last.endC}:${last.endV}`;
-      return { ref, label: `${cycName} — ${cycLabel} (${ref})`, parshahEntry: p, aliyahNum: null, isHaftarah: false, overlay: true, cycle: cyc.cycle, named: cycPair };
+      return { ref, label: `${cycName} — ${cycLabel} (${RF(ref)})`, parshahEntry: p, aliyahNum: null, isHaftarah: false, overlay: true, cycle: cyc.cycle, named: cycPair };
     }
-    return { ref: p.ref, label: `${p.en} — ${p.ref}`, parshahEntry: p, aliyahNum: null, isHaftarah: false };
+    return { ref: p.ref, label: `${PN(p)} — ${RF(p.ref)}`, parshahEntry: p, aliyahNum: null, isHaftarah: false };
   }
   if (scope === 'parsha-haftarah') {
     const haf = aliyahLookup(p.en);
     if (haf && haf.haftarah) {
-      return { ref: haf.haftarah, label: I18n.t('torah.reading.haftarah_label', { parsha: p.en, ref: prettyRef(haf.haftarah) }), parshahEntry: p, aliyahNum: 'H', isHaftarah: true };
+      return { ref: haf.haftarah, label: I18n.t('torah.reading.haftarah_label', { parsha: PN(p), ref: he ? heRef(haf.haftarah) : prettyRef(haf.haftarah) }), parshahEntry: p, aliyahNum: 'H', isHaftarah: true };
     }
-    return { ref: p.ref, label: I18n.t('torah.reading.haftarah_unavailable_label', { parsha: p.en }), parshahEntry: p, aliyahNum: 'H', isHaftarah: true };
+    return { ref: p.ref, label: I18n.t('torah.reading.haftarah_unavailable_label', { parsha: PN(p) }), parshahEntry: p, aliyahNum: 'H', isHaftarah: true };
   }
   if (scope === 'parsha-maftir') {
     // PocketTorah has no maftir file, but the maftir always sits inside aliyah 7: an overlay, so Chant plays that
@@ -4456,10 +4458,10 @@ function resolveRef() {
     if (range) {
       const ref = `${p.book} ${range.startC}:${range.startV}-${range.endC}:${range.endV}`;
       const name = I18n.t('torah.schedule.scope_maftir');
-      if (cycAl) return { ref, label: `${cycName} — ${cycLabel}, ${name} (${ref})`, parshahEntry: p, aliyahNum: null, isHaftarah: false, overlay: true, cycle: cyc.cycle, named: cycPair };
-      return { ref, label: `${p.en} — ${name} (${ref})`, parshahEntry: p, aliyahNum: null, isHaftarah: false, overlay: true, cycle: 'full' };
+      if (cycAl) return { ref, label: `${cycName} — ${cycLabel}, ${name} (${RF(ref)})`, parshahEntry: p, aliyahNum: null, isHaftarah: false, overlay: true, cycle: cyc.cycle, named: cycPair };
+      return { ref, label: `${PN(p)} — ${name} (${RF(ref)})`, parshahEntry: p, aliyahNum: null, isHaftarah: false, overlay: true, cycle: 'full' };
     }
-    return { ref: p.ref, label: `${p.en} — ${p.ref}`, parshahEntry: p, aliyahNum: null, isHaftarah: false };
+    return { ref: p.ref, label: `${PN(p)} — ${RF(p.ref)}`, parshahEntry: p, aliyahNum: null, isHaftarah: false };
   }
   const m = scope.match(/parsha-aliyah-(\d)/);
   if (m) {
@@ -4467,17 +4469,17 @@ function resolveRef() {
     if (cycAl && cycAl[n]) {
       const range = cycAl[n];
       const ref = `${p.book} ${range.startC}:${range.startV}-${range.endC}:${range.endV}`;
-      return { ref, label: `${cycName} — ${cycLabel}, ${I18n.t('torah.schedule.scope_aliyah', { n })} (${ref})`, parshahEntry: p, aliyahNum: null, isHaftarah: false, overlay: true, cycle: cyc.cycle, cycleAliyah: n, named: cycPair };
+      return { ref, label: `${cycName} — ${cycLabel}, ${I18n.t('torah.schedule.scope_aliyah', { n })} (${RF(ref)})`, parshahEntry: p, aliyahNum: null, isHaftarah: false, overlay: true, cycle: cyc.cycle, cycleAliyah: n, named: cycPair };
     }
     const al = aliyahLookup(p.en, 'full');
     if (al && al.aliyot[n]) {
       const range = al.aliyot[n];
       const ref = `${p.book} ${range.startC}:${range.startV}-${range.endC}:${range.endV}`;
-      return { ref, label: `${p.en} — ${I18n.t('torah.schedule.scope_aliyah', { n })} (${ref})`, parshahEntry: p, aliyahNum: n, isHaftarah: false };
+      return { ref, label: `${PN(p)} — ${I18n.t('torah.schedule.scope_aliyah', { n })} (${RF(ref)})`, parshahEntry: p, aliyahNum: n, isHaftarah: false };
     }
-    return { ref: p.ref, label: I18n.t('torah.reading.aliyah_unavailable_label', { parsha: p.en, n }), parshahEntry: p, aliyahNum: n, isHaftarah: false };
+    return { ref: p.ref, label: I18n.t('torah.reading.aliyah_unavailable_label', { parsha: PN(p), n }), parshahEntry: p, aliyahNum: n, isHaftarah: false };
   }
-  return { ref: p.ref, label: p.en, parshahEntry: p, aliyahNum: null, isHaftarah: false };
+  return { ref: p.ref, label: PN(p), parshahEntry: p, aliyahNum: null, isHaftarah: false };
 }
 function aliyahLookup(parshahEn, cycle) {
   if (!aliyahData || !aliyahData.parshiot) return null;
@@ -4873,6 +4875,31 @@ function readingTune(h) { const t = readingTunes(h), c = settings.staffTuneChoic
 // A haftarah ref as the page prints it: "Kings_1 4:1 - 4:37" (PocketTorah's aliyah.json) → "I Kings 4:1–4:37".
 function prettyRef(ref) {
   return String(ref || '').replace(/\b(Kings|Samuel|Chronicles)_([12])\b/g, (_, b, n) => (n === '1' ? 'I ' : 'II ') + b).replace(/\s*[-–—]\s*/g, '–');
+}
+// A reference in Hebrew for the Hebrew interface's header ("Genesis 37:1-40:23" → "בראשית ל״ז:א׳–מ׳:כ״ג"): the book's Hebrew
+// name and every number in Hebrew letters. Display only — a ref the code reads stays English. i18n-ignore (book names are content)
+const HE_BOOKS = { 'Genesis':'בראשית', 'Exodus':'שמות', 'Leviticus':'ויקרא', 'Numbers':'במדבר', 'Deuteronomy':'דברים', 'Joshua':'יהושע', 'Judges':'שופטים',   // i18n-ignore
+  'I Samuel':'שמואל א׳', 'II Samuel':'שמואל ב׳', 'I Kings':'מלכים א׳', 'II Kings':'מלכים ב׳', 'Isaiah':'ישעיהו', 'Jeremiah':'ירמיהו', 'Ezekiel':'יחזקאל',   // i18n-ignore
+  'Hosea':'הושע', 'Joel':'יואל', 'Amos':'עמוס', 'Obadiah':'עובדיה', 'Jonah':'יונה', 'Micah':'מיכה', 'Nahum':'נחום', 'Habakkuk':'חבקוק', 'Zephaniah':'צפניה',   // i18n-ignore
+  'Haggai':'חגי', 'Zechariah':'זכריה', 'Malachi':'מלאכי' };   // i18n-ignore
+function heNum(n) {   // 1..499 in Hebrew letters, with geresh / gershayim (15 = ט״ו, 16 = ט״ז)
+  n = +n; if (!(n > 0 && n < 500)) return String(n);
+  const H = ['', 'ק', 'ר', 'ש', 'ת'], T = ['', 'י', 'כ', 'ל', 'מ', 'נ', 'ס', 'ע', 'פ', 'צ'], U = ['', 'א', 'ב', 'ג', 'ד', 'ה', 'ו', 'ז', 'ח', 'ט'];   // i18n-ignore
+  let s = H[Math.floor(n / 100)], r = n % 100;
+  if (r === 15) s += 'טו'; else if (r === 16) s += 'טז'; else s += T[Math.floor(r / 10)] + U[r % 10];   // i18n-ignore
+  return s.length > 1 ? s.slice(0, -1) + '\u05F4' + s.slice(-1) : s + '\u05F3';
+}
+function heRef(ref) {
+  let s = prettyRef(ref).replace(/\s*[-–—]\s*/g, '–');
+  const book = Object.keys(HE_BOOKS).sort((a, b) => b.length - a.length).find(b => s.startsWith(b + ' '));
+  if (book) s = HE_BOOKS[book] + s.slice(book.length);
+  return s.replace(/\d+/g, d => heNum(d));
+}
+// The reading header's label: the Hebrew interface names a weekly reading in Hebrew; the loaded label (print, copy, a
+// saved reading's name) stays as resolveRef() writes it.
+function headerRangeLabel() {
+  if (!window.I18n || I18n.lang !== 'he' || settings.scope === 'custom') return currentRangeLabel;
+  try { const r = resolveRef(); if (!r || r.label !== currentRangeLabel) return currentRangeLabel; const h = resolveRef({ he: true }); return (h && h.label) || currentRangeLabel; } catch (e) { return currentRangeLabel; }
 }
 // The book a ref opens ("I Kings", "Song of Songs", "Genesis"): everything before the first digit, de-underscored.
 function bookOfRef(ref) {
@@ -6140,7 +6167,7 @@ function renderText() {
   const tutorMelody = tutorLinkMelody();
   const holRead = settings.scope === 'custom' && settings.holidayKey ? holidayByKey(settings.holidayKey) : null;   // a loaded HOLIDAY_READINGS entry leads with its family's icon (holiday-icons block)
   let html = `<div class="tt-ref-hdr">
-    <span>${holRead ? holidayIconFor(holRead.name) : parashaIconsLeadHTML()}${esc(currentRangeLabel)}${_readingHasShem
+    <span>${holRead ? holidayIconFor(holRead.name) : parashaIconsLeadHTML()}${esc(headerRangeLabel())}${_readingHasShem
       ? ` <span class="tt-shem-chip" lang="he" data-i18n="torah.shem.chip_label" data-i18n-aria-label="torah.shem.chip_label" aria-label="${esc(I18n.t('torah.shem.chip_label'))}" data-i18n-tip="torah.shem.chip_tip" data-tip="${esc(I18n.t('torah.shem.chip_tip'))}">${esc(I18n.t('torah.shem.chip_label'))}</span>`
       : ''}${_translitDead
       ? ` <span class="tt-notice-chip" data-i18n="torah.trans.unavailable_chip" data-i18n-aria-label="torah.trans.unavailable_chip" aria-label="${esc(I18n.t('torah.trans.unavailable_chip'))}" data-i18n-tip="torah.trans.unavailable_tip" data-tip="${esc(I18n.t('torah.trans.unavailable_tip'))}">${esc(I18n.t('torah.trans.unavailable_chip'))}</span>`
