@@ -4,6 +4,12 @@
 > previous session already refuted. Never read it whole. Entries are moved here verbatim from the ledger's Candidates
 > by `scripts/compact-ledger.mjs`; they are records, not open work. Full history: `docs/IMPROVEMENT_ARCHIVE.md`.
 
+## S726 (2026-11-29) — pass H on Name Tags (clean) + the Trainer's Hebrew reading names
+
+- [ ] P4 (**NEW S726 — receipts**) | name_tags.html, torah_trainer.html |
+  - **Harness `h726/walk.mjs`** (20 students pasted, 8 a page, print, a typo, delete + Undo, Avery, reload).
+  - **The Trainer's display names:** `parshaOptionText`, `fmtRange`, `holidayOptionText` and the audio label read `uiHe()`; `populateParshaPicker` and `refreshScopeLabels` re-run on a language change, the audio label does not (it is set when a recording loads). `heRef` replaces every `HE_BOOKS` name with a non-letter boundary, longest first.
+
 ## S725 (2026-11-29) — pass M on the Trope Tutor (clean) and the Torah Trainer
 
 - [ ] P4 (**NEW S725 Pass M — receipts**) | trope_tutor.html, torah_trainer.html |
