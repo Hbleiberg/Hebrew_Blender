@@ -4,6 +4,11 @@
 > previous session already refuted. Never read it whole. Entries are moved here verbatim from the ledger's Candidates
 > by `scripts/compact-ledger.mjs`; they are records, not open work. Full history: `docs/IMPROVEMENT_ARCHIVE.md`.
 
+## S729 (2026-11-29) — pass P on the Font Maker + Letter Learner (FOUND 0)
+
+- [ ] P4 (**NEW S729 Pass P — receipts**) | Hebrew_Font_Maker.html, letter_learner.html |
+  - **Harness `p729/ll.mjs` (scratchpad):** the Letter Learner's `#llReset` by real clicks; seed a non-default field (`wordAudio` defaults to `false`, so a seed of `false` cannot show a reset).
+
 ## S728 (2026-11-29) — pass G on the generator (FOUND 0)
 
 - [ ] P4 (**NEW S728 Pass G — receipts**) | hebrew_blend_generator.html |
