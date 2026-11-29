@@ -4,6 +4,14 @@
 > previous session already refuted. Never read it whole. Entries are moved here verbatim from the ledger's Candidates
 > by `scripts/compact-ledger.mjs`; they are records, not open work. Full history: `docs/IMPROVEMENT_ARCHIVE.md`.
 
+## S710 (2026-11-29) — pass K on `2d9e7e23..0b0632a6` (the 38th K; 681 commits; FOUND 1, P3 gate 2, logged)
+
+- [ ] P4 (**NEW S710 Pass K — receipts, so the next K extends rather than repeats them**) | repo-wide |
+  - **Harness `k710/` (scratchpad):** `static.py ROOT [base]` — K1 `{placeholder}` parity en / he per row, K2 `.one` / `.other` pairs, K3 every `data-i18n*` / `I18n.t('…')` / `t('a.b')` key on the root pages and `js/` against the CSV (a key ending `_` is a dynamic prefix), K4 rows whose Hebrew equals the English with a Latin word in it; `live.mjs` (`PAGES=a,b`, `PLANT=1` a raw key prepended) — each page cold in EN (light 1280) and HE (dark 800), then `I18n.setLang` the other way: raw-key shapes and unfilled `{x}` in visible text and in `aria-label` / `title` / `placeholder`, `[i18n] missing key` warnings, `<html lang dir>`, Latin-only text nodes on a Hebrew page (outside `[dir=ltr]`, the footer, the credits); `where.mjs <page> <text>` names the element holding a text.
+  - **Receipts:** check-i18n A–E clean; 8,723 rows; K1 65 rows, all `.one` forms dropping `{count}` / `{d}` (Hebrew's singular names no number); K2 4 names (`worksheet.modes.practice.one`, `dictionary.pos.other`, `worksheet.realwords.pos.other`, `atlas.clause.other`) that are plain keys, not plurals; K3 5,124 keys, 0 missing beyond 37 dynamic prefixes; K4 57, every one a brand, a format, a template or a key cap; the blind arm over the delta's added `.html` / `js/` lines: 0 English template literals or bare assignments (the Font Maker's new `title`s each carry their `data-i18n-title`). Live: 26 pages × 2, raw 0, placeholders 0, missing 0, errors 0; `trope_review.html` stays `en` with no `dir` (no I18n, by design). Latin on the Hebrew UI, all triaged: the dashboard's projected content (`headerLang`), the dictionary's glosses (content), the Atlas' transliterated sign names and the Tutor's sign names (S623: content), font names, service names in privacy / terms, "Letter" (the paper size), the brand.
+  - **Found 1 (P3, gate 2, logged):** the Torah Trainer's reading header (`resolveRef()`: `${p.en} — ${p.ref}`) and the Tutor's example refs stay English in the Hebrew UI.
+  - **Probe traps:** a dismissed toast keeps its text and its box while it fades (`opacity`), so a text census counts it — the Trainer's hint was dropped on the switch as designed; a cold load of the Trainer in Hebrew shows the hint in Hebrew (`k710/hint.mjs`, 6 / 6).
+
 ## S709 (2026-11-29) — pass E on `6985aaf4..fc7ff2d7` (the 43rd E; 686 commits; FOUND 3, all P4, FIXED 3)
 
 - [ ] P4 (**NEW S709 Pass E — receipts, so the next E extends rather than repeats them**) | repo-wide |
