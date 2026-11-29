@@ -4,6 +4,13 @@
 > previous session already refuted. Never read it whole. Entries are moved here verbatim from the ledger's Candidates
 > by `scripts/compact-ledger.mjs`; they are records, not open work. Full history: `docs/IMPROVEMENT_ARCHIVE.md`.
 
+## S714 (2026-11-29) — pass D on `parsha_emojis.html` (S627 → S714) + `name_tags.html` (S635 → S714); FOUND 0 on both
+
+- [ ] P4 (**NEW S714 Pass D — measurements, so the next D on either page starts here**) | parsha_emojis.html, name_tags.html |
+  - **Harness `d714/` (scratchpad, `d703/lib.mjs`'s server and mirror):** `perf.mjs` (`PAGE=`; a buffered `longtask` observer and a mutation clock from `addInitScript`, CDP throttling; cold × 1× EN light 1280 / HE dark 800, 4× EN light / HE dark 800 / EN dark; arms by real clicks and keys @4× × EN light 1280 / HE dark 800, `window.print` stubbed); `ab.mjs` (`ROOT_A` / `ROOT_B` on two ports, 3 alternated fresh loads, the popup's arms in one sequence); `chk.mjs` (Name Tags' 30 students in both cells: 31 rows, "30 tags", 4 pages, 60 preview frames).
+  - **Parsha Emojis:** cold 1× 0 long tasks, FCP 68–100, 706–719 nodes; 4× FCP 184, DCL 359–590, top task 69–91. @4×: Genesis 0–69, View All 101–161, Today and the dark toggle 0, the popup's open 108–163, Select all 313–362, 4 a sheet 148–249, landscape 113–147, Both 483–514, Colored in 575–587 (after Both, landscape, 4 a sheet), copies typed 0, the size slider 394–473, Print 515–572, None and Close 0. A/B vs `2dd3daaf`: open 101–122 / 91–203, Select all 211–341 / 221–265, Colored in on defaults 74–120 / 93–113, Both 448–573 / 553–630, Colored in after 385–1,012 / 345–525, the slider 345–496 / 514–568, Print 400–617 / 369–489 — the same work; an option costs with the sheet it re-fits, so the heavy combinations (Both × landscape × 4 a sheet) read 4–5× S627's defaults-only arms. At 1× that is ~120–160 ms, under the bar.
+  - **Name Tags:** cold 1× 0 long tasks, ready 164–204; 4× FCP 168–200, top task 129–181; 30 students @4×: typing six keys into a name 83–86, 10 / 1 a page 60–87, Avery 61, the slider 57, the dark toggle 52, everything else 0 (the HE dark 800 cell 0 throughout — the smaller preview; its 30 students checked by `chk.mjs`). 0 page errors in 14 cells.
+
 ## S713 (2026-11-29) — pass G on `parsha_emojis.html` + `parsha/`, `holidays/`, the coloring hub (S626 → S713) and `name_tags.html` (S636 → S713); FOUND 0 on both
 
 - [ ] P4 (**NEW S713 Pass G — receipts, so the next G on either page starts here**) | parsha_emojis.html, parsha/*.html, holidays/*.html, jewish-coloring-pages.html, name_tags.html |
