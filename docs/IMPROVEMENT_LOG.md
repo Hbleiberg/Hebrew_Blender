@@ -374,6 +374,8 @@ _(none)_
 
 ## Done
 
+- [x] 2026-11-29 | (S716 close-out) | branch/deploy note | **S716 = H on `parsha_emojis.html` + the coloring hub `jewish-coloring-pages.html` (its first H) + `parsha/vayeshev.html` (S629 → S716): three lessons by real clicks at a fixed clock × EN light 1280 / HE dark 800 and the student path at 1366×768 / 1024×768. FOUND 0; no fix iteration.** Branch `claude/hopeful-gauss-84xtgn`, continuing …[full text: IMPROVEMENT_ARCHIVE.md]
+
 - [x] 2026-11-29 | (S715 close-out) | branch/deploy note | **S715 = I over S628 → S714 (the Tefillah Trainer's, the Holiday Guide's, its `holidays/` pages', the coloring hub's and `letter_discrimination.html`'s first I): 29 pages × 3 virgin cells, 132 wrong-shape seeds for the 10 keys added since S628, 10 tours × 3 cells. FOUND 0 new (the FM tour card off-screen is S614's P4); no fix iteration.** …[full text: IMPROVEMENT_ARCHIVE.md]
 
 - [x] 2026-11-29 | (S714 close-out) | branch/deploy note | **S714 = D on `parsha_emojis.html` (S627 → S714) + `name_tags.html` (S635 → S714), the clean first surface buying the second: cold 1× / 4× × 5 cells each, 15 + 11 interactions by real input @4× × EN light 1280 / HE dark 800, an A/B of the popup against the S627-era tree. FOUND 0, 0; no fix iteration.** Branch …[full text: IMPROVEMENT_ARCHIVE.md]
@@ -382,11 +384,11 @@ _(none)_
 
 - [x] 2026-11-29 | (S712 close-out) | branch/deploy note | **S712 = P on `name_tags.html` (S624 → S712) + `parsha_emojis.html` (S633 → S712), the clean first surface buying the second: smoke-tools `--sdk` 19 / 19 and 17 / 17, smoke-sync 264 / 264, smoke-migration 63 / 63, the static arms, the three Name Tags confirms by real clicks 32 / 32 behind a plant that fired, an unknown field's round trip …[full text: IMPROVEMENT_ARCHIVE.md]
 
-- [x] 2026-11-29 | (S711 close-out) | branch/deploy note | **S711 = H on `letter_learner.html` (S619 → S711, 22 commits) + `trope_tutor.html` (S629 → S711), the clean first surface buying the second: five Letter Learner lessons and a Tutor lesson by real clicks × EN light 1280 / HE dark 800, the student cells at 1366×768 and 1024×768 (the LL in its own fullscreen). FOUND 0, 0; no fix iteration.** …[full text: IMPROVEMENT_ARCHIVE.md]
-
 ## Metrics
 
 ### Per-session log (one line per session)
+
+- 2026-11-29 | **S716** | iters: 1 | tools: none | patterns fixed: none | pass run: H (parsha_emojis + the coloring hub; FOUND 0) | gates: none
 
 - 2026-11-29 | **S715** | iters: 1 | tools: none | patterns fixed: none | pass run: I (suite, S628 → S714; FOUND 0) | gates: none
 
@@ -426,11 +428,9 @@ _(none)_
 
 - 2026-11-28 | **S697** | iters: 2 | tools: index, sw ×1 | patterns fixed: none | pass run: H (chrome, S606 → S697; FOUND 2, FIXED 1, 1 seed) | gates: none
 
-- 2026-11-28 | **S696** | iters: 2 | tools: classroom_dashboard, sw ×1 | patterns fixed: none | pass run: G (dashboard, S604 → S696; FOUND 1, FIXED 1) | gates: none
-
 ### Tool coverage (last-touched date per tool)
 
-- **Snapshot S715 (2026-11-29):** none (ledger only) · S714: none (ledger only)
+- **Snapshot S716 (2026-11-29):** none (ledger only) · S715: none (ledger only)
 
 ### Pattern health (one status line per pattern — shape, owner, detection and record: docs/reference/loop-patterns.md)
 
@@ -834,10 +834,10 @@ _(none)_
 
 - L SEO & discoverability audit: 2026-11-18 (**S658 — 31st L, `b816c43d..392ec76d` (193 commits; the Holiday Guide's, its 17 `holidays/` pages', the newly public Name Tags', `letter_discrimination.html`'s and `Stein_School/`'s first L): 20 static arms over 100 pages (89 indexable, all reached from the hub; 25/25 plants fired), the generators' checks, the claims by real clicks (Name Tags 13, the …[full text: IMPROVEMENT_ARCHIVE.md]
 
-- H teacher walkthrough / paper-cuts (one tool): 2026-11-29 (**S711 — `letter_learner.html` (S619 → S711, 22 commits) + `trope_tutor.html` (S629 → S711)**: the LL — Bet as letter of the week (the Fonts tab 5 / 5 faces, the Coloring tab, Print once, → to Vet, the copied `?letter=bet&tab=coloring` reopening the sheet for a colleague in the other language and theme), a 31-letter packet (Select all, …[full text: IMPROVEMENT_ARCHIVE.md]
+- H teacher walkthrough / paper-cuts (one tool): 2026-11-29 (**S716 — `parsha_emojis.html` + `jewish-coloring-pages.html` (its first H) + `parsha/vayeshev.html` (S629 → S716)**, the clock fixed at Thu 2026-12-03: this week's sheet for 22 in 3 clicks (the card's button → the popup on Vayeshev alone, 22 copies → "22 pages", Print once; Escape back on the card's button), Genesis 12 cards with their …[full text: IMPROVEMENT_ARCHIVE.md]
 
 - E freshness/site-health: 2026-11-29 (**S709 — 43rd E, `6985aaf4..fc7ff2d7` (686 commits; the Tefillah Trainer's, the Holiday Guide's, the `holidays/` pages' and the coloring hub's first E)**: `e709/arms.py` 14 static arms (52 CORE_ASSETS on disk, every indexable root page precached, 18 busted corpora agree, 5,739 same-origin refs resolve, CSP first on 101 pages, 294 external loads in their …[full text: IMPROVEMENT_ARCHIVE.md]
 
 - F cross-tool consistency: 2026-11-08 (**S630 — 41st F, long-build progress (S542's F-next; the affordance's first F): 13 presses that build before they answer, by real clicks with an animation-frame recorder, real PDF libraries from a cache, a held CDN, double presses at raw points. FOUND 2, FIXED 2 (+1 P4). F-next: destructive-action confirms.**)
 
-**Next session (S716):** **Branch `claude/hopeful-gauss-84xtgn` (S687–S715, draft PR #433): open → continue; merged → fresh branch off `origin/main`.** `sw.js` **v1606**, FM **6.0**, corpus ?v=**9**, catalog ?v=**9**. ⚑ drift: main=e1636db sw=v1606 fm=6.0 migration=0014_saves_tool_tefillah_trainer.sql live=yes functions=eb3e7ad sdk=2.116.0 config=58edf33 keepalive=aed4e7b ⚑ Stalest next (coverage): H parsha_emojis (S629; pointer: H), then F (suite, S630), B (suite, S631), N letter_learner / parsha_emojis (S632), C name_tags (S634). ⚑ Harnesses `i715/` (`gates.mjs` with `PAGES=` / `PLANT=1`, `seeds.mjs`, `tours.mjs` — use `tt2.mjs`'s `#tourCard` / `#tourNext` and `frSkip()` on the dashboard), `d714/`, `g713/`, `p712/`, `h711/`, `k710/`, `e709/`. ⚑ Gate 2 open (S710): the Hebrew reading labels. ⚑ S610's last five glyph strings on the dashboard need new shared icons. ⚑ Queue: the credits-only last sheet on the Tutor (S689) and the Trainer (S684); the FM Width dialog's 1.9 s scan @4× (S688 P3); the failed-locale raw keys (S685, a shared script); the Hebrew collapsed-panel triangle (S637, a design call); the dark pill outline (S695, gate 3); the Resources search seed (S697, gate 1). ⚑ Awaiting: S681, S662, S653, S652.
+**Next session (S717):** **Branch `claude/hopeful-gauss-84xtgn` (S687–S716, draft PR #433): open → continue; merged → fresh branch off `origin/main`.** `sw.js` **v1606**, FM **6.0**, corpus ?v=**9**, catalog ?v=**9**. ⚑ drift: main=e1636db sw=v1606 fm=6.0 migration=0014_saves_tool_tefillah_trainer.sql live=yes functions=eb3e7ad sdk=2.116.0 config=58edf33 keepalive=aed4e7b ⚑ Stalest next (coverage): F (suite, S630; pointer: F), then B (suite, S631), N letter_learner / parsha_emojis (S632), C name_tags (S634). ⚑ Harnesses `h716/` (`walk.mjs`: `page.clock.setFixedTime`), `i715/`, `d714/`, `g713/`, `p712/`, `h711/`, `k710/`, `e709/`. ⚑ Gate 2 open (S710): the Hebrew reading labels. ⚑ S610's last five glyph strings on the dashboard need new shared icons. ⚑ Queue: the credits-only last sheet on the Tutor (S689) and the Trainer (S684); the FM Width dialog's 1.9 s scan @4× (S688 P3); the failed-locale raw keys (S685, a shared script); the Hebrew collapsed-panel triangle (S637, a design call); the dark pill outline (S695, gate 3); the Resources search seed (S697, gate 1). ⚑ Awaiting: S681, S662, S653, S652.

@@ -4,6 +4,12 @@
 > previous session already refuted. Never read it whole. Entries are moved here verbatim from the ledger's Candidates
 > by `scripts/compact-ledger.mjs`; they are records, not open work. Full history: `docs/IMPROVEMENT_ARCHIVE.md`.
 
+## S716 (2026-11-29) — pass H on `parsha_emojis.html` + `jewish-coloring-pages.html` + `parsha/` (S629 → S716); FOUND 0
+
+- [ ] P4 (**NEW S716 Pass H — receipts, so the next H on these pages starts here**) | parsha_emojis.html, jewish-coloring-pages.html, parsha/*.html |
+  - **Harness `h716/walk.mjs` (scratchpad, `g702/lib.mjs` route; `page.clock.setFixedTime('2026-12-03T10:00')`, `window.print` counted, dialogs accepted):** lesson 1 (Today → the card's *Print coloring sheet* → 22 copies typed → Print → Escape), lesson 2 (Genesis, the cards' Trainer links), lesson 3 (the hub: its now row, the three sections' links, images, a now-row link → the parsha page → its print button → Back); the student path (the first card's Trainer link at 1366×768 and 1024×768, the new tab's address).
+  - **Receipts:** Today one card, Vayeshev with the "This week's parasha" badge (HE "פרשת השבוע"); the class sheet in 3 clicks, one parasha chip, "22 pages", one print; Escape returns the focus to the card's button; Genesis 12 cards, `torah_trainer.html?parsha=Bereshit` …; the hub's now row Vayeshev + Chanukah (the date's reading and the coming holiday), 54 parsha, 17 holiday and 33 Letter Learner links, 95 images, 89 lazy, 0 broken; the parsha page's h1 names it in both languages and its print button opens `parsha_emojis.html?parsha=vayeshev` (the popup there, S629's design); Back returns to the parsha page; the student's new tab `torah_trainer.html?parsha=Vayeshev` in both windows. 0 page errors in 6 cells.
+
 ## S715 (2026-11-29) — pass I over S628 → S714 (the 42nd I; FOUND 0)
 
 - [ ] P4 (**NEW S715 Pass I — receipts, so the next I starts here**) | the whole suite |
