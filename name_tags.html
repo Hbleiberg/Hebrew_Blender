@@ -2102,6 +2102,10 @@ function ntApplyImport(how) {
   } else res = ntOp(C => C.addStudents(classId, rows)) || { added: 0, filled: 0, same: 0, refused: 0 };
   const matched = res.filled + res.same, refused = res.refused;
   _ntUndo = null;
+  // The Paste row or the file's Add / New / Replace row held the focus and is about to hide: the focus goes back to
+  // what opened it (the Paste button, the file picker), never to the page's start.
+  const inl = document.activeElement && document.activeElement.closest && document.activeElement.closest('.nt-inline');
+  const back = inl ? document.getElementById(inl.id === 'ntPasteRow' ? 'ntPasteOpen' : 'ntCsvFile') : null;
   ntCloseInline();
   ntLoadCurrent(classId);
   if (!ntSet.extra && (sharedEx || rows.some(r => exOf(r)))) { ntSetSet('extra', true); ntSyncControls(); }   // the file brought an extra line: show it
@@ -2120,6 +2124,7 @@ function ntApplyImport(how) {
   ntRenderTable();
   ntMaybeLoadTranslit();
   ntQueuePreview();
+  if (back) try { back.focus(); } catch (e) {}
 }
 function ntReadCsvFile(file) {
   if (!file) return;
@@ -2890,7 +2895,7 @@ function ntWireLists() {
   document.getElementById('ntImportAdd').addEventListener('click', () => ntApplyImport('add'));
   document.getElementById('ntImportNew').addEventListener('click', () => ntApplyImport('new'));
   document.getElementById('ntImportReplace').addEventListener('click', () => ntApplyImport('replace'));
-  document.getElementById('ntImportCancel').addEventListener('click', () => { ntCloseInline(); });
+  document.getElementById('ntImportCancel').addEventListener('click', () => { ntCloseInline(); document.getElementById('ntCsvFile').focus(); });
   document.getElementById('ntCsvExport').addEventListener('click', ntExportCsv);
   document.getElementById('ntCsvTemplate').addEventListener('click', ntCsvTemplate);
   document.getElementById('ntPrintBtn').addEventListener('click', ntPrint);
