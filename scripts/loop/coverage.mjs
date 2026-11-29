@@ -55,7 +55,7 @@ const surfacesOf = head => {
   core = core.split(':')[0];
   // " and `b.html`" joins a second audited page as " + " does (S708's heading); a bare "and" is prose, so only a
   // backticked page file counts after it.
-  for (const m of core.matchAll(/\+\s*`?([A-Za-z_]+(?:\.html)?)`?|\band\s+`([A-Za-z_]+\.html)`/g)) { const s = surfaceOf(m[1] || m[2]); if (s && !out.includes(s)) out.push(s); }
+  for (const m of core.matchAll(/\+\s*(?:the\s+(?=chrome\b))?`?([A-Za-z_]+(?:\.html)?)`?|\band\s+`([A-Za-z_]+\.html)`/g)) { const s = surfaceOf(m[1] || m[2]); if (s && !out.includes(s)) out.push(s); }
   return out;
 };
 const note = (pass, text, s, date, src) => {
