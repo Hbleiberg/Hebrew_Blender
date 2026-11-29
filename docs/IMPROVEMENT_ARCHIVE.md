@@ -99825,3 +99825,21 @@ _(prior)_ **Next session (S697):** **Branch `claude/hopeful-gauss-84xtgn` (S687�
 ### from Discovery-pass rotation (run one per session, stalest first)
 
 - N mobile & touch-device (one surface): 2026-11-28 (**S698 — 50th N, `classroom_dashboard.html` (S608 → S698, 55 commits)**: arm 1 by real taps, 10 descriptors × 25 views = 250, 0 sideways scroll, every dialog and its close in reach, 0 page errors; arms 2–3 as S608; arm 4 tips 10 / 10 by tap; arm 5 16 fields, only the S608 contenteditable P4 under 16px; arm 6 20 / 20 rotations; arm 7 @4× one ~270 ms first-layout task (a deferred mount moved it, refuted); a menu census found the picker's class menu cut (FIXED `a4ba5915`) and S649's font box (FIXED `55e29e11`). N-next: name_tags (S615), letter_learner (S632), parsha_emojis (S632))
+
+
+<!-- archived by compact-ledger at the S700 boundary, 2026-11-29 -->
+## Compaction (S700, 2026-11-29) — moved verbatim from the live ledger
+
+### from Done
+
+- [x] 2026-11-29 | (S699 close-out) | branch/deploy note | **S699 = P on `hebrew_dictionary.html` (S609 → S699, 42 commits to the page): FOUND 2 carriers of page-drops-a-field-it-cannot-apply, FIXED 2; every other account arm clean behind its plants.** Branch `claude/hopeful-gauss-84xtgn`, continuing draft PR #433; `sw.js` v1596; nothing live. Decisions deferred to maintainer: none (no gated work).
+
+- [x] 2026-11-28 | (S694 close-out) | branch/deploy note | **S694 = P on `torah_trainer.html` (S602 → S694, 63 commits to the page): FOUND 1 (a stale smoke check), FIXED 1; every account arm clean behind its plants.** Branch `claude/hopeful-gauss-84xtgn`, continuing draft PR #433; `sw.js` v1588 (no precached file changed); nothing live. The open account candidates are shared-module changes, not …[full text: IMPROVEMENT_ARCHIVE.md]
+
+### from Per-session log (one line per session)
+
+- 2026-11-23 | **S679** | iters: 4 | tools: tefillah_trainer ×2, torah_trainer, trope_atlas, tefillah-trainer.md, sw ×3, probes ×2 | patterns fixed: — (live-region-display-none-while-empty kept) | pass run: M (tefillah_trainer, first; FOUND 3, FIXED 2 + 1 from the queue; 1 logged, gate 3) | SW: …[full text: IMPROVEMENT_ARCHIVE.md]
+
+### from Discovery-pass rotation (run one per session, stalest first)
+
+- P accounts & cloud (one surface): 2026-11-29 (**S699 — 31st P, `hebrew_dictionary.html` (S609 → S699, 42 commits)**: arm 1 smoke-tools `--sdk` 22 / 22; arm 2 sync 264, migration 63 (both again after the fixes); arms 3–7 static 57 / 57 behind 5 / 5 plants; arm 4 by real clicks 32 / 32; page-drops-a-field FOUND 2 (the emoji and colour blobs), FIXED 2; arm 8 read-only clean. P-next: trope (S609), name_tags (S624), parsha_emojis (S633))

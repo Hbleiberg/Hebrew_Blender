@@ -378,7 +378,7 @@ _(none)_
 
 ## Done
 
-- [x] 2026-11-29 | (S699 close-out) | branch/deploy note | **S699 = P on `hebrew_dictionary.html` (S609 → S699, 42 commits to the page): FOUND 2 carriers of page-drops-a-field-it-cannot-apply, FIXED 2; every other account arm clean behind its plants.** Branch `claude/hopeful-gauss-84xtgn`, continuing draft PR #433; `sw.js` v1596; nothing live. Decisions deferred to maintainer: none (no gated work).
+- [x] 2026-11-29 | (S699 close-out) | branch/deploy note | **S699 = P on `hebrew_dictionary.html` (S609 → S699, 42 commits to the page): FOUND 2 carriers of page-drops-a-field-it-cannot-apply, FIXED 2; every other account arm clean behind its plants.** Branch `claude/hopeful-gauss-84xtgn`, continuing draft PR #433; `sw.js` v1596; sitemap lastmod for the dictionary; nothing live. Decisions deferred to maintainer: none (no gated …[full text: IMPROVEMENT_ARCHIVE.md]
 
 - [x] 2026-11-29 | 44a05b0f | hebrew_dictionary.html | **The vowel colours keep what a newer build wrote** (`dictColorsSave` writes over the stored blob: an unknown mode, vowel key or field stays unread; a picked mode replaces it, Reset clears every override) | probe S699 `colors.mjs` 40 / 40 (4 cells, real clicks), HEAD 28 / 40; smoke-tools / migration / sync after
 
@@ -401,8 +401,6 @@ _(none)_
 - [x] 2026-11-28 | 4e285c5c | classroom_dashboard.html | **The settings drawer's `?` tip badges keep their circle in Windows High Contrast** (a 1px CanvasText edge, border-box) | probe S695 `tipfc.mjs`: forced EN light / HE dark 1px edge, 15 × 15; `ROOT=` HEAD 0px; outside HC unchanged; by eye
 
 - [x] 2026-11-28 | a294ce69 | index.html | **The AllTools window's My IvritSuite Fonts heading spaces its icon like Your account** (0 → 5px, centred; in Hebrew with a count the title no longer splits around "IvritSuite") | probe S695 `gap.mjs` EN / HE, HEAD 0px; `fixshot.mjs` 4 cells HEAD vs fix by eye
-
-- [x] 2026-11-28 | (S694 close-out) | branch/deploy note | **S694 = P on `torah_trainer.html` (S602 → S694, 63 commits to the page): FOUND 1 (a stale smoke check), FIXED 1; every account arm clean behind its plants.** Branch `claude/hopeful-gauss-84xtgn`, continuing draft PR #433; `sw.js` v1588 (no precached file changed); nothing live. The open account candidates are shared-module changes, not …[full text: IMPROVEMENT_ARCHIVE.md]
 
 ## Metrics
 
@@ -447,8 +445,6 @@ _(none)_
 - 2026-11-24 | **S681** | iters: 5 | tools: hebrew_dictionary ×2, hebrew_blend_generator, flash_cards, trope_atlas, tefillah_trainer, data/hebrew_words.json, README.md, ops.md, sw ×4, probes ×3 | patterns fixed: text-field-under-16px-zooms-on-ios-focus ×1 | pass run: H (hebrew_dictionary, S585 → …[full text: IMPROVEMENT_ARCHIVE.md]
 
 - 2026-11-24 | **S680** | iters: 5 | tools: trope_atlas ×2, tefillah_trainer ×2, torah_trainer, letter_learner, name_tags, trope_tutor, hebrew_blend_generator, Hebrew_Font_Maker, build-kintsugi.mjs, home.md, sw ×4, detector, probes ×2 | patterns fixed: stray-text-in-a-style-block ×6 (NEW), …[full text: IMPROVEMENT_ARCHIVE.md]
-
-- 2026-11-23 | **S679** | iters: 4 | tools: tefillah_trainer ×2, torah_trainer, trope_atlas, tefillah-trainer.md, sw ×3, probes ×2 | patterns fixed: — (live-region-display-none-while-empty kept) | pass run: M (tefillah_trainer, first; FOUND 3, FIXED 2 + 1 from the queue; 1 logged, gate 3) | SW: …[full text: IMPROVEMENT_ARCHIVE.md]
 
 ### Tool coverage (last-touched date per tool)
 
@@ -828,7 +824,7 @@ _(none)_
 
 ### Discovery-pass rotation (run one per session, stalest first)
 
-- P accounts & cloud (one surface): 2026-11-29 (**S699 — 31st P, `hebrew_dictionary.html` (S609 → S699, 42 commits)**: arm 1 smoke-tools `--sdk` 22 / 22; arm 2 sync 264, migration ok; arms 3–7 static 57 / 57 behind 5 / 5 plants; arm 4 by real clicks 32 / 32; page-drops-a-field FOUND 2 (the emoji and colour blobs), FIXED 2; arm 8 read-only clean. P-next: trope (S609), name_tags (S624), parsha_emojis (S633))
+- P accounts & cloud (one surface): 2026-11-29 (**S699 — 31st P, `hebrew_dictionary.html` (S609 → S699, 42 commits)**: arm 1 smoke-tools `--sdk` 22 / 22; arm 2 sync 264, migration 63 (both again after the fixes); arms 3–7 static 57 / 57 behind 5 / 5 plants; arm 4 by real clicks 32 / 32; page-drops-a-field FOUND 2 (the emoji and colour blobs), FIXED 2; arm 8 read-only clean. P-next: trope (S609), …[full text: IMPROVEMENT_ARCHIVE.md]
 
 - O deslop — AI-design-tell sweep (one surface): SKIP since S403 — the sandbox refuses to execute the third-party detector ("Code from External"); runs again once the maintainer commits a `.claude/settings.json` permission rule for it (`docs/reference/deslop-detector.md`). Last run 2026-09-08 (S346, `flash_cards.html`, 6th O; the S399/S403 refusals are in the archive).
 
