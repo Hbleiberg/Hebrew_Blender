@@ -372,6 +372,8 @@ _(none)_
 
 ## Done
 
+- [x] 2026-11-29 | (S706 close-out) | branch/deploy note | **S706 = N on `name_tags.html` (S615 → S706, 42 commits: the shared class roster, the transliteration schemes): an 18-student class pasted by taps on 6 descriptors (SE, a 320 SE, iPhone 13 + landscape, Pixel 7, Galaxy S8) × EN / HE × light / dark, fields, touch. FOUND 1 shape (2 carriers), FIXED.** Contact sheet `n706/n706-contact.png` …[full text: IMPROVEMENT_ARCHIVE.md]
+
 - [x] 2026-11-29 | (S705 close-out) | branch/deploy note | **S705 = C on `Hebrew_Font_Maker.html` (S614 → S705, FM 5.59 → 6.0): every dialog by its own opener (16 × EN light 1280 / HE dark 800), the menu-launched ones' focus return, a control census over 14 tab states × 2 cells. FOUND 1, FIXED 1.** Branch `claude/hopeful-gauss-84xtgn`, continuing draft PR #433; `sw.js` v1604; FM 6.0 unchanged (a …[full text: IMPROVEMENT_ARCHIVE.md]
 
 - [x] 2026-11-29 | (S704 close-out) | branch/deploy note | **S704 = H on `hebrew_blend_generator.html` (S613 → S704, 48 commits): a 1st-grade blends unit (בּ מ ש × kamatz / patach) by real clicks — Generate, Class Set 4, Bingo, Tracing, Matching, a preset, Print, Copy link → a colleague's fresh device — × EN light 1280 / HE dark 800, + the student cell. FOUND 4: 1 FIXED, 3 P4 logged.** Branch …[full text: IMPROVEMENT_ARCHIVE.md]
@@ -380,17 +382,11 @@ _(none)_
 
 - [x] 2026-11-29 | (S702 close-out) | branch/deploy note | **S702 = G on `letter_learner.html` (S611 → S702, 18 commits) + `hebrew_dictionary.html` (S617 → S702, 37 commits; the clean first surface bought the second): 152 + 32 PDFs, 24 font prints, 24 bulk runs — FOUND 0 on both; 2 fixes from the queue.** Branch `claude/hopeful-gauss-84xtgn`, continuing draft PR #433; `sw.js` v1601; nothing live. …[full text: IMPROVEMENT_ARCHIVE.md]
 
-- [x] 2026-11-29 | 50452b89 | tefillah_trainer.html, torah_trainer.html, trope_tutor.html | **In dark mode an off switch shows its track** (dark `--border` 1.22 / 1.48:1 → #3b4870 1.71 / 2.09:1 outside forced colours; light 1.83 unchanged; the S701 P3) | probe S701 `sw.mjs` on 35 off switches, HEAD 1.22 / 1.48; `fc.mjs` forced colours identical to HEAD in 6 / 6; recipe 24 / 24
-
-- [x] 2026-11-29 | (S701 close-out) | branch/deploy note | **S701 = M on `classroom_dashboard.html` (S610 → S701, 61 commits to the page): 152 views (19 × EN / HE × light / dark × 1280 / 800), 0 page errors, 0 sideways scroll; FOUND 1 shape on 2 pages, FIXED 2 (dark-navy-fill-matches-its-ground); the day-badge contrast refuted; 3 carriers queued P3.** Branch `claude/hopeful-gauss-84xtgn`, …[full text: IMPROVEMENT_ARCHIVE.md]
-
-- [x] 2026-11-29 | 1deba80a | hebrew_blend_generator.html | **In dark mode a switch keeps a white knob and a visible track** (the knob was `var(--white)`, a dark surface in dark mode: knob 1.22:1 on the track, track 1.35:1 on the sidebar; now #fff and #3b4870 outside forced colours) | probe S701 `sw.mjs`: track 1.90, knob 8.95 (41 off switches); light and forced colours unchanged (`fc.mjs`); on …[full text: IMPROVEMENT_ARCHIVE.md]
-
-- [x] 2026-11-29 | cb6efcf7 | classroom_dashboard.html | **In dark mode the drawer's off switches show their track** (dark `--border` 1.22:1 → Flash Cards' #3b4870, 1.71:1, about light's 1.83) | probe S701 `sw.mjs` 24 off switches; `fc.mjs`: forced colours keep Canvas (a first cut without the `not (forced-colors)` guard turned the forced dark track #3b4870, caught and fixed before commit); before …[full text: IMPROVEMENT_ARCHIVE.md]
-
 ## Metrics
 
 ### Per-session log (one line per session)
+
+- 2026-11-29 | **S706** | iters: 2 | tools: name_tags ×1, sw ×1 | patterns fixed: text-field-under-16px-zooms-on-ios-focus ×1 (2 carriers) | pass run: N (name_tags, S615 → S706; FOUND 1, FIXED 1) | gates: none
 
 - 2026-11-29 | **S705** | iters: 2 | tools: Hebrew_Font_Maker ×1, sw ×1 | patterns fixed: none | pass run: C (fontmaker, S614 → S705; FOUND 1, FIXED 1) | gates: none
 
@@ -430,11 +426,9 @@ _(none)_
 
 - 2026-11-27 | **S687** | iters: 4 | tools: fontmaker ×2, flash_cards, sw, probe | patterns fixed: — | pass run: G (fontmaker, S593 → S687; FOUND 2, FIXED 2; 1 P3) | gates: none
 
-- 2026-11-27 | **S686** | iters: 3 | tools: tefillah_trainer ×2, torah_trainer, sw | patterns fixed: focus-hidden-under-a-sticky-bar ×1 | pass run: C (trope + generator; CLEAN, FOUND 0) | gates: none
-
 ### Tool coverage (last-touched date per tool)
 
-- **Snapshot S705 (2026-11-29):** Hebrew_Font_Maker.html ×1, sw.js ×1 · S704: hebrew_blend_generator.html ×1, sw.js ×1
+- **Snapshot S706 (2026-11-29):** name_tags.html ×1, sw.js ×1 · S705: Hebrew_Font_Maker.html ×1, sw.js ×1
 
 ### Pattern health (one status line per pattern — shape, owner, detection and record: docs/reference/loop-patterns.md)
 
@@ -614,7 +608,7 @@ _(none)_
 
 - `aria-disabled-lock-no-handler-checks` | ACTIVE | owner P | det: recipe | last S407 | streak 0
 
-- `text-field-under-16px-zooms-on-ios-focus` | ACTIVE | owner N | det: recipe | last S698 | streak 0 | hits 1
+- `text-field-under-16px-zooms-on-ios-focus` | ACTIVE | owner N | det: recipe | last S706 | streak 0 | hits 2
 
 - `textContent-rewrite-erases-a-control-icon` | ACTIVE | owner K | det: recipe | last S623 | streak 1
 
@@ -814,7 +808,7 @@ _(none)_
 
 - O deslop — AI-design-tell sweep (one surface): SKIP since S403 — the sandbox refuses to execute the third-party detector ("Code from External"); runs again once the maintainer commits a `.claude/settings.json` permission rule for it (`docs/reference/deslop-detector.md`). Last run 2026-09-08 (S346, `flash_cards.html`, 6th O; the S399/S403 refusals are in the archive).
 
-- N mobile & touch-device (one surface): 2026-11-28 (**S698 — 50th N, `classroom_dashboard.html` (S608 → S698, 55 commits)**: arm 1 by real taps, 10 descriptors × 25 views = 250, 0 sideways scroll, every dialog and its close in reach, 0 page errors; arms 2–3 as S608; arm 4 tips 10 / 10 by tap; arm 5 16 fields, only the S608 contenteditable P4 under 16px; arm 6 20 / 20 rotations; arm 7 @4× one …[full text: IMPROVEMENT_ARCHIVE.md]
+- N mobile & touch (one tool): 2026-11-29 (**S706 — `name_tags.html` (S615 → S706, 42 commits)**: an 18-student class pasted by taps × SE, 320 SE, iPhone 13 + landscape, Pixel 7, Galaxy S8 × EN / HE × light / dark — 0 sideways scroll, nothing clipped, only the toast fixed; fields: autocapitalize / autocorrect / spellcheck right on every name field, 2 under 16px → FIXED; touch: the keyboard …[full text: IMPROVEMENT_ARCHIVE.md]
 
 - M aesthetics & visual design (one surface): 2026-11-29 (**S701 — 50th M, `classroom_dashboard.html` (S610 → S701, 61 commits: the lockup, the navy footer, the shared classes in the picker, Schedule Sync, Bulk edit's grid): 19 views × 8 cells = 152 shots, 0 page errors; census arms (small, contrast composited, Hebrew tracking / italic, clipping, UA face) + judged by eye. FOUND 2 (the dark off …[full text: IMPROVEMENT_ARCHIVE.md]
 
@@ -844,4 +838,4 @@ _(none)_
 
 - F cross-tool consistency: 2026-11-08 (**S630 — 41st F, long-build progress (S542's F-next; the affordance's first F): 13 presses that build before they answer, by real clicks with an animation-frame recorder, real PDF libraries from a cache, a held CDN, double presses at raw points. FOUND 2, FIXED 2 (+1 P4). F-next: destructive-action confirms.**)
 
-**Next session (S706):** **Branch `claude/hopeful-gauss-84xtgn` (S687–S705, draft PR #433): open → continue; merged → fresh branch off `origin/main`.** `sw.js` **v1604**, FM **6.0**, corpus ?v=**9**, catalog ?v=**9**. ⚑ drift: main=e1636db sw=v1604 fm=6.0 migration=0014_saves_tool_tefillah_trainer.sql live=yes functions=eb3e7ad sdk=2.116.0 config=58edf33 keepalive=aed4e7b ⚑ Stalest next: N name_tags (S615; pointer: N), then M parsha_emojis (S616), C letter_learner / parsha_emojis (S620), E (suite, S621). ⚑ Suite passes are aging: E S621, K S623, I S628, F S630, B S631. ⚑ S610's last five glyph strings on the dashboard need new shared icons. ⚑ Queue: the credits-only last sheet on the Tutor (S689) and the Trainer (S684); the FM Width dialog's 1.9 s scan @4× (S688 P3); the failed-locale raw keys (S685, a shared script); the Hebrew collapsed-panel triangle (S637, a design call); the dark pill outline (S695, gate 3); the Resources search seed (S697, gate 1). ⚑ Awaiting: S681, S662, S653, S652.
+**Next session (S707):** **Branch `claude/hopeful-gauss-84xtgn` (S687–S706, draft PR #433): open → continue; merged → fresh branch off `origin/main`.** `sw.js` **v1605**, FM **6.0**, corpus ?v=**9**, catalog ?v=**9**. ⚑ drift: main=e1636db sw=v1605 fm=6.0 migration=0014_saves_tool_tefillah_trainer.sql live=yes functions=eb3e7ad sdk=2.116.0 config=58edf33 keepalive=aed4e7b ⚑ Stalest next: M parsha_emojis (S616; pointer: M), then C letter_learner / parsha_emojis (S620), E (suite, S621), K (suite, S623). ⚑ Suite passes are aging: E S621, K S623, I S628, F S630, B S631. ⚑ S610's last five glyph strings on the dashboard need new shared icons. ⚑ Queue: the credits-only last sheet on the Tutor (S689) and the Trainer (S684); the FM Width dialog's 1.9 s scan @4× (S688 P3); the failed-locale raw keys (S685, a shared script); the Hebrew collapsed-panel triangle (S637, a design call); the dark pill outline (S695, gate 3); the Resources search seed (S697, gate 1). ⚑ Awaiting: S681, S662, S653, S652.

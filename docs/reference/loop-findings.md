@@ -4,6 +4,12 @@
 > previous session already refuted. Never read it whole. Entries are moved here verbatim from the ledger's Candidates
 > by `scripts/compact-ledger.mjs`; they are records, not open work. Full history: `docs/IMPROVEMENT_ARCHIVE.md`.
 
+## S706 (2026-11-29) — pass N on `name_tags.html` (its 3rd: S534 → S615 → S706, 42 commits); FOUND 1 shape (2 carriers), FIXED
+
+- [ ] P4 (**NEW S706 Pass N — the arms and their receipts, so the next Name Tags N extends rather than repeats them**) | name_tags.html |
+  - **Harness `n706/` (scratchpad, `g702/lib.mjs`'s server and router on real Playwright descriptors):** `arm1.mjs` (an 18-student EN + HE class pasted through Paste a list by taps; per state the page's sideways scroll, visible text and controls past an edge outside a clipping scroller, fixed / sticky bars, every name field's autocapitalize / autocorrect / spellcheck / dir / size), `fields.mjs` (every field in the DOM after the paste and rename states, by descriptor and at 1280), `arm4.mjs` (taps + a CDP touch drag), the contact sheet `n706-contact.png` (6 cells × load, paste, class, preview).
+  - **Arm 1** (SE 375, SE 320, iPhone 13, 13 landscape, Pixel 7, Galaxy S8 × EN / HE × light / dark, 3 states): sideways scroll 0, nothing past an edge (the class table scrolls inside its own box), fixed: only `#appToast`; 19 rows and 18 tags in every cell; 0 page errors. **Arm 2:** `width=device-width, initial-scale=1.0`, no `user-scalable`. **Arm 3:** one `100vh` (`min-height` on the page column, a floor, not a fit). **Arm 4:** `#ntKbdToggle` and `#ntListToggle` by tap (the keyboard panel lives inside the folded list section, so it closes with it), `#ntSizeHe` 298–320×24 by a finger 42 → 62 in EN and HE. **Arm 5:** the Hebrew name `dir=rtl` without `autocapitalize` (Hebrew has no case), the English / transliteration / extra fields `autocapitalize=words`; every name field `autocorrect=off`, `spellcheck=false`; 2 of 13 fields under 16px → FIXED `635cd010`. **Arms 6–7** not re-run (no new view or heavy path since S615's).
+
 ## S705 (2026-11-29) — pass C on `Hebrew_Font_Maker.html` (its 7th: … → S513 → S614 → S705, FM 5.59 → 6.0); FOUND 1, FIXED 1
 
 - [ ] P4 (**NEW S705 Pass C — the arms and their receipts, so the next FM C extends rather than repeats them**) | Hebrew_Font_Maker.html |
