@@ -99843,3 +99843,25 @@ _(prior)_ **Next session (S697):** **Branch `claude/hopeful-gauss-84xtgn` (S687�
 ### from Discovery-pass rotation (run one per session, stalest first)
 
 - P accounts & cloud (one surface): 2026-11-29 (**S699 — 31st P, `hebrew_dictionary.html` (S609 → S699, 42 commits)**: arm 1 smoke-tools `--sdk` 22 / 22; arm 2 sync 264, migration 63 (both again after the fixes); arms 3–7 static 57 / 57 behind 5 / 5 plants; arm 4 by real clicks 32 / 32; page-drops-a-field FOUND 2 (the emoji and colour blobs), FIXED 2; arm 8 read-only clean. P-next: trope (S609), name_tags (S624), parsha_emojis (S633))
+
+
+<!-- archived by compact-ledger at the S701 boundary, 2026-11-29 -->
+## Compaction (S701, 2026-11-29) — moved verbatim from the live ledger
+
+### from Done
+
+- [x] 2026-11-29 | (S699 close-out) | branch/deploy note | **S699 = P on `hebrew_dictionary.html` (S609 → S699, 42 commits to the page): FOUND 2 carriers of page-drops-a-field-it-cannot-apply, FIXED 2; every other account arm clean behind its plants.** Branch `claude/hopeful-gauss-84xtgn`, continuing draft PR #433; `sw.js` v1596; sitemap lastmod for the dictionary; nothing live. Decisions deferred to maintainer: none (no gated …[full text: IMPROVEMENT_ARCHIVE.md]
+
+- [x] 2026-11-28 | (S695 close-out) | branch/deploy note | **S695 = M on chrome (S603 → S695, 56 commits to the bundle: the grouped hub, the lockup, the navy footer, the cracks): FOUND 2 — 1 FIXED, 1 P4 (gate 3) — + the S692 dashboard P4 from the queue.** Branch `claude/hopeful-gauss-84xtgn`, continuing draft PR #433; `sw.js` v1590; nothing live.
+
+- [x] 2026-11-28 | 4e285c5c | classroom_dashboard.html | **The settings drawer's `?` tip badges keep their circle in Windows High Contrast** (a 1px CanvasText edge, border-box) | probe S695 `tipfc.mjs`: forced EN light / HE dark 1px edge, 15 × 15; `ROOT=` HEAD 0px; outside HC unchanged; by eye
+
+- [x] 2026-11-28 | a294ce69 | index.html | **The AllTools window's My IvritSuite Fonts heading spaces its icon like Your account** (0 → 5px, centred; in Hebrew with a count the title no longer splits around "IvritSuite") | probe S695 `gap.mjs` EN / HE, HEAD 0px; `fixshot.mjs` 4 cells HEAD vs fix by eye
+
+### from Per-session log (one line per session)
+
+- 2026-11-24 | **S680** | iters: 5 | tools: trope_atlas ×2, tefillah_trainer ×2, torah_trainer, letter_learner, name_tags, trope_tutor, hebrew_blend_generator, Hebrew_Font_Maker, build-kintsugi.mjs, home.md, sw ×4, detector, probes ×2 | patterns fixed: stray-text-in-a-style-block ×6 (NEW), …[full text: IMPROVEMENT_ARCHIVE.md]
+
+### from Discovery-pass rotation (run one per session, stalest first)
+
+- P accounts & cloud (one surface): 2026-11-29 (**S700 — 32nd P, `trope_tutor.html` (S609 → S700, 33 commits)**: arm 1 smoke-tools `--sdk` 14 / 14; arm 2 sync 264, migration 63; arms 3–7 static 39 / 39 behind 5 / 5 plants; arm 4 by real clicks 36 / 36 behind a plant; page-drops-a-field 30 / 30 behind a plant; arm 8 read-only clean; FOUND 1 (a Hebrew name slip), FIXED 1. P-next: name_tags (S624), parsha_emojis (S633), fontmaker (S646))

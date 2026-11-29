@@ -4,6 +4,18 @@
 > previous session already refuted. Never read it whole. Entries are moved here verbatim from the ledger's Candidates
 > by `scripts/compact-ledger.mjs`; they are records, not open work. Full history: `docs/IMPROVEMENT_ARCHIVE.md`.
 
+## S700 (2026-11-29) — pass P on `trope_tutor.html` (its 3rd P alone: S507 → S609 → S700; 33 commits to the page since; FOUND 1, FIXED 1)
+
+- [ ] P4 (**NEW S700 Pass P — the Trope Tutor's receipts, arm by arm, each behind a control that fired, so the next P starts here**) | trope_tutor.html, js/ivrit-saves.js, locales | **Harness `p700/` (scratchpad):** the S694 `--sdk` fixture (2.116.0); `static.mjs` (S699's, retargeted: the two TropeTutor rows, `hebrewTropeTutor_*`, the `trope.*_cloud` confirms); `confirm.mjs`, `drops.mjs`, `name.mjs`; `plant/`, `plant2/`, `head/` `git archive` copies.
+  - **Arm 1:** `smoke-tools --only trope_tutor.html --sdk` 14 / 14, before and after the fix.
+  - **Arm 2:** smoke-sync 264 / 264, smoke-migration 63 / 63 (before the fix; the fix is two Hebrew strings).
+  - **Arms 3–7** (`static.mjs` 39 / 39): the progress and settings rows at the hub's export / import / erase / `IVRIT_CFG` (progress through its ivritKey; `tropeProgressMerge` is a helper, not a site — a plant there stays green by design, so the erase list was planted instead); every page key named by the hub, `tourSeen` / `drawerW` erase-only; privacy names the Trope Tutor; both resets gated by `hasStoredSession()` with `_cloud` twins in EN + HE; no `forgetRow`; the CSP origins on exactly the 16 account pages, no `wss:`; `page_location` = `AUTH_QUERY_KEYS` + `#ivsignin`; the modules, `account.html` and the page in `CORE_ASSETS`; `var TOOLS` = the latest CHECK. Plants 5 → 5 red (the `_cloud` key swapped, the erase entry renamed, the project origin cut, the page out of `CORE_ASSETS`).
+  - **Arm 4 by real clicks** (`confirm.mjs` 36 / 36, anon + stored session × EN light 1280 / HE dark 800): both resets ask the plain / `_cloud` text; Cancel writes nothing; OK writes the defaults. The swapped key → 2 red.
+  - **page-drops-a-field** (`drops.mjs` 30 / 30; plant 26 / 30): see the pattern's S700 record.
+  - **Arm 8 (read-only):** 14 recorded migrations; advisors as S699 (`claim_assignment`, leaked-password protection, 3 unused indexes); both functions v9, `verify_jwt` on; keep-alive #77 green. Nothing written.
+  - **Found:** the Hebrew `trope.confirm.reset_all_cloud` and `terms.legal.thirdparty` called the tool מדריך הטעמים (14 other strings: מאמן הטעמים) → `cfd43621`.
+  | found S700
+
 ## S699 (2026-11-29) — pass P on `hebrew_dictionary.html` (its 3rd P alone: S521 → S609 → S699; 42 commits to the page since; FOUND 2 carriers of one pattern, FIXED 2)
 
 - [ ] P4 (**NEW S699 Pass P — the dictionary's receipts, so its next P starts here**) | hebrew_dictionary.html | **Harness `p699/` (scratchpad):** the pinned SDK from p694's `npm pack @supabase/supabase-js@2.116.0`; `static.mjs` (arms 3–7), `confirm.mjs` (arm 4 by real clicks), `drops.mjs` + `choices.mjs` (the emoji blob), `colors.mjs` (the colour blob), `plant/` and `head/` `git archive` copies.
