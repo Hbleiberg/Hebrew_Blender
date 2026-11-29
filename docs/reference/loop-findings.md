@@ -4,6 +4,15 @@
 > previous session already refuted. Never read it whole. Entries are moved here verbatim from the ledger's Candidates
 > by `scripts/compact-ledger.mjs`; they are records, not open work. Full history: `docs/IMPROVEMENT_ARCHIVE.md`.
 
+## S705 (2026-11-29) — pass C on `Hebrew_Font_Maker.html` (its 7th: … → S513 → S614 → S705, FM 5.59 → 6.0); FOUND 1, FIXED 1
+
+- [ ] P4 (**NEW S705 Pass C — the arms and their receipts, so the next FM C extends rather than repeats them**) | Hebrew_Font_Maker.html |
+  - **Harness `c705/` (scratchpad, on `g687/lib.mjs` `openStart`: `?start=freesans` through the wizard by real input, SW blocked, foreign origins from the mirror):** `dlg.mjs`, `back.mjs`, `census.mjs`, `fix1.mjs`, `dbg.mjs`; HEAD as `git archive` (`ROOT=` an absolute path).
+  - **Dialogs** (`dlg.mjs`, EN light 1280 + HE dark 800): help, shortcuts, Generate Bold, Scale / Width / Slant all, QA, My Fonts, Apply alignment, Apply positioning, Copy outline, Paste artwork, New kern class, Edit shape — `role=dialog`, `aria-modal=true`, named in the UI's language, focus inside on open, 0 of 40 Tabs leave, Escape closes; focus back to the opener for the 4 opened by a visible button. Not opened from the workspace: Auto-detect (needs an uploaded sheet) and the reference-font picker (`lfOpen` needs its caller's argument). **Menu / tab openers** (`back.mjs`, real Enter): Generate Bold, Width, Slant all and + New class — Escape returns focus to the very button.
+  - **Census** (`census.mjs`, the start state + 13 tabs × 2 cells, 61–219 controls a state): 0 without a name, 0 duplicate ids, 0 sideways scroll; under 24px with a neighbour inside 12px only `.fld-help` (15px, its `::after` makes the hit area 24 — the S240 vehicle) and `#rulerCorner` (22px, the S258 gate-3 P4); click-only: `div.readline` — the kerning list's saved pairs → FIXED `30607723`.
+  - **Probe trap:** FreeSans ships 21 Cyrillic kerning pairs, so a probe's own pairs are the list's last rows; `#kerningBody` holds two `input[type=range]` (the gap and the fine step) — take `.first()`. In the Hebrew UI an ArrowRight on the gap slider lowers it (an RTL range), as on HEAD.
+- [ ] P4 (**NEW S705 — the fix's receipt**) | Hebrew_Font_Maker.html | **`30607723`** (`c705/fix1.mjs`): two pairs added through the editor by real input; from Add, Tab reaches `kpl:0` (HEAD: no stop in 40), ring 2px solid, Enter loads its sides and gap −20, focus stays on `kpl:0` across `fkKeep`'s rebuild; a mouse click on row 2's readout loads it on both trees; 44×24; 0 page errors × 2 cells; recipe 8 / 8; `check-inline-js`, `check-i18n` clean.
+
 ## S704 (2026-11-29) — pass H on `hebrew_blend_generator.html` (its 6th: … → S512 → S613 → S704, 48 commits); FOUND 4: 1 FIXED, 3 P4
 
 - [ ] P4 (**NEW S704 Pass H — the lesson and its receipts, so the next generator H walks something else**) | hebrew_blend_generator.html |

@@ -372,6 +372,8 @@ _(none)_
 
 ## Done
 
+- [x] 2026-11-29 | (S705 close-out) | branch/deploy note | **S705 = C on `Hebrew_Font_Maker.html` (S614 → S705, FM 5.59 → 6.0): every dialog by its own opener (16 × EN light 1280 / HE dark 800), the menu-launched ones' focus return, a control census over 14 tab states × 2 cells. FOUND 1, FIXED 1.** Branch `claude/hopeful-gauss-84xtgn`, continuing draft PR #433; `sw.js` v1604; FM 6.0 unchanged (a …[full text: IMPROVEMENT_ARCHIVE.md]
+
 - [x] 2026-11-29 | (S704 close-out) | branch/deploy note | **S704 = H on `hebrew_blend_generator.html` (S613 → S704, 48 commits): a 1st-grade blends unit (בּ מ ש × kamatz / patach) by real clicks — Generate, Class Set 4, Bingo, Tracing, Matching, a preset, Print, Copy link → a colleague's fresh device — × EN light 1280 / HE dark 800, + the student cell. FOUND 4: 1 FIXED, 3 P4 logged.** Branch …[full text: IMPROVEMENT_ARCHIVE.md]
 
 - [x] 2026-11-29 | (S703 close-out) | branch/deploy note | **S703 = D on `letter_learner.html` (S612 → S703, 18 commits) + `flash_cards.html` (S618 → S703, 26 commits; the clean first surface bought the second): cold 1× / 4× × EN / HE × light / dark, 40 + 26 interactions by real input @4× and @1×. FOUND 0 on both; 1 fix from the queue (the S321 P4).** Branch `claude/hopeful-gauss-84xtgn`, …[full text: IMPROVEMENT_ARCHIVE.md]
@@ -386,13 +388,11 @@ _(none)_
 
 - [x] 2026-11-29 | cb6efcf7 | classroom_dashboard.html | **In dark mode the drawer's off switches show their track** (dark `--border` 1.22:1 → Flash Cards' #3b4870, 1.71:1, about light's 1.83) | probe S701 `sw.mjs` 24 off switches; `fc.mjs`: forced colours keep Canvas (a first cut without the `not (forced-colors)` guard turned the forced dark track #3b4870, caught and fixed before commit); before …[full text: IMPROVEMENT_ARCHIVE.md]
 
-- [x] 2026-11-29 | (S700 close-out) | branch/deploy note | **S700 = P on `trope_tutor.html` (S609 → S700, 33 commits to the page): FOUND 1 (a Hebrew naming slip), FIXED 1; every account arm clean behind its plants, page-drops-a-field clean.** Branch `claude/hopeful-gauss-84xtgn`, continuing draft PR #433; `sw.js` v1597; nothing live. Decisions deferred to maintainer: none (no gated work).
-
-- [x] 2026-11-29 | cfd43621 | locales/ui-strings.csv | **The Trope Tutor's Hebrew name is מאמן הטעמים in the signed-in reset confirm and the Terms' third-party paragraph** (both said מדריך הטעמים) | probe S700 `name.mjs` 10 / 10 (HE light 1280 / dark 800, the confirm by a real click, terms.html), HEAD 4 / 10; check-i18n clean; smoke-tools 14 / 14 after
-
 ## Metrics
 
 ### Per-session log (one line per session)
+
+- 2026-11-29 | **S705** | iters: 2 | tools: Hebrew_Font_Maker ×1, sw ×1 | patterns fixed: none | pass run: C (fontmaker, S614 → S705; FOUND 1, FIXED 1) | gates: none
 
 - 2026-11-29 | **S704** | iters: 2 | tools: hebrew_blend_generator ×1, sw ×1 | patterns fixed: none | pass run: H (generator, S613 → S704; FOUND 4, FIXED 1) | gates: none
 
@@ -432,11 +432,9 @@ _(none)_
 
 - 2026-11-27 | **S686** | iters: 3 | tools: tefillah_trainer ×2, torah_trainer, sw | patterns fixed: focus-hidden-under-a-sticky-bar ×1 | pass run: C (trope + generator; CLEAN, FOUND 0) | gates: none
 
-- 2026-11-27 | **S685** | iters: 5 | tools: js/i18n.js (16 pages), flash_cards ×2, torah_trainer, sw, probes ×4 | patterns fixed: pre-ready-i18n / never-re-rendered ×1, contrast-below-AA-on-a-tinted-or-coloured-plate ×1 | pass run: D (chrome, S590 → S685; FOUND 1, FIXED 1; 2 P4) | gates: none
-
 ### Tool coverage (last-touched date per tool)
 
-- **Snapshot S704 (2026-11-29):** hebrew_blend_generator.html ×1, sw.js ×1 · S703: classroom_dashboard.html ×1, sw.js ×1
+- **Snapshot S705 (2026-11-29):** Hebrew_Font_Maker.html ×1, sw.js ×1 · S704: hebrew_blend_generator.html ×1, sw.js ×1
 
 ### Pattern health (one status line per pattern — shape, owner, detection and record: docs/reference/loop-patterns.md)
 
@@ -822,7 +820,7 @@ _(none)_
 
 - K i18n / localization audit: 2026-11-06 (**S623 — 37th K, `843984b3..2d9e7e23` (525 commits; the Trope Atlas', Name Tags', the assignments and review pages' and the `parsha/` pages' first K): CSV +925 / −2 / 67 reworded (parity, arrows, plurals read); static 5,956 refs (0 missing) + 3,460 fallback sites; blind 0/12,102 added lines; 42 live-switch cells on the tree and the base (raw keys 0, …[full text: IMPROVEMENT_ARCHIVE.md]
 
-- C accessibility (one tool): 2026-11-28 (**S692 — the chrome bundle (S600 → S692, 59 commits: the grouped home page, the navy footer, the cracks, the lockup) + `classroom_dashboard.html` (S607 → S692, 58 commits)**: census 56 chrome cells + the fonts view, the dialogs, motion, forced colours, text spacing; dashboard census 64 states × cells, drawer Tab walks, forced colours. FOUND 5: 4 FIXED …[full text: IMPROVEMENT_ARCHIVE.md]
+- C accessibility (one tool): 2026-11-29 (**S705 — `Hebrew_Font_Maker.html` (S614 → S705, FM 5.59 → 6.0)**: 16 dialogs by their own openers × EN light 1280 / HE dark 800 (14 open: every one `role=dialog` `aria-modal` named, focus inside, 0 Tab escapes in 40, Escape closes, focus back to a visible opener; Bold, Width, Slant and New class reached through their tabs return focus too), a census over …[full text: IMPROVEMENT_ARCHIVE.md]
 
 - A recurring-pattern sweep: 2026-11-20 (**S666 — 43rd A with the A2 parse classification, `6f9a5992..26421db7` (the first full sweep since S530: 18,315 added lines over 37 files; Name Tags', the Trope Atlas', the Holiday Guide's, `letter_discrimination.html`'s, the coloring hub's and `trope_review.html`'s first A): 32 static arms over the added lines (plants 32 / 32), 10 new storage keys, 44 …[full text: IMPROVEMENT_ARCHIVE.md]
 
@@ -846,4 +844,4 @@ _(none)_
 
 - F cross-tool consistency: 2026-11-08 (**S630 — 41st F, long-build progress (S542's F-next; the affordance's first F): 13 presses that build before they answer, by real clicks with an animation-frame recorder, real PDF libraries from a cache, a held CDN, double presses at raw points. FOUND 2, FIXED 2 (+1 P4). F-next: destructive-action confirms.**)
 
-**Next session (S705):** **Branch `claude/hopeful-gauss-84xtgn` (S687–S704, draft PR #433): open → continue; merged → fresh branch off `origin/main`.** `sw.js` **v1603**, FM **6.0**, corpus ?v=**9**, catalog ?v=**9**. ⚑ drift: main=e1636db sw=v1603 fm=6.0 migration=0014_saves_tool_tefillah_trainer.sql live=yes functions=eb3e7ad sdk=2.116.0 config=58edf33 keepalive=aed4e7b ⚑ Stalest next: C fontmaker (S614; pointer: C), then N name_tags (S615), M parsha_emojis (S616), C letter_learner / parsha_emojis (S620). ⚑ Suite passes are aging: E S621, K S623, I S628, F S630, B S631. ⚑ S610's last five glyph strings on the dashboard need new shared icons. ⚑ Queue: the credits-only last sheet on the Tutor (S689) and the Trainer (S684); the FM Width dialog's 1.9 s scan @4× (S688 P3); the failed-locale raw keys (S685, a shared script); the Hebrew collapsed-panel triangle (S637, a design call); the dark pill outline (S695, gate 3); the Resources search seed (S697, gate 1). ⚑ Awaiting: S681, S662, S653, S652.
+**Next session (S706):** **Branch `claude/hopeful-gauss-84xtgn` (S687–S705, draft PR #433): open → continue; merged → fresh branch off `origin/main`.** `sw.js` **v1604**, FM **6.0**, corpus ?v=**9**, catalog ?v=**9**. ⚑ drift: main=e1636db sw=v1604 fm=6.0 migration=0014_saves_tool_tefillah_trainer.sql live=yes functions=eb3e7ad sdk=2.116.0 config=58edf33 keepalive=aed4e7b ⚑ Stalest next: N name_tags (S615; pointer: N), then M parsha_emojis (S616), C letter_learner / parsha_emojis (S620), E (suite, S621). ⚑ Suite passes are aging: E S621, K S623, I S628, F S630, B S631. ⚑ S610's last five glyph strings on the dashboard need new shared icons. ⚑ Queue: the credits-only last sheet on the Tutor (S689) and the Trainer (S684); the FM Width dialog's 1.9 s scan @4× (S688 P3); the failed-locale raw keys (S685, a shared script); the Hebrew collapsed-panel triangle (S637, a design call); the dark pill outline (S695, gate 3); the Resources search seed (S697, gate 1). ⚑ Awaiting: S681, S662, S653, S652.
