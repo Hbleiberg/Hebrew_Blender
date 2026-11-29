@@ -46,7 +46,7 @@ VERSION = "1.2"   # shown as "v{VERSION}" on the splash — bump whatever value 
 2. Run `python3 splash/gen_splash.py` — re-renders every `splash/splash-*.png`
    and rewrites `splash/apple-startup-links.html`.
 3. Only if `DEVICES` changed (NOT for a plain version bump): re-sync the
-   `apple-touch-startup-image` block in **19 HTML pages** (every root page but `account.html`, the `emoji_torah.html` forwarding stub, `trope_review.html`, the unlisted `reading_assignments.html` and `letter_discrimination.html`, and the three test harnesses: 404,
+   `apple-touch-startup-image` block in **19 HTML pages** (every root page but `account.html`, the `emoji_torah.html` forwarding stub, `trope_review.html`, the unlisted `reading_assignments.html` and `letter_discrimination.html`, the generated coloring pages hub `jewish-coloring-pages.html`, and the three test harnesses: 404,
    Hebrew_Font_Maker, classroom_dashboard, contact, flash_cards, hebrew_blend_generator,
    hebrew_dictionary, holiday_guide, index, letter_learner, name_tags, parsha_emojis, privacy, resources, tefillah_trainer, terms, torah_trainer, trope_atlas, trope_tutor) from
    `splash/apple-startup-links.html` (the block is identical in each). A version
@@ -465,8 +465,8 @@ pages, not the other way round — `grep -o 'Content-Security-Policy[^>]*' *.htm
 - **`letter_discrimination.html`** (the unlisted research beta) is the leanest tool CSP: no gtag or analytics origin (participants may be
   children, as on `reading_assignments.html`), no account origins, `connect-src 'self'` only (results never leave the device), plus the
   font-picker `cdn.jsdelivr.net` in `font-src` below.
-- **The nine pages with a Hebrew font picker** (Generator, Flash Cards, Dictionary, Torah Trainer, Trope Tutor, Dashboard, Letter Learner,
-  Name Tags, Font Maker — Parsha Emojis and the Trope Atlas have none): `cdn.jsdelivr.net` still in `font-src`, though no picker face loads from it any more. The OpenSiddur faces every Hebrew font picker offers (Ezra SIL SR, Shlomo,
+- **The ten pages with a Hebrew font picker** (Generator, Flash Cards, Dictionary, Torah Trainer, Tefillah Trainer, Trope Tutor, Dashboard,
+  Letter Learner, Name Tags, Font Maker — Parsha Emojis, the Holiday Guide and the Trope Atlas have none): `cdn.jsdelivr.net` still in `font-src`, though no picker face loads from it any more. The OpenSiddur faces every Hebrew font picker offers (Ezra SIL SR, Shlomo,
   Shlomo SemiStam, Shlomo Stam, Dyslexia Hebrew, Shmulik CLM, Keter Aram Tsova, Shofar) are same-origin WOFF2 files in
   `fonts/` (`'self'`), never jsDelivr: jsDelivr refuses files from a GitHub repository over 50 MB, and both
   `aharonium/fonts` and `aharonium/opensiddur.org` are (measured: intermittent 403s, "Package size exceeded"). The
