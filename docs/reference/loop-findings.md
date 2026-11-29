@@ -4,6 +4,11 @@
 > previous session already refuted. Never read it whole. Entries are moved here verbatim from the ledger's Candidates
 > by `scripts/compact-ledger.mjs`; they are records, not open work. Full history: `docs/IMPROVEMENT_ARCHIVE.md`.
 
+## S741 (2026-11-29) — pass G on the chrome bundle (FOUND 0)
+
+- [ ] P4 (**NEW S741 Pass G — receipts**) | index.html, resources.html, contact.html, privacy.html, terms.html, 404.html, account.html |
+  - **Harness `g741/print.mjs` (scratchpad):** print media, `page.pdf({ preferCSSPageSize })`, `pdfinfo` / `pdftotext -layout`; a control-word grep needs a look at each hit (prose shares the words).
+
 ## S740 (2026-11-29) — pass M on the generator (FOUND 0)
 
 - [ ] P4 (**NEW S740 Pass M — receipts**) | hebrew_blend_generator.html |
