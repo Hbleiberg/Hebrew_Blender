@@ -2949,7 +2949,7 @@ html.dark-early body .hol-ico, body.dark .hol-ico {
           <button class="timer-preset-btn" onclick="timerToggleCustom()" data-i18n="dashboard.timer.custom">Custom</button>
         </div>
         <div class="timer-custom-row" id="timerCustomRow" style="display:none;">
-          <input type="text" id="timerCustomInput" placeholder="MM:SS" data-i18n-placeholder="dashboard.timer.custom_placeholder" aria-label="Custom" data-i18n-aria-label="dashboard.timer.custom" inputmode="numeric" maxlength="5" onkeydown="if(event.key==='Enter')timerSetCustom()" oninput="timerCustomNote(false)">
+          <input type="text" id="timerCustomInput" placeholder="MM:SS" data-i18n-placeholder="dashboard.timer.custom_placeholder" aria-label="Custom" data-i18n-aria-label="dashboard.timer.custom" maxlength="5" onkeydown="if(event.key==='Enter')timerSetCustom()" oninput="timerCustomNote(false)">
           <button class="timer-ctrl-btn" onclick="timerSetCustom()" data-i18n="dashboard.timer.set">Set</button>
         </div>
         <!-- Inline validation for the custom duration (same .schedule-validation/.sched-warn idiom as
