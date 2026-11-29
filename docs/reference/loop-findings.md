@@ -4,6 +4,11 @@
 > previous session already refuted. Never read it whole. Entries are moved here verbatim from the ledger's Candidates
 > by `scripts/compact-ledger.mjs`; they are records, not open work. Full history: `docs/IMPROVEMENT_ARCHIVE.md`.
 
+## S746 (2026-11-29) — pass A, five static arms (FOUND 0)
+
+- [ ] P4 (**NEW S746 Pass A — receipts**) | suite-wide |
+  - **Method:** `git diff -U0 26421db7..HEAD -- '*.html' 'js/*.js'` added lines (`a746-added.txt` in the scratchpad), then per arm a grep and a read of each hit in context. 160 patterns are ACTIVE; a whole sweep is several sessions' work — this run took the five whose consequences are data, security or a blocked page.
+
 ## S745 (2026-11-29) — pass C on the Atlas (FOUND 0)
 
 - [ ] P4 (**NEW S745 Pass C — receipts**) | trope_atlas.html |
