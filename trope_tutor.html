@@ -3287,6 +3287,31 @@ function buildPhraseCard(m, set, row, forPrint) {
 }
 // Where the Torah sings the row: each example's words with every mark lit, where it is, and (year-round
 // melody) a button that plays PocketTorah's recording of those words. On screen only.
+// The Hebrew interface cites a Torah example by its parasha's Hebrew name and Hebrew numbers ("בְּרֵאשִׁית א׳:א׳"): the names
+// come from data/parshiyot.json (the Trainer's ?v=, so one cached copy serves both), fetched only once the Hebrew UI asks.
+let _parshaHe = null, _parshaHeLoading = false;
+function _heNum(n) {   // 1..499 in Hebrew letters, with geresh / gershayim (15 = ט״ו, 16 = ט״ז)
+  n = +n; if (!(n > 0 && n < 500)) return String(n);
+  const H = ['', 'ק', 'ר', 'ש', 'ת'], T = ['', 'י', 'כ', 'ל', 'מ', 'נ', 'ס', 'ע', 'פ', 'צ'], U = ['', 'א', 'ב', 'ג', 'ד', 'ה', 'ו', 'ז', 'ח', 'ט'];   // i18n-ignore
+  let s = H[Math.floor(n / 100)], r = n % 100;
+  if (r === 15) s += 'טו'; else if (r === 16) s += 'טז'; else s += T[Math.floor(r / 10)] + U[r % 10];   // i18n-ignore
+  return s.length > 1 ? s.slice(0, -1) + '\u05F4' + s.slice(-1) : s + '\u05F3';
+}
+function _loadParshaHe() {
+  if (_parshaHeLoading) return;
+  _parshaHeLoading = true;
+  fetch('data/parshiyot.json?v=1').then((r) => r.json()).then((list) => {
+    const m = Object.create(null);
+    (Array.isArray(list) ? list : []).forEach((x) => { if (x && typeof x.he === 'string') { if (typeof x.pocket === 'string') m[x.pocket] = x.he; if (typeof x.en === 'string' && !m[x.en]) m[x.en] = x.he; } });
+    _parshaHe = m;
+    try { applyI18n(); } catch (e) {}   // the cards and phrase rows on screen take the Hebrew names (read-only re-render)
+  }).catch(() => {});
+}
+function exCite(p, cv) {   // "Bereshit 1:1" in English; in Hebrew once the names have loaded (English until then)
+  if (!(window.I18n && I18n.lang === 'he')) return p + ' ' + cv;
+  if (!_parshaHe) { _loadParshaHe(); return p + ' ' + cv; }
+  return (_parshaHe[p] || p) + ' ' + String(cv).replace(/\d+/g, _heNum);
+}
 const PHRASE_HH_READING = { 'Genesis 21': 'rh1', 'Genesis 22': 'rh2', 'Leviticus 16': 'yk', 'Leviticus 18': 'ykm' };
 function buildPhraseExamples(m, row) {
   const box = document.createElement('div');
@@ -3306,7 +3331,7 @@ function buildPhraseExamples(m, row) {
     const li = document.createElement('li');
     li.className = 'tu-ex-row';
     const cv = ex.ref.split(' ').pop(), hh = PHRASE_HH_READING[ex.ref.replace(/:\d+$/, '')];
-    const where = m === 'torah' ? ex.p + ' ' + cv   // PocketTorah's parasha name and chapter:verse, as the Learn cards write them
+    const where = m === 'torah' ? exCite(ex.p, cv)   // PocketTorah's parasha name and chapter:verse, as the Learn cards write them
       : hh ? I18n.t('trope.phrases.hh_ref', { reading: I18n.t('trope.phrases.hh_reading_' + hh), ref: cv }) : ex.ref;
     if (m === 'torah') {
       const pid = m + ':' + row.n + ':' + xi;
@@ -3804,7 +3829,7 @@ function renderLearn() {
         meta.className = 'tu-ex-meta';
         const ref = document.createElement('span');
         ref.className = 'tu-ex-ref';
-        ref.textContent = ex.p + ' ' + ex.ref;
+        ref.textContent = exCite(ex.p, ex.ref);
         meta.appendChild(ref);
         if (ex.v && TT_VIDEO_RE.test(ex.v)) {   // the permission's per-verse link — a link, never an embed (frame-src 'none')
           const yt = document.createElement('a');
@@ -4383,7 +4408,7 @@ function renderQuestion(q, regenDepth) {
     stem.appendChild(word);
     const ref = document.createElement('div');
     ref.className = 'tu-qref';
-    ref.textContent = q.ex.p + ' ' + q.ex.ref;
+    ref.textContent = exCite(q.ex.p, q.ex.ref);
     stem.appendChild(ref);
     buildNameChoices(q, t);
   } else if (q.type === 'hear') {
