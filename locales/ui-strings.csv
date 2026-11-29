@@ -350,7 +350,7 @@ dashboard.picker.default_class_name,My class,הכיתה שלי,default class nam
 dashboard.picker.empty_card,"This class has no students yet. Add them with Edit classes, or pick a different class from the header.","בכיתה הזאת עדיין אין תלמידים. הוסיפו אותם ב”עריכת הכיתות“, או בחרו כיתה אחרת מהכותרת.",empty state (sidebar card),
 dashboard.picker.empty_groups,This class has no students yet. Add them in Settings → Student Picker → Edit classes.,בכיתה הזאת עדיין אין תלמידים. הוסיפו אותם בהגדרות ← בורר תלמידים ← עריכת הכיתות.,groups overlay empty state,
 dashboard.picker.empty_pick,This class has no students yet. Add them in Settings → Student Picker → Edit classes.,בכיתה הזאת עדיין אין תלמידים. הוסיפו אותם בהגדרות ← בורר תלמידים ← עריכת הכיתות.,pick overlay empty state,
-dashboard.picker.everyone_here,✅ Everyone's here,✅ כולם כאן,student picker — clears this class's absence marks (shown only while someone is marked absent),leading-emoji
+dashboard.picker.everyone_here,Everyone's here,כולם כאן,student picker — clears this class's absence marks (shown only while someone is marked absent); its check icon lives in the markup,
 dashboard.picker.everyone_here_title,Clear today's absence marks for this class,ניקוי סימוני ההיעדרות של היום לכיתה זו,button title,
 dashboard.picker.fair_cycle,Don't repeat until everyone's been picked,אל תחזור עד שכולם נבחרו,settings label,
 dashboard.picker.fs_hide,Hide,הסתר,fullscreen pick pop button,
@@ -362,9 +362,9 @@ dashboard.picker.group_of_n,Groups of N,קבוצות של N,radio option,
 dashboard.picker.group_size_label,Group size (N),גודל קבוצה (N),settings label (size mode),
 dashboard.picker.make_groups,Make Groups,חלוקה לקבוצות,sidebar picker button,leading-emoji
 dashboard.picker.n_groups,N groups,N קבוצות,radio option,
-dashboard.picker.new_round,🔄 New round,🔄 סבב חדש,fair-cycle reset button + pick note,leading-emoji
+dashboard.picker.new_round,New round,סבב חדש,fair-cycle reset button + pick note; the button's icon lives in the markup,
 dashboard.picker.overlay_aria,Student picker,בורר תלמידים,projector overlay aria,aria-label only
-dashboard.picker.pick_again,🎲 Pick Again,🎲 הגרל שוב,pick result button,leading-emoji
+dashboard.picker.pick_again,Pick Again,הגרל שוב,pick result button; its dice icon lives in the markup,
 dashboard.picker.pick_one,Pick One,הגרל אחד,sidebar picker button,leading-emoji
 dashboard.picker.progress,Picked {done} / {total},נבחרו {done} / {total},fair-cycle progress,
 dashboard.picker.roster_count.one,{count} student,תלמיד אחד,roster name count,plural
@@ -433,7 +433,7 @@ dashboard.preset.bulk_skipped.other,"{count} removed on another device meanwhile
 dashboard.preset.bulk_sub,"Every preset at once: edit each one's message below with its own toolbar, and flip its switches. The top row sets a switch on all presets. Nothing is saved until you press Save.","כל התבניות בבת אחת: ערכו למטה את ההודעה של כל תבנית בסרגל הכלים שלה, והחליפו את המתגים שלה. השורה העליונה קובעת מתג בכל התבניות. דבר אינו נשמר עד שתלחצו על שמירה.",bulk preset edit dialog subtitle,
 dashboard.preset.bulk_text_size_all,Text size for all,גודל טקסט לכולן,bulk preset edit master row: one display size for every preset,
 dashboard.preset.bulk_title,Bulk preset edit,עריכה קבוצתית של תבניות,bulk preset edit dialog title,
-dashboard.schedule.add_period,+ Add period,+ הוסף שיעור,weekly editor toolbar button,leading-emoji
+dashboard.schedule.add_period,Add period,הוסף שיעור,weekly editor toolbar button; its plus icon lives in the markup,
 dashboard.schedule.print_week,Print week,הדפסת השבוע,weekly editor toolbar button — prints the grid as a reference sheet,leading-emoji; REVIEW: HE draft
 dashboard.schedule.print_week_title,Print the weekly grid as a reference sheet — class colors included,הדפסת רשת השבוע כדף עזר — כולל צבעי הכיתות,print button tooltip,REVIEW: HE draft
 dashboard.schedule.print_week_empty_title,Add a period first — there is nothing to print yet,הוסיפו שיעור תחילה — אין עדיין מה להדפיס,print button tooltip while the week has no periods (the button is disabled),REVIEW: HE draft

@@ -821,6 +821,7 @@
   /* Both result buttons read from across the room at one size: scoped to the controls row so it outranks .btn's
      0.85rem / 7px 14px (which sits later in the sheet and left Pick Again at 13.6px beside a 20px Close). */
   .pick-controls .pick-btn { font-size: clamp(0.95rem, 2.4vw, 1.25rem); padding: 12px 26px; min-height: 48px; }
+  .pick-controls .pick-btn .hi { width: 1em; height: 1em; }   /* Pick Again's dice follows the button's large label (hi-sm alone read as a speck beside it) */
   /* The overlay is dark in both themes, so its outlined Close cannot wear the page's .btn-secondary colours
      (navy text in the light theme, 1.3:1 on this ground; a warm-gray hover): the .pick-close idiom instead. */
   #pickOverlay .btn-secondary { color: #fff; border-color: rgba(255,255,255,0.45); }
@@ -3048,7 +3049,7 @@ html.dark-early body .hol-ico, body.dark .hol-ico {
     <div class="swm-toolbar">
       <label class="swm-weekend"><input type="checkbox" id="swmWeekend" onchange="setWeekWeekend(this.checked)"><span data-i18n="dashboard.schedule.show_weekend">Show weekend</span></label>
       <div class="swm-toolbar-right">
-        <button class="btn-xs" id="swmAddPeriod" onclick="addWeekPeriod()" data-i18n="dashboard.schedule.add_period">+ Add period</button>
+        <button class="btn-xs hi-btn" id="swmAddPeriod" onclick="addWeekPeriod()"><svg class="hi hi-sm hi-plus" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.8v8.4M7.8 12h8.4"/></svg><span class="hi-lbl" data-i18n="dashboard.schedule.add_period">Add period</span></button>
         <button class="btn-xs hi-btn" id="swmIcalBtn" onclick="pickIcalFile()" data-i18n-title="dashboard.schedule.ical_btn_title" title="Import class times from a calendar export (.ics) or a spreadsheet (.csv)"><svg class="hi hi-sm hi-calendar" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.2" y="5.4" width="17.6" height="15.2" rx="2.2"/><path d="M3.2 10.2h17.6"/><path d="M8.2 3v4.4M15.8 3v4.4"/><circle cx="12" cy="15.6" r="1.7" fill="currentColor" stroke="none"/></svg><span class="hi-lbl" data-i18n="dashboard.schedule.ical_btn">Import calendar</span></button>
         <button class="btn-xs hi-btn" id="swmPrintBtn" onclick="printWeekGrid()" data-i18n-title="dashboard.schedule.print_week_title" title="Print the weekly grid as a reference sheet — class colors included"><svg class="hi hi-sm hi-print" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 9.2V3.6h10v5.6"/><path d="M7 9.2H5.6A2.1 2.1 0 0 0 3.5 11.3v3.6a2.1 2.1 0 0 0 2.1 2.1H7"/><path d="M17 9.2h1.4a2.1 2.1 0 0 1 2.1 2.1v3.6a2.1 2.1 0 0 1-2.1 2.1H17"/><rect x="7" y="14.2" width="10" height="6.2" rx="1.2"/><circle cx="17.6" cy="12" r="1" fill="currentColor" stroke="none"/></svg><span class="hi-lbl" data-i18n="dashboard.schedule.print_week">Print week</span></button>
       </div>
@@ -4114,6 +4115,8 @@ const ICON_TRASH_SM = '<svg class="hi hi-sm hi-trash" viewBox="0 0 24 24" width=
 const ICON_CHECK_SM = '<svg class="hi hi-sm hi-check" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.8 12.6 9.6 17.4 19.2 6.6"/></svg>';
 const ICON_WARN_SM = '<svg class="hi hi-sm hi-warning" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4.2 21.3 19.3a1.3 1.3 0 0 1-1.1 2H3.8a1.3 1.3 0 0 1-1.1-2Z"/><path d="M12 10v4.2"/><circle cx="12" cy="17.4" r=".75" fill="currentColor" stroke="none"/></svg>';
 const ICON_CLOSE_SM = '<svg class="hi hi-sm hi-close" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 7.5l9 9M16.5 7.5l-9 9"/></svg>';
+const ICON_DICE_SM = '<svg class="hi hi-sm hi-dice" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3.5"/><circle cx="8" cy="8" r="1.5" fill="currentColor" stroke="none"/><circle cx="16" cy="8" r="1.5" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none"/><circle cx="8" cy="16" r="1.5" fill="currentColor" stroke="none"/><circle cx="16" cy="16" r="1.5" fill="currentColor" stroke="none"/></svg>';
+const ICON_RETRY_SM = '<svg class="hi hi-sm hi-retry" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8.2 18.58 A7.6 7.6 0 1 1 15.8 18.58 M15.8 18.58 L16.96 15.39 M15.8 18.58 L19.15 19.17"/></svg>';
 const ICON_LINK_SM = '<svg class="hi hi-sm hi-link" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 13.7a4 4 0 0 0 5.7 0l3-3a4 4 0 1 0-5.7-5.7l-1.7 1.7"/><path d="M13.7 10.3a4 4 0 0 0-5.7 0l-3 3a4 4 0 1 0 5.7 5.7l1.7-1.7"/></svg>';
 const ICON_PENCIL_SM = '<svg class="hi hi-sm hi-pencil" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21l1.35-5L14.95 5.35a2.6 2.6 0 0 1 3.7 3.7L8.05 19.65Z"/><path d="M12.85 7.5l3.65 3.65"/></svg>';
 const ICON_RESET_SM = '<svg class="hi hi-sm hi-reset" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15.8 18.58 A7.6 7.6 0 1 0 8.2 18.58 M8.2 18.58 L4.85 19.17 M8.2 18.58 L7.04 15.39"/></svg>';
@@ -7863,8 +7866,9 @@ function mountSidebarResize(cfg) {
         if (done > 0) {
           const btn = document.createElement('button');
           btn.type = 'button';
-          btn.className = 'btn-xs';
-          btn.textContent = I18n.t('dashboard.picker.new_round');
+          btn.className = 'btn-xs hi-btn';
+          btn.innerHTML = ICON_RETRY_SM;   // static icon markup; the label goes in as text
+          btn.appendChild(document.createTextNode(I18n.t('dashboard.picker.new_round')));
           btn.addEventListener('click', resetPickerCycle);
           progress.appendChild(btn);
         }
@@ -7872,8 +7876,9 @@ function mountSidebarResize(cfg) {
       if (absent.length) {   // whether or not the fair cycle is on; gone the moment the class is all-present
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = 'btn-xs';
-        btn.textContent = I18n.t('dashboard.picker.everyone_here');
+        btn.className = 'btn-xs hi-btn';
+        btn.innerHTML = ICON_CHECK_SM;
+        btn.appendChild(document.createTextNode(I18n.t('dashboard.picker.everyone_here')));
         btn.title = I18n.t('dashboard.picker.everyone_here_title');
         btn.addEventListener('click', clearAbsences);
         progress.appendChild(btn);
@@ -7924,11 +7929,12 @@ function mountSidebarResize(cfg) {
     n.textContent = msg;
     n.style.display = msg ? 'block' : 'none';
   }
-  function addPickBtn(container, label, cls, fn) {
+  function addPickBtn(container, label, cls, fn, icon) {   // icon: a static ICON_* string, never user data
     const b = document.createElement('button');
     b.type = 'button';
-    b.className = cls + ' pick-btn';
-    b.textContent = label;
+    b.className = cls + ' pick-btn' + (icon ? ' hi-btn' : '');
+    if (icon) b.innerHTML = icon;
+    b.appendChild(document.createTextNode(label));
     b.addEventListener('click', fn);
     container.appendChild(b);
   }
@@ -7950,7 +7956,7 @@ function mountSidebarResize(cfg) {
     }
     if (controls) {
       controls.innerHTML = '';
-      addPickBtn(controls, I18n.t('dashboard.picker.pick_again'), 'btn', pickOne);
+      addPickBtn(controls, I18n.t('dashboard.picker.pick_again'), 'btn', pickOne, ICON_DICE_SM);
       addPickBtn(controls, I18n.t('dashboard.picker.close'), 'btn btn-secondary', closePickOverlay);
     }
   }
