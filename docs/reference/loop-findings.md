@@ -4,6 +4,11 @@
 > previous session already refuted. Never read it whole. Entries are moved here verbatim from the ledger's Candidates
 > by `scripts/compact-ledger.mjs`; they are records, not open work. Full history: `docs/IMPROVEMENT_ARCHIVE.md`.
 
+## S753 (2026-11-29) — pass C on Flash Cards and the Tefillah Trainer (FOUND 0)
+
+- [ ] P4 (**NEW S753 Pass C — receipts**) | flash_cards.html, tefillah_trainer.html |
+  - **Harness `c753/a11y.mjs <page>` (scratchpad):** `c745`'s census, dialog and Tab-walk with per-page steps. **Trap:** a focus-and-Enter on Flash Cards' `#homeBtn` leaves the page, so a Tab walk after it counts 0 stops.
+
 ## S752 (2026-11-29) — pass N on the Tefillah Trainer and the Trope Tutor (FOUND 0)
 
 - [ ] P4 (**NEW S752 Pass N — receipts**) | tefillah_trainer.html, trope_tutor.html |
