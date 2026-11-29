@@ -4,6 +4,11 @@
 > previous session already refuted. Never read it whole. Entries are moved here verbatim from the ledger's Candidates
 > by `scripts/compact-ledger.mjs`; they are records, not open work. Full history: `docs/IMPROVEMENT_ARCHIVE.md`.
 
+## S733 (2026-11-29) — pass P on the dashboard (FOUND 0) + a coverage fix
+
+- [ ] P4 (**NEW S733 Pass P — receipts**) | classroom_dashboard.html, scripts/loop/coverage.mjs |
+  - **The coverage fix (`a96bb680`):** `surfacesOf` read a second surface only after " + "; S708's heading joined it with " and `letter_learner.html`", so C on the Letter Learner stayed at S620. A bare "and" is prose, so only a backticked `.html` after it counts. Before / after `--json`: one record moved.
+
 ## S732 (2026-11-29) — pass H on Flash Cards (FOUND 1)
 
 - [ ] P4 (**NEW S732 Pass H — receipts**) | flash_cards.html |
