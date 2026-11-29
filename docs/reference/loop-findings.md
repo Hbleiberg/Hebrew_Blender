@@ -4,6 +4,12 @@
 > previous session already refuted. Never read it whole. Entries are moved here verbatim from the ledger's Candidates
 > by `scripts/compact-ledger.mjs`; they are records, not open work. Full history: `docs/IMPROVEMENT_ARCHIVE.md`.
 
+## S738 (2026-11-29) — pass L (FOUND 0)
+
+- [ ] P4 (**NEW S738 Pass L — receipts**) | suite-wide |
+  - **Harness `l738/` (scratchpad):** `static.py` (titles, descriptions, canonicals, og / twitter, JSON-LD, `h1`, `alt`, the sitemap against the indexable set, a static-link crawl from `index.html`), `faq.mjs` (each page rendered in English, every `details` opened, the FAQ and HowTo counts against the JSON-LD).
+  - **Trap:** a text comparison of JSON-LD against the page reports 65 of 162 "missing" — the older twins paraphrase (S319): compare counts, word for word only where the twin is verbatim.
+
 ## S737 (2026-11-29) — pass N on the generator (FOUND 1, FIXED 1)
 
 - [ ] P4 (**NEW S737 Pass N — receipts**) | hebrew_blend_generator.html |
