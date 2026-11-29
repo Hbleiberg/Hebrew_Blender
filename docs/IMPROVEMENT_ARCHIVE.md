@@ -100421,3 +100421,25 @@ _(prior)_ **Next session (S723):** **Branch `claude/hopeful-gauss-84xtgn` (S687�
 - M aesthetics (one tool): 2026-11-29 (**S724 — `hebrew_dictionary.html` (S641 → S724)**: the grid, a word's dialog and a scroll × EN light 1280 / HE dark 800 (`m721/dict.mjs`) — the cards, badges, filters rail and dialog read cleanly in both themes and directions, 0 errors. FOUND 2, both logged: the word-length badge reads "2L" in the Hebrew UI (P4, a wording call), and the header's Home and Tour are gold-filled where the other pages' are outlined (P4, gate 3). M-next: trope (S642), torah (S653).)
 
 _(prior)_ **Next session (S724):** **Branch `claude/hopeful-gauss-84xtgn` (S687–S723, draft PR #433): open → continue; merged → fresh branch off `origin/main`.** `sw.js` **v1607**, FM **6.0**, corpus ?v=**9**, catalog ?v=**9**. ⚑ drift: main=e1636db sw=v1607 fm=6.0 migration=0014_saves_tool_tefillah_trainer.sql live=yes functions=eb3e7ad sdk=2.116.0 config=58edf33 keepalive=aed4e7b ⚑ Stalest next (coverage): M dictionary (S641; pointer: M), then M trope (S642), H name_tags (S643), H fontmaker (S644). ⚑ Gate 4 open: the Flash Cards landscape drill (S723) — ask with phone screenshots. ⚑ Harnesses `n723/` (`n.mjs`, `land.mjs`), `v722/`, `m721/`, `c720/`, `n719/`, `s719/`, `b718/`. ⚑ S610's last five glyph strings on the dashboard need new shared icons. ⚑ Queue: the credits-only last sheet on the Tutor (S689) and the Trainer (S684); the FM Width dialog's 1.9 s scan @4× (S688 P3); the failed-locale raw keys (S685, a shared script); the Hebrew collapsed-panel triangle (S637, a design call); the dark pill outline (S695, gate 3); the Resources search seed (S697, gate 1). ⚑ Awaiting: S681, S662, S653, S652.
+
+
+<!-- archived by compact-ledger at the S726 boundary, 2026-11-29 -->
+## Compaction (S726, 2026-11-29) — moved verbatim from the live ledger
+
+### from Candidates (prioritized, top = next)
+
+- [ ] P4 (**NEW S725 M — S710's answer, its next step**) | torah_trainer.html | **Beside the now-Hebrew header, the Hebrew interface still names the reading in English in three places**: the parasha picker's options ("9. Vayeshev (וַיֵּשֶׁב) — Genesis 37:1-40:23"), the aliyah menu ("עלייה 1 · 37:1–11") and the audio bar ("Vayeshev · עלייה 1"); `heRef` and the parasha's `he` serve all three. | found S725
+
+### from Done
+
+- [x] 2026-11-29 | (S720 close-out) | branch/deploy note | **S720 = C on `name_tags.html` (S634 → S720): FOUND 1, FIXED 1 (the focus lost after adding students).** Branch `claude/hopeful-gauss-84xtgn`, continuing draft PR #433; `sw.js` v1607 (unshipped, covers this edit); nothing live. Decisions deferred to maintainer: none.
+
+### from Per-session log (one line per session)
+
+- 2026-11-29 | **S705** | iters: 2 | tools: Hebrew_Font_Maker ×1, sw ×1 | patterns fixed: none | pass run: C (fontmaker, S614 → S705; FOUND 1, FIXED 1) | gates: none
+
+### from Discovery-pass rotation (run one per session, stalest first)
+
+- M aesthetics (one tool): 2026-11-29 (**S725 — `trope_tutor.html` (S642 → S725) + `torah_trainer.html` (S653 → S725)**: the Tutor's Learn, Phrases, Drill (setup and a question) and Settings × EN light 1280 / HE dark 800 (`m721/tutor.mjs`, contact sheet `m721/tu-contact.png`) — clean; S719's Hebrew citations read "בְּרֵאשִׁית א׳:א׳" on the cards and "בְּהַר כ״ה:כ״ח" in a question, the trope names stay as content. The Trainer on Vayeshev aliyah 1 × the same cells (`m721/torah.mjs`): the header now "וַיֵּשֶׁב — עלייה 1 (בראשית ל״ז:א׳–ל״ז:י״א)"; FOUND 1 (P4, logged): the picker, the aliyah menu and the audio bar beside it still name the reading in English. M-next: generator (S660), tefillah (S679).)
+
+_(prior)_ **Next session (S725):** **Branch `claude/hopeful-gauss-84xtgn` (S687–S724, draft PR #433): open → continue; merged → fresh branch off `origin/main`.** `sw.js` **v1607**, FM **6.0**, corpus ?v=**9**, catalog ?v=**9**. ⚑ drift: main=e1636db sw=v1607 fm=6.0 migration=0014_saves_tool_tefillah_trainer.sql live=yes functions=eb3e7ad sdk=2.116.0 config=58edf33 keepalive=aed4e7b ⚑ Stalest next (coverage): M trope (S642; pointer: M), then H name_tags (S643), H fontmaker (S644), G generator (S648). ⚑ Harnesses `n723/` (`fix.mjs` the landscape drill), `v722/`, `m721/` (`dict.mjs`), `c720/`, `n719/`, `s719/`. ⚑ S610's last five glyph strings on the dashboard need new shared icons. ⚑ Queue: the credits-only last sheet on the Tutor (S689) and the Trainer (S684); the FM Width dialog's 1.9 s scan @4× (S688 P3); the failed-locale raw keys (S685, a shared script); the Hebrew collapsed-panel triangle (S637, a design call); the dark pill outline (S695, gate 3); the Resources search seed (S697, gate 1). ⚑ Awaiting: S681, S662, S653, S652.

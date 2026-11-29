@@ -4,6 +4,11 @@
 > previous session already refuted. Never read it whole. Entries are moved here verbatim from the ledger's Candidates
 > by `scripts/compact-ledger.mjs`; they are records, not open work. Full history: `docs/IMPROVEMENT_ARCHIVE.md`.
 
+## S725 (2026-11-29) — pass M on the Trope Tutor (clean) and the Torah Trainer
+
+- [ ] P4 (**NEW S725 Pass M — receipts**) | trope_tutor.html, torah_trainer.html |
+  - **Harnesses `m721/tutor.mjs`, `m721/torah.mjs`** (the Trainer seeded on `{ parshahKey: 'Vayeshev', scope: 'parsha-aliyah-1' }`, Sefaria reached through `g702/lib.mjs`).
+
 ## S724 (2026-11-29) — the landscape drill (gate 4 answered) + pass M on the dictionary
 
 - [ ] P4 (**NEW S724 — receipts**) | flash_cards.html, hebrew_dictionary.html |
