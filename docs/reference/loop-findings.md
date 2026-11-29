@@ -4,6 +4,13 @@
 > previous session already refuted. Never read it whole. Entries are moved here verbatim from the ledger's Candidates
 > by `scripts/compact-ledger.mjs`; they are records, not open work. Full history: `docs/IMPROVEMENT_ARCHIVE.md`.
 
+## S711 (2026-11-29) — pass H on `letter_learner.html` (S619 → S711) + `trope_tutor.html` (S629 → S711); FOUND 0 on both
+
+- [ ] P4 (**NEW S711 Pass H — receipts, so the next H on either page starts here**) | letter_learner.html, trope_tutor.html |
+  - **Harness `h711/` (scratchpad, `g702/lib.mjs` `openP`; `window.print` and `confirm` counted):** `walk.mjs` the Letter Learner's five lessons × EN light 1280 / HE dark 800 and its student cell (1366×768; 1024×768 in its own fullscreen); `tutor.mjs` a Tutor lesson × EN light 1280, HE dark 800, EN 1366×768, HE 1024×768; `dq.mjs` drives a drill to its results (a melody question takes `.tu-choice` twice: the first press arms "choose again to answer"; then `#qNextBtn`, "Finish →" on the tenth).
+  - **Letter Learner receipts:** Bet's card puts `?letter=bet`, its tabs `&tab=font` / `&tab=coloring`; the Fonts tab shows 5 / 5 faces (the self-hosted ones included); the sheet's Print fires once; → is Next in English and goes back to Alef in Hebrew (the arrow follows the reading direction); Escape returns focus to Bet's card; the copied address reopens Bet's sheet in the other language and theme; Select all × 25 copies reads 775 pages and prints once; Vowels → None → two ticks leaves Patach and Kamatz, Next at the last card is hidden (Prev takes the focus); Cursive Alef's sheet uses IvritSuite Ktav; Reset's confirm names the options, the sheet settings and the letters to print (EN and HE). Student: 31 / 31 cards in view at 1366, 20 / 31 at 1024 fullscreen; Next ×5 Bet → He; the dialog 736 px from 16 px, Next and the glyph in view; focus back on Alef; the card's sound line is 11.84 px (above C's 11.2 floor).
+  - **Trope Tutor receipts:** 3 cards, 7 family chips, the Binder melody by default; a chip and Next family each press one chip and scroll to it; a card's practice link `torah_trainer.html?parsha=Bereshit&v=1%3A5`; Phrases 12 chips, 4 cards, its Print once; the drill's 10 questions answered by clicks with every choice in view at 1366×768 and 1024×768, the results' *Drill these marks*, *Drill again* and *Back to Learn* in view; Ctrl+P prints the chart once. 0 page errors in 6 cells.
+
 ## S710 (2026-11-29) — pass K on `2d9e7e23..0b0632a6` (the 38th K; 681 commits; FOUND 1, P3 gate 2, logged)
 
 - [ ] P4 (**NEW S710 Pass K — receipts, so the next K extends rather than repeats them**) | repo-wide |
