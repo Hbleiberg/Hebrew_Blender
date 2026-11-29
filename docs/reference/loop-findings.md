@@ -4,6 +4,12 @@
 > previous session already refuted. Never read it whole. Entries are moved here verbatim from the ledger's Candidates
 > by `scripts/compact-ledger.mjs`; they are records, not open work. Full history: `docs/IMPROVEMENT_ARCHIVE.md`.
 
+## S730 (2026-11-29) — pass H on the dashboard (FOUND 1 seed)
+
+- [ ] P4 (**NEW S730 Pass H — receipts**) | classroom_dashboard.html |
+  - **Harness `h730/` (scratchpad):** `walk.mjs` (a class added through `IvritClasses` on `name_tags.html`, then the dashboard in the same context), `cell.mjs` (the student cell). Weather and Hebcal are aborted: the board says "Weather unavailable" / "Shabbat times unavailable" and nothing else changes. The Student Picker switch is a styled checkbox: click its label (`check({ force })` leaves it off).
+  - **Settled:** the group cards' headings "קְבוּצָה 1" in the English UI follow the Hebrew classroom starter's header language (projected content); the Custom row closes after Set by design.
+
 ## S729 (2026-11-29) — pass P on the Font Maker + Letter Learner (FOUND 0)
 
 - [ ] P4 (**NEW S729 Pass P — receipts**) | Hebrew_Font_Maker.html, letter_learner.html |
