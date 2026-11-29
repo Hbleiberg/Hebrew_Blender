@@ -100609,3 +100609,27 @@ _(prior)_ **Next session (S732):** **Branch `claude/hopeful-gauss-84xtgn` (S687�
 - P accounts & cloud (one surface): 2026-11-29 (**S733 — 35th P, `classroom_dashboard.html` (S652 → S733)**: arm 1 smoke-tools `--sdk` `--only classroom_dashboard.html` 16 / 16; arm 2 smoke-sync 264 / 264, smoke-migration 63 / 63; arm 3 the five Dashboard keys (presets, schedules, their folder trees, settings with its roster `mapIn`) at the hub's export / import / erase and the page's `IVRIT_CFG`, the caches, widths and `tourSeen` erase-only; arm 4 20 `confirm()` sites, 12 `_cloud` keys — the six without a twin are per-device (`panelLayout` in the settings row's `omit`), unsaved (Bulk edit's copy and discard; its save asks the `_cloud` text), a folder delete that moves its items out, or the file-tool mismatch; arm 5 both CSP origins and one `page_location` snippet; arms 6–8 as S729. FOUND 0. P-next: flash (S659), generator (S663).)
 
 _(prior)_ **Next session (S733):** **Branch `claude/hopeful-gauss-84xtgn` (S687–S732, draft PR #433): open → continue; merged → fresh branch off `origin/main`.** `sw.js` **v1607**, FM **6.0**, corpus ?v=**9**, catalog ?v=**9**. ⚑ drift: main=e1636db sw=v1607 fm=6.0 migration=0014_saves_tool_tefillah_trainer.sql live=yes functions=eb3e7ad sdk=2.116.0 config=58edf33 keepalive=aed4e7b ⚑ Stalest next (coverage): P dashboard (S652; pointer: P), then D torah / dashboard (S655), C letter_learner (S620 — C), G flash (S654). ⚑ Open for the maintainer: the dictionary's "2L" badge in Hebrew and the Font Maker's guide labels (wording), the dictionary's gold header buttons (gate 3). ⚑ Harnesses `g728/`, `h727/`, `h726/`, `s719/`, `m721/`, `n723/`, `v722/`. ⚑ `h732/` (`walk.mjs`, `cell.mjs`), `d731/`, `h730/`. ⚑ S610's last five glyph strings on the dashboard need new shared icons. ⚑ Queue: the credits-only last sheet on the Tutor (S689) and the Trainer (S684); the FM Width dialog's 1.9 s scan @4× (S688 P3); the failed-locale raw keys (S685, a shared script); the Hebrew collapsed-panel triangle (S637, a design call); the dark pill outline (S695, gate 3); the Resources search seed (S697, gate 1). ⚑ Awaiting: S681, S662, S653, S652.
+
+
+<!-- archived by compact-ledger at the S735 boundary, 2026-11-29 -->
+## Compaction (S735, 2026-11-29) — moved verbatim from the live ledger
+
+### from Candidates — aged P4 (found more than 90 sessions before S735)
+
+- [ ] P4 (**NEW S644 H**) | Hebrew_Font_Maker.html | **At 1366×768 a tile pick leaves the canvas below the fold** (stage 555–1025). | found S644
+
+- [ ] P4 (**NEW S644 H**) | Hebrew_Font_Maker.html | **Fullscreen's floating Exit / Show Panels plates cover the workspace's top controls** (mode buttons, zoom Reset). | found S644
+
+### from Done
+
+- [x] 2026-11-29 | (S729 close-out) | branch/deploy note | **S729 = P on `Hebrew_Font_Maker.html` + `letter_learner.html` (both S646 → S729): FOUND 0.** First of twenty sessions run in a row. Branch `claude/hopeful-gauss-84xtgn`, continuing draft PR #433; `sw.js` v1607; nothing live; the connector read only.
+
+### from Per-session log (one line per session)
+
+- 2026-11-29 | **S714** | iters: 1 | tools: none | patterns fixed: none | pass run: D (parsha_emojis + name_tags; FOUND 0, 0) | gates: none
+
+### from Discovery-pass rotation (run one per session, stalest first)
+
+- G print & export fidelity (one tool): 2026-11-29 (**S734 — `flash_cards.html` (S654 → S734; the class reports' and certificates' first G)**: `g734/print.mjs` × EN light Letter / HE dark A4 (`preferCSSPageSize`), a class of four from Name Tags with profiles made by *Make profiles*: a real drill's results page 1 page, no controls; *Print the class's reports* 3 pages = the 3 students with results, one each; *Print the class's certificates* 2 landscape pages (792×612 / 842.88×595.92) = the 2 who finished the Learning Path; the card sheet by mouse 2 pages single / 4 two-sided; 0 blank pages, 0 screen chrome on paper, 0 errors. FOUND 0. G-next: chrome (S661), atlas (S669).)
+
+_(prior)_ **Next session (S734):** **Branch `claude/hopeful-gauss-84xtgn` (S687–S733, draft PR #433): open → continue; merged → fresh branch off `origin/main`.** `sw.js` **v1607**, FM **6.0**, corpus ?v=**9**, catalog ?v=**9**. ⚑ drift: main=e1636db sw=v1607 fm=6.0 migration=0014_saves_tool_tefillah_trainer.sql live=yes functions=eb3e7ad sdk=2.116.0 config=58edf33 keepalive=aed4e7b ⚑ Stalest next (coverage): G flash (S654; pointer: G), then D torah / dashboard (S655), C dictionary (S656), N generator (S657). ⚑ Open for the maintainer: the dictionary's "2L" badge in Hebrew and the Font Maker's guide labels (wording), the dictionary's gold header buttons (gate 3). ⚑ Harnesses `g728/`, `h727/`, `h726/`, `s719/`, `m721/`, `n723/`, `v722/`. ⚑ `p733/`, `h732/`, `d731/`, `h730/`. ⚑ S610's last five glyph strings on the dashboard need new shared icons. ⚑ Queue: the credits-only last sheet on the Tutor (S689) and the Trainer (S684); the FM Width dialog's 1.9 s scan @4× (S688 P3); the failed-locale raw keys (S685, a shared script); the Hebrew collapsed-panel triangle (S637, a design call); the dark pill outline (S695, gate 3); the Resources search seed (S697, gate 1). ⚑ Awaiting: S681, S662, S653, S652.

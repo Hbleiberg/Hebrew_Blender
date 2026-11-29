@@ -4,6 +4,12 @@
 > previous session already refuted. Never read it whole. Entries are moved here verbatim from the ledger's Candidates
 > by `scripts/compact-ledger.mjs`; they are records, not open work. Full history: `docs/IMPROVEMENT_ARCHIVE.md`.
 
+## S734 (2026-11-29) — pass G on Flash Cards (FOUND 0)
+
+- [ ] P4 (**NEW S734 Pass G — receipts**) | flash_cards.html |
+  - **Harness `g734/print.mjs` (scratchpad):** `window.print` stubbed, print media + `page.pdf({ preferCSSPageSize })`, `pdfinfo` / `pdftotext` per page; results copied to two more profiles and the Learning Path marked passed (`ladder.levels`, every `FC_LADDER` id) for two through `readProfiles` / `writeProfiles`.
+  - **Trap:** the card sheet menu sits over the fixed bottom bar and closes on any scroll (`_sheetMenuScroll`, by design): a Playwright `click()` that scrolls into view closes it before the press; click by the measured box (`page.mouse.click`).
+
 ## S733 (2026-11-29) — pass P on the dashboard (FOUND 0) + a coverage fix
 
 - [ ] P4 (**NEW S733 Pass P — receipts**) | classroom_dashboard.html, scripts/loop/coverage.mjs |
