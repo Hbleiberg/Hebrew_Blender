@@ -14,6 +14,8 @@ printed/exported artifact a student receives, (3) dual-audience (Hebrew + secula
 
 - [ ] P2 (**S567 P; S573 P root-caused — a shared module, not small**) | js/ivrit-saves.js | **A page write made after a hydration planned its uploads, before it ends, is not sent, and the tab's next sync downloads the account's copy over it**: the hook is not armed yet, and step 4's `snapshotNames` takes the post-write hash as the tab's seen view, so `actionFor` reads it as another tab's write. …[full text: IMPROVEMENT_ARCHIVE.md]
 
+- [ ] P3 (**NEW S701 M — the pattern cap**) | tefillah_trainer.html, torah_trainer.html, trope_tutor.html | **In dark mode an off switch's track nearly vanishes** (dark `--border` #2a3349: 1.22:1 on the drawers, 1.48:1 on the page; the knob shows alone): the dashboard and generator took Flash Cards' #3b4870 outside forced colours (`cb6efcf7`, `1deba80a`), the three trainers still carry it. | …[full text: IMPROVEMENT_ARCHIVE.md]
+
 - [ ] P3 (**NEW S688 N — D-shaped, the FM at the cap**) | Hebrew_Font_Maker.html | **On a phone the whole-font Width / Scale / Slant dialog freezes ~1.9 s after each settle**: `scaleAllScan` walks every glyph as one task 130 ms after the last input (1,917 / 1,951 ms @4× on FreeSans, iPhone 13 / Pixel 7); a second drag waits it out. | found S688
 
 - [ ] P3 (**NEW S676 G — not small**) | tefillah_trainer.html | **Side by side with a translation leaves a sheet up to 47% blank before a long line**: the print grid keeps a `data-long` row whole (Chrome splits a grid row only past a full sheet; Hallel Sefard on Letter). | found S676
@@ -117,8 +119,6 @@ printed/exported artifact a student receives, (3) dual-audience (Hebrew + secula
 - [ ] P4 (**NEW S614 C — the tour engine's**) | Hebrew_Font_Maker.html | **Tab out of an open tour and back leaves its Close and Next off-screen** (the fixed card follows its target out of view); S620 FIXED on the shared block's three carriers `79654c0f` — this page's own engine stays. | found S614
 
 - [ ] P4 (**NEW S613 H — gate 2, copy**) | hebrew_blend_generator.html | **Real Words Bingo's too-few note never names a grid that fits**: 14 words at 5×5 says "Need at least 24…"; 3×3 builds 30 cards from them, and the Grid size select sits in Bingo Options below. | found S613
-
-- [ ] P4 (**NEW S611 G — the picture's own call**) | letter_learner.html | **The hello picture's sleeve (a cuff drawn to y 103 of its 0–100 frame) touches שָׁלוֹם under it on the cursive coloring sheets** (3–8px of ink at 60 dpi, cursive landscape and portrait at 100%; 0.1–0.6px clear in Block). | found S611
 
 - [ ] P4 (**NEW S685 D**) | js/i18n.js, 10 tool pages | **A failed locale fetch leaves every JS-built string a raw key until a retry lands** (the census's failed arm: 25 cells on the tool pages — quick-start chips, nusach names, filter heads; static text keeps its English, the retry heals on `online` / a visible tab / 3 tries): an English fallback for JS strings is a shared-script question …[full text: IMPROVEMENT_ARCHIVE.md]
 
@@ -378,6 +378,12 @@ _(none)_
 
 ## Done
 
+- [x] 2026-11-29 | (S701 close-out) | branch/deploy note | **S701 = M on `classroom_dashboard.html` (S610 → S701, 61 commits to the page): 152 views (19 × EN / HE × light / dark × 1280 / 800), 0 page errors, 0 sideways scroll; FOUND 1 shape on 2 pages, FIXED 2 (dark-navy-fill-matches-its-ground); the day-badge contrast refuted; 3 carriers queued P3.** Branch `claude/hopeful-gauss-84xtgn`, …[full text: IMPROVEMENT_ARCHIVE.md]
+
+- [x] 2026-11-29 | 1deba80a | hebrew_blend_generator.html | **In dark mode a switch keeps a white knob and a visible track** (the knob was `var(--white)`, a dark surface in dark mode: knob 1.22:1 on the track, track 1.35:1 on the sidebar; now #fff and #3b4870 outside forced colours) | probe S701 `sw.mjs`: track 1.90, knob 8.95 (41 off switches); light and forced colours unchanged (`fc.mjs`); on …[full text: IMPROVEMENT_ARCHIVE.md]
+
+- [x] 2026-11-29 | cb6efcf7 | classroom_dashboard.html | **In dark mode the drawer's off switches show their track** (dark `--border` 1.22:1 → Flash Cards' #3b4870, 1.71:1, about light's 1.83) | probe S701 `sw.mjs` 24 off switches; `fc.mjs`: forced colours keep Canvas (a first cut without the `not (forced-colors)` guard turned the forced dark track #3b4870, caught and fixed before commit); before …[full text: IMPROVEMENT_ARCHIVE.md]
+
 - [x] 2026-11-29 | (S700 close-out) | branch/deploy note | **S700 = P on `trope_tutor.html` (S609 → S700, 33 commits to the page): FOUND 1 (a Hebrew naming slip), FIXED 1; every account arm clean behind its plants, page-drops-a-field clean.** Branch `claude/hopeful-gauss-84xtgn`, continuing draft PR #433; `sw.js` v1597; nothing live. Decisions deferred to maintainer: none (no gated work).
 
 - [x] 2026-11-29 | cfd43621 | locales/ui-strings.csv | **The Trope Tutor's Hebrew name is מאמן הטעמים in the signed-in reset confirm and the Terms' third-party paragraph** (both said מדריך הטעמים) | probe S700 `name.mjs` 10 / 10 (HE light 1280 / dark 800, the confirm by a real click, terms.html), HEAD 4 / 10; check-i18n clean; smoke-tools 14 / 14 after
@@ -396,13 +402,11 @@ _(none)_
 
 - [x] 2026-11-28 | aacc9d87 | index.html, locales | **The hub's backup note names every tool the file saves** (+ Name Tags, Tefillah Trainer, Trope Atlas, Holiday Guide, class lists; EN + HE) | probe S697 `fix1.mjs`: the four names present 4 / 4 cells (EN / HE × light / dark × 1280 / 800), HEAD 0 / 4; no overflow, 0 page errors; check-i18n clean
 
-- [x] 2026-11-28 | (S696 close-out) | branch/deploy note | **S696 = G on `classroom_dashboard.html` (S604 → S696, 54 commits to the page): FOUND 1, FIXED 1; the board, the week sheet, the holiday countdown and the `.ivrit` round trip otherwise clean.** Branch `claude/hopeful-gauss-84xtgn`, continuing draft PR #433; `sw.js` v1591; nothing live. The queued print items (the credits-only last sheets) …[full text: IMPROVEMENT_ARCHIVE.md]
-
-- [x] 2026-11-28 | 7ffe5a7a | classroom_dashboard.html | **The printed week shows a class's whole name** (the print dress wraps it; the screen cell keeps its ellipsis) | probe S696 `trunc.mjs`: 10 / 37 clipped → 0, EN / HE × light / dark; `week.mjs` 16 PDFs 1 sheet each; `ROOT=` HEAD 10; by eye
-
 ## Metrics
 
 ### Per-session log (one line per session)
+
+- 2026-11-29 | **S701** | iters: 3 | tools: classroom_dashboard ×1, hebrew_blend_generator ×1, sw ×2 | patterns fixed: dark-navy-fill-matches-its-ground ×2 | pass run: M (dashboard, S610 → S701; FOUND 2, FIXED 2) | gates: none
 
 - 2026-11-29 | **S700** | iters: 2 | tools: locales ×1, sw ×1 | patterns fixed: — | pass run: P (trope_tutor, S609 → S700; FOUND 1, FIXED 1) | gates: none
 
@@ -442,11 +446,9 @@ _(none)_
 
 - 2026-11-24 | **S682** | iters: 5 | tools: torah_trainer ×2, tefillah_trainer ×2, trope_atlas, sw ×4, probes ×2 | patterns fixed: contrast-below-AA-on-a-tinted-or-coloured-plate ×1 (both trainers), button-focus-lost-to-its-own-rebuild ×1 | pass run: C (torah_trainer, S586 → S682; FOUND 2 + 2 P4, …[full text: IMPROVEMENT_ARCHIVE.md]
 
-- 2026-11-24 | **S681** | iters: 5 | tools: hebrew_dictionary ×2, hebrew_blend_generator, flash_cards, trope_atlas, tefillah_trainer, data/hebrew_words.json, README.md, ops.md, sw ×4, probes ×3 | patterns fixed: text-field-under-16px-zooms-on-ios-focus ×1 | pass run: H (hebrew_dictionary, S585 → …[full text: IMPROVEMENT_ARCHIVE.md]
-
 ### Tool coverage (last-touched date per tool)
 
-- **Snapshot S700 (2026-11-29):** locales/ui-strings.csv ×1, sw.js ×1 · S699: hebrew_dictionary.html ×2, sw.js ×2
+- **Snapshot S701 (2026-11-29):** classroom_dashboard.html ×1, hebrew_blend_generator.html ×1, sw.js ×2 · S700: locales/ui-strings.csv ×1, sw.js ×1
 
 ### Pattern health (one status line per pattern — shape, owner, detection and record: docs/reference/loop-patterns.md)
 
@@ -578,7 +580,7 @@ _(none)_
 
 - `cdn-library-parser-blocking-for-one-action` | ACTIVE | owner D | det: recipe | last S590 | streak 0
 
-- `dark-navy-fill-matches-its-ground` | ACTIVE | owner M | det: recipe | last S665 | streak 0
+- `dark-navy-fill-matches-its-ground` | ACTIVE | owner M | det: recipe | last S701 | streak 0 | hits 2
 
 - `ring-below-3-on-light` | ACTIVE | owner F | det: recipe | last S443 | streak 0
 
@@ -828,7 +830,7 @@ _(none)_
 
 - N mobile & touch-device (one surface): 2026-11-28 (**S698 — 50th N, `classroom_dashboard.html` (S608 → S698, 55 commits)**: arm 1 by real taps, 10 descriptors × 25 views = 250, 0 sideways scroll, every dialog and its close in reach, 0 page errors; arms 2–3 as S608; arm 4 tips 10 / 10 by tap; arm 5 16 fields, only the S608 contenteditable P4 under 16px; arm 6 20 / 20 rotations; arm 7 @4× one …[full text: IMPROVEMENT_ARCHIVE.md]
 
-- M aesthetics & visual design (one surface): 2026-11-28 (**S695 — 49th M, chrome (S603 → S695): 84 full pages + the AllTools window, Resources' Fonts view and Suggest form; header, Hebrew-tracking and clipping arms. FOUND 2: 1 FIXED, 1 P4 (gate 3). M-next: dashboard (S610), parsha_emojis (S616), letter_learner (S625).**)
+- M aesthetics & visual design (one surface): 2026-11-29 (**S701 — 50th M, `classroom_dashboard.html` (S610 → S701, 61 commits: the lockup, the navy footer, the shared classes in the picker, Schedule Sync, Bulk edit's grid): 19 views × 8 cells = 152 shots, 0 page errors; census arms (small, contrast composited, Hebrew tracking / italic, clipping, UA face) + judged by eye. FOUND 2 (the dark off …[full text: IMPROVEMENT_ARCHIVE.md]
 
 - K i18n / localization audit: 2026-11-06 (**S623 — 37th K, `843984b3..2d9e7e23` (525 commits; the Trope Atlas', Name Tags', the assignments and review pages' and the `parsha/` pages' first K): CSV +925 / −2 / 67 reworded (parity, arrows, plurals read); static 5,956 refs (0 missing) + 3,460 fallback sites; blind 0/12,102 added lines; 42 live-switch cells on the tree and the base (raw keys 0, …[full text: IMPROVEMENT_ARCHIVE.md]
 
@@ -856,4 +858,4 @@ _(none)_
 
 - F cross-tool consistency: 2026-11-08 (**S630 — 41st F, long-build progress (S542's F-next; the affordance's first F): 13 presses that build before they answer, by real clicks with an animation-frame recorder, real PDF libraries from a cache, a held CDN, double presses at raw points. FOUND 2, FIXED 2 (+1 P4). F-next: destructive-action confirms.**)
 
-**Next session (S701):** **Branch `claude/hopeful-gauss-84xtgn` (S687–S700, draft PR #433): open → continue; merged → fresh branch off `origin/main`.** `sw.js` **v1597**, FM **6.0**, corpus ?v=**9**, catalog ?v=**9**. ⚑ drift: main=e1636db sw=v1597 fm=6.0 migration=0014_saves_tool_tefillah_trainer.sql live=yes functions=eb3e7ad sdk=2.116.0 config=58edf33 keepalive=aed4e7b ⚑ Stalest next: M dashboard (S610; pointer: M), then G letter_learner (S611), D letter_learner (S612), H generator (S613). ⚑ Suite passes are aging: E S621, K S623, I S628, F S630, B S631 — the Font Maker 6.0 and the self-hosted OpenSiddur faces are still unseen by E, K, I, F, B. ⚑ page-drops-a-field: the next A could sweep every page that rebuilds a synced blob with S699's `drops.mjs` recipe (the Trope Tutor clean S700). ⚑ Queue: the credits-only last sheet on the Tutor (S689) and the Trainer (S684); the FM Width dialog's 1.9 s scan @4× (S688 P3); the failed-locale raw keys (S685); the dark pill outline (S695, gate 3); the Resources search seed (S697, gate 1). ⚑ Awaiting: S681, S662, S653, S652.
+**Next session (S702):** **Branch `claude/hopeful-gauss-84xtgn` (S687–S701, draft PR #433): open → continue; merged → fresh branch off `origin/main`.** `sw.js` **v1599**, FM **6.0**, corpus ?v=**9**, catalog ?v=**9**. ⚑ drift: main=e1636db sw=v1599 fm=6.0 migration=0014_saves_tool_tefillah_trainer.sql live=yes functions=eb3e7ad sdk=2.116.0 config=58edf33 keepalive=aed4e7b ⚑ Stalest next: G letter_learner (S611; pointer: G), then D letter_learner (S612), H generator (S613), C fontmaker (S614). ⚑ Suite passes are aging: E S621, K S623, I S628, F S630, B S631 — the Font Maker 6.0 and the self-hosted OpenSiddur faces are still unseen by E, K, I, F, B. ⚑ The S701 P3: the trainers' dark off-switch track (tefillah, torah, trope — one commit can take all three; the fix is the dashboard's two lines). ⚑ Queue: the credits-only last sheet on the Tutor (S689) and the Trainer (S684); the FM Width dialog's 1.9 s scan @4× (S688 P3); the failed-locale raw keys (S685); the dark pill outline (S695, gate 3); the Resources search seed (S697, gate 1). ⚑ Awaiting: S681, S662, S653, S652.

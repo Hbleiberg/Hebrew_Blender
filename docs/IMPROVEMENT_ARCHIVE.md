@@ -99865,3 +99865,37 @@ _(prior)_ **Next session (S697):** **Branch `claude/hopeful-gauss-84xtgn` (S687�
 ### from Discovery-pass rotation (run one per session, stalest first)
 
 - P accounts & cloud (one surface): 2026-11-29 (**S700 — 32nd P, `trope_tutor.html` (S609 → S700, 33 commits)**: arm 1 smoke-tools `--sdk` 14 / 14; arm 2 sync 264, migration 63; arms 3–7 static 39 / 39 behind 5 / 5 plants; arm 4 by real clicks 36 / 36 behind a plant; page-drops-a-field 30 / 30 behind a plant; arm 8 read-only clean; FOUND 1 (a Hebrew name slip), FIXED 1. P-next: name_tags (S624), parsha_emojis (S633), fontmaker (S646))
+
+
+<!-- archived by compact-ledger at the S702 boundary, 2026-11-29 -->
+## Compaction (S702, 2026-11-29) — moved verbatim from the live ledger
+
+### from Candidates — aged P4 (found more than 90 sessions before S702)
+
+- [ ] P4 (**NEW S611 G — the picture's own call**) | letter_learner.html | **The hello picture's sleeve (a cuff drawn to y 103 of its 0–100 frame) touches שָׁלוֹם under it on the cursive coloring sheets** (3–8px of ink at 60 dpi, cursive landscape and portrait at 100%; 0.1–0.6px clear in Block). | found S611
+
+### from Candidates (prioritized, top = next)
+
+- [ ] P3 (**NEW S701 M — the pattern cap**) | tefillah_trainer.html, torah_trainer.html, trope_tutor.html | **In dark mode an off switch's track nearly vanishes** (dark `--border` #2a3349: 1.22:1 on the drawers, 1.48:1 on the page; the knob shows alone): the dashboard and generator took Flash Cards' #3b4870 outside forced colours (`cb6efcf7`, `1deba80a`), the three trainers still carry it. | found S701
+
+### from Done
+
+- [x] 2026-11-29 | (S701 close-out) | branch/deploy note | **S701 = M on `classroom_dashboard.html` (S610 → S701, 61 commits to the page): 152 views (19 × EN / HE × light / dark × 1280 / 800), 0 page errors, 0 sideways scroll; FOUND 1 shape on 2 pages, FIXED 2 (dark-navy-fill-matches-its-ground); the day-badge contrast refuted; 3 carriers queued P3.** Branch `claude/hopeful-gauss-84xtgn`, continuing draft PR #433; `sw.js` v1599; nothing live. Decisions deferred to maintainer: none (no gated work).
+
+- [x] 2026-11-29 | 1deba80a | hebrew_blend_generator.html | **In dark mode a switch keeps a white knob and a visible track** (the knob was `var(--white)`, a dark surface in dark mode: knob 1.22:1 on the track, track 1.35:1 on the sidebar; now #fff and #3b4870 outside forced colours) | probe S701 `sw.mjs`: track 1.90, knob 8.95 (41 off switches); light and forced colours unchanged (`fc.mjs`); on and off by real clicks, HE 800 / EN 1280 dark, EN light (`gon.mjs`); check-inline-js clean
+
+- [x] 2026-11-29 | cb6efcf7 | classroom_dashboard.html | **In dark mode the drawer's off switches show their track** (dark `--border` 1.22:1 → Flash Cards' #3b4870, 1.71:1, about light's 1.83) | probe S701 `sw.mjs` 24 off switches; `fc.mjs`: forced colours keep Canvas (a first cut without the `not (forced-colors)` guard turned the forced dark track #3b4870, caught and fixed before commit); before / after crops by eye
+
+- [x] 2026-11-28 | (S696 close-out) | branch/deploy note | **S696 = G on `classroom_dashboard.html` (S604 → S696, 54 commits to the page): FOUND 1, FIXED 1; the board, the week sheet, the holiday countdown and the `.ivrit` round trip otherwise clean.** Branch `claude/hopeful-gauss-84xtgn`, continuing draft PR #433; `sw.js` v1591; nothing live. The queued print items (the credits-only last sheets) …[full text: IMPROVEMENT_ARCHIVE.md]
+
+- [x] 2026-11-28 | 7ffe5a7a | classroom_dashboard.html | **The printed week shows a class's whole name** (the print dress wraps it; the screen cell keeps its ellipsis) | probe S696 `trunc.mjs`: 10 / 37 clipped → 0, EN / HE × light / dark; `week.mjs` 16 PDFs 1 sheet each; `ROOT=` HEAD 10; by eye
+
+### from Per-session log (one line per session)
+
+- 2026-11-24 | **S681** | iters: 5 | tools: hebrew_dictionary ×2, hebrew_blend_generator, flash_cards, trope_atlas, tefillah_trainer, data/hebrew_words.json, README.md, ops.md, sw ×4, probes ×3 | patterns fixed: text-field-under-16px-zooms-on-ios-focus ×1 | pass run: H (hebrew_dictionary, S585 → …[full text: IMPROVEMENT_ARCHIVE.md]
+
+### from Discovery-pass rotation (run one per session, stalest first)
+
+- M aesthetics & visual design (one surface): 2026-11-29 (**S701 — 50th M, `classroom_dashboard.html` (S610 → S701, 61 commits: the lockup, the navy footer, the shared classes in the picker, Schedule Sync, Bulk edit's grid): 19 views × 8 cells = 152 shots, 0 page errors; census arms (small, contrast composited, Hebrew tracking / italic, clipping, UA face) + judged by eye. FOUND 2 (the dark off switch on the dashboard and the generator), FIXED 2; the day-badge words refuted (5.40–8.65:1 composited). M-next: parsha_emojis (S616), letter_learner (S625), name_tags (S637).**)
+
+_(prior)_ **Next session (S701):** **Branch `claude/hopeful-gauss-84xtgn` (S687–S700, draft PR #433): open → continue; merged → fresh branch off `origin/main`.** `sw.js` **v1597**, FM **6.0**, corpus ?v=**9**, catalog ?v=**9**. ⚑ drift: main=e1636db sw=v1597 fm=6.0 migration=0014_saves_tool_tefillah_trainer.sql live=yes functions=eb3e7ad sdk=2.116.0 config=58edf33 keepalive=aed4e7b ⚑ Stalest next: M dashboard (S610; pointer: M), then G letter_learner (S611), D letter_learner (S612), H generator (S613). ⚑ Suite passes are aging: E S621, K S623, I S628, F S630, B S631 — the Font Maker 6.0 and the self-hosted OpenSiddur faces are still unseen by E, K, I, F, B. ⚑ page-drops-a-field: the next A could sweep every page that rebuilds a synced blob with S699's `drops.mjs` recipe (the Trope Tutor clean S700). ⚑ Queue: the credits-only last sheet on the Tutor (S689) and the Trainer (S684); the FM Width dialog's 1.9 s scan @4× (S688 P3); the failed-locale raw keys (S685); the dark pill outline (S695, gate 3); the Resources search seed (S697, gate 1). ⚑ Awaiting: S681, S662, S653, S652.
