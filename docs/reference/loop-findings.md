@@ -4,6 +4,11 @@
 > previous session already refuted. Never read it whole. Entries are moved here verbatim from the ledger's Candidates
 > by `scripts/compact-ledger.mjs`; they are records, not open work. Full history: `docs/IMPROVEMENT_ARCHIVE.md`.
 
+## S731 (2026-11-29) — pass D on the Font Maker (FOUND 0)
+
+- [ ] P4 (**NEW S731 Pass D — receipts**) | Hebrew_Font_Maker.html |
+  - **Harness `d731/` (scratchpad):** `perf.mjs` (a buffered longtask observer from an init script, CDP CPU throttling, the wizard filled and pressed through, `.wtab` and `#catTabs [role=tab]`), `start.mjs` (the same over `?start=freeserif`). The photo and Draw arms of S650 were not re-run (no fixtures this time).
+
 ## S730 (2026-11-29) — pass H on the dashboard (FOUND 1 seed)
 
 - [ ] P4 (**NEW S730 Pass H — receipts**) | classroom_dashboard.html |
