@@ -1875,6 +1875,9 @@ body.dark .form-row input[type="date"] { color-scheme: dark; }   /* the picker's
   content:''; position:absolute; height:16px; width:16px; left:3px; top:4px;
   background:white; border-radius:50%; transition:transform 0.2s;
 }
+/* Dark --border is a hairline tone (1.22:1 on the drawer), so an off switch showed a knob with no track;
+   #3b4870 is Flash Cards' dark off track, as on the dashboard and the generator. */
+@media not (forced-colors: active) { body.dark .slider { background:#3b4870; } }
 input:checked + .slider { background:var(--gold); }
 input:checked + .slider::before { transform:translateX(16px); }
 /* The real checkbox is zero-size/transparent, so ring the visible slider on keyboard focus. */

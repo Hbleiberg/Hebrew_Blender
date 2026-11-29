@@ -946,6 +946,9 @@ body.dark .btn-secondary[aria-disabled="true"]:hover, body.dark .btn-secondary:d
   content:''; position:absolute; height:16px; width:16px; left:3px; top:4px;
   background:white; border-radius:50%; transition:0.2s;
 }
+/* Dark --border is a hairline tone (1.22:1 on the drawer), so an off switch showed a knob with no track;
+   #3b4870 is Flash Cards' dark off track, as on the dashboard and the generator. */
+@media not (forced-colors: active) { body.dark .slider { background:#3b4870; } }
 input:checked + .slider { background:var(--gold); }
 input:checked + .slider::before { transform:translateX(16px); }
 input:focus-visible + .slider { outline:2px solid var(--focus-ring); outline-offset:2px; }
