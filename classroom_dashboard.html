@@ -1371,6 +1371,9 @@ html[lang="he"] .hk-subhead{letter-spacing:normal;text-transform:none;}
     border-radius: 50%;
     transition: transform 0.2s;
   }
+  /* Dark --border is a hairline tone (1.22:1 on the drawer), so an off switch showed a knob with no track;
+     #3b4870 is Flash Cards' dark off track, about the light theme's 1.8:1. */
+  @media not (forced-colors: active) { body.dark .slider { background: #3b4870; } }
   input:checked + .slider { background: var(--gold); }
   input:checked + .slider::before { transform: translateX(16px); }
   /* The real checkbox is zero-size/transparent, so ring the visible slider on keyboard focus. */
