@@ -4,6 +4,12 @@
 > previous session already refuted. Never read it whole. Entries are moved here verbatim from the ledger's Candidates
 > by `scripts/compact-ledger.mjs`; they are records, not open work. Full history: `docs/IMPROVEMENT_ARCHIVE.md`.
 
+## S745 (2026-11-29) — pass C on the Atlas (FOUND 0)
+
+- [ ] P4 (**NEW S745 Pass C — receipts**) | trope_atlas.html |
+  - **Harness `c745/` (scratchpad):** `a11y.mjs` (`c736`'s census and Tab walk), `sing.mjs`, `motion.mjs`.
+  - **Trap:** the page has `html { scroll-behavior: smooth }`: a Tab walk that reads the focused element's box at once finds 99 / 112 stops "out of view" mid-scroll — wait out the scroll (≈ 0.9 s) before judging.
+
 ## S744 (2026-11-29) — pass D on the generator and the Atlas (FOUND 0)
 
 - [ ] P4 (**NEW S744 Pass D — receipts**) | hebrew_blend_generator.html, trope_atlas.html |

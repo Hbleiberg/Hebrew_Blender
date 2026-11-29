@@ -366,6 +366,8 @@ _(none)_
 
 ## Done
 
+- [x] 2026-11-29 | (S745 close-out) | branch/deploy note | **S745 = C on `trope_atlas.html` (S665 → S745): FOUND 0.** Branch `claude/hopeful-gauss-84xtgn`, continuing draft PR #433; `sw.js` v1608; nothing live.
+
 - [x] 2026-11-29 | (S744 close-out) | branch/deploy note | **S744 = D on `hebrew_blend_generator.html` + `trope_atlas.html` (both S664 → S744): FOUND 0.** Branch `claude/hopeful-gauss-84xtgn`, continuing draft PR #433; `sw.js` v1608; nothing live.
 
 - [x] 2026-11-29 | (S743 close-out) | branch/deploy note | **S743 = P on `hebrew_blend_generator.html` + `trope_atlas.html` (both S663 → S743): FOUND 0.** Branch `claude/hopeful-gauss-84xtgn`, continuing draft PR #433; `sw.js` v1608; nothing live.
@@ -374,11 +376,11 @@ _(none)_
 
 - [x] 2026-11-29 | (S741 close-out) | branch/deploy note | **S741 = G on the chrome bundle (S661 → S741): FOUND 0.** Branch `claude/hopeful-gauss-84xtgn`, continuing draft PR #433; `sw.js` v1608; nothing live.
 
-- [x] 2026-11-29 | (S740 close-out) | branch/deploy note | **S740 = M on `hebrew_blend_generator.html` (S660 → S740): FOUND 0.** Branch `claude/hopeful-gauss-84xtgn`, continuing draft PR #433; `sw.js` v1608; nothing live.
-
 ## Metrics
 
 ### Per-session log (one line per session)
+
+- 2026-11-29 | **S745** | iters: 1 | tools: none | patterns fixed: none | pass run: C (atlas; FOUND 0) | gates: none
 
 - 2026-11-29 | **S744** | iters: 1 | tools: none | patterns fixed: none | pass run: D (generator + atlas; FOUND 0) | gates: none
 
@@ -418,11 +420,9 @@ _(none)_
 
 - 2026-11-29 | **S726** | iters: 2 | tools: torah | patterns fixed: none | pass run: H (name_tags; FOUND 0) | gates: none
 
-- 2026-11-29 | **S725** | iters: 1 | tools: none | patterns fixed: none | pass run: M (trope clean + torah; FOUND 1, FIXED 0) | gates: none
-
 ### Tool coverage (last-touched date per tool)
 
-- **Snapshot S744 (2026-11-29):** none (ledger only) · S743: none (ledger only)
+- **Snapshot S745 (2026-11-29):** none (ledger only) · S744: none (ledger only)
 
 ### Pattern health (one status line per pattern — shape, owner, detection and record: docs/reference/loop-patterns.md)
 
@@ -808,7 +808,7 @@ _(none)_
 
 - K i18n / localization audit: 2026-11-29 (**S710 — 38th K, `2d9e7e23..0b0632a6` (681 commits, 1,432 CSV lines; the Tefillah Trainer's, the Holiday Guide's, the coloring hub's and `letter_discrimination.html`'s first K)**: `check-i18n` A–E clean (A's 17 baselined; the one C warning, `resources.filters.ftype_cursive`, by design since S623); `k710/static.py` — 8,723 rows, placeholder parity clean …[full text: IMPROVEMENT_ARCHIVE.md]
 
-- C accessibility (one tool): 2026-11-29 (**S736 — `hebrew_dictionary.html` (S656 → S736)**: `c736/a11y.mjs` × EN light 1280 / HE dark 800 — the census at load / after "shalom" / in a word's window (422 / 138 / 149 controls: 0 nameless, 0 under 24 px beside a neighbour, 0 click-only, 0 duplicate ids); the result count `status` ("4 words"); a card reached by Tab (93 presses, two skip links ahead), …[full text: IMPROVEMENT_ARCHIVE.md]
+- C accessibility (one tool): 2026-11-29 (**S745 — `trope_atlas.html` (S665 → S745)**: `c745/a11y.mjs` × EN light 1280 / HE dark 800 — the census at load and in the Grid (723 / 686 controls: 0 nameless, 0 under 24 px beside a neighbour, 0 click-only, 0 duplicate ids); Grid / Cards by Enter (`aria-pressed` follows); the melody menu named ("Melody" / "מנגינה"); `#atStatus` a `status`; a Tab walk of …[full text: IMPROVEMENT_ARCHIVE.md]
 
 - A recurring-pattern sweep: 2026-11-20 (**S666 — 43rd A with the A2 parse classification, `6f9a5992..26421db7` (the first full sweep since S530: 18,315 added lines over 37 files; Name Tags', the Trope Atlas', the Holiday Guide's, `letter_discrimination.html`'s, the coloring hub's and `trope_review.html`'s first A): 32 static arms over the added lines (plants 32 / 32), 10 new storage keys, 44 …[full text: IMPROVEMENT_ARCHIVE.md]
 
@@ -832,4 +832,4 @@ _(none)_
 
 - F cross-tool consistency: 2026-11-29 (**S717 — 42nd F, destructive-action confirms (S630's F-next; the affordance's first F)**: 93 `confirm()` sites on 14 pages by their keys — every item delete and every reset of a synced store asks its `_cloud` twin while a session is stored (generator, dashboard × 9, flash × 4, dictionary × 2, Trainer, Tefillah, Tutor × 2, Name Tags × 3, the hub's My Fonts, …[full text: IMPROVEMENT_ARCHIVE.md]
 
-**Next session (S745):** **Branch `claude/hopeful-gauss-84xtgn` (S687–S744, draft PR #433): open → continue; merged → fresh branch off `origin/main`.** `sw.js` **v1608**, FM **6.0**, corpus ?v=**9**, catalog ?v=**9**. ⚑ drift: main=e1636db sw=v1608 fm=6.0 migration=0014_saves_tool_tefillah_trainer.sql live=yes functions=eb3e7ad sdk=2.116.0 config=58edf33 keepalive=aed4e7b ⚑ Stalest next (coverage): C atlas (S665; pointer: C), then A (S666, suite), N atlas / chrome (S667), P chrome (S668). ⚑ Open for the maintainer: the dictionary's "2L" badge in Hebrew and the Font Maker's guide labels (wording), the dictionary's gold header buttons (gate 3). ⚑ Harnesses `g728/`, `h727/`, `h726/`, `s719/`, `m721/`, `n723/`, `v722/`. ⚑ `d744/perf.mjs` (`PAGE=`, `NOCOLD=1`), `n742/`, `g741/`, `m740/`. ⚑ S610's last five glyph strings on the dashboard need new shared icons. ⚑ Queue: the credits-only last sheet on the Tutor (S689) and the Trainer (S684); the FM Width dialog's 1.9 s scan @4× (S688 P3); the failed-locale raw keys (S685, a shared script); the Hebrew collapsed-panel triangle (S637, a design call); the dark pill outline (S695, gate 3); the Resources search seed (S697, gate 1). ⚑ Awaiting: S681, S662, S653, S652.
+**Next session (S746):** **Branch `claude/hopeful-gauss-84xtgn` (S687–S745, draft PR #433): open → continue; merged → fresh branch off `origin/main`.** `sw.js` **v1608**, FM **6.0**, corpus ?v=**9**, catalog ?v=**9**. ⚑ drift: main=e1636db sw=v1608 fm=6.0 migration=0014_saves_tool_tefillah_trainer.sql live=yes functions=eb3e7ad sdk=2.116.0 config=58edf33 keepalive=aed4e7b ⚑ Stalest next (coverage): A (S666, suite; pointer: A), then N atlas / chrome (S667), P chrome (S668), G atlas (S669). ⚑ Open for the maintainer: the dictionary's "2L" badge in Hebrew and the Font Maker's guide labels (wording), the dictionary's gold header buttons (gate 3). ⚑ Harnesses `g728/`, `h727/`, `h726/`, `s719/`, `m721/`, `n723/`, `v722/`. ⚑ `c745/` (`a11y.mjs`, `sing.mjs`, `motion.mjs`), `d744/`, `n742/`, `g741/`. ⚑ S610's last five glyph strings on the dashboard need new shared icons. ⚑ Queue: the credits-only last sheet on the Tutor (S689) and the Trainer (S684); the FM Width dialog's 1.9 s scan @4× (S688 P3); the failed-locale raw keys (S685, a shared script); the Hebrew collapsed-panel triangle (S637, a design call); the dark pill outline (S695, gate 3); the Resources search seed (S697, gate 1). ⚑ Awaiting: S681, S662, S653, S652.
