@@ -4881,7 +4881,8 @@ function prettyRef(ref) {
 const HE_BOOKS = { 'Genesis':'בראשית', 'Exodus':'שמות', 'Leviticus':'ויקרא', 'Numbers':'במדבר', 'Deuteronomy':'דברים', 'Joshua':'יהושע', 'Judges':'שופטים',   // i18n-ignore
   'I Samuel':'שמואל א׳', 'II Samuel':'שמואל ב׳', 'I Kings':'מלכים א׳', 'II Kings':'מלכים ב׳', 'Isaiah':'ישעיהו', 'Jeremiah':'ירמיהו', 'Ezekiel':'יחזקאל',   // i18n-ignore
   'Hosea':'הושע', 'Joel':'יואל', 'Amos':'עמוס', 'Obadiah':'עובדיה', 'Jonah':'יונה', 'Micah':'מיכה', 'Nahum':'נחום', 'Habakkuk':'חבקוק', 'Zephaniah':'צפניה',   // i18n-ignore
-  'Haggai':'חגי', 'Zechariah':'זכריה', 'Malachi':'מלאכי' };   // i18n-ignore
+  'Haggai':'חגי', 'Zechariah':'זכריה', 'Malachi':'מלאכי', 'Esther':'אסתר', 'Ruth':'רות', 'Song of Songs':'שיר השירים', 'Lamentations':'איכה',   // i18n-ignore
+  'Ecclesiastes':'קהלת' };   // i18n-ignore
 function heNum(n) {   // 1..499 in Hebrew letters, with geresh / gershayim (15 = ט״ו, 16 = ט״ז)
   n = +n; if (!(n > 0 && n < 500)) return String(n);
   const H = ['', 'ק', 'ר', 'ש', 'ת'], T = ['', 'י', 'כ', 'ל', 'מ', 'נ', 'ס', 'ע', 'פ', 'צ'], U = ['', 'א', 'ב', 'ג', 'ד', 'ה', 'ו', 'ז', 'ח', 'ט'];   // i18n-ignore
@@ -4891,12 +4892,16 @@ function heNum(n) {   // 1..499 in Hebrew letters, with geresh / gershayim (15 =
 }
 function heRef(ref) {
   let s = prettyRef(ref).replace(/\s*[-–—]\s*/g, '–');
-  const book = Object.keys(HE_BOOKS).sort((a, b) => b.length - a.length).find(b => s.startsWith(b + ' '));
-  if (book) s = HE_BOOKS[book] + s.slice(book.length);
+  // every book a ref names ("Jonah 1:1–4:11; Micah 7:18–20"), longest first so "II Kings" is never read as "I Kings"
+  Object.keys(HE_BOOKS).sort((a, b) => b.length - a.length).forEach(bk => { s = s.replace(new RegExp('(^|[^A-Za-z])' + bk + '(?![A-Za-z])', 'g'), (m, pre) => pre + HE_BOOKS[bk]); });
   return s.replace(/\d+/g, d => heNum(d));
 }
 // The reading header's label: the Hebrew interface names a weekly reading in Hebrew; the loaded label (print, copy, a
 // saved reading's name) stays as resolveRef() writes it.
+function uiHe() { return !!(window.I18n && I18n.lang === 'he'); }
+// A weekly parasha's picker option: "9. Vayeshev (וַיֵּשֶׁב) — Genesis 37:1-40:23"; the Hebrew UI leads with the Hebrew name
+// and a Hebrew reference, the English name kept in parentheses. Display only — the option's value stays p.en.
+function parshaOptionText(p) { return uiHe() ? `${p.n}. ${p.he} (${p.en}) — ${heRef(p.ref)}` : `${p.n}. ${p.en} (${p.he}) — ${p.ref}`; }
 function headerRangeLabel() {
   if (!window.I18n || I18n.lang !== 'he' || settings.scope === 'custom') return currentRangeLabel;
   try { const r = resolveRef(); if (!r || r.label !== currentRangeLabel) return currentRangeLabel; const h = resolveRef({ he: true }); return (h && h.label) || currentRangeLabel; } catch (e) { return currentRangeLabel; }
@@ -6071,13 +6076,13 @@ function renderEmptyReading(failed) {   // friendly card shown in #ttReading whe
   const tKey = failed ? 'torah.reading.failed_title' : 'torah.reading.empty_title';
   const bKey = failed ? 'torah.reading.failed_body'  : 'torah.reading.empty_body';
   // In-card parsha picker — the "real way to pick" half of the S180 seed (Retry shipped S233).
-  // Plain parsha options only (their strings are language-invariant; holidays stay in the toolbar
+  // Plain parsha options only (parshaOptionText: the Hebrew UI leads with the Hebrew name; holidays stay in the toolbar
   // picker); choosing drives the REAL #parshaSelect below, so every existing save/sync/fetch path
   // runs unchanged. Hidden when the parshiyot corpus itself failed to load (no options to offer).
   const canPick = Array.isArray(parshiyotData) && parshiyotData.length > 0;
   const pickerHtml = canPick
     ? `<select id="ttCardParsha" aria-label="${esc(I18n.t('torah.reading.card_pick_aria'))}" data-i18n-aria-label="torah.reading.card_pick_aria">` +
-      parshiyotData.map(p => `<option value="${esc(p.en)}">${esc(`${p.n}. ${p.en} (${p.he}) — ${p.ref}`)}</option>`).join('') +
+      parshiyotData.map(p => `<option value="${esc(p.en)}">${esc(parshaOptionText(p))}</option>`).join('') +
       `</select>`
     : '';
   // Corpus-register ↻ (converged retry model): when the parshiyot corpus itself failed there is
@@ -8623,7 +8628,7 @@ async function loadKaraoke(parshahEntry, suffix, expectedWords) {
   // Set up audio — the element wiring is one function for both sources (attachKaraokeSource)
   _ttLoaded = null;
   attachKaraokeSource({ audioUrl: POCKET_AUDIO_BASE + encodeURIComponent(`${audioBase}-${suffix}.mp3`), timings,
-    label: `${parshahEntry.en} · ${suffix === 'H' ? I18n.t('torah.schedule.scope_haftarah') : I18n.t('torah.schedule.scope_aliyah', { n: suffix })}` });
+    label: `${uiHe() ? parshahEntry.he : parshahEntry.en} · ${suffix === 'H' ? I18n.t('torah.schedule.scope_haftarah') : I18n.t('torah.schedule.scope_aliyah', { n: suffix })}` });
 }
 // The element's default ended handler (restored by stopChantAll too): a loop restarts — a verse loop can reach the
 // very end (the last verse of an aliyah, or a per-verse file) before a timeupdate wraps it — else the highlight
@@ -11162,7 +11167,7 @@ function populateParshaPicker() {
   for (const p of parshiyotData) {
     const opt = document.createElement('option');
     opt.value = p.en;
-    opt.textContent = `${p.n}. ${p.en} (${p.he}) — ${p.ref}`;
+    opt.textContent = parshaOptionText(p);
     sel.appendChild(opt);
   }
   for (const [kind, labelKey] of [['holiday', 'torah.controls.holiday_group_label'], ['special', 'torah.controls.special_group_label'], ['megillah', 'torah.controls.megillah_group_label']]) {
@@ -11236,8 +11241,8 @@ function fmtRange(range) {
   if (!range) return '';
   const { startC, startV, endC, endV } = range;
   if ([startC, startV, endC, endV].some(n => isNaN(n))) return '';
-  if (startC === endC) return `${startC}:${startV}–${endV}`;
-  return `${startC}:${startV}–${endC}:${endV}`;
+  const s = startC === endC ? `${startC}:${startV}–${endV}` : `${startC}:${startV}–${endC}:${endV}`;
+  return uiHe() ? s.replace(/\d+/g, d => heNum(d)) : s;   // the Hebrew UI's numbers in Hebrew letters (the header's heRef)
 }
 // Enrich the scope dropdown labels with verse ranges (from local aliyah.json)
 // and a 🎵 marker when PocketTorah chant audio exists. LABELS ONLY — option
@@ -11355,7 +11360,7 @@ function applyHolidayReading(h, part) {
 }
 // The picker's option text and the Calendar tab's button text for an entry: its name and its Torah ref, or its
 // haftarah when that is all it has.
-function holidayOptionText(h) { return `${holidayName(h)} — ${h.ref || prettyRef(h.haftarah)}`; }
+function holidayOptionText(h) { const r = h.ref || h.haftarah; return `${holidayName(h)} — ${uiHe() ? heRef(r) : prettyRef(r)}`; }
 // Built once (syncFormToSettings calls it on every drawer open; idempotent) — then only the class and aria flip,
 // so re-selecting a reading is a state swap and not a rebuild of the buttons. Two lists: the holidays
 // (#ttHolidayPicker) and the special Shabbatot (#ttSpecialPicker); applyI18n rebuilds both (their text is the
