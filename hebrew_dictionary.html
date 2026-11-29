@@ -4593,8 +4593,21 @@ let nikudColorOverrides = {};
 const DICT_COLORS_KEY = 'hebrewDictionary_nikudColors';
 const DICT_HEX_RE = /^#[0-9a-fA-F]{3,8}$/;
 const DICT_COLOR_MODES = ['letter', 'highlight', 'underline'];
-function dictColorsSave() {
-  try { localStorage.setItem(DICT_COLORS_KEY, JSON.stringify({ on: !!colorCodingEnabled, mode: colorCodingMode, overrides: nikudColorOverrides })); } catch (e) {}
+// The blob syncs (SUITE_PREFS.dictNikudColors), so a save writes over what is stored: a newer build's field, a
+// colour mode this build lacks (until a mode is picked here) and a hex override for a vowel key it lacks all
+// stay, unread, rather than being cut from the account. A reset clears every override, the unknown ones too.
+let _dictColorModeUnknown = null;
+function dictColorsSave(opts) {
+  try {
+    let prev = null;
+    try { prev = ivritSafeParse(localStorage.getItem(DICT_COLORS_KEY) || 'null'); } catch (e) {}
+    const base = (prev && typeof prev === 'object' && !Array.isArray(prev)) ? prev : {};
+    const known = VOWEL_COLOR_DEFS.map(d => d.key), over = {};
+    const src = (!(opts && opts.reset) && base.overrides && typeof base.overrides === 'object' && !Array.isArray(base.overrides)) ? base.overrides : {};
+    Object.keys(src).forEach(k => { if (known.indexOf(k) < 0 && typeof src[k] === 'string' && DICT_HEX_RE.test(src[k])) over[k] = src[k]; });
+    ivritSafeAssign(over, nikudColorOverrides);
+    localStorage.setItem(DICT_COLORS_KEY, JSON.stringify(ivritSafeAssign(ivritSafeAssign({}, base), { on: !!colorCodingEnabled, mode: _dictColorModeUnknown || colorCodingMode, overrides: over })));
+  } catch (e) {}
 }
 function dictColorsLoad() {
   let blob = null;
@@ -4605,6 +4618,7 @@ function dictColorsLoad() {
   known.forEach(k => { const v = src[k]; if (typeof v === 'string' && DICT_HEX_RE.test(v)) over[k] = v; });
   nikudColorOverrides = over;
   if (DICT_COLOR_MODES.indexOf(blob.mode) >= 0) colorCodingMode = blob.mode;
+  _dictColorModeUnknown = (typeof blob.mode === 'string' && DICT_COLOR_MODES.indexOf(blob.mode) < 0) ? blob.mode : null;
   colorCodingEnabled = blob.on === true;
 }
 /* Paint the restored state onto the controls. Deliberately does not call setColorMode or
@@ -4716,6 +4730,7 @@ function refreshColorExPreviews() {
 
 function setColorMode(mode) {
   colorCodingMode = mode;
+  _dictColorModeUnknown = null;
   setSegActive(document.getElementById('colorModeLetter'),    mode === 'letter');
   setSegActive(document.getElementById('colorModeHighlight'), mode === 'highlight');
   setSegActive(document.getElementById('colorModeUnderline'), mode === 'underline');
@@ -4773,7 +4788,7 @@ function updateColorPickerValues() {
 function resetNikudColors() {
   if (!confirm(I18n.t((window.IvritAccount && typeof IvritAccount.hasStoredSession === 'function' && IvritAccount.hasStoredSession()) ? 'dictionary.advanced.color_reset_confirm_cloud' : 'dictionary.advanced.color_reset_confirm'))) return;
   nikudColorOverrides = {};
-  dictColorsSave();
+  dictColorsSave({ reset: true });
   updateColorPickerValues();
 }
 
