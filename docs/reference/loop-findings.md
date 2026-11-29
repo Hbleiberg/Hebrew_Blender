@@ -4,6 +4,11 @@
 > previous session already refuted. Never read it whole. Entries are moved here verbatim from the ledger's Candidates
 > by `scripts/compact-ledger.mjs`; they are records, not open work. Full history: `docs/IMPROVEMENT_ARCHIVE.md`.
 
+## S752 (2026-11-29) — pass N on the Tefillah Trainer and the Trope Tutor (FOUND 0)
+
+- [ ] P4 (**NEW S752 Pass N — receipts**) | tefillah_trainer.html, trope_tutor.html |
+  - **Harness `n752/` (scratchpad):** `n747/n.mjs`'s measurer with per-page tap lists. The Tefillah Trainer's `settingsBackdrop` reads as a full-height fixed element while the drawer is closed (it takes no taps: every later tap landed) — not an overlay.
+
 ## S751 (2026-11-29) — pass P on the Tefillah and Torah Trainers (FOUND 0)
 
 - [ ] P4 (**NEW S751 Pass P — receipts**) | tefillah_trainer.html, torah_trainer.html |
