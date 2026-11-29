@@ -4,6 +4,12 @@
 > previous session already refuted. Never read it whole. Entries are moved here verbatim from the ledger's Candidates
 > by `scripts/compact-ledger.mjs`; they are records, not open work. Full history: `docs/IMPROVEMENT_ARCHIVE.md`.
 
+## S724 (2026-11-29) — the landscape drill (gate 4 answered) + pass M on the dictionary
+
+- [ ] P4 (**NEW S724 — receipts**) | flash_cards.html, hebrew_dictionary.html |
+  - **The landscape drill:** `.fc-nav` and `.fc-mark-row` carry `width: min(420px, 90vw)` — inside a grid column that is wider than the column, so the first draft scrolled sideways and the phone zoomed out (`innerHeight` 342 → 378); `width: 100%` in the query fixes both. `pointer: coarse` keeps a short desktop window (1280×450) on the old layout.
+  - **Harness `m721/dict.mjs`** (grid, dialog, scroll × EN light 1280 / HE dark 800).
+
 ## S723 (2026-11-29) — pass N on Flash Cards (FOUND 1, gate 4)
 
 - [ ] P4 (**NEW S723 Pass N — receipts**) | flash_cards.html |
