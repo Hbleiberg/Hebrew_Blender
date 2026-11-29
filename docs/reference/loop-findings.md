@@ -4,6 +4,12 @@
 > previous session already refuted. Never read it whole. Entries are moved here verbatim from the ledger's Candidates
 > by `scripts/compact-ledger.mjs`; they are records, not open work. Full history: `docs/IMPROVEMENT_ARCHIVE.md`.
 
+## S720 (2026-11-29) — pass C on Name Tags (FOUND 1, FIXED 1)
+
+- [ ] P4 (**NEW S720 Pass C — receipts**) | name_tags.html |
+  - **Harness `c720/a11y.mjs`** (S708's `c708/a11y.mjs` + Paste open, a 4-student class pasted, the table's control names, radio groups' legends, the live regions after Add) and **`c720/focus.mjs`** (the focus after Paste → Add, a CSV's Add / New / Replace / Cancel by keys; `setInputFiles` on `#ntCsvFile`).
+  - **Refuted:** the sidebar's edge tab (`#ntSidebarHide`, 16×52) is not a sub-floor target — its `::after` extends the hit 8px inward to 24 (the Letter Learner's edge tab is the same); a census by bounding box flags it every time.
+
 ## S719 (2026-11-29) — the two gate-2 answers + pass N on the Letter Learner and Parsha Emojis (FOUND 0)
 
 - [ ] P4 (**NEW S719 Pass N — receipts**) | letter_learner.html, parsha_emojis.html |
