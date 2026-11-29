@@ -2894,6 +2894,8 @@ fontmaker.panels.eng_case_lower,Lowercase a–z,אותיות קטנות a–z,to
 fontmaker.panels.eng_case_upper,Uppercase A–Z,אותיות רישיות A–Z,toggle button,
 fontmaker.panels.eng_no_accents,This letter has no accented forms — it's ready once traced.,לאות זו אין צורות מוטעמות — היא מוכנה לאחר המעקב.,accent panel,
 fontmaker.panels.eng_no_accents_done,No accents for this letter — it's done once traced.,אין סימני הטעמה לאות זו — היא גמורה לאחר המעקב.,anchor under hint,
+fontmaker.panels.eng_stage_pick_accent,Pick an accented form on the left to place its accent.,בחרו צורה מוטעמת בצד כדי להציב את סימן ההטעמה שלה.,Nikkud-step stage caption for an English letter with accented forms,
+fontmaker.panels.eng_stage_no_accents,No accents for this letter.,אין סימני הטעמה לאות זו.,Nikkud-step stage caption for an English letter without accented forms,
 fontmaker.panels.eng_place_accents,{name}: place accents,{name}: הצבת סימני הטעמה,side title,
 fontmaker.panels.phn_group_alphabet,Letters,אותיות,Phoenician picker band label,
 fontmaker.panels.aram_group_alphabet,Letters,אותיות,Imperial Aramaic picker band label,

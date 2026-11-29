@@ -12371,10 +12371,10 @@ async function renderStage() {
         if (precompTakesHolam(pcW)) h += precompHandlesSVG(); }   // the blue holam-slot handle only (precompHandlesSVG skips the dot half for src forms) — the slot still ships
       else if (precompTarget && !wideMode) { h += precompHandlesSVG(); }
       else if (wideMode) { h += wideNikkudPreviewSVG(pcW, wideG); }   // read-only ghost of the derived below-vowel (position comes from the base letter)
-      else if (isEng(l.codepoint)) { h += `<text x="300" y="350" text-anchor="middle" fill="#9aa0aa" font-size="12">${engSupportsAccents(l.codepoint) ? 'Pick an accented form on the left to place its accent.' : 'No accents for this letter.'}</text>`; }
+      else if (isEng(l.codepoint)) { h += `<text x="300" y="350" text-anchor="middle" fill="#9aa0aa" font-size="12">${esc(engSupportsAccents(l.codepoint) ? _pT('eng_stage_pick_accent', 'Pick an accented form on the left to place its accent.') : _pT('eng_stage_no_accents', 'No accents for this letter.'))}</text>`; }
       else { seedAnchorsIfNeeded(l); h += anchorHandlesSVG(l); }
     } else {
-      h += `<text x="300" y="350" text-anchor="middle" fill="#9aa0aa" font-size="13">Trace this letter (step 2), or turn on “Show template glyph” to place nikkud on the reference.</text>`;
+      h += `<text x="300" y="350" text-anchor="middle" fill="#9aa0aa" font-size="13">${esc(_pT('anchor_need_trace', 'Trace this letter first (step 2), or turn on “Show reference glyph behind” (right) to place nikkud on the reference.'))}</text>`;
     }
   } else if (workMode === 'nodes') {
     if (_penEntry) { nodeModel = { contours: [] }; _penMode = true; _penEntry = false; _penCursor = _penCursor || [300, 300]; }   // "Draw with pen" on a blank glyph

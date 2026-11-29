@@ -3987,6 +3987,8 @@
   "fontmaker.panels.eng_no_accents_done": "אין סימני הטעמה לאות זו — היא גמורה לאחר המעקב.",
   "fontmaker.panels.eng_place_accents": "{name}: הצבת סימני הטעמה",
   "fontmaker.panels.eng_progress": "({done}/{total})",
+  "fontmaker.panels.eng_stage_no_accents": "אין סימני הטעמה לאות זו.",
+  "fontmaker.panels.eng_stage_pick_accent": "בחרו צורה מוטעמת בצד כדי להציב את סימן ההטעמה שלה.",
   "fontmaker.panels.english": "אנגלית",
   "fontmaker.panels.even_lighting": "אזן תאורה (צללי תמונה)",
   "fontmaker.panels.even_lighting_aria": "אזן תאורה — הסר צללי תמונה לפני המעקב",

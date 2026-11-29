@@ -3987,6 +3987,8 @@
   "fontmaker.panels.eng_no_accents_done": "No accents for this letter — it's done once traced.",
   "fontmaker.panels.eng_place_accents": "{name}: place accents",
   "fontmaker.panels.eng_progress": "({done}/{total})",
+  "fontmaker.panels.eng_stage_no_accents": "No accents for this letter.",
+  "fontmaker.panels.eng_stage_pick_accent": "Pick an accented form on the left to place its accent.",
   "fontmaker.panels.english": "English",
   "fontmaker.panels.even_lighting": "Even out lighting (photo shadows)",
   "fontmaker.panels.even_lighting_aria": "Even out lighting — remove photo shadows before tracing",
