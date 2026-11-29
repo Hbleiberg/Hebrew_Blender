@@ -4,6 +4,12 @@
 > previous session already refuted. Never read it whole. Entries are moved here verbatim from the ledger's Candidates
 > by `scripts/compact-ledger.mjs`; they are records, not open work. Full history: `docs/IMPROVEMENT_ARCHIVE.md`.
 
+## S721 (2026-11-29) — pass M on Name Tags (clean) and the Font Maker (FOUND 1, FIXED 1)
+
+- [ ] P4 (**NEW S721 Pass M — receipts**) | name_tags.html, Hebrew_Font_Maker.html |
+  - **Harnesses `m721/shots.mjs`, `fm.mjs`, `cap.mjs`, `probe.mjs` (scratchpad).** The Font Maker's stage SVG is `direction:ltr` by design (rulers, guides, margins); its sentence captions are `<text text-anchor="middle" fill="#9aa0aa">` (13 sites) + `#cropCaption`, which one attribute selector reaches without touching the numeric labels.
+  - **Refuted:** the 25px navy band under the Font Maker's toolbar is `#statusMsg`, an empty status line that keeps its height so a message never shifts the page.
+
 ## S720 (2026-11-29) — pass C on Name Tags (FOUND 1, FIXED 1)
 
 - [ ] P4 (**NEW S720 Pass C — receipts**) | name_tags.html |

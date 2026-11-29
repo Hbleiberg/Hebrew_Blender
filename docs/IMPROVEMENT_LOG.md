@@ -14,6 +14,8 @@ printed/exported artifact a student receives, (3) dual-audience (Hebrew + secula
 
 - [ ] P2 (**S567 P; S573 P root-caused — a shared module, not small**) | js/ivrit-saves.js | **A page write made after a hydration planned its uploads, before it ends, is not sent, and the tab's next sync downloads the account's copy over it**: the hook is not armed yet, and step 4's `snapshotNames` takes the post-write hash as the tab's seen view, so `actionFor` reads it as another tab's write. …[full text: IMPROVEMENT_ARCHIVE.md]
 
+- [ ] P3 (**NEW S721 M — K-shaped**) | Hebrew_Font_Maker.html | **Two stage captions are hard-coded English** (an English letter's "Pick an accented form on the left…" and the nikkud step's "Trace this letter (step 2), or turn on “Show template glyph”…"): no key, so the Hebrew interface shows English. | found S721
+
 - [ ] P3 (**NEW S688 N — D-shaped, the FM at the cap**) | Hebrew_Font_Maker.html | **On a phone the whole-font Width / Scale / Slant dialog freezes ~1.9 s after each settle**: `scaleAllScan` walks every glyph as one task 130 ms after the last input (1,917 / 1,951 ms @4× on FreeSans, iPhone 13 / Pixel 7); a second drag waits it out. | found S688
 
 - [ ] P3 (**NEW S676 G — not small**) | tefillah_trainer.html | **Side by side with a translation leaves a sheet up to 47% blank before a long line**: the print grid keeps a `data-long` row whole (Chrome splits a grid row only past a full sheet; Hallel Sefard on Letter). | found S676
@@ -67,6 +69,8 @@ printed/exported artifact a student receives, (3) dual-audience (Hebrew + secula
 - [ ] P3 (**NEW 2026-09-26**) | trope_tutor.html (trope_index.json) | **8 Learn example clips sit where PocketTorah's taps slip by a word** (`build-trope-phrases.mjs` TIMING_SLIPS), so each likely plays a neighbouring word; the index builder could skip those verses. **S454: not small** (findings S454). | found 2026-09-26
 
 - [ ] P3 (**NEW 2026-09-26**) | torah_trainer.html | **The karaoke highlight likely runs a word off in the 19 TIMING_SLIPS stretches** (Shemini 6 from Leviticus 11:8 on), where a timing file slips while its count still matches. | found 2026-09-26
+
+- [ ] P4 (**NEW S721 M — a wording call first**) | Hebrew_Font_Maker.html | **The stage's guide labels stay English in the Hebrew interface** (`GUIDE_LBL`: top, cap, x-height, asc, lamed, desc; the baseline's label is translated): type-design abbreviations in monospace — translate them or mark them `i18n-ignore` as terms. | found S721
 
 - [ ] P4 (**NEW S719 — the S710 answer's tail**) | trope_tutor.html | **The Hebrew interface still cites a haftarah, megillah or High Holiday phrase example in English** ("Isaiah 40:1"): `exCite` covers the Torah examples only; the Trainer's `heRef` book map would serve. | found S719
 
@@ -374,6 +378,8 @@ _(none)_
 
 ## Done
 
+- [x] 2026-11-29 | (S721 close-out) | branch/deploy note | **S721 = M on `name_tags.html` (S637 → S721, clean) and, a clean surface buying a second, `Hebrew_Font_Maker.html` (S639 → S721): FOUND 1, FIXED 1 (the stage captions' direction); 2 logged.** Branch `claude/hopeful-gauss-84xtgn`, continuing draft PR #433; `sw.js` v1607 (unshipped, covers this edit); nothing live. Decisions deferred to …[full text: IMPROVEMENT_ARCHIVE.md]
+
 - [x] 2026-11-29 | (S720 close-out) | branch/deploy note | **S720 = C on `name_tags.html` (S634 → S720): FOUND 1, FIXED 1 (the focus lost after adding students).** Branch `claude/hopeful-gauss-84xtgn`, continuing draft PR #433; `sw.js` v1607 (unshipped, covers this edit); nothing live. Decisions deferred to maintainer: none.
 
 - [x] 2026-11-29 | (S719 close-out) | branch/deploy note | **S719 = the maintainer's two gate-2 answers shipped (both "recommended") + N on `letter_learner.html` and `parsha_emojis.html` (S632 → S719): 3 fixes, N FOUND 0.** Branch `claude/hopeful-gauss-84xtgn`, continuing draft PR #433; `sw.js` v1607; nothing live. Gates asked: 2 (S710, S717) → both answered "yes, recommended".
@@ -382,11 +388,11 @@ _(none)_
 
 - [x] 2026-11-29 | (S717 close-out) | branch/deploy note | **S717 = F on destructive-action confirms (S630's F-next): every `confirm()` on the 14 pages that ask one (93 sites), each key against its signed-in twin and the store it writes (synced or per-device). FOUND 1 (P3, gate 2 — logged), FIXED 0.** Branch `claude/hopeful-gauss-84xtgn`, continuing draft PR #433; `sw.js` v1606 unchanged; nothing …[full text: IMPROVEMENT_ARCHIVE.md]
 
-- [x] 2026-11-29 | (S716 close-out) | branch/deploy note | **S716 = H on `parsha_emojis.html` + the coloring hub `jewish-coloring-pages.html` (its first H) + `parsha/vayeshev.html` (S629 → S716): three lessons by real clicks at a fixed clock × EN light 1280 / HE dark 800 and the student path at 1366×768 / 1024×768. FOUND 0; no fix iteration.** Branch `claude/hopeful-gauss-84xtgn`, continuing …[full text: IMPROVEMENT_ARCHIVE.md]
-
 ## Metrics
 
 ### Per-session log (one line per session)
+
+- 2026-11-29 | **S721** | iters: 2 | tools: fontmaker | patterns fixed: none | pass run: M (name_tags clean + fontmaker; FOUND 1, FIXED 1) | gates: none
 
 - 2026-11-29 | **S720** | iters: 2 | tools: name_tags | patterns fixed: none | pass run: C (name_tags; FOUND 1, FIXED 1) | gates: none
 
@@ -426,11 +432,9 @@ _(none)_
 
 - 2026-11-29 | **S702** | iters: 3 | tools: tefillah_trainer ×1, torah_trainer ×1, trope_tutor ×1, classroom_dashboard ×1, locales ×1, sw ×2 | patterns fixed: dark-navy-fill-matches-its-ground ×1 (3 pages), decorative-glyph-carrier-exposed-to-assistive-tech ×1 | pass run: G (letter_learner + …[full text: IMPROVEMENT_ARCHIVE.md]
 
-- 2026-11-29 | **S701** | iters: 3 | tools: classroom_dashboard ×1, hebrew_blend_generator ×1, sw ×2 | patterns fixed: dark-navy-fill-matches-its-ground ×2 | pass run: M (dashboard, S610 → S701; FOUND 2, FIXED 2) | gates: none
-
 ### Tool coverage (last-touched date per tool)
 
-- **Snapshot S720 (2026-11-29):** name_tags (S720) · S719: generator, flash, dashboard, torah, trope (S719)
+- **Snapshot S721 (2026-11-29):** fontmaker (S721) · S720: name_tags (S720)
 
 ### Pattern health (one status line per pattern — shape, owner, detection and record: docs/reference/loop-patterns.md)
 
@@ -812,7 +816,7 @@ _(none)_
 
 - N mobile & touch (one tool): 2026-11-29 (**S719 — `letter_learner.html` + `parsha_emojis.html` (S632 → S719)**: `n719/n.mjs` × 320 SE (HE dark), iPhone 13, iPhone 13 landscape (HE), Pixel 7 (dark), Galaxy S8 (HE): the grid, a card and its second tab, Escape, the vowels mode; Today, Genesis, View All, the coloring popup — 0 sideways scroll, nothing past the edge or clipped, only the toast and …[full text: IMPROVEMENT_ARCHIVE.md]
 
-- M aesthetics (one tool): 2026-11-29 (**S707 — `parsha_emojis.html` + `parsha/bereshit.html` (S616 → S707) and `letter_learner.html` (S625 → S707)**: Today, Genesis, View All, the coloring popup and its 54 sheets; the Letter Learner's grid, a card, its Vowels and Coloring tabs, the bulk popup, Cursive and Vowels modes — × EN light / dark 1280, HE light / dark 800; 0 page errors, 0 sideways …[full text: IMPROVEMENT_ARCHIVE.md]
+- M aesthetics (one tool): 2026-11-29 (**S721 — `name_tags.html` (S637 → S721) + `Hebrew_Font_Maker.html` (S639 → S721)**: Name Tags empty and with a 6-student class × EN light / dark 1280, HE light / dark 800 (`m721/shots.mjs`, full pages) — the class table, the preview's paper, the options rail and the footer read as one system in both themes and directions; clean. The Font Maker's Letters tab …[full text: IMPROVEMENT_ARCHIVE.md]
 
 - K i18n / localization audit: 2026-11-29 (**S710 — 38th K, `2d9e7e23..0b0632a6` (681 commits, 1,432 CSV lines; the Tefillah Trainer's, the Holiday Guide's, the coloring hub's and `letter_discrimination.html`'s first K)**: `check-i18n` A–E clean (A's 17 baselined; the one C warning, `resources.filters.ftype_cursive`, by design since S623); `k710/static.py` — 8,723 rows, placeholder parity clean …[full text: IMPROVEMENT_ARCHIVE.md]
 
@@ -840,4 +844,4 @@ _(none)_
 
 - F cross-tool consistency: 2026-11-29 (**S717 — 42nd F, destructive-action confirms (S630's F-next; the affordance's first F)**: 93 `confirm()` sites on 14 pages by their keys — every item delete and every reset of a synced store asks its `_cloud` twin while a session is stored (generator, dashboard × 9, flash × 4, dictionary × 2, Trainer, Tefillah, Tutor × 2, Name Tags × 3, the hub's My Fonts, …[full text: IMPROVEMENT_ARCHIVE.md]
 
-**Next session (S721):** **Branch `claude/hopeful-gauss-84xtgn` (S687–S720, draft PR #433): open → continue; merged → fresh branch off `origin/main`.** `sw.js` **v1607**, FM **6.0**, corpus ?v=**9**, catalog ?v=**9**. ⚑ drift: main=e1636db sw=v1607 fm=6.0 migration=0014_saves_tool_tefillah_trainer.sql live=yes functions=eb3e7ad sdk=2.116.0 config=58edf33 keepalive=aed4e7b ⚑ Stalest next (coverage): M name_tags (S637; pointer: M), then V (suite, S638), M fontmaker (S639), N flash (S640). ⚑ Harnesses `c720/`, `n719/`, `s719/`, `b718/`, `h716/`, `i715/`, `d714/`, `g713/`, `p712/`. ⚑ S610's last five glyph strings on the dashboard need new shared icons. ⚑ Queue: the credits-only last sheet on the Tutor (S689) and the Trainer (S684); the FM Width dialog's 1.9 s scan @4× (S688 P3); the failed-locale raw keys (S685, a shared script); the Hebrew collapsed-panel triangle (S637, a design call); the dark pill outline (S695, gate 3); the Resources search seed (S697, gate 1). ⚑ Awaiting: S681, S662, S653, S652.
+**Next session (S722):** **Branch `claude/hopeful-gauss-84xtgn` (S687–S721, draft PR #433): open → continue; merged → fresh branch off `origin/main`.** `sw.js` **v1607**, FM **6.0**, corpus ?v=**9**, catalog ?v=**9**. ⚑ drift: main=e1636db sw=v1607 fm=6.0 migration=0014_saves_tool_tefillah_trainer.sql live=yes functions=eb3e7ad sdk=2.116.0 config=58edf33 keepalive=aed4e7b ⚑ Stalest next (coverage): V (suite, S638; pointer: V), then N flash (S640), M dictionary (S641), M trope (S642). ⚑ Harnesses `m721/`, `c720/`, `n719/`, `s719/`, `b718/`, `h716/`, `i715/`, `d714/`, `g713/`. ⚑ S610's last five glyph strings on the dashboard need new shared icons. ⚑ Queue: the credits-only last sheet on the Tutor (S689) and the Trainer (S684); the FM Width dialog's 1.9 s scan @4× (S688 P3); the failed-locale raw keys (S685, a shared script); the Hebrew collapsed-panel triangle (S637, a design call); the dark pill outline (S695, gate 3); the Resources search seed (S697, gate 1). ⚑ Awaiting: S681, S662, S653, S652.
