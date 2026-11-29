@@ -4,6 +4,13 @@
 > previous session already refuted. Never read it whole. Entries are moved here verbatim from the ledger's Candidates
 > by `scripts/compact-ledger.mjs`; they are records, not open work. Full history: `docs/IMPROVEMENT_ARCHIVE.md`.
 
+## S717 (2026-11-29) — pass F on destructive-action confirms (the 42nd F; FOUND 1, P3 gate 2, logged)
+
+- [ ] P4 (**NEW S717 Pass F — the census, so the next F on confirms starts here**) | 14 pages |
+  - **Method (static, by key):** every `confirm(` on the root pages (FM 11, dashboard 20, flash 11, generator 7, dictionary 2, hub 9, `letter_discrimination` 1, Letter Learner 1, Name Tags 4, `reading_assignments` 6, Resources 1, Tefillah 6, Trainer 6, Tutor 2), each key or `_fbT` text checked for a `_cloud` twin under `hasStoredSession()` and against the row in `IVRIT_SYNC_REGISTRY` that its write lands in (`omit` read).
+  - **Consistent:** item deletes with `_cloud` twins — generator presets, dashboard presets and schedules, flash presets / profiles / a result / a merge, the dictionary's word lists, the Trainer's and Tefillah's favorites, Name Tags' lists and CSV replace; resets with twins — the Tutor ×2, the Trainer, Tefillah, Name Tags' design, the Letter Learner, the dashboard's colours / text sizes / cycle shrink / remove period / clear day / purge / intermission, the generator's colour scheme, the dictionary's colours, the hub's My Fonts removal; the dashboard's bulk save (`bulk_save_confirm_cloud.one/.other`). Plain by design: the dashboard's layout reset (`panelLayout` is omitted, per-device), folder deletes ("Its contents move out — nothing is deleted"), the `.ivrit` tool mismatch, the FM's eleven (the project is not a synced store), the generator's imported-list clear (memory only), `letter_discrimination`'s quit, Resources' My Fonts full.
+  - **Found 1 (P3, gate 2):** the same-name overwrite of a preset or saved week — 9 sites, plain while signed in (the candidate).
+
 ## S716 (2026-11-29) — pass H on `parsha_emojis.html` + `jewish-coloring-pages.html` + `parsha/` (S629 → S716); FOUND 0
 
 - [ ] P4 (**NEW S716 Pass H — receipts, so the next H on these pages starts here**) | parsha_emojis.html, jewish-coloring-pages.html, parsha/*.html |
