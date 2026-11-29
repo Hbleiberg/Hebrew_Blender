@@ -832,10 +832,12 @@ header{--kin-pt:14px;--kin-pb:14px;--kin-gap:16px;}   /* this header's block pad
     position: absolute;
     width: 16px; height: 16px;
     inset-inline-start: 3px; top: 4px;   /* re-centred in the 24px track */
-    background: var(--white);
+    background: #fff;   /* literal: dark --white is a surface, and the off knob vanished into its track */
     border-radius: 50%;
     transition: transform 0.2s;
   }
+  /* Dark --border is a hairline tone (1.35:1 here); #3b4870 is Flash Cards' dark off track. */
+  @media not (forced-colors: active) { body.dark .slider { background: #3b4870; } }
   .toggle input:checked + .slider { background: var(--gold); }
   .toggle input:checked + .slider::before { transform: translateX(18px); }
   /* RTL: the knob starts at the inline-start (right) and slides the other way when checked. */
