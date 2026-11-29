@@ -4,6 +4,12 @@
 > previous session already refuted. Never read it whole. Entries are moved here verbatim from the ledger's Candidates
 > by `scripts/compact-ledger.mjs`; they are records, not open work. Full history: `docs/IMPROVEMENT_ARCHIVE.md`.
 
+## S754 (2026-11-29) — pass G on the Tefillah and Torah Trainers (FOUND 0 new)
+
+- [ ] P4 (**NEW S754 Pass G — receipts**) | tefillah_trainer.html, torah_trainer.html |
+  - **Harness `g754/` (scratchpad):** `print.mjs` (the Tefillah bench: `_handoutEnter()` / `_handoutExit()` around `page.pdf`), `torah.mjs` (the Trainer's: `.tt-verse`'s `content-visibility` set visible before the PDF). The credits-only test reads the last sheet's first lines for the credits heading — S676's trap 760 applies; each hit was read by eye.
+  - **The credits-only last sheet, where it stands:** the Tefillah Trainer's Line-by-line rule (`016e91ef`) holds; the two hits are the layouts it leaves out (Side by side) and the Torah Trainer, which has no such rule — the queued item.
+
 ## S753 (2026-11-29) — pass C on Flash Cards and the Tefillah Trainer (FOUND 0)
 
 - [ ] P4 (**NEW S753 Pass C — receipts**) | flash_cards.html, tefillah_trainer.html |
