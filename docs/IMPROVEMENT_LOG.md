@@ -378,6 +378,12 @@ _(none)_
 
 ## Done
 
+- [x] 2026-11-29 | (S699 close-out) | branch/deploy note | **S699 = P on `hebrew_dictionary.html` (S609 → S699, 42 commits to the page): FOUND 2 carriers of page-drops-a-field-it-cannot-apply, FIXED 2; every other account arm clean behind its plants.** Branch `claude/hopeful-gauss-84xtgn`, continuing draft PR #433; `sw.js` v1596; nothing live. Decisions deferred to maintainer: none (no gated work).
+
+- [x] 2026-11-29 | 44a05b0f | hebrew_dictionary.html | **The vowel colours keep what a newer build wrote** (`dictColorsSave` writes over the stored blob: an unknown mode, vowel key or field stays unread; a picked mode replaces it, Reset clears every override) | probe S699 `colors.mjs` 40 / 40 (4 cells, real clicks), HEAD 28 / 40; smoke-tools / migration / sync after
+
+- [x] 2026-11-29 | 6aa2e867 | hebrew_dictionary.html | **The emoji settings keep what a newer build or catalogue wrote** (`saveEmojiSettings` writes over the stored blob: a newer field, an unknown gender until one is picked, an unknown subcategory's exclusion) | probe S699 `drops.mjs` 30 / 30, HEAD 20 / 30; `choices.mjs` 24 / 24 (real choices still write)
+
 - [x] 2026-11-28 | (S698 close-out) | branch/deploy note | **S698 = N on `classroom_dashboard.html` (S608 → S698, 55 commits: the shared classes in the picker, Schedule Sync's sticky column, Bulk edit's grid, the fullscreen bars, the lockup, the footer, the cracks): FOUND 1 + 1 open carrier (S649's P4), FIXED 2; every arm otherwise clean.** Branch `claude/hopeful-gauss-84xtgn`, continuing draft …[full text: IMPROVEMENT_ARCHIVE.md]
 
 - [x] 2026-11-28 | a4ba5915 | classroom_dashboard.html | **On a phone the Student Picker's class menu shows a class's whole name** ("3rd Grade (1" → "3rd Grade (12)": the coarse rule's 16px kept the 128px cap; the card's menu fits its name up to 188px; pattern text-field-under-16px-zooms-on-ios-focus, the fix's side effect) | probe S698 `sel.mjs`: 6 / 6 phone cells uncut (HEAD 6 / 6 cut), 0 …[full text: IMPROVEMENT_ARCHIVE.md]
@@ -401,6 +407,8 @@ _(none)_
 ## Metrics
 
 ### Per-session log (one line per session)
+
+- 2026-11-29 | **S699** | iters: 3 | tools: hebrew_dictionary ×2, sw ×2 | patterns fixed: page-drops-a-field-it-cannot-apply ×2 | pass run: P (dictionary, S609 → S699; FOUND 2, FIXED 2) | gates: none
 
 - 2026-11-28 | **S698** | iters: 3 | tools: classroom_dashboard ×2, sw ×2 | patterns fixed: text-field-under-16px-zooms-on-ios-focus ×1 | pass run: N (dashboard, S608 → S698; FOUND 2, FIXED 2) | gates: none
 
@@ -444,7 +452,7 @@ _(none)_
 
 ### Tool coverage (last-touched date per tool)
 
-- **Snapshot S698 (2026-11-28):** classroom_dashboard.html ×2, sw.js ×2 · S697: index.html, sw.js ×1
+- **Snapshot S699 (2026-11-29):** hebrew_dictionary.html ×2, sw.js ×2 · S698: classroom_dashboard.html ×2, sw.js ×2
 
 ### Pattern health (one status line per pattern — shape, owner, detection and record: docs/reference/loop-patterns.md)
 
@@ -512,7 +520,7 @@ _(none)_
 
 - `header-ink-on-a-plate-print-drops` | ACTIVE | owner G | det: scripts/loop/probes/S669-header-title-prints-in-ink.mjs | last S670 | streak 0 | hits 8
 
-- `page-drops-a-field-it-cannot-apply` | ACTIVE | owner P | det: recipe | last S694 | streak 1
+- `page-drops-a-field-it-cannot-apply` | ACTIVE | owner P | det: recipe | last S699 | streak 0 | hits 2
 
 - `theme-token-on-an-always-dark-surface` | ACTIVE | owner N | det: recipe | last S572 | streak 2
 
@@ -820,7 +828,7 @@ _(none)_
 
 ### Discovery-pass rotation (run one per session, stalest first)
 
-- P accounts & cloud (one surface): 2026-11-28 (**S694 — 30th P, `torah_trainer.html` (S602 → S694, 63 commits)**: arm 1 smoke-tools `--sdk` 249 / 249 after the one fix (the page's check F stale since S678); arm 2 sync 264, migration 63, assignments 150; arms 3–7 static 52 / 52 behind 4 / 4 plants; page-drops-a-field 15 / 15 by a real click behind a plant; arm 8 read-only clean (14 = 14 …[full text: IMPROVEMENT_ARCHIVE.md]
+- P accounts & cloud (one surface): 2026-11-29 (**S699 — 31st P, `hebrew_dictionary.html` (S609 → S699, 42 commits)**: arm 1 smoke-tools `--sdk` 22 / 22; arm 2 sync 264, migration ok; arms 3–7 static 57 / 57 behind 5 / 5 plants; arm 4 by real clicks 32 / 32; page-drops-a-field FOUND 2 (the emoji and colour blobs), FIXED 2; arm 8 read-only clean. P-next: trope (S609), name_tags (S624), parsha_emojis (S633))
 
 - O deslop — AI-design-tell sweep (one surface): SKIP since S403 — the sandbox refuses to execute the third-party detector ("Code from External"); runs again once the maintainer commits a `.claude/settings.json` permission rule for it (`docs/reference/deslop-detector.md`). Last run 2026-09-08 (S346, `flash_cards.html`, 6th O; the S399/S403 refusals are in the archive).
 
@@ -854,4 +862,4 @@ _(none)_
 
 - F cross-tool consistency: 2026-11-08 (**S630 — 41st F, long-build progress (S542's F-next; the affordance's first F): 13 presses that build before they answer, by real clicks with an animation-frame recorder, real PDF libraries from a cache, a held CDN, double presses at raw points. FOUND 2, FIXED 2 (+1 P4). F-next: destructive-action confirms.**)
 
-**Next session (S699):** **Branch `claude/hopeful-gauss-84xtgn` (S687–S698, draft PR #433): open → continue; merged → fresh branch off `origin/main`.** `sw.js` **v1594**, FM **6.0**, corpus ?v=**9**, catalog ?v=**9**. ⚑ drift: main=e1636db sw=v1594 fm=6.0 migration=0014_saves_tool_tefillah_trainer.sql live=yes functions=eb3e7ad sdk=2.116.0 config=58edf33 keepalive=aed4e7b ⚑ Stalest next: P dictionary (S609; pointer: P), then M dashboard (S610), D letter_learner (S612), G letter_learner (S611). ⚑ Suite passes are aging: E S621, K S623, I S628, F S630, B S631 — the Font Maker 6.0 and the self-hosted OpenSiddur faces are still unseen by E, K, I, F, B. ⚑ Queue: the credits-only last sheet on the Tutor (S689) and the Trainer (S684); the FM Width dialog's 1.9 s scan @4× (S688 P3); the failed-locale raw keys (S685); the dark pill outline (S695, gate 3); the Resources search seed (S697, gate 1). ⚑ Awaiting: S681, S662, S653, S652.
+**Next session (S700):** **Branch `claude/hopeful-gauss-84xtgn` (S687–S699, draft PR #433): open → continue; merged → fresh branch off `origin/main`.** `sw.js` **v1596**, FM **6.0**, corpus ?v=**9**, catalog ?v=**9**. ⚑ drift: main=e1636db sw=v1596 fm=6.0 migration=0014_saves_tool_tefillah_trainer.sql live=yes functions=eb3e7ad sdk=2.116.0 config=58edf33 keepalive=aed4e7b ⚑ Stalest next: P trope_tutor (S609; pointer: P), then M dashboard (S610), D letter_learner (S612), G letter_learner (S611). ⚑ Suite passes are aging: E S621, K S623, I S628, F S630, B S631 — the Font Maker 6.0 and the self-hosted OpenSiddur faces are still unseen by E, K, I, F, B. ⚑ page-drops-a-field hit twice on the dictionary (S699): the next A could sweep every page that rebuilds a synced blob (settings saves that list fields) with S699's `drops.mjs` recipe. ⚑ Queue: the credits-only last sheet on the Tutor (S689) and the Trainer (S684); the FM Width dialog's 1.9 s scan @4× (S688 P3); the failed-locale raw keys (S685); the dark pill outline (S695, gate 3); the Resources search seed (S697, gate 1). ⚑ Awaiting: S681, S662, S653, S652.
