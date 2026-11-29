@@ -4,6 +4,11 @@
 > previous session already refuted. Never read it whole. Entries are moved here verbatim from the ledger's Candidates
 > by `scripts/compact-ledger.mjs`; they are records, not open work. Full history: `docs/IMPROVEMENT_ARCHIVE.md`.
 
+## S744 (2026-11-29) — pass D on the generator and the Atlas (FOUND 0)
+
+- [ ] P4 (**NEW S744 Pass D — receipts**) | hebrew_blend_generator.html, trope_atlas.html |
+  - **Harness `d744/perf.mjs` (scratchpad):** `d735`'s recorder with per-page arms; the Atlas's index button is shown only at some widths (skip it when hidden).
+
 ## S743 (2026-11-29) — pass P on the generator and the Atlas (FOUND 0)
 
 - [ ] P4 (**NEW S743 Pass P — receipts**) | hebrew_blend_generator.html, trope_atlas.html |
