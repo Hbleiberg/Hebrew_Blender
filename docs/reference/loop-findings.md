@@ -4,6 +4,12 @@
 > previous session already refuted. Never read it whole. Entries are moved here verbatim from the ledger's Candidates
 > by `scripts/compact-ledger.mjs`; they are records, not open work. Full history: `docs/IMPROVEMENT_ARCHIVE.md`.
 
+## S728 (2026-11-29) — pass G on the generator (FOUND 0)
+
+- [ ] P4 (**NEW S728 Pass G — receipts**) | hebrew_blend_generator.html |
+  - **Harness `g728/print.mjs` (scratchpad):** `setPageSize`, then per type `setWorksheetType(t)` + `generate()` + `flushWorksheetBuild()`, print media, `page.pdf({ preferCSSPageSize: true })`, `pdfinfo` / `pdftotext` per page. A type set without `generate()` on a fresh page leaves `#worksheet` empty (the first-run state), which reads as a blank PDF — not a fault.
+  - **Bingo** builds no `.sheet`: its cards are 4 a page (40 cards → 10 pages) and the calling cards follow.
+
 ## S727 (2026-11-29) — pass H on the Font Maker (FOUND 0)
 
 - [ ] P4 (**NEW S727 Pass H — receipts**) | Hebrew_Font_Maker.html |
