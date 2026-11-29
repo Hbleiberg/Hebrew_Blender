@@ -4,6 +4,11 @@
 > previous session already refuted. Never read it whole. Entries are moved here verbatim from the ledger's Candidates
 > by `scripts/compact-ledger.mjs`; they are records, not open work. Full history: `docs/IMPROVEMENT_ARCHIVE.md`.
 
+## S735 (2026-11-29) — pass D on the Torah Trainer and the dashboard (FOUND 0)
+
+- [ ] P4 (**NEW S735 Pass D — receipts**) | torah_trainer.html, classroom_dashboard.html |
+  - **Harness `d735/perf.mjs` (scratchpad, `PAGE=`):** Sefaria and esm.sh pass through to the network (the reading is real), every other foreign origin aborted. **Trap:** the dashboard's clock mutates the DOM every second, so a `__lastMut` quiet-window wait never ends: wait for `load` and a fixed 3.5 s × the throttle instead.
+
 ## S734 (2026-11-29) — pass G on Flash Cards (FOUND 0)
 
 - [ ] P4 (**NEW S734 Pass G — receipts**) | flash_cards.html |
