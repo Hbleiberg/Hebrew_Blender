@@ -4,6 +4,12 @@
 > previous session already refuted. Never read it whole. Entries are moved here verbatim from the ledger's Candidates
 > by `scripts/compact-ledger.mjs`; they are records, not open work. Full history: `docs/IMPROVEMENT_ARCHIVE.md`.
 
+## S723 (2026-11-29) — pass N on Flash Cards (FOUND 1, gate 4)
+
+- [ ] P4 (**NEW S723 Pass N — receipts**) | flash_cards.html |
+  - **Harnesses `n723/n.mjs` (S719's on this page) and `land.mjs`** (Start, the drill's rects, End Practice Early with the confirm accepted — a dismissed confirm leaves the drill, which reads as "no results").
+  - **`#tipFloat` is always "visible" to a box census** (fixed, 16 px tall, `opacity:0` until `.show`): not a bar over anything.
+
 ## S722 (2026-11-29) — pass V over S638 → S721 (FOUND 0)
 
 - [ ] P4 (**NEW S722 Pass V — receipts**) | sw.js, the suite |
