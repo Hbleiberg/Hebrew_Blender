@@ -4,6 +4,12 @@
 > previous session already refuted. Never read it whole. Entries are moved here verbatim from the ledger's Candidates
 > by `scripts/compact-ledger.mjs`; they are records, not open work. Full history: `docs/IMPROVEMENT_ARCHIVE.md`.
 
+## S727 (2026-11-29) — pass H on the Font Maker (FOUND 0)
+
+- [ ] P4 (**NEW S727 Pass H — receipts**) | Hebrew_Font_Maker.html |
+  - **Harness `h727/` (scratchpad):** `walk.mjs` (a partner link → wizard → export → reload), `time.mjs` (the import's progress lines by second), `dbg3.mjs` (the wizard's fields per step, the autosave, the Continue prompt).
+  - **A harness trap, not a page fault:** a route that fulfils `pyodide.asm.wasm` as `application/octet-stream` leaves the import on "Loading font engine (one-time ~8 MB)…" for 400 s+ (`WebAssembly.instantiateStreaming` refuses the MIME type); served as `application/wasm` the same font opens in ~1 s.
+
 ## S726 (2026-11-29) — pass H on Name Tags (clean) + the Trainer's Hebrew reading names
 
 - [ ] P4 (**NEW S726 — receipts**) | name_tags.html, torah_trainer.html |

@@ -100463,3 +100463,25 @@ _(prior)_ **Next session (S725):** **Branch `claude/hopeful-gauss-84xtgn` (S687�
 - H teacher walkthrough / paper-cuts (one tool): 2026-11-29 (**S726 — `name_tags.html` (S643 → S726)**: `h726/walk.mjs` by real clicks × EN light 1280 / HE dark 800 / EN 1366×768 — a class of 20 pasted, 8 a page, printed in 4 clicks (20 tags, 3 pages, one print call); a typo fixed in row 3 reaches the preview on Tab; row 5 deleted and its Undo brings it back; Avery chosen; a reload keeps the 20, Avery, 8 a page and the fix; 0 errors. No student cell (the page has no student path). FOUND 0. H-next: fontmaker (S644), dashboard (S649).)
 
 _(prior)_ **Next session (S726):** **Branch `claude/hopeful-gauss-84xtgn` (S687–S725, draft PR #433): open → continue; merged → fresh branch off `origin/main`.** `sw.js` **v1607**, FM **6.0**, corpus ?v=**9**, catalog ?v=**9**. ⚑ drift: main=e1636db sw=v1607 fm=6.0 migration=0014_saves_tool_tefillah_trainer.sql live=yes functions=eb3e7ad sdk=2.116.0 config=58edf33 keepalive=aed4e7b ⚑ Stalest next (coverage): H name_tags (S643; pointer: H), then H fontmaker (S644), G generator (S648), H dashboard (S649). ⚑ Harnesses `m721/` (`tutor.mjs`, `torah.mjs`, `dict.mjs`), `n723/`, `v722/`, `c720/`, `n719/`, `s719/`. ⚑ S610's last five glyph strings on the dashboard need new shared icons. ⚑ Queue: the credits-only last sheet on the Tutor (S689) and the Trainer (S684); the FM Width dialog's 1.9 s scan @4× (S688 P3); the failed-locale raw keys (S685, a shared script); the Hebrew collapsed-panel triangle (S637, a design call); the dark pill outline (S695, gate 3); the Resources search seed (S697, gate 1). ⚑ Awaiting: S681, S662, S653, S652.
+
+
+<!-- archived by compact-ledger at the S728 boundary, 2026-11-29 -->
+## Compaction (S728, 2026-11-29) — moved verbatim from the live ledger
+
+### from Candidates — aged P4 (found more than 90 sessions before S728)
+
+- [ ] P4 (**NEW S637 M — 6 carriers, one with name_tags: a suite question for F or K**) | name_tags, letter_learner, hebrew_blend_generator, hebrew_dictionary, flash_cards, Hebrew_Font_Maker | **In the Hebrew UI a collapsed panel's triangle (`▾` turned −90°) points right, back at its own title**; a right-to-left disclosure points left. | found S637
+
+### from Done
+
+- [x] 2026-11-29 | (S722 close-out) | branch/deploy note | **S722 = V over S638 → S721 (the 3rd V; the Holiday Guide's, the coloring hub's, Name Tags' and the Letter Learner's first offline run): FOUND 0; one candidate fix (S721's P3).** Branch `claude/hopeful-gauss-84xtgn`, continuing draft PR #433; `sw.js` v1607 (unshipped, covers this edit); nothing live. Decisions deferred to maintainer: none.
+
+### from Per-session log (one line per session)
+
+- 2026-11-29 | **S707** | iters: 1 | tools: none | patterns fixed: none | pass run: M (parsha_emojis + letter_learner; FOUND 0, 0) | gates: none
+
+### from Discovery-pass rotation (run one per session, stalest first)
+
+- H teacher walkthrough / paper-cuts (one tool): 2026-11-29 (**S727 — `Hebrew_Font_Maker.html` (S644 → S727)**: `h727/walk.mjs` by real clicks × EN light 1280 / HE dark 800, the real engines served from the scratchpad mirror — a partner link (`?start=taamey-frank-clm`) → the three-step partner wizard (its name box empty by design: the font has Reserved Font Names, `wizardValidateOs` blocks Next until a name and author are typed) → editing after 3 clicks and 12.7 s with 27 / 27 letters → Export TTF 56 KB in 0.4–0.5 s; a reload after the 10 s autosave offers "Continue where you left off?" (`h727/dbg3.mjs`; a reload inside 10 s finds nothing, by the autosave's design); `time.mjs`: Simple CLM to editing in ~1 s; 0 errors. FOUND 0. H-next: dashboard (S649), flash (S651).)
+
+_(prior)_ **Next session (S727):** **Branch `claude/hopeful-gauss-84xtgn` (S687–S726, draft PR #433): open → continue; merged → fresh branch off `origin/main`.** `sw.js` **v1607**, FM **6.0**, corpus ?v=**9**, catalog ?v=**9**. ⚑ drift: main=e1636db sw=v1607 fm=6.0 migration=0014_saves_tool_tefillah_trainer.sql live=yes functions=eb3e7ad sdk=2.116.0 config=58edf33 keepalive=aed4e7b ⚑ Stalest next (coverage): H fontmaker (S644; pointer: H), then G generator (S648), H dashboard (S649), D fontmaker (S650). ⚑ Harnesses `h726/`, `s719/` (`tt2.mjs` the Trainer's Hebrew names), `m721/`, `n723/`, `v722/`, `c720/`, `n719/`. ⚑ The Trainer's audio-bar label keeps the language it was loaded in until the next load (a language switch leaves it). ⚑ S610's last five glyph strings on the dashboard need new shared icons. ⚑ Queue: the credits-only last sheet on the Tutor (S689) and the Trainer (S684); the FM Width dialog's 1.9 s scan @4× (S688 P3); the failed-locale raw keys (S685, a shared script); the Hebrew collapsed-panel triangle (S637, a design call); the dark pill outline (S695, gate 3); the Resources search seed (S697, gate 1). ⚑ Awaiting: S681, S662, S653, S652.
