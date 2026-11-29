@@ -372,6 +372,8 @@ _(none)_
 
 ## Done
 
+- [x] 2026-11-29 | (S707 close-out) | branch/deploy note | **S707 = M on `parsha_emojis.html` + `parsha/bereshit.html` (S616 → S707, 22 commits) and, the clean first surface buying the second, `letter_learner.html` (S625 → S707): 5 + 7 views × EN light / EN dark 1280, HE light / HE dark 800, by real clicks, with a census (sub-11.2px text, text contrast on its plate, nowrap clips, emoji in …[full text: IMPROVEMENT_ARCHIVE.md]
+
 - [x] 2026-11-29 | (S706 close-out) | branch/deploy note | **S706 = N on `name_tags.html` (S615 → S706, 42 commits: the shared class roster, the transliteration schemes): an 18-student class pasted by taps on 6 descriptors (SE, a 320 SE, iPhone 13 + landscape, Pixel 7, Galaxy S8) × EN / HE × light / dark, fields, touch. FOUND 1 shape (2 carriers), FIXED.** Contact sheet `n706/n706-contact.png` …[full text: IMPROVEMENT_ARCHIVE.md]
 
 - [x] 2026-11-29 | (S705 close-out) | branch/deploy note | **S705 = C on `Hebrew_Font_Maker.html` (S614 → S705, FM 5.59 → 6.0): every dialog by its own opener (16 × EN light 1280 / HE dark 800), the menu-launched ones' focus return, a control census over 14 tab states × 2 cells. FOUND 1, FIXED 1.** Branch `claude/hopeful-gauss-84xtgn`, continuing draft PR #433; `sw.js` v1604; FM 6.0 unchanged (a …[full text: IMPROVEMENT_ARCHIVE.md]
@@ -380,11 +382,11 @@ _(none)_
 
 - [x] 2026-11-29 | (S703 close-out) | branch/deploy note | **S703 = D on `letter_learner.html` (S612 → S703, 18 commits) + `flash_cards.html` (S618 → S703, 26 commits; the clean first surface bought the second): cold 1× / 4× × EN / HE × light / dark, 40 + 26 interactions by real input @4× and @1×. FOUND 0 on both; 1 fix from the queue (the S321 P4).** Branch `claude/hopeful-gauss-84xtgn`, …[full text: IMPROVEMENT_ARCHIVE.md]
 
-- [x] 2026-11-29 | (S702 close-out) | branch/deploy note | **S702 = G on `letter_learner.html` (S611 → S702, 18 commits) + `hebrew_dictionary.html` (S617 → S702, 37 commits; the clean first surface bought the second): 152 + 32 PDFs, 24 font prints, 24 bulk runs — FOUND 0 on both; 2 fixes from the queue.** Branch `claude/hopeful-gauss-84xtgn`, continuing draft PR #433; `sw.js` v1601; nothing live. …[full text: IMPROVEMENT_ARCHIVE.md]
-
 ## Metrics
 
 ### Per-session log (one line per session)
+
+- 2026-11-29 | **S707** | iters: 1 | tools: none | patterns fixed: none | pass run: M (parsha_emojis + letter_learner; FOUND 0, 0) | gates: none
 
 - 2026-11-29 | **S706** | iters: 2 | tools: name_tags ×1, sw ×1 | patterns fixed: text-field-under-16px-zooms-on-ios-focus ×1 (2 carriers) | pass run: N (name_tags, S615 → S706; FOUND 1, FIXED 1) | gates: none
 
@@ -424,11 +426,9 @@ _(none)_
 
 - 2026-11-28 | **S688** | iters: 5 | tools: fontmaker ×2, torah_trainer, tefillah_trainer, coverage.mjs, sw ×3, probes ×2 | patterns fixed: — | pass run: N (fontmaker, S595 → S688; FOUND 3, FIXED 1; 1 P3, 1 P4) | gates: none
 
-- 2026-11-27 | **S687** | iters: 4 | tools: fontmaker ×2, flash_cards, sw, probe | patterns fixed: — | pass run: G (fontmaker, S593 → S687; FOUND 2, FIXED 2; 1 P3) | gates: none
-
 ### Tool coverage (last-touched date per tool)
 
-- **Snapshot S706 (2026-11-29):** name_tags.html ×1, sw.js ×1 · S705: Hebrew_Font_Maker.html ×1, sw.js ×1
+- **Snapshot S707 (2026-11-29):** none (ledger only) · S706: name_tags.html ×1, sw.js ×1
 
 ### Pattern health (one status line per pattern — shape, owner, detection and record: docs/reference/loop-patterns.md)
 
@@ -810,7 +810,7 @@ _(none)_
 
 - N mobile & touch (one tool): 2026-11-29 (**S706 — `name_tags.html` (S615 → S706, 42 commits)**: an 18-student class pasted by taps × SE, 320 SE, iPhone 13 + landscape, Pixel 7, Galaxy S8 × EN / HE × light / dark — 0 sideways scroll, nothing clipped, only the toast fixed; fields: autocapitalize / autocorrect / spellcheck right on every name field, 2 under 16px → FIXED; touch: the keyboard …[full text: IMPROVEMENT_ARCHIVE.md]
 
-- M aesthetics & visual design (one surface): 2026-11-29 (**S701 — 50th M, `classroom_dashboard.html` (S610 → S701, 61 commits: the lockup, the navy footer, the shared classes in the picker, Schedule Sync, Bulk edit's grid): 19 views × 8 cells = 152 shots, 0 page errors; census arms (small, contrast composited, Hebrew tracking / italic, clipping, UA face) + judged by eye. FOUND 2 (the dark off …[full text: IMPROVEMENT_ARCHIVE.md]
+- M aesthetics (one tool): 2026-11-29 (**S707 — `parsha_emojis.html` + `parsha/bereshit.html` (S616 → S707) and `letter_learner.html` (S625 → S707)**: Today, Genesis, View All, the coloring popup and its 54 sheets; the Letter Learner's grid, a card, its Vowels and Coloring tabs, the bulk popup, Cursive and Vowels modes — × EN light / dark 1280, HE light / dark 800; 0 page errors, 0 sideways …[full text: IMPROVEMENT_ARCHIVE.md]
 
 - K i18n / localization audit: 2026-11-06 (**S623 — 37th K, `843984b3..2d9e7e23` (525 commits; the Trope Atlas', Name Tags', the assignments and review pages' and the `parsha/` pages' first K): CSV +925 / −2 / 67 reworded (parity, arrows, plurals read); static 5,956 refs (0 missing) + 3,460 fallback sites; blind 0/12,102 added lines; 42 live-switch cells on the tree and the base (raw keys 0, …[full text: IMPROVEMENT_ARCHIVE.md]
 
@@ -838,4 +838,4 @@ _(none)_
 
 - F cross-tool consistency: 2026-11-08 (**S630 — 41st F, long-build progress (S542's F-next; the affordance's first F): 13 presses that build before they answer, by real clicks with an animation-frame recorder, real PDF libraries from a cache, a held CDN, double presses at raw points. FOUND 2, FIXED 2 (+1 P4). F-next: destructive-action confirms.**)
 
-**Next session (S707):** **Branch `claude/hopeful-gauss-84xtgn` (S687–S706, draft PR #433): open → continue; merged → fresh branch off `origin/main`.** `sw.js` **v1605**, FM **6.0**, corpus ?v=**9**, catalog ?v=**9**. ⚑ drift: main=e1636db sw=v1605 fm=6.0 migration=0014_saves_tool_tefillah_trainer.sql live=yes functions=eb3e7ad sdk=2.116.0 config=58edf33 keepalive=aed4e7b ⚑ Stalest next: M parsha_emojis (S616; pointer: M), then C letter_learner / parsha_emojis (S620), E (suite, S621), K (suite, S623). ⚑ Suite passes are aging: E S621, K S623, I S628, F S630, B S631. ⚑ S610's last five glyph strings on the dashboard need new shared icons. ⚑ Queue: the credits-only last sheet on the Tutor (S689) and the Trainer (S684); the FM Width dialog's 1.9 s scan @4× (S688 P3); the failed-locale raw keys (S685, a shared script); the Hebrew collapsed-panel triangle (S637, a design call); the dark pill outline (S695, gate 3); the Resources search seed (S697, gate 1). ⚑ Awaiting: S681, S662, S653, S652.
+**Next session (S708):** **Branch `claude/hopeful-gauss-84xtgn` (S687–S707, draft PR #433): open → continue; merged → fresh branch off `origin/main`.** `sw.js` **v1605**, FM **6.0**, corpus ?v=**9**, catalog ?v=**9**. ⚑ drift: main=e1636db sw=v1605 fm=6.0 migration=0014_saves_tool_tefillah_trainer.sql live=yes functions=eb3e7ad sdk=2.116.0 config=58edf33 keepalive=aed4e7b ⚑ Stalest next: C letter_learner / parsha_emojis (S620; pointer: C), then E (suite, S621), K (suite, S623), P name_tags (S624). ⚑ Suite passes are aging: E S621, K S623, I S628, F S630, B S631. ⚑ S610's last five glyph strings on the dashboard need new shared icons. ⚑ Queue: the credits-only last sheet on the Tutor (S689) and the Trainer (S684); the FM Width dialog's 1.9 s scan @4× (S688 P3); the failed-locale raw keys (S685, a shared script); the Hebrew collapsed-panel triangle (S637, a design call); the dark pill outline (S695, gate 3); the Resources search seed (S697, gate 1). ⚑ Awaiting: S681, S662, S653, S652.

@@ -4,6 +4,15 @@
 > previous session already refuted. Never read it whole. Entries are moved here verbatim from the ledger's Candidates
 > by `scripts/compact-ledger.mjs`; they are records, not open work. Full history: `docs/IMPROVEMENT_ARCHIVE.md`.
 
+## S707 (2026-11-29) — pass M on `parsha_emojis.html` (its 3rd: S522 → S616 → S707) + `letter_learner.html` (its 3rd: S536 → S625 → S707); FOUND 0 on both
+
+- [ ] P4 (**NEW S707 Pass M — receipts, so the next M on either page starts here**) | parsha_emojis.html, parsha/*.html, letter_learner.html |
+  - **Harness `m707/` (scratchpad, `g702/lib.mjs` `openP`):** `shots.mjs` (Parsha Emojis: Today, Genesis, View All, the coloring popup, Select all; `parsha/bereshit.html`), `shots-ll.mjs` (the Letter Learner's grid, Bet's card, its Vowels and Coloring tabs, the bulk popup with all 31, Cursive, Vowels mode); per view a census — text under 11.2px, text contrast against its opaque plate (a gradient or image plate skipped), `nowrap` clips, a pictographic emoji in a control's label, sideways scroll; screenshots in `m707/out/`.
+  - **Cells:** EN light 1280, EN dark 1280, HE light 800, HE dark 800; 0 page errors, 0 sideways scroll, 0 emoji in controls, 0 low-contrast text.
+  - **Flagged and known by design (not re-filed):** `span.et-badge` 10.88px (S616: the Trainer gallery's badge rule); the popups' 4.4–10.3px text is the sheet drawn at preview scale (paper is G's); the coloring sheet's `.ll-cs-credit` 9.68px is the sheet's own credit at preview scale; the `.vh` legend and the footer's social labels are visually hidden.
+  - **Probe trap:** a contrast helper that reads `rgb()` numbers mis-reads `color(srgb 0.89 0.71 0.35)` (0–1 channels) as near-black — the Letter Learner's dark `.ll-hit` letters read 1.23:1; the real ratio, gold #e2b659 on #161c2a, is about 8.9:1. Parse `color(srgb …)` channels × 255 first (S614's `con.mjs` does).
+  - **Seen, a content question (gate 2), not filed:** Hebrew summaries in `ParashaEmojis.md` quote the verse with English curly quotes (“…”), which an RTL line shows unmirrored.
+
 ## S706 (2026-11-29) — pass N on `name_tags.html` (its 3rd: S534 → S615 → S706, 42 commits); FOUND 1 shape (2 carriers), FIXED
 
 - [ ] P4 (**NEW S706 Pass N — the arms and their receipts, so the next Name Tags N extends rather than repeats them**) | name_tags.html |
