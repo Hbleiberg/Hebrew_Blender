@@ -5925,7 +5925,7 @@ function savePreset() {
   // Saving under a name that already exists replaces that preset — the same destructive step the
   // row's ↺ button confirms, so Save confirms too (the flash-card twin's shape; the name stays in
   // the field on Cancel so the teacher can rename instead).
-  if (presets[name] !== undefined && !confirm(I18n.t('worksheet.presets.overwrite_confirm', { name: name }))) return;
+  if (presets[name] !== undefined && !confirm(I18n.t((window.IvritAccount && typeof IvritAccount.hasStoredSession === 'function' && IvritAccount.hasStoredSession()) ? 'worksheet.presets.overwrite_confirm_cloud' : 'worksheet.presets.overwrite_confirm', { name: name }))) return;
   presets[name] = getSettings();
   localStorage.setItem('hebrewBlender_presets', JSON.stringify(presets));
   document.getElementById('presetName').value = '';
@@ -5933,7 +5933,7 @@ function savePreset() {
 }
 
 function overwritePreset(name) {
-  if (!confirm(I18n.t('worksheet.presets.overwrite_confirm', { name: name }))) return;
+  if (!confirm(I18n.t((window.IvritAccount && typeof IvritAccount.hasStoredSession === 'function' && IvritAccount.hasStoredSession()) ? 'worksheet.presets.overwrite_confirm_cloud' : 'worksheet.presets.overwrite_confirm', { name: name }))) return;
   const presets = readPresets();
   presets[name] = getSettings();
   localStorage.setItem('hebrewBlender_presets', JSON.stringify(presets));

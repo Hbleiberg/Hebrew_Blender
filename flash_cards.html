@@ -5237,7 +5237,7 @@ function savePreset() {
   _setPresetNameNote('');
   const presets = readPresets();
   if (presets[name]) {
-    if (!confirm(I18n.t('flashcards.teachertools.preset_overwrite_confirm', { name: name }))) return;
+    if (!confirm(I18n.t((window.IvritAccount && typeof IvritAccount.hasStoredSession === 'function' && IvritAccount.hasStoredSession()) ? 'flashcards.teachertools.preset_overwrite_confirm_cloud' : 'flashcards.teachertools.preset_overwrite_confirm', { name: name }))) return;
   }
   presets[name] = { settings: getSettings(), order: Date.now() };
   writePresets(presets);
@@ -5258,7 +5258,7 @@ function saveDeckFromResults() {
   const name = (input.value || '').trim();
   if (!name) { _setSaveDeckNote('flashcards.teachertools.preset_name_required'); input.focus(); return; }
   const presets = readPresets();
-  if (presets[name] && !confirm(I18n.t('flashcards.teachertools.preset_overwrite_confirm', { name: name }))) return;
+  if (presets[name] && !confirm(I18n.t((window.IvritAccount && typeof IvritAccount.hasStoredSession === 'function' && IvritAccount.hasStoredSession()) ? 'flashcards.teachertools.preset_overwrite_confirm_cloud' : 'flashcards.teachertools.preset_overwrite_confirm', { name: name }))) return;
   presets[name] = { settings: getSettings(), order: Date.now() };
   writePresets(presets);
   renderPresets();
@@ -5296,7 +5296,7 @@ function deletePreset(name) {
 function overwritePreset(name) {
   const presets = readPresets();
   if (!presets[name]) return;
-  if (!confirm(I18n.t('flashcards.teachertools.preset_overwrite_current_confirm', { name: name }))) return;
+  if (!confirm(I18n.t((window.IvritAccount && typeof IvritAccount.hasStoredSession === 'function' && IvritAccount.hasStoredSession()) ? 'flashcards.teachertools.preset_overwrite_current_confirm_cloud' : 'flashcards.teachertools.preset_overwrite_current_confirm', { name: name }))) return;
   presets[name] = { settings: getSettings(), order: presets[name].order || Date.now() };
   writePresets(presets);
   renderPresets();

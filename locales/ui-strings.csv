@@ -381,6 +381,7 @@ dashboard.preset.duplicate_title,Duplicate,שכפול,preset row button title,
 dashboard.preset.load,Load,טען,preset row button,
 dashboard.preset.name_placeholder,Preset name,שם תבנית,preset name input placeholder,
 dashboard.preset.overwrite_confirm,"Overwrite preset ""{name}"" with current settings?","לדרוס את התבנית ""{name}"" בהגדרות הנוכחיות?",confirm dialog,mixed UI+content — do not translate {…}
+dashboard.preset.overwrite_confirm_cloud,"Overwrite preset ""{name}"" with current settings? You are signed in, so the change reaches your account and every device.","לדרוס את התבנית ""{name}"" בהגדרות הנוכחיות? אתם מחוברים, ולכן השינוי יגיע לחשבון ולכל מכשיר.",confirm dialog while signed in,mixed UI+content — do not translate {name}
 dashboard.preset.overwrite_title,Overwrite with current settings,דרוס בהגדרות הנוכחיות,preset row button title,
 dashboard.preset.quickstart_button,✨ Quick-start layouts…,✨ פריסות התחלה מהירה…,presets panel button,leading-emoji
 dashboard.preset.quickstart_desc,Apply a ready-made setup — including a general-classroom layout — then tweak it and Save it as your own preset.,החילו הגדרה מוכנה — כולל פריסת כיתה כללית — ואז התאימו ושמרו אותה כתבנית משלכם.,presets panel prose,
@@ -504,12 +505,14 @@ dashboard.schedule.load_day_extra_rows.one,1 entry didn't fit the current period
 dashboard.schedule.load_day_extra_rows.other,{n} entries didn't fit the current periods.,{n} רשומות לא התאימו לשיעורים הקיימים.,toast after loading a legacy schedule into a day,plural
 dashboard.schedule.load_day_title,Load into which day?,לטעון לאיזה יום?,legacy-schedule day-picker menu title,
 dashboard.schedule.load_week_confirm,"Load schedule ""{name}""? It will replace your current weekly grid.","לטעון את מערכת השעות ""{name}""? היא תחליף את הרשת השבועית הנוכחית.",confirm dialog,mixed UI+content — do not translate {…}
+dashboard.schedule.load_week_confirm_cloud,"Load schedule ""{name}""? It will replace your current weekly grid. You are signed in, so the change reaches your account and every device.","לטעון את מערכת השעות ""{name}""? היא תחליף את הרשת השבועית הנוכחית. אתם מחוברים, ולכן השינוי יגיע לחשבון ולכל מכשיר.",confirm dialog while signed in,mixed UI+content — do not translate {name}
 dashboard.schedule.next_at,at {time},בשעה {time},next block value,
 dashboard.schedule.next_label,Next,הבא,now/next block label,
 dashboard.schedule.no_school_today,No school today,אין לימודים היום,weekly now-block / preview label for an empty or hidden day,
 dashboard.schedule.now_label,Now,עכשיו,now/next block label,
 dashboard.schedule.nownext_tip,Shows the current period and the upcoming one (with preset names) in the center of the dashboard.,מציג את השיעור הנוכחי ואת הבא (עם שמות התבניות) במרכז לוח המחוונים.,settings tooltip,
 dashboard.schedule.overwrite_confirm,"Overwrite schedule ""{name}"" with the current schedule?","לדרוס את מערכת השעות ""{name}"" במערכת השעות הנוכחית?",confirm dialog,mixed UI+content — do not translate {…}
+dashboard.schedule.overwrite_confirm_cloud,"Overwrite schedule ""{name}"" with the current schedule? You are signed in, so the change reaches your account and every device.","לדרוס את מערכת השעות ""{name}"" במערכת השעות הנוכחית? אתם מחוברים, ולכן השינוי יגיע לחשבון ולכל מכשיר.",confirm dialog while signed in,mixed UI+content — do not translate {name}
 dashboard.schedule.overwrite_title,Overwrite with current schedule,דרוס במערכת השעות הנוכחית,saved schedule row button title,
 dashboard.schedule.palette_aria,Class palette,לוח כיתות,weekly editor palette toolbar,aria-label only
 dashboard.schedule.passing_label,Passing,מעבר,weekly now-block label during the gap between periods,
@@ -5499,6 +5502,7 @@ worksheet.presets.load,Load,טען,preset action button,
 worksheet.presets.name_note_empty,Enter a preset name to save.,הזינו שם להגדרה כדי לשמור.,inline validation note,
 worksheet.presets.name_placeholder,Preset name...,שם ההגדרה...,input placeholder,
 worksheet.presets.overwrite_confirm,"Overwrite preset ""{name}"" with current settings?","לדרוס על ההגדרה ""{name}"" עם ההגדרות הנוכחיות?",confirm dialog,mixed UI+content — do not translate {…}
+worksheet.presets.overwrite_confirm_cloud,"Overwrite preset ""{name}"" with current settings? You are signed in, so the change reaches your account and every device.","לדרוס על ההגדרה ""{name}"" עם ההגדרות הנוכחיות? אתם מחוברים, ולכן השינוי יגיע לחשבון ולכל מכשיר.",confirm dialog while signed in,mixed UI+content — do not translate {name}
 worksheet.presets.overwrite_title,Overwrite with current settings,דריסה עם ההגדרות הנוכחיות,preset action button title,aria-label only
 worksheet.presets.panel_title,Saved Presets,הגדרות שמורות,panel title,
 worksheet.presets.panel_tooltip,"Save your current letter, vowel, and layout settings as a named preset. Load it later to instantly restore everything — great for switching between class levels or drill types.","שמרו את הגדרות האותיות, התנועות והפריסה הנוכחיות שלכם כהגדרה בשם. טענו אותה מאוחר יותר כדי לשחזר הכול מיד — מצוין למעבר בין רמות כיתה או סוגי תרגול.",tooltip,
@@ -5718,9 +5722,11 @@ worksheet.vowels.sub.short_eh,short EH,EH קצר,vowel chip subtext,
 worksheet.vowels.sub.uh,UH / silent,UH / שקט,vowel chip subtext,
 worksheet.zoom.slider_aria,Zoom,זום,zoom bar slider aria-label,
 flashcards.teachertools.preset_overwrite_confirm,"Overwrite preset ""{name}""?","לדרוס על ההגדרה השמורה ""{name}""?",Confirm before overwriting an existing preset on save,has {name}
+flashcards.teachertools.preset_overwrite_confirm_cloud,"Overwrite preset ""{name}""? You are signed in, so the change reaches your account and every device.","לדרוס על ההגדרה השמורה ""{name}""? אתם מחוברים, ולכן השינוי יגיע לחשבון ולכל מכשיר.",confirm dialog while signed in,mixed UI+content — do not translate {name}
 flashcards.teachertools.preset_delete_confirm,"Delete preset ""{name}""?","למחוק את ההגדרה השמורה ""{name}""?",Confirm before deleting a preset,has {name}
 flashcards.teachertools.preset_delete_confirm_cloud,"Delete preset ""{name}""? You are signed in, so it is removed from your account and from every device.","למחוק את ההגדרה השמורה ""{name}""? אתם מחוברים, ולכן היא תוסר מהחשבון ומכל מכשיר.",Confirm before deleting a preset while signed in,has {name}
 flashcards.teachertools.preset_overwrite_current_confirm,"Overwrite preset ""{name}"" with current settings?","לדרוס על ההגדרה ""{name}"" עם ההגדרות הנוכחיות?",Confirm overwrite from the preset row save action,has {name}
+flashcards.teachertools.preset_overwrite_current_confirm_cloud,"Overwrite preset ""{name}"" with current settings? You are signed in, so the change reaches your account and every device.","לדרוס על ההגדרה ""{name}"" עם ההגדרות הנוכחיות? אתם מחוברים, ולכן השינוי יגיע לחשבון ולכל מכשיר.",confirm dialog while signed in,mixed UI+content — do not translate {name}
 flashcards.teachertools.preset_name_required,Enter a preset name to save.,הזינו שם להגדרה כדי לשמור.,Inline note when Save pressed with empty preset name,
 flashcards.results.no_results_to_save,No drill results to save.,אין תוצאות תרגול לשמירה.,Guard when tapping Save Results with nothing to save,
 flashcards.card.end_early_confirm,End practice and see results so far?,לסיים את התרגול ולראות את התוצאות עד כה?,Confirm dialog for the End Practice Early button,

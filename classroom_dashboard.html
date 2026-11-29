@@ -8133,7 +8133,7 @@ function mountSidebarResize(cfg) {
     // Saving under a name that already exists replaces that preset — the same destructive step the
     // row's ↺ button confirms, so Save confirms too (the flash-card twin's shape; the name stays in
     // the field on Cancel so the teacher can rename instead).
-    if (presets[name] !== undefined && !confirm(I18n.t('dashboard.preset.overwrite_confirm', { name: name }))) return;
+    if (presets[name] !== undefined && !confirm(I18n.t((window.IvritAccount && typeof IvritAccount.hasStoredSession === 'function' && IvritAccount.hasStoredSession()) ? 'dashboard.preset.overwrite_confirm_cloud' : 'dashboard.preset.overwrite_confirm', { name: name }))) return;
     presets[name] = getSettings({ forPreset: true });   // rosters are shared — snapshot only activeRosterId
     savePresetsStorage();
     _boardPreset = name;   // the board is that preset now
@@ -8146,7 +8146,7 @@ function mountSidebarResize(cfg) {
     saveSettingsToStorage();
   }
   function overwritePreset(name) {
-    if (!confirm(I18n.t('dashboard.preset.overwrite_confirm', { name: name }))) return;
+    if (!confirm(I18n.t((window.IvritAccount && typeof IvritAccount.hasStoredSession === 'function' && IvritAccount.hasStoredSession()) ? 'dashboard.preset.overwrite_confirm_cloud' : 'dashboard.preset.overwrite_confirm', { name: name }))) return;
     presets[name] = getSettings({ forPreset: true });   // rosters are shared — snapshot only activeRosterId
     savePresetsStorage();
     _boardPreset = name;
@@ -11056,7 +11056,7 @@ else ivritInit();
     // Saving under a name that already exists replaces that schedule — the same destructive step the
     // row's ↺ button confirms, so Save confirms too (savePreset's shape; the name stays in the field
     // on Cancel so the teacher can rename instead).
-    if (savedSchedules[name] !== undefined && !confirm(I18n.t('dashboard.schedule.overwrite_confirm', { name: name }))) return;
+    if (savedSchedules[name] !== undefined && !confirm(I18n.t((window.IvritAccount && typeof IvritAccount.hasStoredSession === 'function' && IvritAccount.hasStoredSession()) ? 'dashboard.schedule.overwrite_confirm_cloud' : 'dashboard.schedule.overwrite_confirm', { name: name }))) return;
     savedSchedules[name] = { v: 2, week: weekForSaving(week) };
     saveSchedulesStorage();
     document.getElementById('swmSaveName').value = '';
@@ -11248,7 +11248,7 @@ else ivritInit();
     // v2 entry = a whole weekly grid; loading replaces the current grid, so confirm first.
     // This branch must run BEFORE normalizeSchedule, which is array-only and would flatten it.
     if (!Array.isArray(entry) && entry.v === 2) {
-      if (!confirm(I18n.t('dashboard.schedule.load_week_confirm', { name: name }))) return;
+      if (!confirm(I18n.t((window.IvritAccount && typeof IvritAccount.hasStoredSession === 'function' && IvritAccount.hasStoredSession()) ? 'dashboard.schedule.load_week_confirm_cloud' : 'dashboard.schedule.load_week_confirm', { name: name }))) return;
       const wk = normalizeScheduleWeek(entry.week);
       if (!wk) return;
       // A saved cycle carries no anchor: the board stays on the week it is on (the current anchor, else this week is A).
@@ -11267,7 +11267,7 @@ else ivritInit();
   }
 
   function overwriteSavedSchedule(name) {
-    if (!confirm(I18n.t('dashboard.schedule.overwrite_confirm', { name: name }))) return;
+    if (!confirm(I18n.t((window.IvritAccount && typeof IvritAccount.hasStoredSession === 'function' && IvritAccount.hasStoredSession()) ? 'dashboard.schedule.overwrite_confirm_cloud' : 'dashboard.schedule.overwrite_confirm', { name: name }))) return;
     savedSchedules[name] = settings.scheduleWeek
       ? { v: 2, week: weekForSaving(settings.scheduleWeek) }
       : JSON.parse(JSON.stringify(settings.currentSchedule || []));
