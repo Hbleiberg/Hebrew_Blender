@@ -4,6 +4,11 @@
 > previous session already refuted. Never read it whole. Entries are moved here verbatim from the ledger's Candidates
 > by `scripts/compact-ledger.mjs`; they are records, not open work. Full history: `docs/IMPROVEMENT_ARCHIVE.md`.
 
+## S739 (2026-11-29) — pass P on Flash Cards (FOUND 0)
+
+- [ ] P4 (**NEW S739 Pass P — receipts**) | flash_cards.html, index.html |
+  - **Static:** the hub's import names `flashCardProfiles` (the file key), not `hebrewFlashCards_profiles`: a grep for the storage key reads 0 there — follow `mergeFlashCardProfiles`.
+
 ## S738 (2026-11-29) — pass L (FOUND 0)
 
 - [ ] P4 (**NEW S738 Pass L — receipts**) | suite-wide |
