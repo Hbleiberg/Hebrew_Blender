@@ -4,6 +4,14 @@
 > previous session already refuted. Never read it whole. Entries are moved here verbatim from the ledger's Candidates
 > by `scripts/compact-ledger.mjs`; they are records, not open work. Full history: `docs/IMPROVEMENT_ARCHIVE.md`.
 
+## S713 (2026-11-29) — pass G on `parsha_emojis.html` + `parsha/`, `holidays/`, the coloring hub (S626 → S713) and `name_tags.html` (S636 → S713); FOUND 0 on both
+
+- [ ] P4 (**NEW S713 Pass G — receipts, so the next G on either page starts here**) | parsha_emojis.html, parsha/*.html, holidays/*.html, jewish-coloring-pages.html, name_tags.html |
+  - **Harness `g713/` (scratchpad, `g702/lib.mjs` `openP`; poppler):** `print.mjs` — the page's views by `page.pdf` at 0.4in under print media (the header, view bar, footer, cracks and the popup's button checked hidden), the popup by real clicks (Select all, four radios, Print counted) then `preferCSSPageSize`, the generated pages by Ctrl+P; dark vs light rasterized at 30 dpi. `nt.mjs` — a class of 12 made through `IvritClasses`, every layout by real clicks, `#ntPrintBtn`, the preview's "n pages" vs the PDF, each English name in the PDF text.
+  - **Parsha Emojis receipts:** Today 1 page, Genesis 3 Letter / 2 A4 (EN) and 2 / 2 (HE), View All 11 Letter / 10 A4; dark = light 0 px; the popup: Letter portrait 1 EN → 54 pages 8.5×11, A4 landscape 2 HE → 27 portrait pages (2 a sheet turns the paper, `etCsLayout`), Letter landscape 4 Both → 14 pages 11×8.5 with the shrink note naming the sheets it shrank, A4 portrait 1 Both → 54; Print pressed once each; the parsha, holiday and hub pages 1 / 1 / 9 pages, no chrome. (The text census's junk hits were synopses saying "how to".)
+  - **Name Tags receipts:** plain 1–10 → 12 / 6 / 3 / 2 / 2 / 2 pages (1 and 4 turned), Avery 1–10 on Letter whatever the paper radio (disabled in Avery mode, by design) with the same counts, the outline option on Avery 6, tent 1 / 2 → 12 / 6 with the upper half upside down; all = the preview's count; 12 / 12 names on every non-rotated layout; EN light = HE dark in pages and paper.
+  - **Probe traps:** Avery 4-up rotates its labels, so `pdftotext` interleaves Hebrew and English and a name census reads 0 — rasterize instead; the tent checkbox is disabled above 2 a page (its note says so), so pick the count first.
+
 ## S712 (2026-11-29) — pass P on `name_tags.html` (S624 → S712) + `parsha_emojis.html` (S633 → S712); FOUND 0 on both
 
 - [ ] P4 (**NEW S712 Pass P — receipts, so the next P on either page starts here**) | name_tags.html, parsha_emojis.html |
