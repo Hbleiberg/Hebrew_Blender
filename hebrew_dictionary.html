@@ -5376,6 +5376,7 @@ const EMOJI_SETTINGS_KEY = 'hebrewDictionary_emojiSettings';
 let EMOJI_DATA = null;          // { categories: [{name, subcategories:[]}], emojis: [...] }
 let emojiMode = false;
 let emojiGender = 'all';        // 'all' | 'masc' | 'fem'
+let _emojiGenderPicked = false;   // a gender chosen on this page (until then a stored one this build lacks is kept)
 let emojiSelectedSubs = null;   // Set of "Category|Subcategory" — null = all selected
 let emojiFiltered = [];
 
@@ -5399,11 +5400,18 @@ function storedEmojiExclusions() {
 }
 function saveEmojiSettings() {
   try {
-    const blob = { mode: emojiMode, gender: emojiGender, excludedSubs: [] };
+    // The blob syncs (SUITE_PREFS.dictEmojiSettings), so it is written over what is stored: a newer build's
+    // field, a gender this build does not offer (until a gender is picked here) and an exclusion naming a
+    // subcategory this catalogue lacks all stay, rather than being cut from the account on the next save.
+    const prev = loadEmojiSettings();
+    const base = (prev && typeof prev === 'object' && !Array.isArray(prev)) ? prev : {};
+    const keepGender = !_emojiGenderPicked && emojiGender === 'all' && typeof base.gender === 'string' && !['all', 'masc', 'fem'].includes(base.gender);
+    const blob = ivritSafeAssign(ivritSafeAssign({}, base), { mode: emojiMode, gender: keepGender ? base.gender : emojiGender, excludedSubs: [] });
     if (EMOJI_DATA && emojiSelectedSubs) {
       const allSubs = [];
       EMOJI_DATA.categories.forEach(c => c.subcategories.forEach(s => allSubs.push(c.name + '|' + s)));
-      blob.excludedSubs = allSubs.filter(k => !emojiSelectedSubs.has(k));
+      const known = new Set(allSubs);
+      blob.excludedSubs = allSubs.filter(k => !emojiSelectedSubs.has(k)).concat(storedEmojiExclusions().filter(k => !known.has(k)));
     } else {
       blob.excludedSubs = storedEmojiExclusions();   // not loaded yet: keep what was stored
     }
@@ -5483,6 +5491,7 @@ function retryEmojiData() {   // the emoji register's ↻ — re-runs the same l
 
 function setEmojiGender(g) {
   emojiGender = g;
+  _emojiGenderPicked = true;
   // [data-gender] is REQUIRED here: the Words/Emojis/Shoresh mode switcher reuses
   // .emoji-gender-btn, so an unscoped sweep cleared the mode switcher's own highlight.
   document.querySelectorAll('.emoji-gender-btn[data-gender]').forEach(b =>
