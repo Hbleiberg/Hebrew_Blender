@@ -1930,6 +1930,9 @@ html[lang="he"] .tp-label{letter-spacing:normal;text-transform:none;}
   .ltile.sel .lt-heb, .ltile.sel .lt-name, .ltile.sel .mark-prev, .wtab.active::after { color: HighlightText; }
   .mark-sq.active { outline: 3px solid Highlight; outline-offset: -3px; }
 }
+/* The stage stays left-to-right (rulers, guides), but its gray centered captions are sentences: in the Hebrew interface they run
+   right to left, so a caption's final period or ellipsis ends it instead of starting it. */
+html[dir="rtl"] svg text[text-anchor="middle"][fill="#9aa0aa"], html[dir="rtl"] #cropCaption { direction: rtl; }
 </style>
 </head>
 <body><a class="skip-link" href="#mainContent" data-i18n="fontmaker.a11y.skip_to_workspace">Skip to the workspace</a>
