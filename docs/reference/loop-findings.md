@@ -4,6 +4,12 @@
 > previous session already refuted. Never read it whole. Entries are moved here verbatim from the ledger's Candidates
 > by `scripts/compact-ledger.mjs`; they are records, not open work. Full history: `docs/IMPROVEMENT_ARCHIVE.md`.
 
+## S736 (2026-11-29) — pass C on the dictionary (FOUND 0)
+
+- [ ] P4 (**NEW S736 Pass C — receipts**) | hebrew_dictionary.html |
+  - **Harness `c736/` (scratchpad):** `a11y.mjs` (`c720`'s census + a dialog probe: role, `aria-modal`, a name, focus inside, 40 Tabs), `motion.mjs`. The Word Lists window reuses `#wordModal`.
+  - **Settled:** the gematria badge's name is what it shows ("ג 376"), its title the action (S656's design, `de223003`).
+
 ## S735 (2026-11-29) — pass D on the Torah Trainer and the dashboard (FOUND 0)
 
 - [ ] P4 (**NEW S735 Pass D — receipts**) | torah_trainer.html, classroom_dashboard.html |
