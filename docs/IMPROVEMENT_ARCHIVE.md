@@ -100919,3 +100919,29 @@ _(prior)_ **Next session (S748):** **Branch `claude/hopeful-gauss-84xtgn` (S687�
 - G print & export fidelity (one tool): 2026-11-29 (**S749 — `trope_atlas.html` (S669 → S749)**: `g749/print.mjs` × EN light Letter / HE dark A4, each from Cards and from Grid: 79 / 73 pages, 0 blank, all 598 staffs drawn, 0 scrollers clipping on paper, white paper and navy ink from either theme, 0 controls on paper; the Grid prints the card layout (its PDF text identical to the Cards' in both cells — the wide table read past the edge only in `emulateMedia('print')` before the print's own `beforeprint`), 0 errors. FOUND 0. G-next: tefillah (S676), torah (S684).)
 
 _(prior)_ **Next session (S749):** **Branch `claude/hopeful-gauss-84xtgn` (S687–S748, draft PR #433): open → continue; merged → fresh branch off `origin/main`.** `sw.js` **v1608**, FM **6.0**, corpus ?v=**9**, catalog ?v=**9**. ⚑ drift: main=e1636db sw=v1608 fm=6.0 migration=0014_saves_tool_tefillah_trainer.sql live=yes functions=eb3e7ad sdk=2.116.0 config=58edf33 keepalive=aed4e7b ⚑ Stalest next (coverage): G atlas (S669; pointer: G), then H atlas (S671), P tefillah (S672), N tefillah (S673). ⚑ Open for the maintainer: the dictionary's "2L" badge in Hebrew and the Font Maker's guide labels (wording), the dictionary's gold header buttons (gate 3). ⚑ Harnesses `g728/`, `h727/`, `h726/`, `s719/`, `m721/`, `n723/`, `v722/`. ⚑ `n747/`, `c745/`, `d744/`. ⚑ S610's last five glyph strings on the dashboard need new shared icons. ⚑ Queue: the credits-only last sheet on the Tutor (S689) and the Trainer (S684); the FM Width dialog's 1.9 s scan @4× (S688 P3); the failed-locale raw keys (S685, a shared script); the Hebrew collapsed-panel triangle (S637, a design call); the dark pill outline (S695, gate 3); the Resources search seed (S697, gate 1). ⚑ Awaiting: S681, S662, S653, S652.
+
+
+<!-- archived by compact-ledger at the S751 boundary, 2026-11-29 -->
+## Compaction (S751, 2026-11-29) — moved verbatim from the live ledger
+
+### from Candidates — aged P4 (found more than 90 sessions before S751)
+
+- [ ] P4 (**NEW S660 M**) | hebrew_blend_generator.html | **A blend Self-Check in an 800px window keeps five 47px cards**: two-digit numbers run into the Hebrew, every hint wraps, and the controls row wraps to three lines (the sheet is 363px beside the sidebar). | found S660
+
+### from Done
+
+- [x] 2026-11-29 | (S750 close-out) | branch/deploy note | **S750 = H on `trope_atlas.html` (S671 → S750) and, clean, on `tefillah_trainer.html` (S674 → S750): FOUND 0. 1 fix: the coverage tool read `+ the chrome bundle` as no surface, so N's chrome showed S667 after S747 visited it.** Branch `claude/hopeful-gauss-84xtgn`, continuing draft PR #433; `sw.js` v1608; nothing live. Decisions deferred to maintainer: none new.
+
+- [x] 2026-11-29 | 36fd31ab | scripts/loop/coverage.mjs | `surfacesOf` takes `+ the chrome bundle` as the chrome surface (only before `chrome`: `+ the student` / `+ the atlas` in two older heads would have moved H's atlas and torah) | `coverage.mjs` before / after: only N's chrome moved (S667 → S747); `--check` agrees
+
+- [x] 2026-11-29 | (S745 close-out) | branch/deploy note | **S745 = C on `trope_atlas.html` (S665 → S745): FOUND 0.** Branch `claude/hopeful-gauss-84xtgn`, continuing draft PR #433; `sw.js` v1608; nothing live.
+
+### from Per-session log (one line per session)
+
+- 2026-11-29 | **S730** | iters: 1 | tools: none | patterns fixed: none | pass run: H (dashboard; FOUND 1 seed) | gates: none
+
+### from Discovery-pass rotation (run one per session, stalest first)
+
+- H teacher walkthrough / paper-cuts (one tool): 2026-11-29 (**S750 — `trope_atlas.html` (S671 → S750) + `tefillah_trainer.html` (S674 → S750)**: `h750/l1.mjs` × EN light 1366×768 / HE dark 1024 — a bar-mitzvah tutor's lesson: the Torah chip (200 plays left), Tevir from the contents (heading 345 px down, focused), its Common-melody play (one pressed, ends by itself), key D, the phrase bar's Common melody and its Sof pasuk clause, print, a reload (key, melody, clause and group back; the address `#sys-cons_torah`); the student cell `s1.mjs` (5 table plays, one pressed at a time, a second press stops, Space plays, Stacked plays). `t1.mjs` × EN light 1366 / HE dark 1024 — a Mincha lesson: the Service filter (28), Sefard, Ashrei, transliteration, a line's Copy, a favorite (name prefilled, Enter saves), a reload (prayer, nusach, filter and transliteration back; the favorite's Open title right at load — S674's item 3 no longer reproduces); fullscreen at 1024 (six bar buttons, Hebrew 24 px). 0 page errors. FOUND 0. H-next: dictionary (S681), torah (S726).)
+
+_(prior)_ **Next session (S750):** **Branch `claude/hopeful-gauss-84xtgn` (S687–S749, draft PR #433): open → continue; merged → fresh branch off `origin/main`.** `sw.js` **v1608**, FM **6.0**, corpus ?v=**9**, catalog ?v=**9**. ⚑ drift: main=e1636db sw=v1608 fm=6.0 migration=0014_saves_tool_tefillah_trainer.sql live=yes functions=eb3e7ad sdk=2.116.0 config=58edf33 keepalive=aed4e7b ⚑ Stalest next (coverage): H atlas (S671; pointer: H), then P tefillah (S672), N tefillah (S673), H tefillah (S674). ⚑ Open for the maintainer: the dictionary's "2L" badge in Hebrew and the Font Maker's guide labels (wording), the dictionary's gold header buttons (gate 3). ⚑ Harnesses `g728/`, `h727/`, `h726/`, `s719/`, `m721/`, `n723/`, `v722/`. ⚑ `g749/print.mjs`, `n747/`, `c745/`, `d744/`. ⚑ A (S746) swept 5 of 160 ACTIVE patterns; the next A takes another batch. ⚑ S610's last five glyph strings on the dashboard need new shared icons. ⚑ Queue: the credits-only last sheet on the Tutor (S689) and the Trainer (S684); the FM Width dialog's 1.9 s scan @4× (S688 P3); the failed-locale raw keys (S685, a shared script); the Hebrew collapsed-panel triangle (S637, a design call); the dark pill outline (S695, gate 3); the Resources search seed (S697, gate 1). ⚑ Awaiting: S681, S662, S653, S652.

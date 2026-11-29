@@ -4,6 +4,14 @@
 > previous session already refuted. Never read it whole. Entries are moved here verbatim from the ledger's Candidates
 > by `scripts/compact-ledger.mjs`; they are records, not open work. Full history: `docs/IMPROVEMENT_ARCHIVE.md`.
 
+## S750 (2026-11-29) — pass H on the Atlas and the Tefillah Trainer (FOUND 0)
+
+- [ ] P4 (**NEW S750 Pass H — receipts**) | trope_atlas.html, tefillah_trainer.html, scripts/loop/coverage.mjs |
+  - **Harness `h750/` (scratchpad):** `look.mjs <page>` (the visible-controls census), `l1.mjs` (the Atlas lesson), `s1.mjs` (its student cell), `t1.mjs` (the Tefillah lesson), `t2.mjs` (fullscreen at 1024).
+  - **Measured, not defects:** the Atlas's Escape does not stop a play (no page in the suite stops audio on Escape; a second press does); with a Service filter on, the Tefillah picker keeps the prayer on screen listed (by design, its comment); Sefard's Ashrei is one line of 173 words (S674's census).
+  - **Trap:** headless Escape does not leave the Tefillah Trainer's fullscreen (the body class stays) — use its Exit button.
+  - **Coverage tool:** `+ the chrome bundle` (S747's head) counted no second surface; a general `+ the <word>` would also have read `+ the student` (S674) and `+ the atlas` (S726) as surfaces, so the rule takes `the` only before `chrome`.
+
 ## S749 (2026-11-29) — pass G on the Atlas (FOUND 0)
 
 - [ ] P4 (**NEW S749 Pass G — receipts**) | trope_atlas.html |
