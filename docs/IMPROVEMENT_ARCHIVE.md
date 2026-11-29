@@ -99957,3 +99957,33 @@ _(prior)_ **Next session (S702):** **Branch `claude/hopeful-gauss-84xtgn` (S687�
 - D performance (one tool): 2026-11-29 (**S703 — `letter_learner.html` (S612 → S703) + `flash_cards.html` (S618 → S703): cold 1× / 4× × EN / HE × light / dark (0 tasks over 200 ms on a plain load; the LL's `?letter=bet&tab=coloring` boot task 191–254 @4×, ~60 @1×), 40 LL + 26 FC interactions by real input. FOUND 0, 0; the bulk popup's copies rebuild at 4 a sheet 228–399 @4× (S612's left item).** D-next: parsha_emojis (S627), name_tags (S635), fontmaker (S650).)
 
 _(prior)_ **Next session (S703):** **Branch `claude/hopeful-gauss-84xtgn` (S687–S702, draft PR #433): open → continue; merged → fresh branch off `origin/main`.** `sw.js` **v1601**, FM **6.0**, corpus ?v=**9**, catalog ?v=**9**. ⚑ drift: main=e1636db sw=v1601 fm=6.0 migration=0014_saves_tool_tefillah_trainer.sql live=yes functions=eb3e7ad sdk=2.116.0 config=58edf33 keepalive=aed4e7b ⚑ Stalest next: D letter_learner (S612; pointer: D), then H generator (S613), C fontmaker (S614), N name_tags (S615). ⚑ Suite passes are aging: E S621, K S623, I S628, F S630, B S631 — the Font Maker 6.0 and the self-hosted OpenSiddur faces are still unseen by E, K, I, F, B. ⚑ S610's last five glyph strings on the dashboard need new shared icons (pin, two-way arrow, sparkle, shuffle) — a small icon-drawing task, then the S702 recipe (`ico.mjs`). ⚑ Queue: the credits-only last sheet on the Tutor (S689) and the Trainer (S684) — `break-before: avoid` refuted; the FM Width dialog's 1.9 s scan @4× (S688 P3); the failed-locale raw keys (S685); the dark pill outline (S695, gate 3); the Resources search seed (S697, gate 1). ⚑ Awaiting: S681, S662, S653, S652.
+
+
+<!-- archived by compact-ledger at the S705 boundary, 2026-11-29 -->
+## Compaction (S705, 2026-11-29) — moved verbatim from the live ledger
+
+### from Candidates — aged P4 (found more than 90 sessions before S705)
+
+- [ ] P4 (**NEW S614 C — the tour engine's**) | Hebrew_Font_Maker.html | **Tab out of an open tour and back leaves its Close and Next off-screen** (the fixed card follows its target out of view); S620 FIXED on the shared block's three carriers `79654c0f` — this page's own engine stays. | found S614
+
+### from Done
+
+- [x] 2026-11-29 | (S704 close-out) | branch/deploy note | **S704 = H on `hebrew_blend_generator.html` (S613 → S704, 48 commits): a 1st-grade blends unit (בּ מ ש × kamatz / patach) by real clicks — Generate, Class Set 4, Bingo, Tracing, Matching, a preset, Print, Copy link → a colleague's fresh device — × EN light 1280 / HE dark 800, + the student cell. FOUND 4: 1 FIXED, 3 P4 logged.** Branch `claude/hopeful-gauss-84xtgn`, continuing draft PR #433; `sw.js` v1603; nothing live. Decisions deferred to maintainer: none asked.
+
+- [x] 2026-11-29 | 82190bcf | hebrew_blend_generator.html | **A switch to Matching rebuilds the Class Set's versions** (after a Bingo or Tracing Generate it re-rendered the one held draw: 1 sheet under "Generate Class Set (4 versions)"; past 10 versions it now pulses Generate) | `h704/fix1.mjs` 8 type paths × EN light 1280 / HE dark 800 by real clicks against HEAD: Bingo → Matching 1 → 4 sheets (HEAD 1), the 7 other paths' sheets and kept draws equal HEAD's, 12 versions pulse; recipe 8 / 8
+
+- [x] 2026-11-29 | (S699 close-out) | branch/deploy note | **S699 = P on `hebrew_dictionary.html` (S609 → S699, 42 commits to the page): FOUND 2 carriers of page-drops-a-field-it-cannot-apply, FIXED 2; every other account arm clean behind its plants.** Branch `claude/hopeful-gauss-84xtgn`, continuing draft PR #433; `sw.js` v1596; sitemap lastmod for the dictionary; nothing live. Decisions …[full text: IMPROVEMENT_ARCHIVE.md]
+
+- [x] 2026-11-29 | 44a05b0f | hebrew_dictionary.html | **The vowel colours keep what a newer build wrote** (`dictColorsSave` writes over the stored blob: an unknown mode, vowel key or field stays unread; a picked mode replaces it, Reset clears every override) | probe S699 `colors.mjs` 40 / 40 (4 cells, real clicks), HEAD 28 / 40; smoke-tools / migration / sync after
+
+- [x] 2026-11-29 | 6aa2e867 | hebrew_dictionary.html | **The emoji settings keep what a newer build or catalogue wrote** (`saveEmojiSettings` writes over the stored blob: a newer field, an unknown gender until one is picked, an unknown subcategory's exclusion) | probe S699 `drops.mjs` 30 / 30, HEAD 20 / 30; `choices.mjs` 24 / 24 (real choices still write)
+
+### from Per-session log (one line per session)
+
+- 2026-11-27 | **S684** | iters: 4 | tools: torah_trainer, ivrit-classes.js (4 pages), home.md, torah-and-trope.md, sw, probes ×2 | patterns fixed: — | pass run: G (torah_trainer; FOUND 1 + 1 P4, FIXED 1) | gate 2 answered (print the credits)
+
+### from Discovery-pass rotation (run one per session, stalest first)
+
+- H teacher walkthrough / paper-cuts (one tool): 2026-11-29 (**S704 — `hebrew_blend_generator.html` (S613 → S704, 48 commits)**: a 1st-grade blends unit by real clicks × EN light 1280 / HE dark 800 (Class Set 4, Bingo 32 cards, Tracing, Matching, a preset, Print, a share link on a fresh device: same letters, vowels and 4 versions), the student cell (Self-Check 12 / 12 flips × EN / HE at 1366×768 and in full screen at 1024×768). FOUND 4: the Matching switch's single version FIXED; 3 P4. H-next: letter_learner (S619), trope (S629), parsha_emojis (S629).)
+
+_(prior)_ **Next session (S704):** **Branch `claude/hopeful-gauss-84xtgn` (S687–S703, draft PR #433): open → continue; merged → fresh branch off `origin/main`.** `sw.js` **v1602**, FM **6.0**, corpus ?v=**9**, catalog ?v=**9**. ⚑ drift: main=e1636db sw=v1602 fm=6.0 migration=0014_saves_tool_tefillah_trainer.sql live=yes functions=eb3e7ad sdk=2.116.0 config=58edf33 keepalive=aed4e7b ⚑ Stalest next: H generator (S613; pointer: H), then C fontmaker (S614), N name_tags (S615), M parsha_emojis (S616). ⚑ Suite passes are aging: E S621, K S623, I S628, F S630, B S631 — the Font Maker 6.0 and the self-hosted OpenSiddur faces are still unseen by E, K, I, F, B. ⚑ S610's last five glyph strings on the dashboard need new shared icons (pin, two-way arrow, sparkle, shuffle) — a small icon-drawing task, then the S702 recipe (`ico.mjs`). ⚑ Queue: the credits-only last sheet on the Tutor (S689) and the Trainer (S684); the FM Width dialog's 1.9 s scan @4× (S688 P3); the failed-locale raw keys (S685, a shared script); the Hebrew collapsed-panel triangle (S637, 6 pages + the folder-tree block, a design call); the dark pill outline (S695, gate 3); the Resources search seed (S697, gate 1). ⚑ Awaiting: S681, S662, S653, S652.

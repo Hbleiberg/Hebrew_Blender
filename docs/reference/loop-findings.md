@@ -4,6 +4,14 @@
 > previous session already refuted. Never read it whole. Entries are moved here verbatim from the ledger's Candidates
 > by `scripts/compact-ledger.mjs`; they are records, not open work. Full history: `docs/IMPROVEMENT_ARCHIVE.md`.
 
+## S704 (2026-11-29) — pass H on `hebrew_blend_generator.html` (its 6th: … → S512 → S613 → S704, 48 commits); FOUND 4: 1 FIXED, 3 P4
+
+- [ ] P4 (**NEW S704 Pass H — the lesson and its receipts, so the next generator H walks something else**) | hebrew_blend_generator.html |
+  - **Lesson: a 1st-grade blends unit** — None, then בּ מ ש; vowels None, then kamatz (`a`) and patach (`patah`); Generate; Class Set 4; Bingo; Tracing; Matching; a preset "1st grade bet mem shin"; Print; Copy link → a fresh device. **Harness `h704/` (scratchpad, on `g702/lib.mjs`):** `explore.mjs`, `lesson.mjs` (each step's sheets, picked letters and vowels, version labels, print count, Generate label, raw keys, sideways scroll), `fix1.mjs` (8 type paths × 2 cells; `ROOT=<git archive HEAD>` for the control — an absolute path: `serve()` refuses one with `..`), `student.mjs`.
+  - **Receipts** (EN light 1280, HE dark 800; 0 page errors, 0 dialogs, 0 raw keys, 0 sideways scroll): 1 sheet of 40 blends from the three letters; Class Set 4 → 4 sheets "Version A–D" and "4 pages to print" at once (the live preview); Bingo 32 cards / 9 pages with the Class Set row hidden; Tracing 4 sheets; the preset saved under its name (needs the name field first: Save is `aria-disabled` until then); Print counted; the link (172 characters) opens the same letters, vowels and 4 versions on a fresh device.
+  - **Student cell:** Self-Check on, Generate, 12 cards clicked × EN / HE × 1366×768 and the page's full screen at 1024×768: 12 / 12 flip, 40 faces, 0 errors. At 1024 the 5-column grid is wider than its sheet's content box: 552 px in 505 (EN, 6 px past the paper), ~585 in 505 (HE, the column 5 / 10 / 15 cards run off the window's left edge, reachable by the RTL scroller) — the S657 / S660 family (`overflow-past-a-scrollers-start-edge`, the S660 P4), not re-filed. Harness traps: Bingo, Tracing and Matching are `setWorksheetType` buttons, their `#…Toggle` checkboxes are hidden state; Shin's tile is `data-heb="ש"` (no dot).
+  - **Not defects:** in Matching after a Generate the Reading switch redraws its versions (the live preview's content diff), as on HEAD; 3 letters × 2 vowels repeat blends with Exclude Repeats off (the default).
+
 ## S703 (2026-11-29) — pass D on `letter_learner.html` (its 3rd: S510 → S612 → S703, 18 commits) + `flash_cards.html` (S618 → S703, 26 commits); FOUND 0 on both, 1 queue fix
 
 - [ ] P4 (**NEW S703 Pass D — receipts and measurements, so the next D on either page starts here**) | letter_learner.html, flash_cards.html |
