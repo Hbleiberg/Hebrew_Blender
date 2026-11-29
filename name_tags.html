@@ -940,6 +940,7 @@ body.dark #appToast { background: #0a0f1c; }
 /* Touch: the page's own controls grow to a finger's size, and a focused field is 16px so iOS does not zoom into it. */
 @media (pointer: coarse) {
   .nt-opt select, .nt-field, .nt-listbar select, .nt-table input { font-size:16px; min-height:40px; }
+  .nt-inline textarea, .nt-backup-area { font-size:16px; }   /* Paste rows (0.9rem) and the Manual backup box (0.74rem) */
   .nt-opt { min-height:44px; }
   .nt-opt input[type="checkbox"], .nt-opt input[type="radio"] { width:22px; height:22px; }
   .panel-title, .nt-list-toggle { min-height:44px; }
