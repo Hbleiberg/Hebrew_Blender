@@ -4,6 +4,11 @@
 > previous session already refuted. Never read it whole. Entries are moved here verbatim from the ledger's Candidates
 > by `scripts/compact-ledger.mjs`; they are records, not open work. Full history: `docs/IMPROVEMENT_ARCHIVE.md`.
 
+## S740 (2026-11-29) — pass M on the generator (FOUND 0)
+
+- [ ] P4 (**NEW S740 Pass M — receipts**) | hebrew_blend_generator.html |
+  - **Harness `m740/shots.mjs` (scratchpad):** `setWorksheetType` + `generate()` + `flushWorksheetBuild()` per type, the viewport shot after `scrollTo(0, 0)`; Expand all by its button, full page.
+
 ## S739 (2026-11-29) — pass P on Flash Cards (FOUND 0)
 
 - [ ] P4 (**NEW S739 Pass P — receipts**) | flash_cards.html, index.html |
