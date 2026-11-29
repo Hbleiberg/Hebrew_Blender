@@ -4,6 +4,12 @@
 > previous session already refuted. Never read it whole. Entries are moved here verbatim from the ledger's Candidates
 > by `scripts/compact-ledger.mjs`; they are records, not open work. Full history: `docs/IMPROVEMENT_ARCHIVE.md`.
 
+## S732 (2026-11-29) — pass H on Flash Cards (FOUND 1)
+
+- [ ] P4 (**NEW S732 Pass H — receipts**) | flash_cards.html |
+  - **Harness `h732/` (scratchpad):** `walk.mjs` (classes through `IvritClasses` on `name_tags.html`; `window.print` stubbed, then print media + `page.pdf` read by `pdftotext`), `cell.mjs`. The default deck shows ✓ / ✗ only after a flip: Space (or a click on the card) first, then Y / N.
+  - **Settled:** the Link dialog's student menu lists only the class's students without a profile, so the one that matches is preselected; the class report prints only students with saved results (one page each).
+
 ## S731 (2026-11-29) — pass D on the Font Maker (FOUND 0)
 
 - [ ] P4 (**NEW S731 Pass D — receipts**) | Hebrew_Font_Maker.html |
