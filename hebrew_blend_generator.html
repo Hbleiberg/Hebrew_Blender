@@ -8303,7 +8303,14 @@ function setWorksheetType(type) {
 
   if (initFn) initFn();
   updateModeVisibility();
-  if (typeof renderWorksheet === 'function' && blends.length) renderWorksheet(false);
+  // A Class Set drawn under another type (or cleared by Bingo's or Tracing's Generate) leaves fewer versions than
+  // the count asks for, and a re-render of what is held would print one sheet under "Generate Class Set (4 versions)".
+  const versions = classSetApplies() ? Math.max(1, Math.min(40, parseInt(document.getElementById('classSetCount')?.value) || 1)) : 1;
+  const held = (classSetSheets && classSetSheets.length) || 1;
+  if (versions > 1 && held !== versions && blends.length) {
+    if (liveIsHeavyMode()) { renderWorksheet(false); livePulseGenerate(); }
+    else liveGenerate();
+  } else if (typeof renderWorksheet === 'function' && blends.length) renderWorksheet(false);
 }
 
 // ── ONE-LETTER GENERATION ──
