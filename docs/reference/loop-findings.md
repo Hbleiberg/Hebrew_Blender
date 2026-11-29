@@ -4,6 +4,12 @@
 > previous session already refuted. Never read it whole. Entries are moved here verbatim from the ledger's Candidates
 > by `scripts/compact-ledger.mjs`; they are records, not open work. Full history: `docs/IMPROVEMENT_ARCHIVE.md`.
 
+## S722 (2026-11-29) — pass V over S638 → S721 (FOUND 0)
+
+- [ ] P4 (**NEW S722 Pass V — receipts**) | sw.js, the suite |
+  - **Harness `v722/off.mjs` (scratchpad; `PLANT=1`):** an in-process server, the browser launched with `--proxy-server=direct://` and `--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1`, one context with a live worker; `CORE_ASSETS` parsed from `sw.js`; the outage is `server.close()` + `closeAllConnections()`; arm 2 serves `sw.js` with VERSION+1 from an override map on the same port.
+  - **Not precached, by design:** the three harnesses, `emoji_torah.html` (a forwarder), `trope_review.html`, `reading_assignments.html` and `letter_discrimination.html` (unlisted).
+
 ## S721 (2026-11-29) — pass M on Name Tags (clean) and the Font Maker (FOUND 1, FIXED 1)
 
 - [ ] P4 (**NEW S721 Pass M — receipts**) | name_tags.html, Hebrew_Font_Maker.html |
