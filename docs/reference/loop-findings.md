@@ -4,6 +4,13 @@
 > previous session already refuted. Never read it whole. Entries are moved here verbatim from the ledger's Candidates
 > by `scripts/compact-ledger.mjs`; they are records, not open work. Full history: `docs/IMPROVEMENT_ARCHIVE.md`.
 
+## S719 (2026-11-29) — the two gate-2 answers + pass N on the Letter Learner and Parsha Emojis (FOUND 0)
+
+- [ ] P4 (**NEW S719 Pass N — receipts**) | letter_learner.html, parsha_emojis.html |
+  - **Harness `n719/n.mjs` (scratchpad):** real descriptors (320 SE, iPhone 13 + landscape, Pixel 7, Galaxy S8) × EN / HE × light / dark; per step: `scrollWidth − clientWidth`, visible text past the edge outside a scroller, buttons/labels clipped without an ellipsis, fixed boxes, the open modal's fit and its close in view. All 50 measurements clean.
+  - **The Hebrew reading labels (S710's answer):** the Trainer keeps `label` English for every reader (print band, copy heading, a saved reading's name, `printRangeLabel`'s `includes(r.ref)` swap) and builds the Hebrew header label beside it; `headerRangeLabel()` uses it only while the English label still describes the loaded reading. The Tutor fetches `parshiyot.json?v=1` (the Trainer's and Parsha Emojis' URL) only in the Hebrew UI; all 53 `p` names in the trope corpora match a `pocket` or `en` entry.
+  - **The overwrite wording (S717's answer):** 10 sites, not 9 (the Dashboard's save-by-name, row overwrite and save-as for schedules, its row overwrite and the week load).
+
 ## S718 (2026-11-29) — pass B over S631 → S717 (the 43rd B; FOUND 0)
 
 - [ ] P4 (**NEW S718 Pass B — receipts, so the next B starts here**) | the whole suite |
