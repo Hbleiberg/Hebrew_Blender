@@ -4,6 +4,13 @@
 > previous session already refuted. Never read it whole. Entries are moved here verbatim from the ledger's Candidates
 > by `scripts/compact-ledger.mjs`; they are records, not open work. Full history: `docs/IMPROVEMENT_ARCHIVE.md`.
 
+## S737 (2026-11-29) — pass N on the generator (FOUND 1, FIXED 1)
+
+- [ ] P4 (**NEW S737 Pass N — receipts**) | hebrew_blend_generator.html |
+  - **Harness `n737/` (scratchpad):** `n.mjs` (`n723`'s census; on a phone the panels start folded, so a type is reached by tapping its panel's heading), `bingo.mjs` (cells whose child is wider than the cell), `em.mjs` / `em2.mjs` (the widest blend per letter count: 1 0.63em, 2 1.21, 3 1.82, 4 with a vav 2.03), `verify.mjs` (HEAD from `git archive` vs the tree), `shot.mjs`.
+  - **Why a sideways scroll was not the fix:** a preview wider than the window would meet the open S657 P3 (`overflow-past-a-scrollers-start-edge`: in Hebrew, content past the right edge is out of reach).
+  - **Measured, not the fix's business:** `emulateMedia('print')` at a phone's viewport lays the cards out at the viewport's width (SE: 78 cells over) — a real print is the paper's width; G728's PDFs are the paper's truth.
+
 ## S736 (2026-11-29) — pass C on the dictionary (FOUND 0)
 
 - [ ] P4 (**NEW S736 Pass C — receipts**) | hebrew_dictionary.html |
