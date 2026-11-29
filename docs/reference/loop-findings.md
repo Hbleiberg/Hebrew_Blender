@@ -4,6 +4,12 @@
 > previous session already refuted. Never read it whole. Entries are moved here verbatim from the ledger's Candidates
 > by `scripts/compact-ledger.mjs`; they are records, not open work. Full history: `docs/IMPROVEMENT_ARCHIVE.md`.
 
+## S712 (2026-11-29) — pass P on `name_tags.html` (S624 → S712) + `parsha_emojis.html` (S633 → S712); FOUND 0 on both
+
+- [ ] P4 (**NEW S712 Pass P — receipts, so the next P on either page starts here**) | name_tags.html, parsha_emojis.html |
+  - **Harness `p712/` (scratchpad; the S694 `--sdk` fixture, 2.116.0):** `confirm.mjs` (`g702/lib.mjs` route; anon + a stored session × EN light 1280 / HE dark 800; a class made through `IvritClasses.addClass` and opened; Reset design, Delete list, a CSV of two students → Replace this list; `ROOT=` a `git archive` copy with the delete's `_cloud` key swapped is the plant); `drops.mjs` (a settings blob with `futureField` through a load, two arrow presses on `#ntSizeHe`, a reload).
+  - **Receipts:** smoke-tools `--only name_tags.html --sdk` 19 / 19, `--only parsha_emojis.html --sdk` 17 / 17; smoke-sync 264 / 264; smoke-migration 63 / 63. Static: the `NameTags` settings and list rows and the `EmojiTorah` settings row named at all four hub sites (through their ivritKeys); `hebrewNameTags_activeClass` / `_activeList` / `_sidebarW` / `_tourSeen` erase-only, `_panels` exported; privacy's collect line names class lists and the Parsha Emojis print settings; Parsha Emojis has no reset or delete. Confirms 32 / 32 (the plant: 30 / 32, both Delete-list cells red); the unknown field kept through the load, the edit and a reload, 10 / 10. Live, read-only: 14 recorded migrations to 0014; security notes `claim_assignment` (SECURITY DEFINER, by design) and leaked-password protection (the dashboard's; Awaiting); `delete-account` and `manage-students` v9, `verify_jwt` on; keep-alive #78 green. Nothing written.
+
 ## S711 (2026-11-29) — pass H on `letter_learner.html` (S619 → S711) + `trope_tutor.html` (S629 → S711); FOUND 0 on both
 
 - [ ] P4 (**NEW S711 Pass H — receipts, so the next H on either page starts here**) | letter_learner.html, trope_tutor.html |

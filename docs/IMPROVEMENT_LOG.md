@@ -374,6 +374,8 @@ _(none)_
 
 ## Done
 
+- [x] 2026-11-29 | (S712 close-out) | branch/deploy note | **S712 = P on `name_tags.html` (S624 → S712) + `parsha_emojis.html` (S633 → S712), the clean first surface buying the second: smoke-tools `--sdk` 19 / 19 and 17 / 17, smoke-sync 264 / 264, smoke-migration 63 / 63, the static arms, the three Name Tags confirms by real clicks 32 / 32 behind a plant that fired, an unknown field's round trip …[full text: IMPROVEMENT_ARCHIVE.md]
+
 - [x] 2026-11-29 | (S711 close-out) | branch/deploy note | **S711 = H on `letter_learner.html` (S619 → S711, 22 commits) + `trope_tutor.html` (S629 → S711), the clean first surface buying the second: five Letter Learner lessons and a Tutor lesson by real clicks × EN light 1280 / HE dark 800, the student cells at 1366×768 and 1024×768 (the LL in its own fullscreen). FOUND 0, 0; no fix iteration.** …[full text: IMPROVEMENT_ARCHIVE.md]
 
 - [x] 2026-11-29 | (S710 close-out) | branch/deploy note | **S710 = K over `2d9e7e23..0b0632a6` (681 commits; 1,432 CSV lines added or changed; the Tefillah Trainer's, the Holiday Guide's, the coloring hub's and `letter_discrimination.html`'s first K): `check-i18n` A–E clean, the static arms (8,723 rows: placeholder parity, plural pairs, 5,124 referenced keys), the blind arm over the delta's …[full text: IMPROVEMENT_ARCHIVE.md]
@@ -382,11 +384,11 @@ _(none)_
 
 - [x] 2026-11-29 | (S708 close-out) | branch/deploy note | **S708 = C on `parsha_emojis.html` + `parsha/bereshit.html` (S620 → S708) and, the clean first surface buying the second, `letter_learner.html` (S620 → S708): census, Tab walk, the coloring popup's dialog contract, the view bar by keys, reduced motion (a control that fired) and forced colours × EN light 1280 / HE dark 800. FOUND 0 on …[full text: IMPROVEMENT_ARCHIVE.md]
 
-- [x] 2026-11-29 | (S707 close-out) | branch/deploy note | **S707 = M on `parsha_emojis.html` + `parsha/bereshit.html` (S616 → S707, 22 commits) and, the clean first surface buying the second, `letter_learner.html` (S625 → S707): 5 + 7 views × EN light / EN dark 1280, HE light / HE dark 800, by real clicks, with a census (sub-11.2px text, text contrast on its plate, nowrap clips, emoji in …[full text: IMPROVEMENT_ARCHIVE.md]
-
 ## Metrics
 
 ### Per-session log (one line per session)
+
+- 2026-11-29 | **S712** | iters: 1 | tools: none | patterns fixed: none | pass run: P (name_tags + parsha_emojis; FOUND 0, 0) | gates: none
 
 - 2026-11-29 | **S711** | iters: 1 | tools: none | patterns fixed: none | pass run: H (letter_learner + trope; FOUND 0, 0) | gates: none
 
@@ -426,11 +428,9 @@ _(none)_
 
 - 2026-11-28 | **S693** | iters: 3 | tools: hebrew_dictionary ×2, sw ×2 | patterns fixed: text-field-under-16px-zooms-on-ios-focus ×2 | pass run: N (dictionary, S601 → S693; FOUND 2, FIXED 2) | gates: none
 
-- 2026-11-28 | **S692** | iters: 5 | tools: 404, classroom_dashboard ×2, flash_cards, hebrew_blend_generator, trope_tutor, sw ×4, probes ×3 | patterns fixed: selected-state-lost-in-forced-colors ×2 | pass run: C (chrome S600 → S692 + dashboard S607 → S692; FOUND 5, FIXED 4) | gates: none
-
 ### Tool coverage (last-touched date per tool)
 
-- **Snapshot S711 (2026-11-29):** none (ledger only) · S710: none (ledger only)
+- **Snapshot S712 (2026-11-29):** none (ledger only) · S711: none (ledger only)
 
 ### Pattern health (one status line per pattern — shape, owner, detection and record: docs/reference/loop-patterns.md)
 
@@ -806,7 +806,7 @@ _(none)_
 
 ### Discovery-pass rotation (run one per session, stalest first)
 
-- P accounts & cloud (one surface): 2026-11-29 (**S700 — 32nd P, `trope_tutor.html` (S609 → S700, 33 commits)**: arm 1 smoke-tools `--sdk` 14 / 14; arm 2 sync 264, migration 63; arms 3–7 static 39 / 39 behind 5 / 5 plants; arm 4 by real clicks 36 / 36 behind a plant; page-drops-a-field 30 / 30 behind a plant; arm 8 read-only clean; FOUND 1 (a Hebrew name slip), FIXED 1. P-next: name_tags (S624), …[full text: IMPROVEMENT_ARCHIVE.md]
+- P accounts & cloud (one surface): 2026-11-29 (**S712 — 33rd P, `name_tags.html` (S624 → S712) + `parsha_emojis.html` (S633 → S712)**: arm 1 smoke-tools `--sdk` 19 / 19 and 17 / 17; arm 2 sync 264, migration 63; arm 3 both NameTags rows and the EmojiTorah row at the hub's export / import / erase / `IVRIT_CFG`, `activeClass` / `activeList` / `sidebarW` / `tourSeen` erase-only, privacy names class …[full text: IMPROVEMENT_ARCHIVE.md]
 
 - O deslop — AI-design-tell sweep (one surface): SKIP since S403 — the sandbox refuses to execute the third-party detector ("Code from External"); runs again once the maintainer commits a `.claude/settings.json` permission rule for it (`docs/reference/deslop-detector.md`). Last run 2026-09-08 (S346, `flash_cards.html`, 6th O; the S399/S403 refusals are in the archive).
 
@@ -840,4 +840,4 @@ _(none)_
 
 - F cross-tool consistency: 2026-11-08 (**S630 — 41st F, long-build progress (S542's F-next; the affordance's first F): 13 presses that build before they answer, by real clicks with an animation-frame recorder, real PDF libraries from a cache, a held CDN, double presses at raw points. FOUND 2, FIXED 2 (+1 P4). F-next: destructive-action confirms.**)
 
-**Next session (S712):** **Branch `claude/hopeful-gauss-84xtgn` (S687–S711, draft PR #433): open → continue; merged → fresh branch off `origin/main`.** `sw.js` **v1606**, FM **6.0**, corpus ?v=**9**, catalog ?v=**9**. ⚑ drift: main=e1636db sw=v1606 fm=6.0 migration=0014_saves_tool_tefillah_trainer.sql live=yes functions=eb3e7ad sdk=2.116.0 config=58edf33 keepalive=aed4e7b ⚑ Stalest next (coverage): P name_tags (S624; pointer: P), then G parsha_emojis (S626), D parsha_emojis (S627), I (suite, S628), H parsha_emojis (S629), F (suite, S630), B (suite, S631). ⚑ A row naming two surfaces joins them with " + " (coverage credits only that join). ⚑ Harnesses `h711/` (`walk.mjs` the LL lessons + student cell, `tutor.mjs`, `dq.mjs` the drill driver: press `.tu-choice`, then `#qNextBtn`), `k710/`, `e709/`. ⚑ Gate 2 open (S710): the Hebrew reading labels. ⚑ S610's last five glyph strings on the dashboard need new shared icons. ⚑ Queue: the credits-only last sheet on the Tutor (S689) and the Trainer (S684); the FM Width dialog's 1.9 s scan @4× (S688 P3); the failed-locale raw keys (S685, a shared script); the Hebrew collapsed-panel triangle (S637, a design call); the dark pill outline (S695, gate 3); the Resources search seed (S697, gate 1). ⚑ Awaiting: S681, S662, S653, S652.
+**Next session (S713):** **Branch `claude/hopeful-gauss-84xtgn` (S687–S712, draft PR #433): open → continue; merged → fresh branch off `origin/main`.** `sw.js` **v1606**, FM **6.0**, corpus ?v=**9**, catalog ?v=**9**. ⚑ drift: main=e1636db sw=v1606 fm=6.0 migration=0014_saves_tool_tefillah_trainer.sql live=yes functions=eb3e7ad sdk=2.116.0 config=58edf33 keepalive=aed4e7b ⚑ Stalest next (coverage): G parsha_emojis (S626; pointer: G), then D parsha_emojis (S627), I (suite, S628), H parsha_emojis (S629), F (suite, S630), B (suite, S631), N letter_learner / parsha_emojis (S632). ⚑ The `--sdk` fixture: `p694/sdk/package/dist/umd/supabase.js` (2.116.0). ⚑ Harnesses `p712/` (`confirm.mjs`, `drops.mjs`), `h711/`, `k710/`, `e709/`. ⚑ Gate 2 open (S710): the Hebrew reading labels. ⚑ S610's last five glyph strings on the dashboard need new shared icons. ⚑ Queue: the credits-only last sheet on the Tutor (S689) and the Trainer (S684); the FM Width dialog's 1.9 s scan @4× (S688 P3); the failed-locale raw keys (S685, a shared script); the Hebrew collapsed-panel triangle (S637, a design call); the dark pill outline (S695, gate 3); the Resources search seed (S697, gate 1). ⚑ Awaiting: S681, S662, S653, S652.
