@@ -4,6 +4,11 @@
 > previous session already refuted. Never read it whole. Entries are moved here verbatim from the ledger's Candidates
 > by `scripts/compact-ledger.mjs`; they are records, not open work. Full history: `docs/IMPROVEMENT_ARCHIVE.md`.
 
+## S756 (2026-11-30) — pass M on the Tefillah Trainer and the Atlas (FOUND 0)
+
+- [ ] P4 (**NEW S756 Pass M — receipts**) | tefillah_trainer.html, trope_atlas.html |
+  - **Harness `m756/` (scratchpad):** `shots.mjs` (10 Tefillah views), `atlas.mjs` (6 Atlas views × 4 cells); `montage.py` sheets. A six-across sheet of 1280 shots is too small to judge text: read single shots.
+
 ## S755 (2026-11-29) — pass D on the Tefillah Trainer and the chrome bundle (FOUND 0 new)
 
 - [ ] P4 (**NEW S755 Pass D — receipts**) | tefillah_trainer.html, index.html, resources.html, account.html, contact.html, privacy.html, 404.html |
