@@ -4,6 +4,12 @@
 > previous session already refuted. Never read it whole. Entries are moved here verbatim from the ledger's Candidates
 > by `scripts/compact-ledger.mjs`; they are records, not open work. Full history: `docs/IMPROVEMENT_ARCHIVE.md`.
 
+## S757 (2026-11-30) — pass H on the dictionary and the Torah Trainer (FOUND 0)
+
+- [ ] P4 (**NEW S757 Pass H — receipts**) | hebrew_dictionary.html, torah_trainer.html |
+  - **Harness `h750/d1.mjs`, `h750/tt1.mjs` (scratchpad).** The dictionary's results count reads "0 selected" (the Bulk count), not the match count — read `.word-card`s, capped at 100 per render.
+  - **The Trainer's credits-only last sheet (S684 queue), why it stays queued:** the printed credits are the navy footer's `.hf-src`, styled inside the shared header-icons block (byte-identical on every carrier), and a page-side `break-before:avoid` on the footer cannot pull back a reading already broken across sheets (the Tefillah Trainer's own lesson, `016e91ef`: it needed its two reading wrappers flattened with `display:contents` on paper). The Trainer's reading sits deeper (`main` > its container > `#ttReading` > `.tt-verse`), so the fix is a print-layout change on the Trainer, not a one-rule fix.
+
 ## S756 (2026-11-30) — pass M on the Tefillah Trainer and the Atlas (FOUND 0)
 
 - [ ] P4 (**NEW S756 Pass M — receipts**) | tefillah_trainer.html, trope_atlas.html |
