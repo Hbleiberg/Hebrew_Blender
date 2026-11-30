@@ -4,6 +4,11 @@
 > previous session already refuted. Never read it whole. Entries are moved here verbatim from the ledger's Candidates
 > by `scripts/compact-ledger.mjs`; they are records, not open work. Full history: `docs/IMPROVEMENT_ARCHIVE.md`.
 
+## S762 (2026-11-30) — pass N on the Font Maker and the dictionary (FOUND 0)
+
+- [ ] P4 (**NEW S762 Pass N — receipts**) | Hebrew_Font_Maker.html, hebrew_dictionary.html |
+  - **`n688/` and `n693/` re-ran unchanged.** The Width dialog's 4× settle measured 2,126 / 2,221 ms (S688: 1,917 / 1,951): `scaleAllScan` runs `gxPlan` over every glyph in one task, so a yield needs the planner split, not a page-side tweak.
+
 ## S761 (2026-11-30) — pass G on the Font Maker and the Trope Tutor (FOUND 0)
 
 - [ ] P4 (**NEW S761 Pass G — receipts**) | Hebrew_Font_Maker.html, trope_tutor.html |
