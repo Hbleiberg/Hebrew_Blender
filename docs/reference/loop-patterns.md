@@ -17,7 +17,15 @@
 >
 > _(history)_ **The per-sweep result rows (S141–S357, 83 rows) moved verbatim to `docs/IMPROVEMENT_ARCHIVE.md` in S361 ("Sweep-status rows moved out of the ledger"); the current state of every pattern lives in Pattern health above.** Grep …[full text: IMPROVEMENT_ARCHIVE.md]
 
-## Active, draft and guard patterns (170; newest first, as the ledger lists them)
+## Active, draft and guard patterns (171; newest first, as the ledger lists them)
+
+## `reading-named-in-english-in-the-hebrew-ui`
+- **Status:** ACTIVE · **Owner:** K · **Consequence:** normal · **Last:** S776 · **Streak:** 0 · **Hits:** 2 · **Detector:** recipe
+- **Record (S776, K — NEW):** the maintainer's S710 answer (the Hebrew interface names a reading in Hebrew; print, copy and saved-reading names keep the English) shipped through the Trainer's header, pickers and audio bar and the Tutor's citations (S719, S774); the sentences around them still carried the English. The Tutor's example play buttons and YouTube links ("…מ-Bereshit 1:1" under בְּרֵאשִׁית א׳:א׳, 340 / 356 rows over every melody) FIXED `30dee01f` (`exCiteParts`); the Trainer's week-step title and name, the triennial note's partner and the audio's loading line FIXED `d4e9b15b`. Probes `scripts/loop/probes/S776-tutor-example-names-cite-like-the-card.mjs` 10 / 10 (the tree before 5 / 10) and `S776-torah-labels-name-the-reading-in-the-ui-language.mjs` 6 / 6 (before 1 / 6).
+- **Shape:** a translated sentence (`I18n.t(key, { name | parsha | ref })`) fills its placeholder from a reading's English field (`p.en`, `parshahEntry.en`, `ex.p`, a chapter:verse in digits) while the Hebrew interface shows that reading in Hebrew beside it — most often a `title`, an `aria-label` or a status line, so the visible citation and its spoken name disagree.
+- **Detection (recipe):** static — on every page that names readings (`torah_trainer.html`, `trope_tutor.html`, `trope_atlas.html`, `tefillah_trainer.html`, `holiday_guide.html`, the dashboard), grep `I18n.t(` calls whose params pass `.en`, `ex.p` or a bare `ref` / `cv` and triage each against the S710 answer (live UI → Hebrew; print, copy, saved names → English); live — in the HE UI every label beside a visible citation contains that citation, and a placeholder's own span is Hebrew (the two probes). Plant: an `aria-label` built from `p.en`.
+- **Fix shape:** the field the visible twin already uses (`uiHe() ? p.he : p.en`, the Tutor's `exCiteParts`), never a translation of the name; never in a saved name, a printed sheet or the copied text.
+- **Carriers:** trope_tutor (example names), torah_trainer (week-step, triennial note, loading line) FIXED S776; English by design: the Trainer's Favorites and saved-reading labels, print and copy.
 
 ## `translated-text-in-a-pinned-ltr-box`
 - **Status:** ACTIVE · **Owner:** M · **Consequence:** normal · **Last:** S680 · **Streak:** 0 · **Hits:** 3 · **Detector:** recipe
@@ -1402,7 +1410,8 @@
 - **Archived full text (latest compaction copy):** - **modal-focus-trap** (**S426: HIT — the account screen `.ivsav-card` (js/ivrit-saves.js), which the last sweep (S179) predates: 7/6 escapes on 9 pages, FIXED `91c45d6`; streak 0**) (an element declaring `role="dialog"` + `aria-modal="true"` with no Tab/Shift+Tab wrap) …[full text: IMPROVEMENT_ARCHIVE.md]
 
 ## `pre-ready-i18n / never-re-rendered`
-- **Status:** ACTIVE · **Owner:** D · **Consequence:** critical · **Last:** S685 · **Streak:** 0 · **Detector:** recipe
+- **Status:** ACTIVE · **Owner:** D · **Consequence:** critical · **Last:** S776 · **Streak:** 0 · **Detector:** recipe
+- **Record (S776, K on the Trainer):** 8th instance, FIXED `eed70bb5` — the empty card's parasha picker (`#ttCardParsha`, built by `renderEmptyReading` in the language of the moment) kept all 54 options in the old language across a switch; `applyI18n`'s in-place card repair (which must not re-render: that advances a running tour) now relabels them through `parshaOptionText`. Test a built-once widget across a switch both ways, not only cold (probe `S776-torah-labels-name-the-reading-in-the-ui-language.mjs`).
 - **Record (S685, D chrome):** 7th instance, FIXED `ce63803a` in `js/i18n.js` — the labelled dark toggle's DOMContentLoaded write on a dark visit (`I18n.t('shared.darkmode.label_light')`) replaced the markup's "Dark" with the raw key on 16 pages for the length of the locale fetch, and for good when it failed; `t()` now answers those two keys in English until a dict has loaded. Recipe: hold `/locales/*.json` 1.2 s and abort it, in both languages, dark (probe `S685-dark-label-before-the-locale.mjs`). The rest of the failed arm (JS-built strings raw until the retry) is the S685 P4.
 - **Record (ledger row at S544):** - pre-ready-i18n / never-re-rendered — **6th instance FIXED S538 `f0905fb6`: the missing-font note on flash ×2, torah, trope ; LL, Name Tags, generator heal.** ACTIVE,
 - **Archived full text (latest compaction copy):** - pre-ready-i18n / never-re-rendered — **6th instance FIXED S538 `f0905fb6`: the missing-font note on flash ×2, torah, trope (a store answering before the locale wrote the raw key; a switch left it); generator, LL, Name Tags already heal.** 5th S533 `e83db20c`. ACTIVE, consequence-critical; sweep both languages. …[full text: IMPROVEMENT_ARCHIVE.md]

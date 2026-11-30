@@ -344,6 +344,12 @@ _(none)_
 
 ## Done
 
+- [x] 2026-11-30 | (S776 close-out) | branch/deploy note | **S776 = K on `0b0632a6..50cfc4cc` (the 39th K, 88 commits): FOUND 3, all P3, FIXED 3 in 3 commits; a new pattern, `reading-named-in-english-in-the-hebrew-ui`.** Branch `claude/zen-euler-r7upd4`, continuing draft PR #434; `sw.js` v1615, the sitemap's Trainer `lastmod` (`e950218c`); nothing live. Decisions deferred to maintainer: none new.
+
+- [x] 2026-11-30 | eed70bb5 | torah_trainer.html | The empty card's parasha picker kept the language it was built in across a switch (54 / 54 options); `applyI18n`'s in-place card repair now relabels them through `parshaOptionText` (pattern pre-ready-i18n / never-re-rendered) | probe `S776-torah-labels-name-the-reading-in-the-ui-language.mjs` 6 / 6 (the tree before 1 / 6), value kept and the pick …[full text: IMPROVEMENT_ARCHIVE.md]
+
+- [x] 2026-11-30 | 30dee01f | trope_tutor.html | In the Hebrew UI each example's play button and YouTube link were named "…מ-Bereshit 1:1" beside the card's בְּרֵאשִׁית א׳:א׳ (340 / 356 rows over every melody); `exCiteParts()` gives them the citation's own halves (pattern reading-named-in-english-in-the-hebrew-ui) | probe `S776-tutor-example-names-cite-like-the-card.mjs` 10 / 10 (the tree before …[full text: IMPROVEMENT_ARCHIVE.md]
+
 - [x] 2026-11-30 | (S775 close-out) | branch/deploy note | **S775 = E on `fc7ff2d7..cd1a51d8` (the 44th E, 87 commits): FOUND 5, all P4 docs, FIXED 5 in 3 commits.** Branch `claude/zen-euler-r7upd4`, continuing draft PR #434; `sw.js` v1612 (no precached file changed); nothing live. Decisions deferred to maintainer: none new.
 
 - [x] 2026-11-30 | (S774 close-out) | branch/deploy note | **S774 = C on `letter_learner.html` (S708 → S774) and, clean, on `parsha_emojis.html` (S708 → S774): FOUND 0; + 1 fix from the queue (the S719 P4, the Trope Tutor's High Holiday citations).** Branch `claude/zen-euler-r7upd4`, continuing draft PR #434; `sw.js` v1612, the sitemap's Tutor `lastmod` (`944d729c`); nothing live. Decisions …[full text: IMPROVEMENT_ARCHIVE.md]
@@ -354,11 +360,11 @@ _(none)_
 
 - [x] 2026-11-30 | (S772 close-out) | branch/deploy note | **S772 = H on `hebrew_blend_generator.html` (S704 → S772): FOUND 3, FIXED 2, 1 P4 (gate 2 wording).** Branch `claude/hopeful-gauss-84xtgn`, continuing draft PR #433; `sw.js` v1610; nothing live. Decisions deferred to maintainer: the Bingo note's wording (unattended, gate 2).
 
-- [x] 2026-11-30 | (S771 close-out) | branch/deploy note | **S771 = D on `flash_cards.html` (S703 → S771) and, clean, on `letter_learner.html` (S703 → S771): FOUND 0.** Branch `claude/hopeful-gauss-84xtgn`, continuing draft PR #433; `sw.js` v1609; nothing live. Decisions deferred to maintainer: none new.
-
 ## Metrics
 
 ### Per-session log (one line per session)
+
+- 2026-11-30 | **S776** | iters: 4 | tools: torah ×2, trope ×1 | patterns fixed: reading-named-in-english-in-the-hebrew-ui (NEW) ×2, pre-ready-i18n / never-re-rendered | pass run: K (0b0632a6..50cfc4cc, 88 commits; FOUND 3, FIXED 3) | gates: none
 
 - 2026-11-30 | **S775** | iters: 4 | tools: none (docs ×3) | patterns fixed: none | pass run: E (fc7ff2d7..cd1a51d8, 87 commits; FOUND 5, FIXED 5) | gates: none
 
@@ -398,13 +404,13 @@ _(none)_
 
 - 2026-11-30 | **S757** | iters: 1 | tools: none | patterns fixed: none | pass run: H (dictionary + torah; FOUND 0) | gates: none
 
-- 2026-11-30 | **S756** | iters: 1 | tools: none | patterns fixed: none | pass run: M (tefillah + atlas; FOUND 0) | gates: none
-
 ### Tool coverage (last-touched date per tool)
 
-- **Snapshot S775 (2026-11-30):** no tool (ops.md, accounts-and-cloud.md, THIRD_PARTY_LICENSES.md) · S774: trope ×1 (High Holiday citations in Hebrew)
+- **Snapshot S776 (2026-11-30):** torah ×2 (Hebrew-UI labels, the empty card's picker), trope ×1 (example names) · S775: no tool (docs)
 
 ### Pattern health (one status line per pattern — shape, owner, detection and record: docs/reference/loop-patterns.md)
+
+- `reading-named-in-english-in-the-hebrew-ui` | ACTIVE | owner K | det: recipe | last S776 | streak 0 | hits 2
 
 - `translated-text-in-a-pinned-ltr-box` | ACTIVE | owner M | det: recipe | last S680 | streak 0 | hits 3
 
@@ -772,7 +778,7 @@ _(none)_
 
 - `modal-focus-trap` | ACTIVE | owner H | det: recipe | last S426 | streak 0
 
-- `pre-ready-i18n / never-re-rendered` | ACTIVE | owner D | det: recipe | last S685 | streak 0
+- `pre-ready-i18n / never-re-rendered` | ACTIVE | owner D | det: recipe | last S776 | streak 0
 
 - `placeholder-as-only-accessible-name` | DRAFT | owner A | det: none | last S0 | streak 0
 
@@ -786,7 +792,7 @@ _(none)_
 
 - M aesthetics (one tool): 2026-11-30 (**S773 — `letter_learner.html` (S707 → S773) + `parsha_emojis.html` (S707 → S773)**: 0 page commits to either since S707; `m773/shots-ll.mjs` (the grid, Bet's card × 6 tabs, the Cursive grid and Gimel's card, the Vowels grid and a vowel card, the bulk popup) and `m773/shots-pe.mjs` (Today, Genesis, View All, the coloring popup and Select all, …[full text: IMPROVEMENT_ARCHIVE.md]
 
-- K i18n / localization audit: 2026-11-29 (**S710 — 38th K, `2d9e7e23..0b0632a6` (681 commits, 1,432 CSV lines; the Tefillah Trainer's, the Holiday Guide's, the coloring hub's and `letter_discrimination.html`'s first K)**: `check-i18n` A–E clean (A's 17 baselined; the one C warning, `resources.filters.ftype_cursive`, by design since S623); `k710/static.py` — 8,723 rows, placeholder parity clean …[full text: IMPROVEMENT_ARCHIVE.md]
+- K i18n / localization audit: 2026-11-30 (**S776 — 39th K, `0b0632a6..50cfc4cc` (88 commits, 9 CSV lines)**: `check-i18n` A–E clean (A's 17 baselined; the one C warning by design since S623); the 9 new keys referenced, in Hebrew with `{name}` filled; the blind arm over the added lines 0 (the Real Words titles are paper); `k776/live.mjs` 25 pages × cold EN light 1280 / HE dark 800 + a switch the …[full text: IMPROVEMENT_ARCHIVE.md]
 
 - C accessibility (one tool): 2026-11-30 (**S774 — `letter_learner.html` (S708 → S774) + `parsha_emojis.html` (S708 → S774)**: 0 page commits to either since S708, so the arms S708 left: `c774/dlg.mjs` the Letter Learner by keyboard alone × EN light 1280 / HE dark 800 — Tab to Bet, Enter opens a named modal (focus on Next), 0 of 60 Tabs leave, every stop ringed and unobscured; the card's tabs by …[full text: IMPROVEMENT_ARCHIVE.md]
 
@@ -812,4 +818,4 @@ _(none)_
 
 - F cross-tool consistency: 2026-11-29 (**S717 — 42nd F, destructive-action confirms (S630's F-next; the affordance's first F)**: 93 `confirm()` sites on 14 pages by their keys — every item delete and every reset of a synced store asks its `_cloud` twin while a session is stored (generator, dashboard × 9, flash × 4, dictionary × 2, Trainer, Tefillah, Tutor × 2, Name Tags × 3, the hub's My Fonts, …[full text: IMPROVEMENT_ARCHIVE.md]
 
-**Next session (S776):** **Branch `claude/zen-euler-r7upd4` (S773–S775, draft PR #434): open → continue; merged → fresh branch off `origin/main`.** `sw.js` **v1612**, FM **6.0**, corpus ?v=**9**, catalog ?v=**9**. ⚑ drift: main=ede4aee sw=v1612 fm=6.0 migration=0014_saves_tool_tefillah_trainer.sql live=yes functions=eb3e7ad sdk=2.116.0 config=58edf33 keepalive=aed4e7b ⚑ Stalest next (coverage): K (S710), H trope + letter_learner (S711), P parsha_emojis + name_tags (S712), G name_tags (S713), D parsha_emojis + name_tags (S714). ⚑ Open for the maintainer: the dictionary's "2L" badge in Hebrew and the Font Maker's guide labels (wording), the dictionary's gold header buttons (gate 3). ⚑ Harnesses: `e775/`, `c774/`, `m773/` (its `lib.mjs` the others import) are scratchpad — the committed probes are the durable ones. ⚑ A closed `<details>` keeps its content's old rects (trap 616): a target-size census skips it, or every footer reads as a hit. ⚑ S610's last five glyph strings on the dashboard need new shared icons. ⚑ Queue: the credits-only last sheet on the Tutor (S689) and the Trainer (S684); the FM Width dialog's 1.9 s scan @4× (S688 P3: one synchronous `gxPlan`, not small); the failed-locale raw keys (S685, a shared script); the Hebrew collapsed-panel triangle (S637, a design call); the dark pill outline (S695, gate 3); the Resources search seed (S697, gate 1). ⚑ Awaiting: S681, S662, S653, S652.
+**Next session (S777):** **Branch `claude/zen-euler-r7upd4` (S773–S776, draft PR #434): open → continue; merged → fresh branch off `origin/main`.** `sw.js` **v1615**, FM **6.0**, corpus ?v=**9**, catalog ?v=**9**. ⚑ drift: main=ede4aee sw=v1615 fm=6.0 migration=0014_saves_tool_tefillah_trainer.sql live=yes functions=eb3e7ad sdk=2.116.0 config=58edf33 keepalive=aed4e7b ⚑ Stalest next (coverage): H trope + letter_learner (S711), P parsha_emojis + name_tags (S712), G name_tags (S713), D parsha_emojis + name_tags (S714), I (S715). ⚑ Open for the maintainer: the dictionary's "2L" badge in Hebrew and the Font Maker's guide labels (wording), the dictionary's gold header buttons (gate 3). ⚑ Harnesses: `k776/`, `e775/`, `m773/` (its `lib.mjs` the others import) are scratchpad — the committed probes are the durable ones. ⚑ A closed `<details>` keeps its content's old rects (trap 616). ⚑ S610's last five glyph strings on the dashboard need new shared icons. ⚑ Queue: the credits-only last sheet on the Tutor (S689) and the Trainer (S684); the FM Width dialog's 1.9 s scan @4× (S688 P3); the failed-locale raw keys (S685, a shared script); the Hebrew collapsed-panel triangle (S637, a design call); the dark pill outline (S695, gate 3); the Resources search seed (S697, gate 1). ⚑ Awaiting: S681, S662, S653, S652.

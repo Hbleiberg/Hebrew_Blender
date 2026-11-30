@@ -4,6 +4,15 @@
 > previous session already refuted. Never read it whole. Entries are moved here verbatim from the ledger's Candidates
 > by `scripts/compact-ledger.mjs`; they are records, not open work. Full history: `docs/IMPROVEMENT_ARCHIVE.md`.
 
+## S776 (2026-11-30) — pass K on `0b0632a6..50cfc4cc` (the 39th K; 88 commits; FOUND 3, all P3, FIXED 3)
+
+- [ ] P4 (**NEW S776 Pass K — receipts, so the next K extends rather than repeats them**) | repo-wide |
+  - **Harness `k776/` (scratchpad, on `m773/lib.mjs` `openP`):** `live.mjs` (`PAGES=a,b`, `PLANT=1` prepends a real key, `LATIN=1` lists Latin-only text on the Hebrew UI) — each page cold in EN (light 1280) and HE (dark 800), then `I18n.setLang` the other way: CSV keys (and their `.one` / `.other`) as text or in `aria-label` / `title` / `placeholder` / `alt`, unfilled `{x}`, `[i18n]` console warnings, `<html lang dir>`, page errors; `tut.mjs` (every melody × Learn / Phrases: each visible `.tu-ex-ref` inside its play button's and video link's name), `trn.mjs` / `trn2.mjs` / `card.mjs` (the Trainer's pickers, week-step labels, triennial note, loading line and the empty card across switches), `recipe.mjs` (PAGES × light / dark × 1280 / 800 × EN / HE).
+  - **Receipts:** check-i18n A–E clean; 9 new CSV rows (six `_cloud` overwrite confirms, two FM stage captions, the 404's Atlas link), each referenced and Hebrew with `{name}` filled; the blind arm over the added lines 0 (the Real Words sheet titles are paper, by rule 4); live 25 pages × 2 = 50 cells: raw 0, placeholders 0, missing 0 (`i18n-test.html`'s planted `this.key.does.not.exist`), lang / dir right, 0 errors, the plant 4 / 4; Latin on the delta pages' Hebrew UI: the dashboard's projected sample, the Tutor's sign names, "Letter", the 404's *lo nimtza* — all S710 triage.
+  - **Found 3 (P3), fixed:** the Tutor's example names in English under Hebrew citations (`30dee01f`); the Trainer's week-step labels, triennial partner and loading line (`d4e9b15b`); the Trainer's empty-card picker frozen across a switch (`eed70bb5`). The static sweep of the new pattern over the Atlas, the Tefillah Trainer, the dashboard, the Holiday Guide and the rest of the Trainer: 0 more (`PN(p)`, `heRef` and `ui === 'he' ? p.he : p.en` already).
+  - **Kept by design (the S710 answer):** the Trainer's Favorites and saved-reading labels (`favLabel`, `labelForCustomRef`), print and copy name readings in English.
+  - **Probe traps:** the Trainer's `parshiyotData` is a script-level `let`, not a `window` property — wait on `typeof parshiyotData !== 'undefined'`; a Latin test on a whole Hebrew sentence passes when only the interpolated name is English — test the placeholder's own span (`…עם (name):`); the Tutor's {name} is the transliterated sign name (content), so compare the label with its visible citation, not with "no Latin".
+
 ## S775 (2026-11-30) — pass E on `fc7ff2d7..cd1a51d8` (the 44th E; 87 commits; FOUND 5, all P4 docs, FIXED 5)
 
 - [ ] P4 (**NEW S775 Pass E — receipts, so the next E extends rather than repeats them**) | repo-wide |
