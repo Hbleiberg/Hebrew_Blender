@@ -4,6 +4,11 @@
 > previous session already refuted. Never read it whole. Entries are moved here verbatim from the ledger's Candidates
 > by `scripts/compact-ledger.mjs`; they are records, not open work. Full history: `docs/IMPROVEMENT_ARCHIVE.md`.
 
+## S764 (2026-11-30) — pass C on the chrome pages and the Font Maker (FOUND 0)
+
+- [ ] P4 (**NEW S764 Pass C — receipts**) | index.html, resources.html, contact.html, privacy.html, terms.html, 404.html, account.html, Hebrew_Font_Maker.html |
+  - **`c692/` and `c705/` re-ran unchanged.** `c692/dialogs.mjs` audits the whole page with a dialog open (no occlusion test), so a target flag there is checked inside the dialog alone (`c764/fbtn.mjs`). `c705/census.mjs` counts a row with an `onclick` as click-only even when a button inside it does the same thing by keyboard.
+
 ## S763 (2026-11-30) — pass D on the dictionary and the Trope Tutor (FOUND 0)
 
 - [ ] P4 (**NEW S763 Pass D — receipts**) | hebrew_dictionary.html, trope_tutor.html |
