@@ -3737,6 +3737,7 @@ notfound.link.holidayguide,Holiday Guide,מדריך החגים,tool link,
 notfound.link.nametags,Name Tags,תגי שם,tool link,
 notfound.link.resources,Resources,משאבים,tool link,
 notfound.link.trope,Trope Tutor,מאמן הטעמים,tool link,
+notfound.link.atlas,Trope Atlas,אטלס הטעמים,404 page: link to trope_atlas.html,
 notfound.quip,"We tried to blend it back together from a few stray letters — but without the nikkud, nobody could agree on how to pronounce it.","ניסינו להרכיב אותו מחדש מכמה אותיות תועות — אבל בלי הניקוד, אף אחד לא הצליח להסכים איך להגות אותו.",hero quip,
 notfound.subtitle,"We searched right-to-left <em>and</em> left-to-right, but this page is nowhere to be found <span class=""heb-inline"">(<span lang=""he"" dir=""rtl"">לֹא נִמְצָא</span>, <em>lo nimtza</em>)</span>. It may have slipped out for a snack and forgotten its vowels.","חיפשנו מימין לשמאל <strong>וגם</strong> משמאל לימין, אבל הדף הזה איננו <span class=""heb-inline"">(<span lang=""he"" dir=""rtl"">לֹא נִמְצָא</span>, <em>lo nimtza</em>)</span>. ייתכן שהוא יצא לחטיף ושכח את התנועות שלו.",hero subtitle,html; mixed UI+content; contains Hebrew
 notfound.title,This page wandered off for forty years.,הדף הזה תעה במדבר ארבעים שנה.,hero title,
