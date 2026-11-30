@@ -4,6 +4,12 @@
 > previous session already refuted. Never read it whole. Entries are moved here verbatim from the ledger's Candidates
 > by `scripts/compact-ledger.mjs`; they are records, not open work. Full history: `docs/IMPROVEMENT_ARCHIVE.md`.
 
+## S770 (2026-11-30) — pass G on the Letter Learner and the Parsha Emojis page (FOUND 0)
+
+- [ ] P4 (**NEW S770 Pass G — receipts**) | letter_learner.html, parsha_emojis.html |
+  - **`g702/` (`grid.mjs`, `font.mjs`, `bp.mjs`) and `g713/print.mjs` re-ran unchanged**: the same sheet counts as S702 and S713, `g713`'s output byte-identical to its S713 run; neither page changed since.
+  | found S770
+
 ## S769 (2026-11-30) — pass M on the dashboard (FOUND 1, P4)
 
 - [ ] P4 (**NEW S769 Pass M — receipts**) | classroom_dashboard.html |
