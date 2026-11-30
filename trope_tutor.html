@@ -3314,6 +3314,12 @@ function exCite(p, cv) {   // "Bereshit 1:1" in English; in Hebrew once the name
 }
 // A chapter:verse as the UI writes numbers: Hebrew letters in the Hebrew interface (כ״א:א׳), as every citation there.
 function exCv(cv) { return window.I18n && I18n.lang === 'he' ? String(cv).replace(/\d+/g, _heNum) : String(cv); }
+// exCite's two halves for a sentence that names an example (a play button's or a video link's name): the parasha and the
+// chapter:verse in the same language and numbers as the citation the card shows beside it.
+function exCiteParts(p, cv) {
+  if (!(window.I18n && I18n.lang === 'he') || !_parshaHe) return { parsha: p, ref: String(cv) };
+  return { parsha: _parshaHe[p] || p, ref: exCv(cv) };
+}
 const PHRASE_HH_READING = { 'Genesis 21': 'rh1', 'Genesis 22': 'rh2', 'Leviticus 16': 'yk', 'Leviticus 18': 'ykm' };
 function buildPhraseExamples(m, row) {
   const box = document.createElement('div');
@@ -3344,7 +3350,7 @@ function buildPhraseExamples(m, row) {
       play.dataset.pex = pid;
       play.setAttribute('aria-pressed', _pexId === pid ? 'true' : 'false');
       if (_pexId === pid) play.classList.add('is-playing');
-      play.setAttribute('aria-label', I18n.t('trope.phrases.play_example_aria', { n: row.n, parsha: ex.p, ref: cv }));
+      play.setAttribute('aria-label', I18n.t('trope.phrases.play_example_aria', { n: row.n, ...exCiteParts(ex.p, cv) }));
       play.title = I18n.t('trope.phrases.play_example_title');
       play.onclick = () => togglePhraseExample(pid, ex, play);
       li.appendChild(play);
@@ -3823,7 +3829,7 @@ function renderLearn() {
         play.type = 'button';
         play.className = 'tu-ex-play';
         play.innerHTML = ICON_PLAY;
-        play.setAttribute('aria-label', I18n.t('trope.learn.play_example_aria', { name: tropeName(t), parsha: ex.p, ref: ex.ref }));
+        play.setAttribute('aria-label', I18n.t('trope.learn.play_example_aria', { name: tropeName(t), ...exCiteParts(ex.p, ex.ref) }));
         play.onclick = () => playLearnExample(t, ex, play);
         li.appendChild(play);
         li.appendChild(renderMarkedWord(ex.he, t));
@@ -3841,7 +3847,7 @@ function renderLearn() {
           yt.rel = 'noopener';
           yt.textContent = I18n.t('trope.learn.watch_youtube');   // short on the card; the full sentence is its title and its name
           yt.title = I18n.t('torah.recsrc.watch_youtube');
-          yt.setAttribute('aria-label', I18n.t('trope.learn.watch_youtube_aria', { parsha: ex.p, ref: ex.ref }));
+          yt.setAttribute('aria-label', I18n.t('trope.learn.watch_youtube_aria', exCiteParts(ex.p, ex.ref)));
           meta.appendChild(yt);
         }
         li.appendChild(meta);
