@@ -1373,6 +1373,9 @@ header{--kin-pt:14px;--kin-pb:14px;--kin-gap:16px;}   /* this header's block pad
   .quick-start-drawer {
     margin-bottom: 12px; border: 1.5px solid var(--gold);
     border-radius: 8px; background: rgba(201,146,42,0.08); overflow: hidden;
+    /* The sidebar is a scrolling flex column, and in full screen a height-bound one: with `overflow:hidden` this drawer's
+       floor is 0, so it alone took the squeeze and shrank to its 2px border (pattern flex-column-crushing-its-own-rows). */
+    flex-shrink: 0;
   }
   .quick-start-drawer > summary {
     cursor: pointer; user-select: none; list-style: none;
