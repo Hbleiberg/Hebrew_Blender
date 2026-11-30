@@ -4,6 +4,12 @@
 > previous session already refuted. Never read it whole. Entries are moved here verbatim from the ledger's Candidates
 > by `scripts/compact-ledger.mjs`; they are records, not open work. Full history: `docs/IMPROVEMENT_ARCHIVE.md`.
 
+## S771 (2026-11-30) — pass D on Flash Cards and the Letter Learner (FOUND 0)
+
+- [ ] P4 (**NEW S771 Pass D — receipts**) | flash_cards.html, letter_learner.html |
+  - **`d703/` re-ran unchanged**: Flash Cards cold @4× FCP 180–228, DCL 451–603, top task 147–176 in 5 of 6 loads and 211 once (noise: the same config re-run three times read 176, 157, 147); 26 interaction arms @4× worst 105. Letter Learner 40 arms @4× worst 284, the bulk Copies change at 4 a sheet (S703's 228–399). Both inside S703's ranges.
+  | found S771
+
 ## S770 (2026-11-30) — pass G on the Letter Learner and the Parsha Emojis page (FOUND 0)
 
 - [ ] P4 (**NEW S770 Pass G — receipts**) | letter_learner.html, parsha_emojis.html |
