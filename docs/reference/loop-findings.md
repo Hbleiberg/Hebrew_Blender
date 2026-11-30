@@ -4,6 +4,11 @@
 > previous session already refuted. Never read it whole. Entries are moved here verbatim from the ledger's Candidates
 > by `scripts/compact-ledger.mjs`; they are records, not open work. Full history: `docs/IMPROVEMENT_ARCHIVE.md`.
 
+## S761 (2026-11-30) — pass G on the Font Maker and the Trope Tutor (FOUND 0)
+
+- [ ] P4 (**NEW S761 Pass G — receipts**) | Hebrew_Font_Maker.html, trope_tutor.html |
+  - **`g687/`'s arms re-ran unchanged** (arm 2 and arm 3 take an output folder; arm 5 is the project-file round trip, arm 3 is arm 2 on three cells). `g689/ink.py` writes its rasters under the scratchpad (`inktmp/`), not `/tmp`.
+
 ## S760 (2026-11-30) — pass C on the Trope Tutor and the dashboard (FOUND 0)
 
 - [ ] P4 (**NEW S760 Pass C — receipts**) | trope_tutor.html, classroom_dashboard.html |
