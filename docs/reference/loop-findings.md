@@ -4,6 +4,11 @@
 > previous session already refuted. Never read it whole. Entries are moved here verbatim from the ledger's Candidates
 > by `scripts/compact-ledger.mjs`; they are records, not open work. Full history: `docs/IMPROVEMENT_ARCHIVE.md`.
 
+## S766 (2026-11-30) — pass H on the chrome pages (FOUND 2, FIXED 1)
+
+- [ ] P4 (**NEW S766 Pass H — receipts**) | 404.html, index.html, 12 tool pages |
+  - **`h697/` re-ran unchanged.** `h766/four.mjs` reads the 404 page's tool links; `fix.mjs` clicks the Atlas link in five cells. The footer census parses `<nav class="sf-tools">` from the markup (a search for the class name alone lands in the header-icons CSS first): 12 tool pages list 13–14 hub tools and the three legal links, the Tutor 17 with the Atlas, the Atlas its own 9.
+
 ## S765 (2026-11-30) — pass G on the dashboard and the dictionary (FOUND 0)
 
 - [ ] P4 (**NEW S765 Pass G — receipts**) | classroom_dashboard.html, hebrew_dictionary.html |
