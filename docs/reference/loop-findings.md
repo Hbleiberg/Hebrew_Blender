@@ -4,6 +4,15 @@
 > previous session already refuted. Never read it whole. Entries are moved here verbatim from the ledger's Candidates
 > by `scripts/compact-ledger.mjs`; they are records, not open work. Full history: `docs/IMPROVEMENT_ARCHIVE.md`.
 
+## S772 (2026-11-30) — pass H on `hebrew_blend_generator.html` (S704 → S772); FOUND 3: 2 FIXED, 1 P4 (gate 2)
+
+- [ ] P4 (**NEW S772 Pass H — the lesson and its receipts, so the next generator H walks something else**) | hebrew_blend_generator.html |
+  - **Lesson: a 2nd-grade Chanukah vocabulary sheet** — Practice Type Real Words, Word Source Imported List, 8 lines pasted (5 with transliteration and meaning, 3 plain), Import, Generate, saved as the word list "Chanukah" (the source moves to My Word Lists), then Reading, Self-Check, Reverse, ID Real Words, Bingo, QR Answer Key, a preset, Print, reload, the preset. **Harness `h772/` (scratchpad, on `g702/lib.mjs`):** `lesson.mjs`, `student.mjs`, `bingo.mjs <lang> <n>`, `title.mjs`, `fix1.mjs` / `fix2.mjs` / `cw.mjs` (`ROOT=<git archive HEAD>` for the control).
+  - **Receipts** (EN light 1280, HE dark 800; 0 page errors, 0 dialogs, 0 raw keys, 0 sideways scroll): the list saved (8 words) and selected; Reading 2 sheets (the key carries transliteration and meaning only where given); Self-Check 1; Reverse 2; Identify 2; Bingo 3 × 3 30 cards / 16 pages; the preset reopens the list after a reload. Student cell: 8 / 8 flips × EN / HE × 1366×768 and full screen 1024×768.
+  - **Harness traps:** Real Words is a Practice Type button (`.blend-type-btn[data-type=realwords]`), its old `#rowRealWords` switch is hidden; Show Answer Key is hidden on Real Words (each drill places transliteration and meaning by its own Worksheet / Answer Key / Both buttons) — by design.
+  - **Not defects:** the sheet's printed English follows Header Labels, not the UI language; 8 words on a 5 × 5 Bingo is refused inline (the wording is the P4).
+  | found S772
+
 ## S771 (2026-11-30) — pass D on Flash Cards and the Letter Learner (FOUND 0)
 
 - [ ] P4 (**NEW S771 Pass D — receipts**) | flash_cards.html, letter_learner.html |
