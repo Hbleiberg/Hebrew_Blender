@@ -4,6 +4,11 @@
 > previous session already refuted. Never read it whole. Entries are moved here verbatim from the ledger's Candidates
 > by `scripts/compact-ledger.mjs`; they are records, not open work. Full history: `docs/IMPROVEMENT_ARCHIVE.md`.
 
+## S760 (2026-11-30) — pass C on the Trope Tutor and the dashboard (FOUND 0)
+
+- [ ] P4 (**NEW S760 Pass C — receipts**) | trope_tutor.html, classroom_dashboard.html |
+  - **`c753/a11y.mjs`** gained a Tutor arm (the tablist's arrows, four tabs) and the dashboard's seven drawer tabs. `c760/drill.mjs` drives a drill by Enter; a melody question takes a second press to answer (the first plays the choice). `c760/dash.mjs`: a fresh profile opens the first-run card, which takes the first Escape.
+
 ## S759 (2026-11-30) — pass M on Flash Cards and the chrome bundle (FOUND 0)
 
 - [ ] P4 (**NEW S759 Pass M — receipts**) | flash_cards.html, index.html, resources.html, account.html, contact.html, privacy.html, 404.html |
