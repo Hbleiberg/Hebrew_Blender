@@ -439,13 +439,13 @@ origins. Meta CSP can't express `frame-ancestors` or `report-uri` and doesn't co
 before the tag — hence the placement. Origins currently allowlisted (re-true this list from the
 pages, not the other way round — `grep -o 'Content-Security-Policy[^>]*' *.html`):
 
-- **Everywhere but the three harnesses:** Google Fonts (`fonts.googleapis.com` / `fonts.gstatic.com`) + gtag (`www.googletagmanager.com`
+- **Everywhere but the three harnesses and `trope_review.html`:** Google Fonts (`fonts.googleapis.com` / `fonts.gstatic.com`) + gtag (`www.googletagmanager.com`
   in `script-src`; `*.google-analytics.com`, `*.analytics.google.com` and `www.googletagmanager.com` in
   `connect-src`; `www.googletagmanager.com` and `*.google-analytics.com` in `img-src`); `data:` / `blob:` in
   `img-src` for PDF/PNG/`.ivrit` export — except `account.html`, which shows no images and allows neither
   `data:` nor `blob:` (its zip is an `<a download>`, not an image load). It is the tighter page, so never loosen it to match the others. The harnesses
   (`i18n-test.html`, `account-test.html`, `saves-test.html`) carry no gtag and no Google Fonts and allow only
-  `data:` images.
+  `data:` images; so does the maintainer's review page `trope_review.html`, which has no account origins either.
 - **The generated parsha coloring pages** (`parsha/<slug>.html`) carry the everywhere set above without `data:` /
   `blob:` (they export nothing) and without the account origins (no sign-in); the CSP is written by
   `scripts/build-parsha-pages.mjs`. Their forwarder `parsha/index.html` allows only `'self'`, like the stub below.
@@ -459,7 +459,7 @@ pages, not the other way round — `grep -o 'Content-Security-Policy[^>]*' *.htm
   `script-src` (three.js, its one outside script, a plain `<script src>` at the end of `<body>`), Google Fonts, `data:` in
   `img-src` (its empty favicon), `connect-src 'self'` (the page requests nothing) and `frame-src 'none'`; no gtag or
   analytics origin, no account origins.
-- **Pages that offer accounts** (Home, Generator, Flash Cards, Dictionary, Torah Trainer, Trope Tutor, Dashboard, Letter Learner, Parsha Emojis, Name Tags, Font Maker, the account page `account.html`, the reading-assignments page `reading_assignments.html`, `account-test.html`, `saves-test.html`): `cdn.jsdelivr.net` in `script-src` (the
+- **Pages that offer accounts** (Home, Generator, Flash Cards, Dictionary, Torah Trainer, Tefillah Trainer, Trope Tutor, Dashboard, Letter Learner, Parsha Emojis, Name Tags, Font Maker, the account page `account.html`, the reading-assignments page `reading_assignments.html`, `account-test.html`, `saves-test.html`): `cdn.jsdelivr.net` in `script-src` (the
   pinned Supabase SDK) and `hhkmqwpjsyxdeuhvcyis.supabase.co` in `connect-src` — exactly those two origins, nothing else
   (avatars are initials, Realtime is not used). The two harnesses carry no gtag.
 - **`letter_discrimination.html`** (the unlisted research beta) is the leanest tool CSP: no gtag or analytics origin (participants may be
