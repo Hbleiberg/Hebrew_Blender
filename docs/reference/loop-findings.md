@@ -4,6 +4,11 @@
 > previous session already refuted. Never read it whole. Entries are moved here verbatim from the ledger's Candidates
 > by `scripts/compact-ledger.mjs`; they are records, not open work. Full history: `docs/IMPROVEMENT_ARCHIVE.md`.
 
+## S765 (2026-11-30) — pass G on the dashboard and the dictionary (FOUND 0)
+
+- [ ] P4 (**NEW S765 Pass G — receipts**) | classroom_dashboard.html, hebrew_dictionary.html |
+  - **`g696/` and `g702/dict.mjs` re-ran unchanged.** `dict.mjs` names "water" and מים alike (`dict-words-…`), so the second search's PDFs replace the first's: compare dark with light per run, before the next search.
+
 ## S764 (2026-11-30) — pass C on the chrome pages and the Font Maker (FOUND 0)
 
 - [ ] P4 (**NEW S764 Pass C — receipts**) | index.html, resources.html, contact.html, privacy.html, terms.html, 404.html, account.html, Hebrew_Font_Maker.html |
