@@ -4,6 +4,11 @@
 > previous session already refuted. Never read it whole. Entries are moved here verbatim from the ledger's Candidates
 > by `scripts/compact-ledger.mjs`; they are records, not open work. Full history: `docs/IMPROVEMENT_ARCHIVE.md`.
 
+## S768 (2026-11-30) — pass P on the dictionary and the Trope Tutor (FOUND 0)
+
+- [ ] P4 (**NEW S768 Pass P — receipts**) | hebrew_dictionary.html, trope_tutor.html |
+  - **`p699/` and `p700/` re-ran unchanged** but for the port: their Playwright arms start `http.server` on 8097, which a running smoke can hold — the page then loads without `I18n` and the arm dies at its first `evaluate`. The `*2.mjs` copies use 8197 / 8199; `static.mjs` takes the repo root as its argument.
+
 ## S767 (2026-11-30) — pass N on the dashboard and Name Tags (FOUND 0)
 
 - [ ] P4 (**NEW S767 Pass N — receipts**) | classroom_dashboard.html, name_tags.html |
