@@ -4,6 +4,11 @@
 > previous session already refuted. Never read it whole. Entries are moved here verbatim from the ledger's Candidates
 > by `scripts/compact-ledger.mjs`; they are records, not open work. Full history: `docs/IMPROVEMENT_ARCHIVE.md`.
 
+## S755 (2026-11-29) — pass D on the Tefillah Trainer and the chrome bundle (FOUND 0 new)
+
+- [ ] P4 (**NEW S755 Pass D — receipts**) | tefillah_trainer.html, index.html, resources.html, account.html, contact.html, privacy.html, 404.html |
+  - **Harness `d755/perf.mjs` (scratchpad):** `d744`'s recorder with a Tefillah arm (picks, the reveals, a nusach, search typing, the drawer, dark) and a generic arm for any other page (the footer, the language, dark).
+
 ## S754 (2026-11-29) — pass G on the Tefillah and Torah Trainers (FOUND 0 new)
 
 - [ ] P4 (**NEW S754 Pass G — receipts**) | tefillah_trainer.html, torah_trainer.html |
