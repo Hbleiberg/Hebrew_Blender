@@ -485,7 +485,7 @@
     {
       "slug": "firago-hebrew",
       "name": "FiraGO Hebrew",
-      "family": "FiraGO",
+      "family": "FiraGOHebrew",
       "categories": [
         "full-diacritic-support"
       ],
@@ -989,12 +989,12 @@
       "style": "Sans-Serif",
       "foundry": "Culmus Project",
       "foundryUrl": "http://culmus.sourceforge.net/",
-      "typographer": "Maxim Iorsh",
-      "version": "0.140",
-      "versionDate": "",
+      "typographer": "Yoram Gnat (modified by Maxim Iorsh, Aharon Varady, and Mordechai Shaliehsaboo)",
+      "version": "0.141",
+      "versionDate": "2026.11.27",
       "license": "GPL+FE",
       "licenseUrl": "http://en.wikipedia.org/wiki/GNU_GPL_font_exception",
-      "notes": "",
+      "notes": "Open Siddur Project build (added glyphs by Aharon Varady).",
       "scriptTags": [
         "hebrew-latin",
         "latin-extended",
@@ -1146,7 +1146,7 @@
       "foundry": "Red Hat/Ascender Corp.",
       "foundryUrl": "https://fedorahosted.org/liberation-fonts/",
       "typographer": "Steve Matteson",
-      "version": "2.00.1",
+      "version": "2.1.5",
       "versionDate": "",
       "license": "SIL OFL 1.1",
       "licenseUrl": "https://en.wikipedia.org/wiki/Open_Font_License",
@@ -1528,7 +1528,7 @@
       ]
     },
     {
-      "slug": "máshkit",
+      "slug": "mashkit",
       "name": "Máshkit",
       "family": "Mashkit",
       "categories": [
@@ -1726,7 +1726,7 @@
       ]
     },
     {
-      "slug": "osp-le-patin-helvète",
+      "slug": "osp-le-patin-helvete",
       "name": "OSP Le Patin Helvète",
       "family": "OSP_Le-patin-helvete",
       "categories": [
@@ -1745,6 +1745,48 @@
       "scriptTags": [
         "hebrew-latin",
         "ladino"
+      ]
+    },
+    {
+      "slug": "carmelit",
+      "name": "Carmelit",
+      "family": "Carmelit",
+      "categories": [
+        "failing-diacritic-support"
+      ],
+      "diacriticSupport": "niqqud only",
+      "style": "Sans-Serif",
+      "foundry": "Amos Jerbi",
+      "foundryUrl": "http://www.amosjerbi.com/",
+      "typographer": "Amos Jerbi (based on Nir Yenni's Carmela)",
+      "version": "1.000",
+      "versionDate": "",
+      "license": "SIL OFL 1.1",
+      "licenseUrl": "https://en.wikipedia.org/wiki/Open_Font_License",
+      "notes": "",
+      "scriptTags": [
+        "hebrew-only"
+      ]
+    },
+    {
+      "slug": "amatica-sc",
+      "name": "Amatica SC",
+      "family": "AmaticaSC",
+      "categories": [
+        "failing-diacritic-support"
+      ],
+      "diacriticSupport": "niqqud only",
+      "style": "ktav-yad / Fancy",
+      "foundry": "The Amatic Project",
+      "foundryUrl": "https://github.com/hafontia/Amatica-sc",
+      "typographer": "Ben Nathan, Vernon Adams, Thomas Jockin",
+      "version": "2.000",
+      "versionDate": "",
+      "license": "SIL OFL 1.1",
+      "licenseUrl": "https://en.wikipedia.org/wiki/Open_Font_License",
+      "notes": "",
+      "scriptTags": [
+        "hebrew-latin"
       ]
     },
     {
@@ -1771,6 +1813,28 @@
       ]
     },
     {
+      "slug": "solitreo",
+      "name": "Solitreo",
+      "family": "Solitreo",
+      "categories": [
+        "failing-diacritic-support"
+      ],
+      "diacriticSupport": "niqqud only",
+      "style": "Cursive / Sepharadi / ktav-yad",
+      "foundry": "Documenting Judeo-Spanish Project",
+      "foundryUrl": "https://documentingjudeospanish.com",
+      "typographer": "Nathan Gross, Bryan Kirschen",
+      "version": "1.100",
+      "versionDate": "",
+      "license": "SIL OFL 1.1",
+      "licenseUrl": "https://en.wikipedia.org/wiki/Open_Font_License",
+      "notes": "",
+      "scriptTags": [
+        "hebrew-latin",
+        "ladino"
+      ]
+    },
+    {
       "slug": "meldo-solitreo",
       "name": "Meldo Solitreo",
       "family": "MeldoSolitreo",
@@ -1791,6 +1855,71 @@
         "hebrew-latin",
         "yiddish",
         "ladino"
+      ]
+    },
+    {
+      "slug": "nachlaot",
+      "name": "Nachlaot",
+      "family": "Nachlaot",
+      "categories": [
+        "failing-diacritic-support"
+      ],
+      "diacriticSupport": "does not support most diacritics",
+      "style": "Cursive",
+      "foundry": "Refoyl Finkl",
+      "foundryUrl": "http://www.cs.uky.edu/~raphael/yiddish.html",
+      "typographer": "Raphael Finkel",
+      "version": "n/a",
+      "versionDate": "",
+      "license": "GPL+FE",
+      "licenseUrl": "http://en.wikipedia.org/wiki/GNU_GPL_font_exception",
+      "notes": "",
+      "scriptTags": [
+        "hebrew-only",
+        "yiddish"
+      ]
+    },
+    {
+      "slug": "refoyl",
+      "name": "Refoyl",
+      "family": "Refoyl",
+      "categories": [
+        "failing-diacritic-support"
+      ],
+      "diacriticSupport": "does not support most diacritics",
+      "style": "Cursive / ktav-yad",
+      "foundry": "Refoyl Finkl",
+      "foundryUrl": "http://www.cs.uky.edu/~raphael/yiddish.html",
+      "typographer": "Raphael Finkel",
+      "version": "1.001",
+      "versionDate": "",
+      "license": "GPL+FE",
+      "licenseUrl": "http://en.wikipedia.org/wiki/GNU_GPL_font_exception",
+      "notes": "",
+      "scriptTags": [
+        "hebrew-only",
+        "yiddish"
+      ]
+    },
+    {
+      "slug": "evelyn-yehoash-s-esther",
+      "name": "Evelyn Yehoash’s Esther",
+      "family": "E_Yehoash_Esther",
+      "categories": [
+        "failing-diacritic-support"
+      ],
+      "diacriticSupport": "does not support most diacritics",
+      "style": "Ashkenaz / Semi-Cursive",
+      "foundry": "Marnie Manning",
+      "foundryUrl": "https://github.com/MarnieRM/The-Evelyn-Yehoash-s-Esther-Font",
+      "typographer": "margaritkelekh/MarnieRM",
+      "version": "001.000",
+      "versionDate": "",
+      "license": "SIL OFL 1.1",
+      "licenseUrl": "https://en.wikipedia.org/wiki/Open_Font_License",
+      "notes": "",
+      "scriptTags": [
+        "hebrew-only"
       ]
     },
     {
@@ -1836,27 +1965,6 @@
       ]
     },
     {
-      "slug": "evelyn-yehoash-s-esther",
-      "name": "Evelyn Yehoash’s Esther",
-      "family": "E_Yehoash_Esther",
-      "categories": [
-        "sans-diacritics"
-      ],
-      "diacriticSupport": "does not support most diacritics",
-      "style": "Ashkenaz / Semi-Cursive",
-      "foundry": "Marnie Manning",
-      "foundryUrl": "https://github.com/MarnieRM/The-Evelyn-Yehoash-s-Esther-Font",
-      "typographer": "margaritkelekh/MarnieRM",
-      "version": "001.000",
-      "versionDate": "",
-      "license": "SIL OFL 1.1",
-      "licenseUrl": "https://en.wikipedia.org/wiki/Open_Font_License",
-      "notes": "",
-      "scriptTags": [
-        "hebrew-only"
-      ]
-    },
-    {
       "slug": "pfennig",
       "name": "Pfennig",
       "family": "Pfennig",
@@ -1875,27 +1983,6 @@
       "notes": "no niqqud/t’amim",
       "scriptTags": [
         "hebrew-latin"
-      ]
-    },
-    {
-      "slug": "carmelit",
-      "name": "Carmelit",
-      "family": "Carmelit",
-      "categories": [
-        "sans-diacritics"
-      ],
-      "diacriticSupport": "does not support diacritics",
-      "style": "Sans-Serif",
-      "foundry": "Amos Jerbi",
-      "foundryUrl": "http://www.amosjerbi.com/",
-      "typographer": "Amos Jerbi (based on Nir Yenni's Carmela)",
-      "version": "1.000",
-      "versionDate": "",
-      "license": "SIL OFL 1.1",
-      "licenseUrl": "https://en.wikipedia.org/wiki/Open_Font_License",
-      "notes": "",
-      "scriptTags": [
-        "hebrew-only"
       ]
     },
     {
@@ -2340,49 +2427,6 @@
       ]
     },
     {
-      "slug": "amatica-sc",
-      "name": "Amatica SC",
-      "family": "AmaticaSC",
-      "categories": [
-        "sans-diacritics"
-      ],
-      "diacriticSupport": "does not support diacritics",
-      "style": "ktav-yad / Fancy",
-      "foundry": "The Amatic Project",
-      "foundryUrl": "https://github.com/hafontia/Amatica-sc",
-      "typographer": "Ben Nathan, Vernon Adams, Thomas Jockin",
-      "version": "2.000",
-      "versionDate": "",
-      "license": "SIL OFL 1.1",
-      "licenseUrl": "https://en.wikipedia.org/wiki/Open_Font_License",
-      "notes": "",
-      "scriptTags": [
-        "hebrew-latin"
-      ]
-    },
-    {
-      "slug": "refoyl",
-      "name": "Refoyl",
-      "family": "Refoyl",
-      "categories": [
-        "sans-diacritics"
-      ],
-      "diacriticSupport": "does not support most diacritics",
-      "style": "Cursive / ktav-yad",
-      "foundry": "Refoyl Finkl",
-      "foundryUrl": "http://www.cs.uky.edu/~raphael/yiddish.html",
-      "typographer": "Raphael Finkel",
-      "version": "1.001",
-      "versionDate": "",
-      "license": "GPL+FE",
-      "licenseUrl": "http://en.wikipedia.org/wiki/GNU_GPL_font_exception",
-      "notes": "",
-      "scriptTags": [
-        "hebrew-only",
-        "yiddish"
-      ]
-    },
-    {
       "slug": "ktav-yad-clm",
       "name": "Ktav-Yad CLM",
       "family": "KtavYadCLM",
@@ -2443,50 +2487,6 @@
       "notes": "no niqqud/t’amim",
       "scriptTags": [
         "hebrew-only"
-      ]
-    },
-    {
-      "slug": "solitreo",
-      "name": "Solitreo",
-      "family": "Solitreo",
-      "categories": [
-        "sans-diacritics"
-      ],
-      "diacriticSupport": "does not support diacritics",
-      "style": "Cursive / Sepharadi / ktav-yad",
-      "foundry": "Documenting Judeo-Spanish Project",
-      "foundryUrl": "https://documentingjudeospanish.com",
-      "typographer": "Nathan Gross, Bryan Kirschen",
-      "version": "1.100",
-      "versionDate": "",
-      "license": "SIL OFL 1.1",
-      "licenseUrl": "https://en.wikipedia.org/wiki/Open_Font_License",
-      "notes": "no niqqud/t’amim",
-      "scriptTags": [
-        "hebrew-latin",
-        "ladino"
-      ]
-    },
-    {
-      "slug": "nachlaot",
-      "name": "Nachlaot",
-      "family": "Nachlaot",
-      "categories": [
-        "sans-diacritics"
-      ],
-      "diacriticSupport": "does not support most diacritics",
-      "style": "Cursive",
-      "foundry": "Refoyl Finkl",
-      "foundryUrl": "http://www.cs.uky.edu/~raphael/yiddish.html",
-      "typographer": "Raphael Finkel",
-      "version": "n/a",
-      "versionDate": "",
-      "license": "GPL+FE",
-      "licenseUrl": "http://en.wikipedia.org/wiki/GNU_GPL_font_exception",
-      "notes": "",
-      "scriptTags": [
-        "hebrew-only",
-        "yiddish"
       ]
     },
     {
