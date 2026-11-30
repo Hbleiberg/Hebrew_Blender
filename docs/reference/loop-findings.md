@@ -4,6 +4,11 @@
 > previous session already refuted. Never read it whole. Entries are moved here verbatim from the ledger's Candidates
 > by `scripts/compact-ledger.mjs`; they are records, not open work. Full history: `docs/IMPROVEMENT_ARCHIVE.md`.
 
+## S769 (2026-11-30) — pass M on the dashboard (FOUND 1, P4)
+
+- [ ] P4 (**NEW S769 Pass M — receipts**) | classroom_dashboard.html |
+  - **`m769/shots.mjs`** replaces S701's lost shot script on `m701/census.js` (four cells × 11 views); `seg.mjs` measures the Group Maker labels against their buttons (a `nowrap` clone for the text's width). The board and drawer screenshots are in `m769/shots/`, the English crop in `m769/groupmode-en.png`.
+
 ## S768 (2026-11-30) — pass P on the dictionary and the Trope Tutor (FOUND 0)
 
 - [ ] P4 (**NEW S768 Pass P — receipts**) | hebrew_dictionary.html, trope_tutor.html |
