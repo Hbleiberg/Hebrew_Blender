@@ -12616,7 +12616,7 @@ function rwShuffle(arr) {
 }
 
 // A Real Words sheet's own heading unless the teacher typed one: the Layout panel's Title starts as
-// "Hebrew Blends" (the blend sheets' default), which these sheets never printed, so that value still
+// "Hebrew Blends" (the blend sheets' default), which names no sheet of real words, so that value
 // yields the sheet's own title; any other Title, and any Subtitle, is the teacher's and prints.
 function rwSheetTitle(fallback) {
   const v = (document.getElementById('wsTitle')?.value || '').trim();
@@ -13379,7 +13379,7 @@ function generateWordSearch(pool, reuse) {
     return wb;
   }
 
-  const title    = esc(document.getElementById('wsTitle').value || 'Hebrew Word Search');
+  const title    = esc(rwSheetTitle('Hebrew Word Search'));
   const subtitle = esc(document.getElementById('wsSubtitle').value);
 
   // ── Student sheet ──
@@ -13401,7 +13401,7 @@ function generateWordSearch(pool, reuse) {
     const marks = [];
     for (let r = 0; r < gridSize; r++) for (let c = 0; c < gridSize; c++) if (marked[r][c]) marks.push([r, c]);
     appendQrToFooter(footer, { v: 1, type: 'wordsearch',
-      title: (document.getElementById('wsTitle').value || 'Hebrew Word Search').slice(0, 120),
+      title: rwSheetTitle('Hebrew Word Search').slice(0, 120),
       rows: grid.map(r => r.slice()), marks });
   }
   ws.appendChild(sheet);
@@ -13604,7 +13604,7 @@ function generateCrossword(pool, reuse) {
 
 function renderCrossword(d) {
   const ws = document.getElementById('worksheet');
-  const title = esc(document.getElementById('wsTitle').value || 'Hebrew Crossword');
+  const title = esc(rwSheetTitle('Hebrew Crossword'));
   const subtitle = esc(document.getElementById('wsSubtitle').value);
 
   function buildTable(showLetters) {
@@ -13696,7 +13696,7 @@ function renderCrossword(d) {
   // Spatial answer key: the solved grid (letters filled; '' = blocked cell).
   if (document.getElementById('qrAnswerKeyToggle')?.checked) {
     appendQrToFooter(cwFoot, { v: 1, type: 'crossword',
-      title: (document.getElementById('wsTitle').value || 'Hebrew Crossword').slice(0, 120),
+      title: rwSheetTitle('Hebrew Crossword').slice(0, 120),
       rows: d.grid.map(r => r.map(c => c ? String(c.ch ?? '') : '')) });
   }
   ws.appendChild(sheet);
@@ -13728,7 +13728,7 @@ function renderCrossword(d) {
 
 function renderRealWordsFillVowels(ws, words, trOnSheet, tnOnSheet, trOnKey, tnOnKey) {
   const keepDagesh = document.getElementById('rwFillVowelsDagesh')?.checked ?? false;
-  const title    = esc(document.getElementById('wsTitle').value || 'Hebrew Words');
+  const title    = esc(rwSheetTitle('Hebrew Words'));
   const subtitle = esc(document.getElementById('wsSubtitle').value);
   const cols     = rwGridCols(autoCols(words.length));
 
@@ -13763,7 +13763,7 @@ function renderRealWordsFillVowels(ws, words, trOnSheet, tnOnSheet, trOnKey, tnO
   sheet.appendChild(footer);
   // Fill-vowels answer = the fully-voweled word (flat list).
   if (document.getElementById('qrAnswerKeyToggle')?.checked) {
-    appendQrToFooter(footer, akPayload('rwfillvowels', document.getElementById('wsTitle').value || 'Hebrew Words',
+    appendQrToFooter(footer, akPayload('rwfillvowels', rwSheetTitle('Hebrew Words'),
       words.map(w => String(w.heb ?? ''))));
   }
   ws.appendChild(sheet);
