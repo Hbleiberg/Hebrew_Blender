@@ -4,6 +4,11 @@
 > previous session already refuted. Never read it whole. Entries are moved here verbatim from the ledger's Candidates
 > by `scripts/compact-ledger.mjs`; they are records, not open work. Full history: `docs/IMPROVEMENT_ARCHIVE.md`.
 
+## S763 (2026-11-30) — pass D on the dictionary and the Trope Tutor (FOUND 0)
+
+- [ ] P4 (**NEW S763 Pass D — receipts**) | hebrew_dictionary.html, trope_tutor.html |
+  - **`d690/` re-ran unchanged.** One Phrases step over 200 ms outside the Conservative Haftarah (`je_haf_western`, 308) did not repeat (153, 175): judge a 4× step by three runs before filing it.
+
 ## S762 (2026-11-30) — pass N on the Font Maker and the dictionary (FOUND 0)
 
 - [ ] P4 (**NEW S762 Pass N — receipts**) | Hebrew_Font_Maker.html, hebrew_dictionary.html |
