@@ -4683,7 +4683,7 @@ function syncCycleControls() {
   let txt = ctx.manual ? I18n.t('torah.schedule.triyear_manual_note', { n: ctx.yearNum, auto: ctx.autoYear })
                        : I18n.t('torah.schedule.triyear_auto_note', { n: ctx.yearNum, hyear: ctx.hyear });
   const partner = triennialPartner(p, ctx);
-  if (partner) txt += ' ' + I18n.t('torah.schedule.triyear_combined_note', { name: partner.en });
+  if (partner) txt += ' ' + I18n.t('torah.schedule.triyear_combined_note', { name: uiHe() ? partner.he : partner.en });
   note.textContent = txt;
 }
 
@@ -8596,7 +8596,7 @@ function teardownKaraokeAudio() {
 }
 
 async function loadKaraoke(parshahEntry, suffix, expectedWords) {
-  setKaraokeStatus(I18n.t('torah.status.loading_audio_for', { parsha: parshahEntry.en, aliyah: suffix === 'H' ? I18n.t('torah.schedule.scope_haftarah') : I18n.t('torah.schedule.scope_aliyah', { n: suffix }) }));
+  setKaraokeStatus(I18n.t('torah.status.loading_audio_for', { parsha: uiHe() ? parshahEntry.he : parshahEntry.en, aliyah: suffix === 'H' ? I18n.t('torah.schedule.scope_haftarah') : I18n.t('torah.schedule.scope_aliyah', { n: suffix }) }));
   const m = manifestData[parshahEntry.pocket];
   if (!m) { setKaraokeStatus(I18n.t('torah.status.no_manifest')); return; }
   const labelFile = m.labels && m.labels[suffix];
@@ -11229,8 +11229,8 @@ function syncWeekStepLabels() {
                                   ['ttWeekNext',  1, 'torah.controls.week_next_named']]) {
     const btn = document.getElementById(id);
     if (!btn) continue;
-    const name = parshiyotData[(cur + delta + parshiyotData.length) % parshiyotData.length].en;
-    const label = I18n.t(key, { name });
+    const dest = parshiyotData[(cur + delta + parshiyotData.length) % parshiyotData.length];
+    const label = I18n.t(key, { name: uiHe() ? dest.he : dest.en });   // the Hebrew UI names readings in Hebrew, as its picker does
     btn.title = label;
     btn.setAttribute('aria-label', label);
   }
