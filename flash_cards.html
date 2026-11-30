@@ -5175,6 +5175,12 @@ function saveSettings() {
   // keeps the teacher's persisted settings untouched across all ~70 call sites; _ladderExit()
   // restores the snapshot and then writes once.
   if (_ladderActive || _sharedDrill) return;
+  // A download held while a drill runs is in the store: lay on it only what this tab changed since (the drill's speed
+  // buttons), never this tab's older setup over the newer one.
+  if (_drillHeld) {
+    try { const own = getSettings(), out = _persistedSettings() || {}; Object.keys(own).forEach(k => { if (JSON.stringify(own[k]) !== JSON.stringify(_drillHeld[k])) out[k] = own[k]; }); localStorage.setItem(SETTINGS_KEY, JSON.stringify(out)); _drillHeld = own; _settingsSeen = JSON.stringify(own); } catch (e) {}
+    return;
+  }
   // Fields this build does not know (a newer build wrote them, on this device or — signed in — another) are kept:
   // getSettings() lists only the controls this build has, and dropping the rest would send an emptier blob up.
   try { const own = getSettings(), prev = _persistedSettings() || {}; const out = Object.assign({}, prev, own); localStorage.setItem(SETTINGS_KEY, JSON.stringify(out)); _settingsSeen = JSON.stringify(own); } catch(e){}
@@ -6865,6 +6871,7 @@ function recordLadderResult(name, levelId, pct) {
 
 let _ladderActive = null;   // { levelId, profile, snapshot, recorded } while a ladder drill runs
 let _sharedDrill = false;   // a ?s= link's drill is running: like a ladder level it never touches the stored settings
+let _drillHeld = null;      // a settings download landed during a drill: the in-memory settings as they were then (onLocalChanged)
 // Back on the setup screen the teacher's own settings return (the link changed nothing that persists).
 function _leaveSharedDrill() {
   if (!_sharedDrill) return;
@@ -8512,6 +8519,7 @@ function showScreen(id) {
   // Early, and Return to Options — instead of a restore sprinkled at each call site.
   if (_ladderActive && id === 'screenSetup') _ladderExit();
   if (_sharedDrill && id === 'screenSetup') _leaveSharedDrill();
+  if (_drillHeld && id === 'screenSetup') { _drillHeld = null; loadSettings(); saveSettings(); }   // the download held during the drill
   const ae = document.activeElement, lost = ae && ae.closest && ae.closest('.screen') && !ae.closest('#' + id);
   document.querySelectorAll('.screen').forEach(s => s.classList.toggle('active', s.id === id));
   window.scrollTo({ top: 0, behavior: 'instant' });
@@ -9945,6 +9953,9 @@ function initCloudSaves() {
           return;
         }
         if (_sharedDrill) return;   // the download is in the store; the setup screen loads it when the shared drill ends
+        // A drill on screen keeps the deck and the card faces it started with (applied now, another device's or tab's
+        // setup would turn the next card around, or blank it); the setup screen loads the download (showScreen).
+        if (document.getElementById('screenCard').classList.contains('active')) { if (!_drillHeld) _drillHeld = getSettings(); return; }
         loadSettings();
         saveSettings();   // applySettings' inner saves wrote a partial blob (the late-assigned fields were still the old ones): write the whole one
       }
