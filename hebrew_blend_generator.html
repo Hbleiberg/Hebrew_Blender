@@ -1562,6 +1562,15 @@ header{--kin-pt:14px;--kin-pb:14px;--kin-gap:16px;}   /* this header's block pad
   body.fullscreen .app { height: 100vh; min-height: unset; overflow: hidden; }
   body.fullscreen .main { overflow: hidden !important; }
   body.fullscreen .main-content { overflow-y: auto !important; flex: 1; min-height: 0; }
+  /* #fsExitBtn is pinned to the physical top right (the suite's place for it), and whatever starts there in full screen
+     ran under it: the zoom bar's end left to right (its slider and the zoom %), its start in a Hebrew interface with the
+     sidebar hidden, and the Quick start drawer of a sidebar on the right — a Hebrew one, or any stacked phone-width one.
+     The plate is at most 108px wide, 16px in from the edge, and ends 69px down: the zoom bar stops 132px short of the
+     edge, and a sidebar there starts below the plate. */
+  html:not([dir="rtl"]) body.fullscreen .main-toolbar { padding-inline-end: 132px; }
+  [dir="rtl"] body.fullscreen #appSidebar.hidden ~ .main .main-toolbar { padding-inline-start: 132px; }
+  [dir="rtl"] body.fullscreen .sidebar { padding-top: 78px; }
+  @media (max-width: 700px) { body.fullscreen .sidebar { padding-top: 78px; } }
   .worksheet-scaler {
     transform-origin: top center;
     transition: transform 0.2s;
