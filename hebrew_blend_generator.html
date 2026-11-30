@@ -12615,6 +12615,17 @@ function rwShuffle(arr) {
   return a;
 }
 
+// A Real Words sheet's own heading unless the teacher typed one: the Layout panel's Title starts as
+// "Hebrew Blends" (the blend sheets' default), which these sheets never printed, so that value still
+// yields the sheet's own title; any other Title, and any Subtitle, is the teacher's and prints.
+function rwSheetTitle(fallback) {
+  const v = (document.getElementById('wsTitle')?.value || '').trim();
+  return v && v !== 'Hebrew Blends' ? v : fallback;
+}
+function rwSheetSubtitle(fallback) {
+  return (document.getElementById('wsSubtitle')?.value || '').trim() || fallback;
+}
+
 function generateRealWords(reuse) {
   reuse = (reuse === true);                                 // strictly boolean (defend against event args)
   // The corpus is only needed for the 'All Words' source — curated lists / imported words
@@ -12749,8 +12760,8 @@ function generateRealWords(reuse) {
   };
   header.innerHTML = `
     <div>
-      <div class="ws-title">Hebrew Word Practice</div>
-      <div class="ws-subtitle">${drillLabels[drill]}${starReal ? ' <em>(★ = real word)</em>' : ''}</div>
+      <div class="ws-title">${esc(rwSheetTitle('Hebrew Word Practice'))}</div>
+      <div class="ws-subtitle">${esc(rwSheetSubtitle(drillLabels[drill]))}${starReal ? ' <em>(★ = real word)</em>' : ''}</div>
     </div>
     ${wsMetaHTML()}`;
   sheet.appendChild(header);
@@ -12841,7 +12852,7 @@ function generateRealWords(reuse) {
   // Footer QR: reading answer = pronunciation; reverse answer = the Hebrew (checked
   // against its meaning); idpos answer = the part of speech. vocab is flip-cards (no QR).
   if (drill !== 'vocab' && document.getElementById('qrAnswerKeyToggle')?.checked) {
-    const rawTitle = document.getElementById('wsTitle').value || 'Hebrew Word Practice';
+    const rawTitle = rwSheetTitle('Hebrew Word Practice');
     let akType, akItems;
     if (drill === 'reverse') {
       // Reverse: student writes the Hebrew for each numbered English prompt → the answer key
@@ -12869,7 +12880,7 @@ function generateRealWords(reuse) {
     keySheet.appendChild(banner);
     const keyHdr = document.createElement('div');
     keyHdr.className = 'ws-header';
-    keyHdr.innerHTML = `<div><div class="ws-title">Hebrew Word Practice</div><div class="ws-subtitle ws-ak-subtitle" style="color:var(--gold-text)">Answer Key — Teacher Copy</div></div>`;
+    keyHdr.innerHTML = `<div><div class="ws-title">${esc(rwSheetTitle('Hebrew Word Practice'))}</div><div class="ws-subtitle ws-ak-subtitle" style="color:var(--gold-text)">Answer Key — Teacher Copy</div></div>`;
     keySheet.appendChild(keyHdr);
     const keyGrid = document.createElement('div');
     keyGrid.className = 'rw-grid';
@@ -13845,8 +13856,8 @@ function generateIdentifyDrill(pool, count, trOnSheet, tnOnSheet, trOnKey, tnOnK
   hdr.className = 'ws-header';
   hdr.innerHTML = `
     <div>
-      <div class="ws-title">Identify the Real Word</div>
-      <div class="ws-subtitle">Circle the real Hebrew words. The others are nonsense blends.</div>
+      <div class="ws-title">${esc(rwSheetTitle('Identify the Real Word'))}</div>
+      <div class="ws-subtitle">${esc(rwSheetSubtitle('Circle the real Hebrew words. The others are nonsense blends.'))}</div>
     </div>
     ${wsMetaHTML()}`;
   studentSheet.appendChild(hdr);
@@ -13857,7 +13868,7 @@ function generateIdentifyDrill(pool, count, trOnSheet, tnOnSheet, trOnKey, tnOnK
   studentSheet.appendChild(foot);
   // Identify answer = which cards are real words vs nonsense blends.
   if (document.getElementById('qrAnswerKeyToggle')?.checked) {
-    appendQrToFooter(foot, akPayload('identify', document.getElementById('wsTitle').value || 'Identify the Real Word',
+    appendQrToFooter(foot, akPayload('identify', rwSheetTitle('Identify the Real Word'),
       items.map(w => [String(w.heb ?? ''), w.isReal ? 'real' : 'not real'])));
   }
   ws.appendChild(studentSheet);
@@ -13873,7 +13884,7 @@ function generateIdentifyDrill(pool, count, trOnSheet, tnOnSheet, trOnKey, tnOnK
   keyHdr.className = 'ws-header';
   keyHdr.innerHTML = `
     <div>
-      <div class="ws-title">Identify the Real Word</div>
+      <div class="ws-title">${esc(rwSheetTitle('Identify the Real Word'))}</div>
       <div class="ws-subtitle ws-ak-subtitle" style="color:var(--gold-text)">Answer Key — Teacher Copy &nbsp;·&nbsp; ★ = real word</div>
     </div>`;
   keySheet.appendChild(keyHdr);
