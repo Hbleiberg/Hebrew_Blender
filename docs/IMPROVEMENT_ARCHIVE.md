@@ -101427,3 +101427,37 @@ _(prior)_ **Next session (S773):** **Branch `claude/hopeful-gauss-84xtgn` (S687�
 ### from Done
 
 - [x] 2026-11-30 | c3a06376 | hebrew_blend_generator.html | In full screen nothing sits under the Exit plate (physical top right): the zoom bar ends 132px short of that edge left to right and in Hebrew with the sidebar hidden, a sidebar on the right (Hebrew, or stacked ≤700px) starts 78px down — was the zoom slider and %, the Hebrew Quick start summary and first chip, the zoom bar's start …[full text: IMPROVEMENT_ARCHIVE.md]
+
+
+<!-- archived by compact-ledger at the S775 boundary, 2026-11-30 -->
+## Compaction (S775, 2026-11-30) — moved verbatim from the live ledger
+
+### from Candidates — aged P4 (found more than 90 sessions before S775)
+
+- [ ] P4 (**NEW S684 G — after `21c8b9e4`**) | torah_trainer.html | **A printed reading can end on a sheet holding only the credits strip** (the Trope staff on Genesis 1, 17 → 18 sheets; findings S684). | found S684
+
+### from Done
+
+- [x] 2026-11-30 | 33f70653 | trope_tutor.html | The Hebrew interface cites a High Holiday phrase example's chapter and verse in Hebrew letters ("ראש השנה, יום א׳ · כ״א:א׳", was "· 21:1"), as its Torah examples already were; `exCv`. The haftarah and megillah melodies carry no phrase examples, so the candidate's "Isaiah 40:1" never shows | probe `S774-tutor-high-holiday-examples-cite-in-hebrew.mjs` 8 / 8 (EN / HE × light / dark × 1280 / 800; the tree before 4 / 8, every Hebrew cell); English unchanged; RTL order matches the Torah rows' (3× clips); check-inline-js, check-i18n clean
+
+- [x] 2026-11-30 | (S769 close-out) | branch/deploy note | **S769 = M on `classroom_dashboard.html` (S701 → S769): FOUND 1 (P4, the group-mode label wrap).** Branch `claude/hopeful-gauss-84xtgn`, continuing draft PR #433; `sw.js` v1609; nothing live. **Ten sessions S760–S769: 1 fix (`ebf86c4c`, the 404 page links the Atlas), 2 P4s logged (gate 2), 17 surfaces re-run clean.** Decisions deferred to …[full text: IMPROVEMENT_ARCHIVE.md]
+
+### from Per-session log (one line per session)
+
+- 2026-11-29 | **S754** | iters: 1 | tools: none | patterns fixed: none | pass run: G (tefillah + torah; FOUND 0) | gates: none
+
+### from Discovery-pass rotation (run one per session, stalest first)
+
+- C accessibility (one tool): 2026-11-30 (**S774 — `letter_learner.html` (S708 → S774) + `parsha_emojis.html` (S708 → S774)**: 0 page commits to either since S708, so the arms S708 left: `c774/dlg.mjs` the Letter Learner by keyboard alone × EN light 1280 / HE dark 800 — Tab to Bet, Enter opens a named modal (focus on Next), 0 of 60 Tabs leave, every stop ringed and unobscured; the card's tabs by the UI's forward arrow, one selected with its panel and the only `tabindex=0`; the Coloring tab's bulk popup by Enter (named modal, focus in, 0 of 80 Tabs leave), Escape → `#llCsBulk`, Escape → the Bet card; the page's own bulk button back to itself; `zoom.mjs` 320×256 (400%): 0 sideways, every stop of the card's four tabs and the bulk popup unobscured; WCAG 2.5.8 in the dialogs 0; text spacing (1.4.12) 0 clipped; the tour by Enter, → steps, Escape back to `#tourBtn`; `modes.mjs` Cursive and Vowels cards by keyboard, forced colours (the selected tab alone Highlight-edged; the bulk chips' native boxes show their state), reduced motion 0 / 0 with both dialogs open (control 43 / 43). Parsha Emojis (`pe.mjs`): 320×256 Today and Genesis 0 sideways, 87 stops seen, the coloring popup 19 stops seen; 2.5.8 in the popup 0; text spacing 0. The footer links' 2.5.8 hit was trap 616 (a closed FAQ `<details>`'s stale rects; `foot.mjs` exact spacing 0 fails on 4 pages). 0 page errors. FOUND 0. C-next: name_tags (S720), dictionary (S736).)
+
+_(prior)_ **Next session (S774):** **Branch `claude/zen-euler-r7upd4` (S773, draft PR #434): open → continue; merged → fresh branch off `origin/main`.** `sw.js` **v1611**, FM **6.0**, corpus ?v=**9**, catalog ?v=**9**. ⚑ drift: main=ede4aee sw=v1611 fm=6.0 migration=0014_saves_tool_tefillah_trainer.sql live=yes functions=eb3e7ad sdk=2.116.0 config=58edf33 keepalive=aed4e7b ⚑ Stalest next (coverage): C letter_learner (S708), then E (S709, 79 commits: no yield), K (S710), H trope (S711). ⚑ Open for the maintainer: the dictionary's "2L" badge in Hebrew and the Font Maker's guide labels (wording), the dictionary's gold header buttons (gate 3). ⚑ Harnesses: every earlier scratchpad harness went with the old container; S773's `m773/` (shots, `plate.mjs`, `crush.mjs`, `fssweep.mjs`) is scratchpad too — the committed probes are the durable ones. ⚑ Full screen is a layout of its own (the generator's crush showed only there): a pass on a full-screen page enters it by `#fsBtn`. ⚑ S610's last five glyph strings on the dashboard need new shared icons. ⚑ Queue: the credits-only last sheet on the Tutor (S689) and the Trainer (S684); the FM Width dialog's 1.9 s scan @4× (S688 P3); the failed-locale raw keys (S685, a shared script); the Hebrew collapsed-panel triangle (S637, a design call); the dark pill outline (S695, gate 3); the Resources search seed (S697, gate 1). ⚑ Awaiting: S681, S662, S653, S652.
+
+
+<!-- archived by compact-ledger at the S775 boundary, 2026-11-30 -->
+## Compaction (S775, 2026-11-30) — moved verbatim from the live ledger
+
+### from Done
+
+- [x] 2026-11-30 | (S774 close-out) | branch/deploy note | **S774 = C on `letter_learner.html` (S708 → S774) and, clean, on `parsha_emojis.html` (S708 → S774): FOUND 0; + 1 fix from the queue (the S719 P4, the Trope Tutor's High Holiday citations).** Branch `claude/zen-euler-r7upd4`, continuing draft PR #434; `sw.js` v1612, the sitemap's Tutor `lastmod` (`944d729c`); nothing live. Decisions deferred to maintainer: none new.
+
+- [x] 2026-11-30 | 33f70653 | trope_tutor.html | The Hebrew interface cites a High Holiday phrase example's chapter and verse in Hebrew letters ("ראש השנה, יום א׳ · כ״א:א׳", was "· 21:1"), as its Torah examples already were; `exCv`. The haftarah and megillah melodies carry no phrase examples, so the candidate's "Isaiah 40:1" never shows | probe …[full text: IMPROVEMENT_ARCHIVE.md]
