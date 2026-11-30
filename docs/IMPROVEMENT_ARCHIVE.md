@@ -101391,3 +101391,39 @@ _(prior)_ **Next session (S771):** **Branch `claude/hopeful-gauss-84xtgn` (S687�
 - H teacher walkthrough / paper-cuts (one tool): 2026-11-30 (**S772 — `hebrew_blend_generator.html` (S704 → S772)**: `h772/lesson.mjs` a 2nd-grade Chanukah vocabulary lesson in Real Words — 8 words pasted, Imported, saved as the list "Chanukah", Reading / Self-Check / Reverse / Identify / Bingo 3 × 3, QR key, a preset, reload, the preset regenerates the list × EN light 1280, HE dark 800, 0 errors; student cell 8 / 8 Self-Check flips × EN / HE × 1366 and full screen 1024. FOUND 3: the Title / Subtitle ignored by five Real Words sheets (`4933b8f9`), "Hebrew Blends" heading Word Search / Crossword / Fill Vowels (`6610b50c`), the Bingo note's wording (P4, gate 2). H-next: trope (S711).)
 
 _(prior)_ **Next session (S772):** **Branch `claude/hopeful-gauss-84xtgn` (S687–S771, draft PR #433): open → continue; merged → fresh branch off `origin/main`.** `sw.js` **v1609**, FM **6.0**, corpus ?v=**9**, catalog ?v=**9**. ⚑ drift: main=e1636db sw=v1609 fm=6.0 migration=0014_saves_tool_tefillah_trainer.sql live=yes functions=eb3e7ad sdk=2.116.0 config=58edf33 keepalive=aed4e7b ⚑ Stalest next (coverage): H generator (S704; pointer: H), then M letter_learner (S707), C letter_learner (S708), K (S710). ⚑ Open for the maintainer: the dictionary's "2L" badge in Hebrew and the Font Maker's guide labels (wording), the dictionary's gold header buttons (gate 3). ⚑ Harnesses `p729/` (`ll.mjs`), `g728/`, `h727/`, `h726/`, `s719/`, `m721/`, `n723/`, `v722/`. ⚑ Re-run as they stand: `c753/a11y.mjs <page>`, `c760/`, `c764/`, `c692/`, `c705/`, `g687/`, `g689/`, `g696/`, `g702/`, `g713/`, `h697/`, `h766/`, `n688/`, `n693/`, `n698/`, `n706/`, `d690/`, `d703/`, `p699/`, `p700/` (`*2.mjs` on a free port), `m769/` (`shots.mjs` on `m701/census.js`, `seg.mjs`). ⚑ S610's last five glyph strings on the dashboard need new shared icons. ⚑ Queue: the credits-only last sheet on the Tutor (S689) and the Trainer (S684); the FM Width dialog's 1.9 s scan @4× (S688 P3); the failed-locale raw keys (S685, a shared script); the Hebrew collapsed-panel triangle (S637, a design call); the dark pill outline (S695, gate 3); the Resources search seed (S697, gate 1). ⚑ Awaiting: S681, S662, S653, S652.
+
+
+<!-- archived by compact-ledger at the S774 boundary, 2026-11-30 -->
+## Compaction (S774, 2026-11-30) — moved verbatim from the live ledger
+
+### from Candidates — aged P4 (found more than 90 sessions before S774)
+
+- [ ] P4 (**NEW S683 M — gate 3, a component**) | flash_cards.html | **Emoji mode's Gender is a square bar, the Mode panel's one choice not drawn as a pill group**. | found S683
+
+### from Done
+
+- [x] 2026-11-30 | (S773 close-out) | branch/deploy note | **S773 = M on `letter_learner.html` (S707 → S773) and, clean, on `parsha_emojis.html` (S707 → S773): FOUND 0; + 2 fixes in the Worksheet Generator's full screen (the S704 P4 and a new find).** Branch `claude/zen-euler-r7upd4` (fresh off `main` after PR #433 merged), new draft PR; `sw.js` v1611; nothing live. Decisions deferred to maintainer: none new.
+
+- [x] 2026-11-30 | c3a06376 | hebrew_blend_generator.html | In full screen nothing sits under the Exit plate (physical top right): the zoom bar ends 132px short of that edge left to right and in Hebrew with the sidebar hidden, a sidebar on the right (Hebrew, or stacked ≤700px) starts 78px down — was the zoom slider and %, the Hebrew Quick start summary and first chip, the zoom bar's start (pattern logical-inset-mirrors-onto-pinned-content) | probe `S773-generator-fullscreen-exit-clears-its-corner.mjs` 100 / 100 (600–1920 × EN / HE × light / dark × sidebar shown, Quick start open, hidden; the tree before 40 / 100); windowed geometry identical 6 / 6
+
+- [x] 2026-11-30 | a39a9df0 | hebrew_blend_generator.html | Quick start opens in full screen: the drawer (`overflow:hidden`) shrank to its 2px border in the height-bound sidebar, its summary unclickable in every cell; now `flex-shrink:0` (pattern flex-column-crushing-its-own-rows) | probe `S773-generator-quick-start-survives-full-screen.mjs` 112 / 112 (4 sizes × EN / HE × light / dark: no squeezed child, the summary opens by a click, chips hit-testable; HEAD 48 / 112); windowed geometry identical 6 / 6
+
+- [x] 2026-11-30 | (S768 close-out) | branch/deploy note | **S768 = P on `hebrew_dictionary.html` (S699 → S768) and, clean, on `trope_tutor.html` (S700 → S768): FOUND 0.** Branch `claude/hopeful-gauss-84xtgn`, continuing draft PR #433; `sw.js` v1609; nothing live (no connector read: no backend file moved, drift clean). Decisions deferred to maintainer: none new.
+
+### from Per-session log (one line per session)
+
+- 2026-11-29 | **S753** | iters: 1 | tools: none | patterns fixed: none | pass run: C (flash + tefillah; FOUND 0) | gates: none
+
+### from Discovery-pass rotation (run one per session, stalest first)
+
+- M aesthetics (one tool): 2026-11-30 (**S773 — `letter_learner.html` (S707 → S773) + `parsha_emojis.html` (S707 → S773)**: 0 page commits to either since S707; `m773/shots-ll.mjs` (the grid, Bet's card × 6 tabs, the Cursive grid and Gimel's card, the Vowels grid and a vowel card, the bulk popup) and `m773/shots-pe.mjs` (Today, Genesis, View All, the coloring popup and Select all, `parsha/bereshit.html`) × EN light / EN dark 1280, HE light / HE dark 800 = 72 shots, 0 page errors, 0 sideways scroll, 0 text under AA, 0 emoji in a control; small text only the settled set (the card's `kbd` hints, the sheets at preview scale, `span.et-badge`, the footer's hidden social labels). By eye as S707. FOUND 0 on both. With the budget left: the S704 P4 on the generator's full screen, which uncovered the Quick start drawer crushed to 2px there — both FIXED (`a39a9df0`, `c3a06376`); both shapes swept over the 7 other full-screen pages, clean. M-next: fontmaker (S721), name_tags (S721).)
+
+_(prior)_ **Next session (S773):** **Branch `claude/hopeful-gauss-84xtgn` (S687–S772, draft PR #433): open → continue; merged → fresh branch off `origin/main`.** `sw.js` **v1610**, FM **6.0**, corpus ?v=**9**, catalog ?v=**9**. ⚑ drift: main=e1636db sw=v1610 fm=6.0 migration=0014_saves_tool_tefillah_trainer.sql live=yes functions=eb3e7ad sdk=2.116.0 config=58edf33 keepalive=aed4e7b ⚑ Stalest next (coverage): M letter_learner (S707), then C letter_learner (S708), K (S710), H trope (S711). ⚑ Open for the maintainer: the dictionary's "2L" badge in Hebrew and the Font Maker's guide labels (wording), the dictionary's gold header buttons (gate 3). ⚑ Harnesses `p729/` (`ll.mjs`), `g728/`, `h727/`, `h726/`, `s719/`, `m721/`, `n723/`, `v722/`. ⚑ Re-run as they stand: `c753/a11y.mjs <page>`, `c760/`, `c764/`, `c692/`, `c705/`, `g687/`, `g689/`, `g696/`, `g702/`, `g713/`, `h697/`, `h766/`, `h772/`, `n688/`, `n693/`, `n698/`, `n706/`, `d690/`, `d703/`, `p699/`, `p700/` (`*2.mjs` on a free port), `m769/` (`shots.mjs` on `m701/census.js`, `seg.mjs`). ⚑ S610's last five glyph strings on the dashboard need new shared icons. ⚑ Queue: the credits-only last sheet on the Tutor (S689) and the Trainer (S684); the FM Width dialog's 1.9 s scan @4× (S688 P3); the failed-locale raw keys (S685, a shared script); the Hebrew collapsed-panel triangle (S637, a design call); the dark pill outline (S695, gate 3); the Resources search seed (S697, gate 1). ⚑ Awaiting: S681, S662, S653, S652.
+
+
+<!-- archived by compact-ledger at the S774 boundary, 2026-11-30 -->
+## Compaction (S774, 2026-11-30) — moved verbatim from the live ledger
+
+### from Done
+
+- [x] 2026-11-30 | c3a06376 | hebrew_blend_generator.html | In full screen nothing sits under the Exit plate (physical top right): the zoom bar ends 132px short of that edge left to right and in Hebrew with the sidebar hidden, a sidebar on the right (Hebrew, or stacked ≤700px) starts 78px down — was the zoom slider and %, the Hebrew Quick start summary and first chip, the zoom bar's start …[full text: IMPROVEMENT_ARCHIVE.md]
