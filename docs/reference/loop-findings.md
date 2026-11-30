@@ -4,6 +4,11 @@
 > previous session already refuted. Never read it whole. Entries are moved here verbatim from the ledger's Candidates
 > by `scripts/compact-ledger.mjs`; they are records, not open work. Full history: `docs/IMPROVEMENT_ARCHIVE.md`.
 
+## S767 (2026-11-30) — pass N on the dashboard and Name Tags (FOUND 0)
+
+- [ ] P4 (**NEW S767 Pass N — receipts**) | classroom_dashboard.html, name_tags.html |
+  - **`n698/` and `n706/` re-ran unchanged.** The four `n698` arms take about 12 minutes together; run them in the background and read each `*.log`.
+
 ## S766 (2026-11-30) — pass H on the chrome pages (FOUND 2, FIXED 1)
 
 - [ ] P4 (**NEW S766 Pass H — receipts**) | 404.html, index.html, 12 tool pages |
