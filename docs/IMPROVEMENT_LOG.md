@@ -88,8 +88,6 @@ printed/exported artifact a student receives, (3) dual-audience (Hebrew + secula
 
 - [ ] P4 (**NEW S685 D**) | js/i18n.js, 10 tool pages | **A failed locale fetch leaves every JS-built string a raw key until a retry lands** (the census's failed arm: 25 cells on the tool pages — quick-start chips, nusach names, filter heads; static text keeps its English, the retry heals on `online` / a visible tab / 3 tries): an English fallback for JS strings is a shared-script question …[full text: IMPROVEMENT_ARCHIVE.md]
 
-- [ ] P4 (**NEW S672 P — verify first; pattern `synced-reading-follows-the-other-tab`**) | flash_cards.html, name_tags.html, letter_learner.html, hebrew_dictionary.html | **A synced settings row that names what is open may follow the other tab, as the two trainers' did**: run smoke-sync's `readingStays` shape on the deck or profile in use, the open list, the mode and card, the filters. | found …[full text: IMPROVEMENT_ARCHIVE.md]
-
 - [ ] P4 (**NEW S575 G — pattern `print-block-split-at-a-sheet-foot`; whole cards cost a sheet here; S591: its dead buttons FIXED `61d3a8ab`; S661 re-measured: 3 sheets in every cell once the What's-new band FIXED `22ea650b`, cards still cut**) | index.html | **Printed, the hub cuts a tool card across sheets (EN Letter, HE A4)**; whole cards alone added a footer-only sheet (EN Letter). | found …[full text: IMPROVEMENT_ARCHIVE.md]
 
 - [ ] P4 (**NEW S649 H — GATE 3: a default placement; `h649/out/st-en-light-1280-windowed-1366x768-01.png`**) | classroom_dashboard.html | **A Student Picker turned on lands under Weather and Timer in the end rail**: at 1366×768 its chips and both buttons are below the fold (814–944 of 768), at 1280×900 the buttons; Full Screen's strip has Pick, and the start rail has room under the days. | found …[full text: IMPROVEMENT_ARCHIVE.md]
@@ -344,6 +342,8 @@ _(none)_
 
 ## Done
 
+- [x] 2026-11-30 | (S777 close-out) | branch/deploy note | **S777 = H on `trope_tutor.html` (S711 → S777) and, clean, on `letter_learner.html` (S711 → S777): FOUND 0; + the S672 P4 answered: 1 carrier, FIXED.** Branch `claude/zen-euler-r7upd4`, continuing draft PR #434; `sw.js` v1616, the sitemap's Flash Cards `lastmod` (`5dcb2e8e`); nothing live. Decisions deferred to maintainer: none new.
+
 - [x] 2026-11-30 | (S776 close-out) | branch/deploy note | **S776 = K on `0b0632a6..50cfc4cc` (the 39th K, 88 commits): FOUND 3, all P3, FIXED 3 in 3 commits; a new pattern, `reading-named-in-english-in-the-hebrew-ui`.** Branch `claude/zen-euler-r7upd4`, continuing draft PR #434; `sw.js` v1615, the sitemap's Trainer `lastmod` (`e950218c`); nothing live. Decisions deferred to maintainer: none new.
 
 - [x] 2026-11-30 | eed70bb5 | torah_trainer.html | The empty card's parasha picker kept the language it was built in across a switch (54 / 54 options); `applyI18n`'s in-place card repair now relabels them through `parshaOptionText` (pattern pre-ready-i18n / never-re-rendered) | probe `S776-torah-labels-name-the-reading-in-the-ui-language.mjs` 6 / 6 (the tree before 1 / 6), value kept and the pick …[full text: IMPROVEMENT_ARCHIVE.md]
@@ -358,11 +358,11 @@ _(none)_
 
 - [x] 2026-11-30 | a39a9df0 | hebrew_blend_generator.html | Quick start opens in full screen: the drawer (`overflow:hidden`) shrank to its 2px border in the height-bound sidebar, its summary unclickable in every cell; now `flex-shrink:0` (pattern flex-column-crushing-its-own-rows) | probe `S773-generator-quick-start-survives-full-screen.mjs` 112 / 112 (4 sizes × EN / HE × light / dark: no …[full text: IMPROVEMENT_ARCHIVE.md]
 
-- [x] 2026-11-30 | (S772 close-out) | branch/deploy note | **S772 = H on `hebrew_blend_generator.html` (S704 → S772): FOUND 3, FIXED 2, 1 P4 (gate 2 wording).** Branch `claude/hopeful-gauss-84xtgn`, continuing draft PR #433; `sw.js` v1610; nothing live. Decisions deferred to maintainer: the Bingo note's wording (unattended, gate 2).
-
 ## Metrics
 
 ### Per-session log (one line per session)
+
+- 2026-11-30 | **S777** | iters: 2 | tools: flash ×1 | patterns fixed: synced-reading-follows-the-other-tab | pass run: H (trope + letter_learner; FOUND 0) | gates: none
 
 - 2026-11-30 | **S776** | iters: 4 | tools: torah ×2, trope ×1 | patterns fixed: reading-named-in-english-in-the-hebrew-ui (NEW) ×2, pre-ready-i18n / never-re-rendered | pass run: K (0b0632a6..50cfc4cc, 88 commits; FOUND 3, FIXED 3) | gates: none
 
@@ -402,11 +402,9 @@ _(none)_
 
 - 2026-11-30 | **S758** | iters: 1 | tools: none | patterns fixed: none | pass run: C (torah + generator; FOUND 0) | gates: none
 
-- 2026-11-30 | **S757** | iters: 1 | tools: none | patterns fixed: none | pass run: H (dictionary + torah; FOUND 0) | gates: none
-
 ### Tool coverage (last-touched date per tool)
 
-- **Snapshot S776 (2026-11-30):** torah ×2 (Hebrew-UI labels, the empty card's picker), trope ×1 (example names) · S775: no tool (docs)
+- **Snapshot S777 (2026-11-30):** flash ×1 (a drill keeps its cards through a download) · S776: torah ×2, trope ×1
 
 ### Pattern health (one status line per pattern — shape, owner, detection and record: docs/reference/loop-patterns.md)
 
@@ -424,7 +422,7 @@ _(none)_
 
 - `restore-step-undoes-a-saved-choice` | ACTIVE | owner P | det: scripts/loop/detect-restore-step-undoes-a-saved-choice.mjs | last S666 | streak 1 | hits 3
 
-- `synced-reading-follows-the-other-tab` | ACTIVE | owner P | det: recipe | last S672 | streak 0 | hits 2
+- `synced-reading-follows-the-other-tab` | ACTIVE | owner P | det: recipe | last S777 | streak 0 | hits 3
 
 - `async-export-runs-twice-on-a-second-press` | ACTIVE | owner F | det: recipe | last S631 | streak 0 | hits 3
 
@@ -812,10 +810,10 @@ _(none)_
 
 - L SEO & discoverability audit: 2026-11-29 (**S738 — 32nd L, S658 → S737 (the coloring hub's first L)**: `l738/static.py` over 102 pages — 91 indexable = the sitemap's 91, every one reached from the hub by static links; canonicals and `og:url` right, og / twitter images on disk, every JSON-LD block parses, one `h1` each, 0 images without `alt`, 0 duplicate titles or descriptions; triaged (as …[full text: IMPROVEMENT_ARCHIVE.md]
 
-- H teacher walkthrough / paper-cuts (one tool): 2026-11-30 (**S772 — `hebrew_blend_generator.html` (S704 → S772)**: `h772/lesson.mjs` a 2nd-grade Chanukah vocabulary lesson in Real Words — 8 words pasted, Imported, saved as the list "Chanukah", Reading / Self-Check / Reverse / Identify / Bingo 3 × 3, QR key, a preset, reload, the preset regenerates the list × EN light 1280, HE dark 800, 0 …[full text: IMPROVEMENT_ARCHIVE.md]
+- H teacher walkthrough / paper-cuts (one tool): 2026-11-30 (**S777 — `trope_tutor.html` (S711 → S777) + `letter_learner.html` (S711 → S777)**: `h777/walk.mjs` a Haftarah lesson for a changed voice — the Haftarah melody, the key 3 half steps down, Low voices, Slow, the Etnachta family, Print chart (7 Letter sheets naming the melody, the key and Low voices), Print phrases (12), a reload keeps all …[full text: IMPROVEMENT_ARCHIVE.md]
 
 - E freshness/site-health: 2026-11-30 (**S775 — 44th E, `fc7ff2d7..cd1a51d8` (87 commits, 21 files outside the ledger)**: `e775/arms.py` (52 CORE_ASSETS on disk, every indexable root page and its scripts precached, 18 busted corpora agree, 5,327 same-origin refs resolve, CSP first on 102 / 102, 16 account loaders with both origins and no other page with the project origin, 296 external loads …[full text: IMPROVEMENT_ARCHIVE.md]
 
 - F cross-tool consistency: 2026-11-29 (**S717 — 42nd F, destructive-action confirms (S630's F-next; the affordance's first F)**: 93 `confirm()` sites on 14 pages by their keys — every item delete and every reset of a synced store asks its `_cloud` twin while a session is stored (generator, dashboard × 9, flash × 4, dictionary × 2, Trainer, Tefillah, Tutor × 2, Name Tags × 3, the hub's My Fonts, …[full text: IMPROVEMENT_ARCHIVE.md]
 
-**Next session (S777):** **Branch `claude/zen-euler-r7upd4` (S773–S776, draft PR #434): open → continue; merged → fresh branch off `origin/main`.** `sw.js` **v1615**, FM **6.0**, corpus ?v=**9**, catalog ?v=**9**. ⚑ drift: main=ede4aee sw=v1615 fm=6.0 migration=0014_saves_tool_tefillah_trainer.sql live=yes functions=eb3e7ad sdk=2.116.0 config=58edf33 keepalive=aed4e7b ⚑ Stalest next (coverage): H trope + letter_learner (S711), P parsha_emojis + name_tags (S712), G name_tags (S713), D parsha_emojis + name_tags (S714), I (S715). ⚑ Open for the maintainer: the dictionary's "2L" badge in Hebrew and the Font Maker's guide labels (wording), the dictionary's gold header buttons (gate 3). ⚑ Harnesses: `k776/`, `e775/`, `m773/` (its `lib.mjs` the others import) are scratchpad — the committed probes are the durable ones. ⚑ A closed `<details>` keeps its content's old rects (trap 616). ⚑ S610's last five glyph strings on the dashboard need new shared icons. ⚑ Queue: the credits-only last sheet on the Tutor (S689) and the Trainer (S684); the FM Width dialog's 1.9 s scan @4× (S688 P3); the failed-locale raw keys (S685, a shared script); the Hebrew collapsed-panel triangle (S637, a design call); the dark pill outline (S695, gate 3); the Resources search seed (S697, gate 1). ⚑ Awaiting: S681, S662, S653, S652.
+**Next session (S778):** **Branch `claude/zen-euler-r7upd4` (S773–S777, draft PR #434): open → continue; merged → fresh branch off `origin/main`.** `sw.js` **v1616**, FM **6.0**, corpus ?v=**9**, catalog ?v=**9**. ⚑ drift: main=ede4aee sw=v1616 fm=6.0 migration=0014_saves_tool_tefillah_trainer.sql live=yes functions=eb3e7ad sdk=2.116.0 config=58edf33 keepalive=aed4e7b ⚑ Stalest next (coverage): P parsha_emojis + name_tags (S712), G name_tags (S713), D parsha_emojis + name_tags (S714), I (S715), H parsha_emojis (S716). ⚑ Open for the maintainer: the dictionary's "2L" badge in Hebrew and the Font Maker's guide labels (wording), the dictionary's gold header buttons (gate 3). ⚑ Harnesses: `h777/`, `k776/`, `m773/` (its `lib.mjs` the others import), `sdk/` (the 2.116.0 `--sdk` fixture) are scratchpad — the committed probes are the durable ones. ⚑ A closed `<details>` keeps its content's old rects (trap 616). ⚑ S610's last five glyph strings on the dashboard need new shared icons. ⚑ Queue: the credits-only last sheet on the Tutor (S689) and the Trainer (S684); the FM Width dialog's 1.9 s scan @4× (S688 P3); the failed-locale raw keys (S685, a shared script); the Hebrew collapsed-panel triangle (S637, a design call); the dark pill outline (S695, gate 3); the Resources search seed (S697, gate 1). ⚑ Awaiting: S681, S662, S653, S652.
