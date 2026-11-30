@@ -12856,6 +12856,9 @@ function applyI18n() {
       // Since the failed-load variant shipped, each element stamps its own key — resolve from
       // the stamp so the on-screen variant (pick-a-parsha OR failed+retry) keeps its copy.
       emptyCard.querySelectorAll('[data-i18n-key]').forEach(el => { el.textContent = I18n.t(el.dataset.i18nKey); });
+      // Its parasha picker was built in the language of the moment: relabel the options (values and selection unchanged).
+      const cp = emptyCard.querySelector('#ttCardParsha');
+      if (cp) [...cp.options].forEach(o => { const p = parshiyotData.find(x => x.en === o.value); if (p) o.textContent = parshaOptionText(p); });
     }
     // Re-resolve the status line from the key its writer recorded, or rebuild it with the builder its
     // writer passed — this both heals a raw key left by a pre-ready write AND keeps the line following
