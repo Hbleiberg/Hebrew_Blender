@@ -4,6 +4,11 @@
 > previous session already refuted. Never read it whole. Entries are moved here verbatim from the ledger's Candidates
 > by `scripts/compact-ledger.mjs`; they are records, not open work. Full history: `docs/IMPROVEMENT_ARCHIVE.md`.
 
+## S758 (2026-11-30) — pass C on the Torah Trainer and the generator (FOUND 0)
+
+- [ ] P4 (**NEW S758 Pass C — receipts**) | torah_trainer.html, hebrew_blend_generator.html |
+  - **`c753/a11y.mjs`** gained a Trainer arm (seven drawer tabs) and a generator arm (Expand all, Generate by Enter). `h750/ra.mjs` measures Read all / Chant all and their neighbours; with the drawer open the census counts the controls it covers (no occlusion test).
+
 ## S757 (2026-11-30) — pass H on the dictionary and the Torah Trainer (FOUND 0)
 
 - [ ] P4 (**NEW S757 Pass H — receipts**) | hebrew_dictionary.html, torah_trainer.html |
