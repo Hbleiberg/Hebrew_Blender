@@ -4,6 +4,11 @@
 > previous session already refuted. Never read it whole. Entries are moved here verbatim from the ledger's Candidates
 > by `scripts/compact-ledger.mjs`; they are records, not open work. Full history: `docs/IMPROVEMENT_ARCHIVE.md`.
 
+## S759 (2026-11-30) — pass M on Flash Cards and the chrome bundle (FOUND 0)
+
+- [ ] P4 (**NEW S759 Pass M — receipts**) | flash_cards.html, index.html, resources.html, account.html, contact.html, privacy.html, 404.html |
+  - **Harness `m756/flash.mjs`, `m756/chrome.mjs` (scratchpad).** **Trap:** a probe that presses Next on ungraded cards grows the deck (each skip re-queued once while *Show skipped cards again* is on) — read the counter's total from the first card, not after.
+
 ## S758 (2026-11-30) — pass C on the Torah Trainer and the generator (FOUND 0)
 
 - [ ] P4 (**NEW S758 Pass C — receipts**) | torah_trainer.html, hebrew_blend_generator.html |
