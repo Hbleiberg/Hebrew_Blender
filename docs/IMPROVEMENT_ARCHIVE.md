@@ -101461,3 +101461,25 @@ _(prior)_ **Next session (S774):** **Branch `claude/zen-euler-r7upd4` (S773, dra
 - [x] 2026-11-30 | (S774 close-out) | branch/deploy note | **S774 = C on `letter_learner.html` (S708 → S774) and, clean, on `parsha_emojis.html` (S708 → S774): FOUND 0; + 1 fix from the queue (the S719 P4, the Trope Tutor's High Holiday citations).** Branch `claude/zen-euler-r7upd4`, continuing draft PR #434; `sw.js` v1612, the sitemap's Tutor `lastmod` (`944d729c`); nothing live. Decisions deferred to maintainer: none new.
 
 - [x] 2026-11-30 | 33f70653 | trope_tutor.html | The Hebrew interface cites a High Holiday phrase example's chapter and verse in Hebrew letters ("ראש השנה, יום א׳ · כ״א:א׳", was "· 21:1"), as its Torah examples already were; `exCv`. The haftarah and megillah melodies carry no phrase examples, so the candidate's "Isaiah 40:1" never shows | probe …[full text: IMPROVEMENT_ARCHIVE.md]
+
+
+<!-- archived by compact-ledger at the S776 boundary, 2026-11-30 -->
+## Compaction (S776, 2026-11-30) — moved verbatim from the live ledger
+
+### from Done
+
+- [x] 2026-11-30 | cd1a51d8 | docs/reference/accounts-and-cloud.md | The hub's row said `alsoPull: [the ten tools]`; `index.html` passes every other `TOOLS` entry, the ten tools and `Classes` | `var TOOLS` minus `Suite` = the hub's `alsoPull`, 11 names, read from both files
+
+- [x] 2026-11-30 | dc12c03d | THIRD_PARTY_LICENSES.md | hebrew-transliteration's "Used by" without the Tefillah Trainer; the Supabase SDK's "every tool page" (the Trope Atlas and the Holiday Guide offer no account) | the pages that load `hebrew-transliteration@` (6) and `js/ivrit-account.js` (16), `e775/arms.py` E6
+
+- [x] 2026-11-30 | 1eed6beb | docs/reference/ops.md | The CSP census's "Pages that offer accounts" without the Tefillah Trainer (15 named, 16 load the account module), and `trope_review.html`'s harness-like policy (no gtag, no Google Fonts, `data:` images) counted in "Everywhere" | `e775/arms.py` E6 (16 loaders, both origins each) and the four policies read side by side
+
+- [x] 2026-11-30 | (S770 close-out) | branch/deploy note | **S770 = G on `letter_learner.html` (S702 → S770) and, clean, on `parsha_emojis.html` + `parsha/`, `holidays/`, the coloring hub (S713 → S770): FOUND 0.** Branch `claude/hopeful-gauss-84xtgn`, continuing draft PR #433; `sw.js` v1609; nothing live. Decisions deferred to maintainer: none new.
+
+### from Per-session log (one line per session)
+
+- 2026-11-29 | **S755** | iters: 1 | tools: none | patterns fixed: none | pass run: D (tefillah + chrome; FOUND 0) | gates: none
+
+### from Discovery-pass rotation (run one per session, stalest first)
+
+- E freshness/site-health: 2026-11-30 (**S775 — 44th E, `fc7ff2d7..cd1a51d8` (87 commits, 21 files outside the ledger)**: `e775/arms.py` (52 CORE_ASSETS on disk, every indexable root page and its scripts precached, 18 busted corpora agree, 5,327 same-origin refs resolve, CSP first on 102 / 102, 16 account loaders with both origins and no other page with the project origin, 296 external loads inside their directive, robots / CNAME / manifest, sitemap 91 = the indexable pages), `blocks*.py` 18 multi-carrier blocks identical (the hub's `.ivrit` engine by design), README every production page, 449 doc path tokens, the CDN pins exact and licensed, the five generator checks current; `rt.mjs` 30 pages × EN light 1280 / HE dark 800: 0 errors, 0 same-origin 4xx, 0 CSP violations (the planted script refused 60 / 60, a planted 404 counted). FOUND 5, all P4 docs, FIXED: `1eed6beb`, `dc12c03d`, `cd1a51d8`. E-next: the shape-drift fixtures (the S621 P4); a delta from `cd1a51d8`.)
