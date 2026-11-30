@@ -3310,8 +3310,10 @@ function _loadParshaHe() {
 function exCite(p, cv) {   // "Bereshit 1:1" in English; in Hebrew once the names have loaded (English until then)
   if (!(window.I18n && I18n.lang === 'he')) return p + ' ' + cv;
   if (!_parshaHe) { _loadParshaHe(); return p + ' ' + cv; }
-  return (_parshaHe[p] || p) + ' ' + String(cv).replace(/\d+/g, _heNum);
+  return (_parshaHe[p] || p) + ' ' + exCv(cv);
 }
+// A chapter:verse as the UI writes numbers: Hebrew letters in the Hebrew interface (כ״א:א׳), as every citation there.
+function exCv(cv) { return window.I18n && I18n.lang === 'he' ? String(cv).replace(/\d+/g, _heNum) : String(cv); }
 const PHRASE_HH_READING = { 'Genesis 21': 'rh1', 'Genesis 22': 'rh2', 'Leviticus 16': 'yk', 'Leviticus 18': 'ykm' };
 function buildPhraseExamples(m, row) {
   const box = document.createElement('div');
@@ -3332,7 +3334,7 @@ function buildPhraseExamples(m, row) {
     li.className = 'tu-ex-row';
     const cv = ex.ref.split(' ').pop(), hh = PHRASE_HH_READING[ex.ref.replace(/:\d+$/, '')];
     const where = m === 'torah' ? exCite(ex.p, cv)   // PocketTorah's parasha name and chapter:verse, as the Learn cards write them
-      : hh ? I18n.t('trope.phrases.hh_ref', { reading: I18n.t('trope.phrases.hh_reading_' + hh), ref: cv }) : ex.ref;
+      : hh ? I18n.t('trope.phrases.hh_ref', { reading: I18n.t('trope.phrases.hh_reading_' + hh), ref: exCv(cv) }) : ex.ref;
     if (m === 'torah') {
       const pid = m + ':' + row.n + ':' + xi;
       const play = document.createElement('button');
