@@ -4,6 +4,13 @@
 > previous session already refuted. Never read it whole. Entries are moved here verbatim from the ledger's Candidates
 > by `scripts/compact-ledger.mjs`; they are records, not open work. Full history: `docs/IMPROVEMENT_ARCHIVE.md`.
 
+## S796 (2026-12-01) — pass P on `classroom_dashboard.html` (S733 → S796); FOUND 1, FIXED
+
+- [ ] P4 (**NEW S796 Pass P — receipts**) | classroom_dashboard.html, locales/ui-strings.csv |
+  - **Harness `p796/` (scratchpad):** `dash.mjs` (a preset "Room 9" seeded into `hebrewDashboard_presets` and the page reloaded; the drawer's Presets tab, the row's delete by its title; the Text tab, `#colorCodeNikkud`'s toggle label, then `#nikudResetBtn` — the reset is hidden until colour-coding is on; `ROOT=` the plant), `tools.log`.
+  - **The fix:** `dashboard.preset.delete_confirm_cloud` HE ההגדרה → התבנית (`6a5e27c0`): its plain twin and the page's 34 other preset strings say תבנית; the overwrite pair already did. Across pages the noun differs by design so far (the generator ההגדרה, Flash Cards ההגדרה השמורה, the dashboard תבנית) — one suite-wide term would be a gate-2 wording call.
+  | found S796
+
 ## S795 (2026-12-01) — pass H on `flash_cards.html` (S732 → S795); FOUND 0
 
 - [ ] P4 (**NEW S795 Pass H — the lesson and its receipts**) | flash_cards.html |
