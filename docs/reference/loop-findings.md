@@ -4,6 +4,14 @@
 > previous session already refuted. Never read it whole. Entries are moved here verbatim from the ledger's Candidates
 > by `scripts/compact-ledger.mjs`; they are records, not open work. Full history: `docs/IMPROVEMENT_ARCHIVE.md`.
 
+## S801 (2026-12-01) — pass G on the chrome bundle (S741 → S801) + `trope_atlas.html` (S749 → S801); FOUND 0 on both
+
+- [ ] P4 (**NEW S801 Pass G — receipts**) | index.html, resources.html, contact.html, privacy.html, terms.html, 404.html, account.html, trope_atlas.html |
+  - **Harness `g801/` (scratchpad):** `fonts.mjs` (Google Fonts by curl through the proxy into `fc/`, served by `route.fulfill`), `print.mjs` (`PLANT=1`: a 1,400 px box and a fixed button), `cmp.mjs` (page counts against a `git archive` of an older tree), `star.mjs`, `rt.mjs` (the AllTools round trip; `PLANT=1` renames the two Holiday Guide restore branches), `atlas.mjs` (`PLANT=1`: a staff forced to 2,400 px), `atlas2.mjs` / `atlas2old.mjs`.
+  - **Traps:** (1) a recorded page count is that harness's — the hub 3 sheets vs S741's 2, Privacy 6 vs 5, the Atlas 84 / 79 vs S749's 79 / 73, each identical on a `git archive` of the earlier tree: compare against the archive, never the number. (2) The 404's star wanders (an infinite animation), so dark vs light differs by the frame printed — pause `document.getAnimations()` first. (3) A seeded `hebrewBlender_inputMode: manual` opens the backup window on Manual, and clicking Automatic to reach *Save file* stores `auto` — compare a restore against a snapshot taken at the save. (4) `pdftotext` scrambles pointed Hebrew: strip the marks and accept either order (the Atlas's six sign names read 0 / 6 raw, 6 / 6 bare).
+  - **Measured, not a defect:** the hub prints its footer alone on a third Letter sheet (EN and HE) — home.md's paper rule keeps the home page's About links; the same on the S741 tree.
+  | found S801
+
 ## S800 (2026-12-01) — pass P on `flash_cards.html` (S739 → S800) + `hebrew_blend_generator.html` (S743 → S800); FOUND 0 on both
 
 - [ ] P4 (**NEW S800 Pass P — receipts**) | flash_cards.html, hebrew_blend_generator.html |
