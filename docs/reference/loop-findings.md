@@ -4,6 +4,16 @@
 > previous session already refuted. Never read it whole. Entries are moved here verbatim from the ledger's Candidates
 > by `scripts/compact-ledger.mjs`; they are records, not open work. Full history: `docs/IMPROVEMENT_ARCHIVE.md`.
 
+## S779 (2026-12-01) — pass G on `name_tags.html` (S713 → S779) + `hebrew_blend_generator.html` (S728 → S779); FOUND 0 on Name Tags, 3 on the generator
+
+- [ ] P4 (**NEW S779 Pass G — receipts and the reverted attempt**) | name_tags.html, hebrew_blend_generator.html |
+  - **Harness `g779/` (scratchpad, `m773/lib.mjs` `serve`):** `nt.mjs` — a class of 12 pasted through `#ntPasteText`, every layout by real clicks (plain 1–10 × Letter / A4, Avery 1–10, tent 1 / 2) × EN light / HE dark, `page.pdf({ preferCSSPageSize })` vs `#ntPrevPages`, `pdftotext` for the 12 English names, the CSV export re-imported into a fresh profile; `ivr.mjs` — Save `.ivrit` → fresh profile → Browse → Replace; `ink.mjs` — dark vs light rasterized at 30 dpi. `gen.mjs` — 8 blend types + 12 Real Words drills × Letter / A4 with a typed Title / Subtitle; `spill.mjs` — fresh page per drill; `fix1.mjs` / `fix1qr.mjs` (`akPayload` wrapped to read the QR's title); `fix2.mjs` — `Math.random` seeded by an init script so the tree and the `git archive HEAD` control (`ctl/`) print the same words.
+  - **Name Tags receipts:** PDF pages = the preview's on all 40 layout cells (plain 1 / 4 turned; Avery on Letter whatever the paper radio; tent 1 → 12, 2 → 6), 12 / 12 names on every non-rotated layout, EN = HE dark in pages and paper size, dark = light 0 px (plain 6 and bubble 2); the CSV (UTF-8 BOM, 13 lines, `Grade 3.csv`) re-imports into a fresh class in order; `.ivrit` Replace restores the settings byte-equal (480 chars) and the class.
+  - **Generator receipts:** every blend type and Real Words drill prints at its paper's size with no blank page and the typed title on every sheet but Bingo (its cards carry no title; the caller sheet its own) and Real Words Matching (FIXED `0edf608b`). Identify's 60 cards are a 2-page sheet and a 2-page key by design, broken between rows.
+  - **Footer alone (the S563 P4, re-found):** 16 of 484 seeded pages are a sheet's footer by itself (Letter; Reverse, Reading, ID Parts of Speech, Gematria — long definitions decide). `.sheet div:has(> .ws-brand){break-before:avoid}` took them to 0 with the same 484 pages, but Chrome kept the footer by moving the whole `.rw-grid` to the next page: the student sheet's page 1 became the header and Name / Date alone. Reverted; a fix fits the sheet (smaller cards for long definitions, or the footer inside the last row's page) rather than moving breaks.
+  - **Harness traps:** the add row (`tr.nt-new`) counts as a `#ntRows tr`; the tent box is disabled above 2 a page, so `check({ force: true })` on it changes nothing (pick the count first); the `.ivrit` save button lives in `#ivritAuto` (`#ntManualExport` is the Manual mode's); a `pdftotext` of a 1-row page carrying only "IvritSuite.com … Hebrew Blend Generator" is not blank to a length test.
+  | found S779
+
 ## S778 (2026-11-30) — pass P on `name_tags.html` (S712 → S778) + `parsha_emojis.html` (S712 → S778); FOUND 0 on both
 
 - [ ] P4 (**NEW S778 Pass P — receipts, so the next P on either page starts here**) | name_tags.html, parsha_emojis.html |
