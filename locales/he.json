@@ -945,7 +945,7 @@
   "dashboard.preset.bulk_text_size_all": "גודל טקסט לכולן",
   "dashboard.preset.bulk_title": "עריכה קבוצתית של תבניות",
   "dashboard.preset.delete_confirm": "למחוק את התבנית \"{name}\"?",
-  "dashboard.preset.delete_confirm_cloud": "למחוק את ההגדרה \"{name}\"? אתם מחוברים, ולכן היא תוסר מהחשבון ומכל מכשיר.",
+  "dashboard.preset.delete_confirm_cloud": "למחוק את התבנית \"{name}\"? אתם מחוברים, ולכן היא תוסר מהחשבון ומכל מכשיר.",
   "dashboard.preset.delete_title": "מחק",
   "dashboard.preset.duplicate_title": "שכפול",
   "dashboard.preset.load": "טען",

@@ -375,7 +375,7 @@ dashboard.picker.show_fullscreen,Show in fullscreen mode,הצג במצב מסך 
 dashboard.picker.show_panel,Show Student Picker panel,הצג פאנל בורר תלמידים,settings label,
 dashboard.picker.switch_class,Switch class,החלף כיתה,class switcher (title+aria),
 dashboard.preset.delete_confirm,"Delete preset ""{name}""?","למחוק את התבנית ""{name}""?",confirm dialog,mixed UI+content — do not translate {…}
-dashboard.preset.delete_confirm_cloud,"Delete preset ""{name}""? You are signed in, so it is removed from your account and from every device.","למחוק את ההגדרה ""{name}""? אתם מחוברים, ולכן היא תוסר מהחשבון ומכל מכשיר.",Confirm before deleting a preset while signed in,has {name}
+dashboard.preset.delete_confirm_cloud,"Delete preset ""{name}""? You are signed in, so it is removed from your account and from every device.","למחוק את התבנית ""{name}""? אתם מחוברים, ולכן היא תוסר מהחשבון ומכל מכשיר.",Confirm before deleting a preset while signed in,has {name}
 dashboard.preset.delete_title,Delete,מחק,preset row button title,
 dashboard.preset.duplicate_title,Duplicate,שכפול,preset row button title,
 dashboard.preset.load,Load,טען,preset row button,
