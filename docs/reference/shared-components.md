@@ -972,7 +972,7 @@ Serialize the tool's shareable state as a **diff against a pristine-defaults bas
 short), URL-safe-encode it into a **`?s=`** param, and restore it on init with **silent failure on garbage**.
 Writing a link **never navigates**; loading a link **never clobbers** the user's saved presets/profiles
 — it only sets the live view (that clobber-guard measured clean on all four carriers).
-- **Implemented on: FOUR tools** — verify by grep before trusting this line; it has gone stale before. `hebrew_dictionary.html`
+- **Implemented on: SIX pages** — verify by grep before trusting this line; it has gone stale before. `hebrew_dictionary.html`
   (`serializeDictState`/`applyDictState`, also persists `hebrewDictionary_lastState`) and
   `hebrew_blend_generator.html` (`shareB64Encode`, auto-restores on load) both write `?s=` **and** mirror
   it into the address bar with `history.replaceState`. `flash_cards.html` ships **both** mechanisms — the
@@ -1017,6 +1017,9 @@ Writing a link **never navigates**; loading a link **never clobbers** the user's
   protect, the page's clobber guard is a **link view** — the sender's look on screen, the reader's
   own still what every save writes, until they keep it or go back (`torah-and-trope.md` → *Practice
   link*).
+  `tefillah_trainer.html` carries the Trainer's practice link for a prayer (`?prayer=<key>&nusach=<id>`, the
+  same settings-drawer Share tab, **Include my settings** switch and link view; `tefillah-trainer.md`), and the
+  unlisted `letter_discrimination.html` its study link (`?s=`, or `#s=` when long; `letter-discrimination.md`).
 - **`replaceState` is NOT universal:** the generator and dictionary mirror the link into the address bar;
   `torah_trainer` and `flash_cards` copy to the clipboard and leave it alone. Measured and deliberately
   LEFT as-is (both persist their state independently, so a refresh loses nothing, and the
@@ -1034,8 +1037,9 @@ Writing a link **never navigates**; loading a link **never clobbers** the user's
   clipboard permission refuses the async clipboard, yet `execCommand('copy')` still works there — and the
   confirmation only when one of them succeeded (`execCommand`'s return value counts), the focus the
   textarea took handed back to the button. **Implemented on:** the dictionary (`dictCopyText`, every copy
-  button) and the Torah Trainer (`ttCopyToClipboard`, verse copies and Copy link). The hub, dashboard,
-  generator and flash cards fall back to the textarea but confirm without reading its answer.
+  button), the Torah and Tefillah Trainers (`ttCopyToClipboard`, verse copies and Copy link), the generator
+  (`copyShareLink`), Flash Cards (`copyViaTextarea`), the hub, the dashboard and `letter_discrimination.html`
+  (`ldCopyLink`, which alone also shows the link when both routes refuse — the others then say nothing).
 
 ### 4. Reduced motion
 Every page must carry a `@media (prefers-reduced-motion: reduce)` block, and **every** animation added
