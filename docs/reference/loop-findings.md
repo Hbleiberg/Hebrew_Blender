@@ -4,6 +4,13 @@
 > previous session already refuted. Never read it whole. Entries are moved here verbatim from the ledger's Candidates
 > by `scripts/compact-ledger.mjs`; they are records, not open work. Full history: `docs/IMPROVEMENT_ARCHIVE.md`.
 
+## S791 (2026-12-01) — pass M on `trope_tutor.html` (S725 → S791) + `hebrew_blend_generator.html` (S740 → S791); FOUND 0 on both
+
+- [ ] P4 (**NEW S791 Pass M — receipts**) | trope_tutor.html, hebrew_blend_generator.html |
+  - **Harness `m791/` (scratchpad, `m773/lib.mjs` CENSUS):** `shots.mjs` (the Tutor's four tabs by `#tabLearn` / `#tabPhrases` / `#tabDrill` / `#tabSettings`), `gen.mjs` (five sheet types through `setPracticeType` / `setWorksheetType` / `setRealWordDrill` + `generate()` + `flushWorksheetBuild()`; the census de-duplicated across cells); `check.png`.
+  - **On record, not re-filed:** `.font-opt-default` `[DEFAULT]` 9.6–9.92 px and the generator's `#wtHelp*` / `.tooltip-wrap` 10.4 px (S369); `.rw-letter-tile .name` 7.2 px (the S327 P4, a layout decision); the Tutor's staff `♯` 9 px is SVG drawing; its Drill's "Personal best streak: 0 🔥" is a sentence, not a control label.
+  | found S791
+
 ## S790 (2026-12-01) — pass M on `hebrew_dictionary.html` (S724 → S790) + `torah_trainer.html` (S725 → S790); FOUND 0 on both
 
 - [ ] P4 (**NEW S790 Pass M — receipts**) | hebrew_dictionary.html, torah_trainer.html |
