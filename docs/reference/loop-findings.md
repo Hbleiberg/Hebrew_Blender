@@ -4,6 +4,14 @@
 > previous session already refuted. Never read it whole. Entries are moved here verbatim from the ledger's Candidates
 > by `scripts/compact-ledger.mjs`; they are records, not open work. Full history: `docs/IMPROVEMENT_ARCHIVE.md`.
 
+## S786 (2026-12-01) — pass C on `name_tags.html` (S720 → S786) + `hebrew_dictionary.html` (S736 → S786); FOUND 0 on both
+
+- [ ] P4 (**NEW S786 Pass C — receipts**) | name_tags.html, hebrew_dictionary.html |
+  - **Harness `c786/` (scratchpad, `m773/lib.mjs` `CENSUS`):** `a11y.mjs` (Name Tags: a 4-student class pasted; the Tab walk, nameless controls, unnamed radio groups, contrast and small text, targets, Escape on Paste / Rename, reduced motion by `getAnimations()` and computed durations), `dict.mjs` (the same on the dictionary after "water", with the word window's dialog probe), `trap.mjs` / `dtab.mjs` (the Tab order by element), `spacing.mjs` / `dt.mjs` (2.5.8's spacing exception).
+  - **Settled, not filed:** the Name Tags rows' Print boxes and `#ntPrintAll` are 18×18 with no other target inside their 24 px circles at 1280, 800 or 390; the dictionary's Dagesh Tav row (`#dageshTavToggle` in a 245×14 label) likewise, and it is folded away on a phone; `.filter-note` 10.88 px is the dictionary's hint tier (S-era findings); `a.skip-results` 1.81:1 in dark is the standing false positive (trap 356); the sidebar edge tab is S720's refutation.
+  - **Harness trap:** a Tab-walk "repeat" counter keyed by tag + id reads the three text inputs of a row, 24 part-of-speech boxes or 23 footer links as one element — key by a per-element tag (`data-u`) instead.
+  | found S786
+
 ## S785 (2026-12-01) — pass N on `letter_learner.html` (S719 → S785) + `parsha_emojis.html` (S719 → S785); FOUND 0 on both
 
 - [ ] P4 (**NEW S785 Pass N — receipts**) | letter_learner.html, parsha_emojis.html |
