@@ -13048,8 +13048,9 @@ function generateRealWordsMatching(pool, reuse) {
   rwRenderCache = { drill: 'matching', versionsItems };
 
   renderMatchingSheets(ws, versionsItems, {
-    title: 'Hebrew Word Matching',
-    subtitle: 'Draw a line from each Hebrew word to its match.',
+    title: esc(rwSheetTitle('Hebrew Word Matching')),
+    subtitle: esc(rwSheetSubtitle('Draw a line from each Hebrew word to its match.')),
+    qrTitle: rwSheetTitle('Hebrew Word Matching'),
     showKey,
   });
 
@@ -13135,7 +13136,7 @@ function renderMatchingSheets(ws, versionsItems, opts) {
     // the target letter (matching this sheet's lettered column) plus the meaning. Works for
     // both standard-blends and real-words matching (identical item shape).
     if (document.getElementById('qrAnswerKeyToggle')?.checked) {
-      appendQrToFooter(footer, akPayload('matching', document.getElementById('wsTitle')?.value || 'Hebrew Matching',
+      appendQrToFooter(footer, akPayload('matching', opts.qrTitle || document.getElementById('wsTitle')?.value || 'Hebrew Matching',
         items.map((it, i) => [String(it.heb ?? ''), String.fromCharCode(65 + perm.indexOf(i)) + ' — ' + String(it.targetText ?? '')])));
     }
     ws.appendChild(sheet);
