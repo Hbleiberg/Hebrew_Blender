@@ -4,6 +4,13 @@
 > previous session already refuted. Never read it whole. Entries are moved here verbatim from the ledger's Candidates
 > by `scripts/compact-ledger.mjs`; they are records, not open work. Full history: `docs/IMPROVEMENT_ARCHIVE.md`.
 
+## S799 (2026-12-01) — pass L, the suite (S738 → S798); FOUND 0
+
+- [ ] P4 (**NEW S799 Pass L — receipts, so the next L extends rather than repeats them**) | suite-wide |
+  - **Harness `l799/` (scratchpad):** `static.py` (every tracked `.html` outside `docs/`, `scripts/`, `db/`, `workers/`, `source-data/`; the sitemap's `<loc>`s mapped back to files; the crawl from `index.html` by static `href`s, root-absolute and relative), `faq.mjs` (`m773/lib.mjs`; the FAQ and HowTo fold-outs found by their summary or heading key, `faq[._](summary|title|heading)` / `faq_summary`; questions are nested `details > summary` or a `dl`'s `dt`s), `names.mjs` (each `<strong>` in an answer matched to a control's visible text).
+  - **Traps:** `splash/apple-startup-links.html` is a generated fragment of `<link>` tags, not a page, so a census over `*.html` counts it as an indexable page with no title; a `/how/` key match catches `holidayguide.faq.summary` ("holidayguide" contains "guide") — match `howto`; the Font Maker's and the Trope Tutor's HowTo twins use other keys (missed this run, matched by S738).
+  - **Receipts:** see the L row. | found S799
+
 ## S798 (2026-12-01) — pass D on `classroom_dashboard.html` (S735 → S798); FOUND 0
 
 - [ ] P4 (**NEW S798 Pass D — measurements**) | classroom_dashboard.html |
