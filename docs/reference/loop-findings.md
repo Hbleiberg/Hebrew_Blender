@@ -4,6 +4,14 @@
 > previous session already refuted. Never read it whole. Entries are moved here verbatim from the ledger's Candidates
 > by `scripts/compact-ledger.mjs`; they are records, not open work. Full history: `docs/IMPROVEMENT_ARCHIVE.md`.
 
+## S795 (2026-12-01) — pass H on `flash_cards.html` (S732 → S795); FOUND 0
+
+- [ ] P4 (**NEW S795 Pass H — the lesson and its receipts**) | flash_cards.html |
+  - **Harness `h795/walk.mjs` (scratchpad, `m773/lib.mjs`):** the list seeded in the Dictionary's shape (`{ v: 1, lists: { id: { name, words: [{ word, translation, translit, pos, era }] } } }`), `#otherModePill` → `#otherSubPills [data-sub=words]`, the drill by Space and Y / N, `#mistakesBtn`, `#copyShareLinkBtn` in the Teacher Tools panel with `navigator.clipboard.writeText` recorded, the link in a second context.
+  - **Receipts:** a 6-word list makes a 10-card deck (the card count, words repeating); the results list each card ✗ / ✓ with its transliteration; the mistakes deck is the wrong cards only; the link carries the words (a My Word Lists deck is meaningless on a device without the store) and opens on the card screen (`#screenSetup` hidden).
+  - **Harness trap:** a link-opened page skips the setup, so its `#startBtn` is 0×0 — never wait on it; and a pulsing first-run Start never settles for Playwright's stability check (`force: true`).
+  | found S795
+
 ## S794 (2026-12-01) — pass D on `Hebrew_Font_Maker.html` (S731 → S794) + `torah_trainer.html` (S735 → S794); FOUND 0 new
 
 - [ ] P4 (**NEW S794 Pass D — measurements**) | Hebrew_Font_Maker.html, torah_trainer.html |
