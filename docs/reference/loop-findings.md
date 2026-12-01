@@ -4,6 +4,14 @@
 > previous session already refuted. Never read it whole. Entries are moved here verbatim from the ledger's Candidates
 > by `scripts/compact-ledger.mjs`; they are records, not open work. Full history: `docs/IMPROVEMENT_ARCHIVE.md`.
 
+## S792 (2026-12-01) — pass H on `Hebrew_Font_Maker.html` (S727 → S792) + `classroom_dashboard.html` (S730 → S792); FOUND 0 on both
+
+- [ ] P4 (**NEW S792 Pass H — the lessons and their receipts**) | Hebrew_Font_Maker.html, classroom_dashboard.html |
+  - **Harness `h792/` (scratchpad, `m773/lib.mjs`; jsDelivr's Pyodide let through, fontTools 4.69 by pip):** `walk.mjs` (the drawn font in the Hebrew UI), `after.mjs` / `after-he.mjs` (what Create opens), `reload.mjs` (the autosave's Continue prompt), `export.mjs` (past the untraced-letters step to the download), `dash.mjs`, `bar.mjs`.
+  - **Receipts:** the wizard is 3 steps (name → options → source); Draw opens `workMode` "draw" with Save & stay / Save letter & next; mouse strokes over `#stage` trace on save; Export with 1–2 of 27 letters opens "Some letters aren't traced" (the untraced core letters, Back / Next) and Next downloads; My Fonts' entry offers "Use it in the Worksheet Generator →"; a reload of unsaved work fires `beforeunload`, then `#askOverlay` "Continue where you left off?" restores it. The dashboard: the Student Picker switch is on the drawer's Class tab; the only class is preselected; a pick shows "דָּוִד / David" with Pick Again / Close; the board's projected date and parasha follow its own header language; the dark bar over the full-screen controls is the starter text's spoiler demo.
+  - **Harness traps:** the wizard's source radios sit under `.wiz-tile`s — click `label[for=wizSrcDraw]`, never the radio with `force` (it lands on another tile and Create opens the Align step); a traced-count read right after a reload reads the stage behind the Continue prompt (0 / 27).
+  | found S792
+
 ## S791 (2026-12-01) — pass M on `trope_tutor.html` (S725 → S791) + `hebrew_blend_generator.html` (S740 → S791); FOUND 0 on both
 
 - [ ] P4 (**NEW S791 Pass M — receipts**) | trope_tutor.html, hebrew_blend_generator.html |
