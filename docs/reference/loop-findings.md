@@ -4,6 +4,15 @@
 > previous session already refuted. Never read it whole. Entries are moved here verbatim from the ledger's Candidates
 > by `scripts/compact-ledger.mjs`; they are records, not open work. Full history: `docs/IMPROVEMENT_ARCHIVE.md`.
 
+## S782 (2026-12-01) — pass H on `parsha_emojis.html` (S716 → S782) + `name_tags.html` (S726 → S782); FOUND 1 seed on Parsha Emojis, 0 on Name Tags
+
+- [ ] P4 (**NEW S782 Pass H — the lessons and their receipts**) | parsha_emojis.html, name_tags.html |
+  - **Harness `h782/` (scratchpad, `m773/lib.mjs`; `page.clock.setFixedTime('2026-12-03T10:00')`, `window.print` counted):** `walk.mjs` (the Exodus packet), `student.mjs`, `bf.mjs` (CDP `Page.backForwardCacheNotUsed`), `nt.mjs` (a dashboard class in Name Tags; the translit library's CDN let through).
+  - **Parsha Emojis — an Exodus coloring packet in the Hebrew UI:** the popup opened from the Exodus view preselects its 11 parashot; 2 a sheet, Both, 20 copies (Sets) → "220 pages on 110 sheets", the PDF 110 Letter landscape pages (2 a sheet turns the paper), Print once — 6 clicks; a reload keeps 2 / Both / 20 copies. **The seed:** the book headings (`.et-cs-book`) are plain text, so Exodus + Leviticus is 19 chip clicks. **By design, not filed:** with Both the sheet prints its English frame (`ET_CS_PRINTED[pl]`, `pl = 'en'` unless Hebrew alone), so the name line reads "Name:".
+  - **Student cell:** Exodus → Beshalach's coloring page (`parsha/beshalach.html`) at 1366×768 and 1024×768 × EN / HE: the h1 in both languages, the 440×581 picture loaded and in the first screen, its Print button named in the UI language, no sideways scroll, 0 errors. Back returns to Today in the harness only: Chromium under Playwright runs with the back/forward cache disabled, and the page registers no `unload` handler, so a real browser restores the Exodus view.
+  - **Name Tags — a desk-tent lesson from a dashboard class:** a class made in the dashboard (5 students, one without an English name) is the list Name Tags opens; Ashkenazi gives Avrohom, Rus, Shlomo, Miryom, Yehoshua; an extra line, bubble letters, tents 2 a page: 5 tags, 3 pages, the tent note, Print once — 7 clicks; "Ruth" corrected to "Rut" is what the dashboard's `IvritClasses.get()` returns. The bubble name's SVG carries its text twice (outline and fill), so `innerText` reads the Hebrew name twice — it draws once.
+  | found S782
+
 ## S781 (2026-12-01) — pass I over S715 → S780 (the 43rd I; FOUND 0)
 
 - [ ] P4 (**NEW S781 Pass I — receipts**) | the whole suite |

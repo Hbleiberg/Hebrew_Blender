@@ -156,6 +156,8 @@ printed/exported artifact a student receives, (3) dual-audience (Hebrew + secula
 
 ## Feature seeds (micro-features only; see the Micro-feature track in the session prompt)
 
+- [ ] S | parsha_emojis.html | **The coloring popup's book headings select nothing**: a packet across books (Exodus and Leviticus for a term) is one click per parasha (11 + 8), since the popup preselects only the open view's book; a heading that toggles its book's parashot (a button, `aria-pressed` mixed while part is ticked) would make it one click a book. Gate 1. | found S782
+
 - [ ] S | resources.html | **Resources' Links has no search box**: 46 cards filter only by category and age, so a teacher after "Chanukah", "songs" or "siddur" reads every card; a text filter over name, description and category (with the existing chips) would find them. | found S697
 
 - [ ] S | torah_trainer.html | **The weekday Chanukah readings of days 2–8 (and Rosh Chodesh Tevet's) are not offered**: the picker's holidays hold only *Chanukah — Day 1* (Numbers 7:1-17) beside the Shabbat entries, so a teacher preparing the second day's reading builds a Custom range by hand. | found S691
@@ -342,6 +344,8 @@ _(none)_
 
 ## Done
 
+- [x] 2026-12-01 | (S782 close-out) | branch/deploy note | **S782 = H on `parsha_emojis.html` (S716 → S782): FOUND 1, a Feature seed (gate 1); + `name_tags.html` (S726 → S782), clean.** Branch `claude/zen-euler-r7upd4`, draft PR #435; `sw.js` v1618 (no precached file changed). Decisions deferred to maintainer: gate 1 — the coloring popup's book-heading seed (batched for the end of the run).
+
 - [x] 2026-12-01 | (S781 close-out) | branch/deploy note | **S781 = I over S715 → S780 (the 43rd I, 97 commits): FOUND 0.** Branch `claude/zen-euler-r7upd4`, draft PR #435; `sw.js` v1618 (no precached file changed). Decisions deferred to maintainer: none new.
 
 - [x] 2026-12-01 | (S780 close-out) | branch/deploy note | **S780 = D on `parsha_emojis.html` (S714 → S780) and, clean, on `name_tags.html` (S714 → S780): FOUND 0; + the S779 P3 FIXED.** Branch `claude/zen-euler-r7upd4`, draft PR #435; `sw.js` v1618. Decisions deferred to maintainer: none new.
@@ -352,11 +356,11 @@ _(none)_
 
 - [x] 2026-11-30 | (S778 close-out) | branch/deploy note | **S778 = P on `name_tags.html` (S712 → S778) and, clean, on `parsha_emojis.html` (S712 → S778): FOUND 0.** Branch `claude/zen-euler-r7upd4`, continuing draft PR #434; `sw.js` v1616 (no precached file changed); live read-only (migrations, advisors, functions, the keep-alive), nothing written. Decisions deferred to maintainer: none new.
 
-- [x] 2026-11-30 | (S777 close-out) | branch/deploy note | **S777 = H on `trope_tutor.html` (S711 → S777) and, clean, on `letter_learner.html` (S711 → S777): FOUND 0; + the S672 P4 answered: 1 carrier, FIXED.** Branch `claude/zen-euler-r7upd4`, continuing draft PR #434; `sw.js` v1616, the sitemap's Flash Cards `lastmod` (`5dcb2e8e`); nothing live. Decisions deferred to maintainer: none new.
-
 ## Metrics
 
 ### Per-session log (one line per session)
+
+- 2026-12-01 | **S782** | iters: 1 | tools: none | patterns fixed: none | pass run: H (parsha_emojis + name_tags; FOUND 1 seed) | gates: gate 1 deferred (batched)
 
 - 2026-12-01 | **S781** | iters: 1 | tools: none | patterns fixed: none | pass run: I (suite; FOUND 0) | gates: none
 
@@ -396,11 +400,9 @@ _(none)_
 
 - 2026-11-30 | **S763** | iters: 1 | tools: none | patterns fixed: none | pass run: D (dictionary + trope; FOUND 0) | gates: none
 
-- 2026-11-30 | **S762** | iters: 1 | tools: none | patterns fixed: none | pass run: N (fontmaker + dictionary; FOUND 0) | gates: none
-
 ### Tool coverage (last-touched date per tool)
 
-- **Snapshot S781 (2026-12-01):** none (pass I, FOUND 0) · S780: generator ×1 (Number Practice and Gematria's default title)
+- **Snapshot S782 (2026-12-01):** none (pass H, 1 seed) · S781: none (pass I, FOUND 0)
 
 ### Pattern health (one status line per pattern — shape, owner, detection and record: docs/reference/loop-patterns.md)
 
@@ -806,10 +808,10 @@ _(none)_
 
 - L SEO & discoverability audit: 2026-11-29 (**S738 — 32nd L, S658 → S737 (the coloring hub's first L)**: `l738/static.py` over 102 pages — 91 indexable = the sitemap's 91, every one reached from the hub by static links; canonicals and `og:url` right, og / twitter images on disk, every JSON-LD block parses, one `h1` each, 0 images without `alt`, 0 duplicate titles or descriptions; triaged (as …[full text: IMPROVEMENT_ARCHIVE.md]
 
-- H teacher walkthrough / paper-cuts (one tool): 2026-11-30 (**S777 — `trope_tutor.html` (S711 → S777) + `letter_learner.html` (S711 → S777)**: `h777/walk.mjs` a Haftarah lesson for a changed voice — the Haftarah melody, the key 3 half steps down, Low voices, Slow, the Etnachta family, Print chart (7 Letter sheets naming the melody, the key and Low voices), Print phrases (12), a reload keeps all …[full text: IMPROVEMENT_ARCHIVE.md]
+- H teacher walkthrough / paper-cuts (one tool): 2026-12-01 (**S782 — `parsha_emojis.html` (S716 → S782, 0 page commits) + `name_tags.html` (S726 → S782)**: `h782/walk.mjs` an Exodus coloring packet in the Hebrew UI — the Exodus view, the popup (the book preselected, 11), 2 a sheet, Both, 20 copies, Print: 6 clicks, "220 pages on 110 sheets", the PDF 110 landscape Letter pages, one print; a …[full text: IMPROVEMENT_ARCHIVE.md]
 
 - E freshness/site-health: 2026-11-30 (**S775 — 44th E, `fc7ff2d7..cd1a51d8` (87 commits, 21 files outside the ledger)**: `e775/arms.py` (52 CORE_ASSETS on disk, every indexable root page and its scripts precached, 18 busted corpora agree, 5,327 same-origin refs resolve, CSP first on 102 / 102, 16 account loaders with both origins and no other page with the project origin, 296 external loads …[full text: IMPROVEMENT_ARCHIVE.md]
 
 - F cross-tool consistency: 2026-11-29 (**S717 — 42nd F, destructive-action confirms (S630's F-next; the affordance's first F)**: 93 `confirm()` sites on 14 pages by their keys — every item delete and every reset of a synced store asks its `_cloud` twin while a session is stored (generator, dashboard × 9, flash × 4, dictionary × 2, Trainer, Tefillah, Tutor × 2, Name Tags × 3, the hub's My Fonts, …[full text: IMPROVEMENT_ARCHIVE.md]
 
-**Next session (S782):** **Branch `claude/zen-euler-r7upd4` (S779–S781, draft PR #435): open → continue; merged → fresh branch off `origin/main`.** `sw.js` **v1618**, FM **6.0**, corpus ?v=**9**, catalog ?v=**9**. ⚑ drift: main=bb93e52 sw=v1618 fm=6.0 migration=0014_saves_tool_tefillah_trainer.sql live=yes functions=eb3e7ad sdk=2.116.0 config=58edf33 keepalive=aed4e7b (main = the S773–S778 merge; the branch adds S779–S781) ⚑ Stalest next (coverage): H parsha_emojis (S716), F (S717), B (S718), N letter_learner + parsha_emojis (S719), C name_tags (S720). ⚑ Open for the maintainer: the dictionary's "2L" badge in Hebrew and the Font Maker's guide labels (wording), the dictionary's gold header buttons (gate 3). ⚑ Harnesses: `ledger.py` (applies a close-out from a JSON spec), `i781/`, `d780/`, `g779/` (its `ctl/` a `git archive HEAD` tree), `m773/` (its `lib.mjs` the others import), `sdk/` (the 2.116.0 `--sdk` fixture) are scratchpad. ⚑ A closed `<details>` keeps its content's old rects (trap 616). ⚑ Queue: the generator's footer-alone page (S779 P4, fit the sheet), the FM Width dialog's 1.9 s scan @4× (S688 P3), the failed-locale raw keys (S685, a shared script), the dark pill outline (S695, gate 3). ⚑ Awaiting: S681, S662, S653, S652.
+**Next session (S783):** **Branch `claude/zen-euler-r7upd4` (S779–S782, draft PR #435): open → continue; merged → fresh branch off `origin/main`.** `sw.js` **v1618**, FM **6.0**, corpus ?v=**9**, catalog ?v=**9**. ⚑ drift: main=bb93e52 sw=v1618 fm=6.0 migration=0014_saves_tool_tefillah_trainer.sql live=yes functions=eb3e7ad sdk=2.116.0 config=58edf33 keepalive=aed4e7b (main = the S773–S778 merge; the branch adds S779–S782) ⚑ Stalest next (coverage): F (S717), B (S718), N letter_learner + parsha_emojis (S719), C name_tags (S720), M fontmaker + name_tags (S721). ⚑ Gate questions batched for the end of this run: the S782 book-heading seed (gate 1). ⚑ Open for the maintainer: the dictionary's "2L" badge in Hebrew and the Font Maker's guide labels (wording), the dictionary's gold header buttons (gate 3). ⚑ Harnesses: `ledger.py`, `ship.sh`, `h782/`, `i781/`, `d780/`, `g779/` (its `ctl/` a `git archive HEAD` tree), `m773/` (its `lib.mjs` the others import), `sdk/` (the 2.116.0 `--sdk` fixture) are scratchpad. ⚑ Playwright's Chromium runs with the back/forward cache off (`BackForwardCacheDisabledByCommandLine`): a Back in a harness always reloads. ⚑ Queue: the generator's footer-alone page (S779 P4, fit the sheet), the FM Width dialog's 1.9 s scan @4× (S688 P3), the failed-locale raw keys (S685, a shared script), the dark pill outline (S695, gate 3). ⚑ Awaiting: S681, S662, S653, S652.
