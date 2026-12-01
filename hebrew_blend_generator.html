@@ -8833,7 +8833,7 @@ function renderNumberPractice(ws) {
     return;
   }
 
-  const title    = esc(document.getElementById('wsTitle').value || 'Hebrew Number Practice');
+  const title    = esc(rwSheetTitle('Hebrew Number Practice'));   // a Real Words drill: never the blend sheets' default
   const subtitle = esc(document.getElementById('wsSubtitle').value);
   const display  = npDisplay;
   const showTrl  = document.getElementById('npShowTranslit').checked;
@@ -8911,7 +8911,7 @@ function renderNumberPractice(ws) {
   sheet.appendChild(footer);
   // Number-practice answer = the pair [Hebrew word, numeral] (self-checks either direction).
   if (document.getElementById('qrAnswerKeyToggle')?.checked) {
-    appendQrToFooter(footer, akPayload('numbers', document.getElementById('wsTitle').value || 'Hebrew Number Practice',
+    appendQrToFooter(footer, akPayload('numbers', rwSheetTitle('Hebrew Number Practice'),
       items.map(it => [String(it.heb ?? ''), String(it.n)])));
   }
   ws.appendChild(sheet);
@@ -10671,7 +10671,9 @@ function renderGematriaSheet(ws, items, showTranslit = false, showTranslation = 
   const rwTrOnKey   = isRwGem && document.getElementById('rwShowTranslit')?.checked    && (rwTrPlace === 'key'  || rwTrPlace === 'both');
   const rwTnOnSheet = isRwGem && document.getElementById('rwShowTranslation')?.checked && (rwTnPlace === 'same' || rwTnPlace === 'both');
   const rwTnOnKey   = isRwGem && document.getElementById('rwShowTranslation')?.checked && (rwTnPlace === 'key'  || rwTnPlace === 'both');
-  const title    = esc(document.getElementById('wsTitle').value || 'Hebrew Blends');
+  // Real Words gematria is a word sheet: the Title's untouched "Hebrew Blends" yields its own heading (rwSheetTitle).
+  const gemTitle = isRwGem ? rwSheetTitle('Hebrew Gematria') : (document.getElementById('wsTitle').value || 'Hebrew Blends');
+  const title    = esc(gemTitle);
   const subtitle = esc(document.getElementById('wsSubtitle').value);
   const cols     = autoCols(items.length);
   ws.innerHTML   = '';
@@ -10804,7 +10806,7 @@ function renderGematriaSheet(ws, items, showTranslit = false, showTranslation = 
     // Gematria answer = the numeric value. Works for both standard blends and real-words gematria.
     if (document.getElementById('qrAnswerKeyToggle')?.checked) {
       const qrHost = document.createElement('div');            // no parent yet → helper appends the QR inside it
-      appendQrToFooter(qrHost, akPayload('gematria', document.getElementById('wsTitle').value || 'Hebrew Blends',
+      appendQrToFooter(qrHost, akPayload('gematria', gemTitle,
         items.map(b => [String(b.hebrewDisplay ?? ''), String(calcGematria(b.hebrewDisplay))])));
       sheet.appendChild(qrHost);
     }
