@@ -14,8 +14,6 @@ printed/exported artifact a student receives, (3) dual-audience (Hebrew + secula
 
 - [ ] P2 (**S567 P; S573 P root-caused — a shared module, not small**) | js/ivrit-saves.js | **A page write made after a hydration planned its uploads, before it ends, is not sent, and the tab's next sync downloads the account's copy over it**: the hook is not armed yet, and step 4's `snapshotNames` takes the post-write hash as the tab's seen view, so `actionFor` reads it as another tab's write. …[full text: IMPROVEMENT_ARCHIVE.md]
 
-- [ ] P3 (**NEW S779 G — the generator at the cap**) | hebrew_blend_generator.html | **Real Words Number Practice and Real Words Gematria print "Hebrew Blends" when the Title box is untouched** (the S772 / `0edf608b` class: `wsTitle.value || …` reads the blend sheets' default; their QR keys too): `rwSheetTitle` / `rwSheetSubtitle` where Real Words is on. | found S779
-
 - [ ] P3 (**NEW S688 N — D-shaped, the FM at the cap**) | Hebrew_Font_Maker.html | **On a phone the whole-font Width / Scale / Slant dialog freezes ~1.9 s after each settle**: `scaleAllScan` walks every glyph as one task 130 ms after the last input (1,917 / 1,951 ms @4× on FreeSans, iPhone 13 / Pixel 7); a second drag waits it out. | found S688
 
 - [ ] P3 (**NEW S676 G — not small**) | tefillah_trainer.html | **Side by side with a translation leaves a sheet up to 47% blank before a long line**: the print grid keeps a `data-long` row whole (Chrome splits a grid row only past a full sheet; Hallel Sefard on Letter). | found S676
@@ -344,6 +342,10 @@ _(none)_
 
 ## Done
 
+- [x] 2026-12-01 | (S780 close-out) | branch/deploy note | **S780 = D on `parsha_emojis.html` (S714 → S780) and, clean, on `name_tags.html` (S714 → S780): FOUND 0; + the S779 P3 FIXED.** Branch `claude/zen-euler-r7upd4`, draft PR #435; `sw.js` v1618. Decisions deferred to maintainer: none new.
+
+- [x] 2026-12-01 | 09538fb5 | hebrew_blend_generator.html | Real Words Number Practice and Gematria printed "Hebrew Blends" (sheet, key, QR) with the Title untouched; they take `rwSheetTitle('Hebrew Number Practice')` / `rwSheetTitle('Hebrew Gematria')`, blend Gematria unchanged (the S779 P3) | probe `d780/fix1.mjs` EN light 1280 / HE dark 800 × default / typed × 3 sheets: 36/36, control (HEAD) 8 …[full text: IMPROVEMENT_ARCHIVE.md]
+
 - [x] 2026-12-01 | (S779 close-out) | branch/deploy note | **S779 = G on `name_tags.html` (S713 → S779), clean, and on `hebrew_blend_generator.html` (S728 → S779): FOUND 3 — 1 FIXED, 1 attempted and reverted (P4), 1 P3 at the cap.** Branch `claude/zen-euler-r7upd4` restarted off `main` after PR #434 merged; `sw.js` v1617. Decisions deferred to maintainer: none new.
 
 - [x] 2026-11-30 | (S778 close-out) | branch/deploy note | **S778 = P on `name_tags.html` (S712 → S778) and, clean, on `parsha_emojis.html` (S712 → S778): FOUND 0.** Branch `claude/zen-euler-r7upd4`, continuing draft PR #434; `sw.js` v1616 (no precached file changed); live read-only (migrations, advisors, functions, the keep-alive), nothing written. Decisions deferred to maintainer: none new.
@@ -356,11 +358,11 @@ _(none)_
 
 - [x] 2026-11-30 | 30dee01f | trope_tutor.html | In the Hebrew UI each example's play button and YouTube link were named "…מ-Bereshit 1:1" beside the card's בְּרֵאשִׁית א׳:א׳ (340 / 356 rows over every melody); `exCiteParts()` gives them the citation's own halves (pattern reading-named-in-english-in-the-hebrew-ui) | probe `S776-tutor-example-names-cite-like-the-card.mjs` 10 / 10 (the tree before …[full text: IMPROVEMENT_ARCHIVE.md]
 
-- [x] 2026-11-30 | (S775 close-out) | branch/deploy note | **S775 = E on `fc7ff2d7..cd1a51d8` (the 44th E, 87 commits): FOUND 5, all P4 docs, FIXED 5 in 3 commits.** Branch `claude/zen-euler-r7upd4`, continuing draft PR #434; `sw.js` v1612 (no precached file changed); nothing live. Decisions deferred to maintainer: none new.
-
 ## Metrics
 
 ### Per-session log (one line per session)
+
+- 2026-12-01 | **S780** | iters: 2 | tools: generator | patterns fixed: none | pass run: D (parsha_emojis + name_tags; FOUND 0) | gates: none
 
 - 2026-12-01 | **S779** | iters: 3 | tools: generator ×2 | patterns fixed: none | pass run: G (name_tags + generator; FOUND 3, FIXED 1) | gates: none
 
@@ -400,11 +402,9 @@ _(none)_
 
 - 2026-11-30 | **S761** | iters: 1 | tools: none | patterns fixed: none | pass run: G (fontmaker + trope; FOUND 0) | gates: none
 
-- 2026-11-30 | **S760** | iters: 1 | tools: none | patterns fixed: none | pass run: C (trope + dashboard; FOUND 0) | gates: none
-
 ### Tool coverage (last-touched date per tool)
 
-- **Snapshot S779 (2026-12-01):** generator ×2 (Real Words Matching's title fixed; the footer-alone page attempted, reverted) · S778: none (pass P, FOUND 0)
+- **Snapshot S780 (2026-12-01):** generator ×1 (Number Practice and Gematria's default title) · S779: generator ×2 (Matching's title; the footer-alone page attempted, reverted)
 
 ### Pattern health (one status line per pattern — shape, owner, detection and record: docs/reference/loop-patterns.md)
 
@@ -798,7 +798,7 @@ _(none)_
 
 - G print & export fidelity (one tool): 2026-12-01 (**S779 — `name_tags.html` (S713 → S779) + `hebrew_blend_generator.html` (S728 → S779)**: `g779/nt.mjs` every plain / Avery / tent layout × Letter / A4 by real clicks × EN light / HE dark: PDF pages = the preview's on all 40, 12 / 12 names, dark = light 0 px, CSV and `.ivrit` round-trips byte-equal; `gen.mjs` 8 blend types + 12 Real Words drills …[full text: IMPROVEMENT_ARCHIVE.md]
 
-- D performance (one tool): 2026-11-30 (**S771 — `flash_cards.html` (S703 → S771, 2 page commits since: the sideways-phone layout, the signed-in confirms) + `letter_learner.html` (S703 → S771, 0 page commits)**: `d703/coldfc.mjs` 1× EN light 1280 / EN dark 800 / HE light 1280 and 4× EN light 1280 / EN dark 800 / HE dark 800: @1× FCP 72–100, 0 long tasks; @4× FCP 180–228, DCL 451–603, one 211 ms …[full text: IMPROVEMENT_ARCHIVE.md]
+- D performance (one tool): 2026-12-01 (**S780 — `parsha_emojis.html` (S714 → S780, 0 page commits since) + `name_tags.html` (S714 → S780, 1: the focus after an import)**: `d780/perf.mjs` a buffered `longtask` observer, CDP throttling, cold × 1× / 4× × EN light 1280 / HE dark 800 and the heavy arms by real clicks: Parsha Emojis 1× top 82 ms (Colored in), 4× 367 (Print), the popup's re-fits …[full text: IMPROVEMENT_ARCHIVE.md]
 
 - I first-load & empty-state: 2026-11-29 (**S715 — 42nd I, S628 → S714 (the Tefillah Trainer's, the Holiday Guide's, the `holidays/` pages', the coloring hub's and `letter_discrimination.html`'s first I)**: `i715/gates.mjs` 29 pages × EN light 1280 / HE dark 800 (`?lang=he`) / iPhone 13 in virgin contexts — 0 page errors, 0 same-origin 404s, 0 SDK or project requests (the three same-origin …[full text: IMPROVEMENT_ARCHIVE.md]
 
@@ -816,4 +816,4 @@ _(none)_
 
 - F cross-tool consistency: 2026-11-29 (**S717 — 42nd F, destructive-action confirms (S630's F-next; the affordance's first F)**: 93 `confirm()` sites on 14 pages by their keys — every item delete and every reset of a synced store asks its `_cloud` twin while a session is stored (generator, dashboard × 9, flash × 4, dictionary × 2, Trainer, Tefillah, Tutor × 2, Name Tags × 3, the hub's My Fonts, …[full text: IMPROVEMENT_ARCHIVE.md]
 
-**Next session (S780):** **Branch `claude/zen-euler-r7upd4` (S779–, restarted off `main` after PR #434 merged; a new draft PR): open → continue; merged → fresh branch off `origin/main`.** `sw.js` **v1617**, FM **6.0**, corpus ?v=**9**, catalog ?v=**9**. ⚑ drift: main=bb93e52 sw=v1617 fm=6.0 migration=0014_saves_tool_tefillah_trainer.sql live=yes functions=eb3e7ad sdk=2.116.0 config=58edf33 keepalive=aed4e7b (main = the S773–S778 merge; the branch adds S779) ⚑ Stalest next (coverage): D parsha_emojis + name_tags (S714), I (S715), H parsha_emojis (S716), F (S717), B (S718). ⚑ First fix in reach: the S779 P3 — Real Words Number Practice and Gematria print "Hebrew Blends" untitled (`rwSheetTitle`, as `0edf608b`). ⚑ Open for the maintainer: the dictionary's "2L" badge in Hebrew and the Font Maker's guide labels (wording), the dictionary's gold header buttons (gate 3). ⚑ Harnesses: `g779/` (its `ctl/` a `git archive HEAD` tree), `p778/`, `h777/`, `m773/` (its `lib.mjs` the others import), `sdk/` (the 2.116.0 `--sdk` fixture) are scratchpad. ⚑ A closed `<details>` keeps its content's old rects (trap 616). ⚑ Queue: the credits-only last sheet on the Tutor (S689) and the Trainer (S684); the FM Width dialog's 1.9 s scan @4× (S688 P3); the failed-locale raw keys (S685, a shared script); the dark pill outline (S695, gate 3). ⚑ Awaiting: S681, S662, S653, S652.
+**Next session (S781):** **Branch `claude/zen-euler-r7upd4` (S779–S780, draft PR #435): open → continue; merged → fresh branch off `origin/main`.** `sw.js` **v1618**, FM **6.0**, corpus ?v=**9**, catalog ?v=**9**. ⚑ drift: main=bb93e52 sw=v1618 fm=6.0 migration=0014_saves_tool_tefillah_trainer.sql live=yes functions=eb3e7ad sdk=2.116.0 config=58edf33 keepalive=aed4e7b (main = the S773–S778 merge; the branch adds S779–S780) ⚑ Stalest next (coverage): I (S715), H parsha_emojis (S716), F (S717), B (S718), N letter_learner + parsha_emojis (S719). ⚑ Open for the maintainer: the dictionary's "2L" badge in Hebrew and the Font Maker's guide labels (wording), the dictionary's gold header buttons (gate 3). ⚑ Harnesses: `ledger.py` (applies a close-out from a JSON spec), `d780/`, `g779/` (its `ctl/` a `git archive HEAD` tree), `m773/` (its `lib.mjs` the others import), `sdk/` (the 2.116.0 `--sdk` fixture) are scratchpad. ⚑ A closed `<details>` keeps its content's old rects (trap 616). ⚑ Queue: the generator's footer-alone page (S779 P4, fit the sheet), the FM Width dialog's 1.9 s scan @4× (S688 P3), the failed-locale raw keys (S685, a shared script), the dark pill outline (S695, gate 3). ⚑ Awaiting: S681, S662, S653, S652.

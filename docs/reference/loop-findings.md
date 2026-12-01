@@ -4,6 +4,14 @@
 > previous session already refuted. Never read it whole. Entries are moved here verbatim from the ledger's Candidates
 > by `scripts/compact-ledger.mjs`; they are records, not open work. Full history: `docs/IMPROVEMENT_ARCHIVE.md`.
 
+## S780 (2026-12-01) — pass D on `parsha_emojis.html` (S714 → S780) + `name_tags.html` (S714 → S780); FOUND 0 on both
+
+- [ ] P4 (**NEW S780 Pass D — measurements**) | parsha_emojis.html, name_tags.html |
+  - **Harness `d780/` (scratchpad, `m773/lib.mjs`):** `perf.mjs` (`PAGE=`; a buffered `longtask` observer from `addInitScript`, `Emulation.setCPUThrottlingRate`, cold × 1× / 4× × EN light 1280 / HE dark 800, the arms by real clicks with `window.print` stubbed); `chk.mjs` (Name Tags' 30 pasted students: 31 rows, "30 tags", 4 pages, 1 a page → 30 frames — the arms' zeros are real work).
+  - **Parsha Emojis:** cold 1× 0 long tasks (HE dark 800 FCP 44, DCL 65), 706–719 nodes; 4× FCP 140–144, DCL 228–264. The six book views 0 at both rates; the popup @4×: open 123–126, Select all 175–180, Both 103–113, landscape 348–349, 4 a sheet 307–343, Colored in 286–307, the size slider 255–267, Print 328–367; @1× top 82 (Colored in).
+  - **Name Tags:** cold 1× 0 long tasks, FCP 56–88; 4× FCP 168–188, load tasks ≤ 88. 30 students @4×: the paste 69–96, Avery 0–65, six keys 0–51, everything else 0; @1× all 0. 0 page errors in 8 cells.
+  | found S780
+
 ## S779 (2026-12-01) — pass G on `name_tags.html` (S713 → S779) + `hebrew_blend_generator.html` (S728 → S779); FOUND 0 on Name Tags, 3 on the generator
 
 - [ ] P4 (**NEW S779 Pass G — receipts and the reverted attempt**) | name_tags.html, hebrew_blend_generator.html |
