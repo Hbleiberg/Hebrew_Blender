@@ -4,6 +4,14 @@
 > previous session already refuted. Never read it whole. Entries are moved here verbatim from the ledger's Candidates
 > by `scripts/compact-ledger.mjs`; they are records, not open work. Full history: `docs/IMPROVEMENT_ARCHIVE.md`.
 
+## S790 (2026-12-01) — pass M on `hebrew_dictionary.html` (S724 → S790) + `torah_trainer.html` (S725 → S790); FOUND 0 on both
+
+- [ ] P4 (**NEW S790 Pass M — receipts**) | hebrew_dictionary.html, torah_trainer.html |
+  - **Harness `m790/` (scratchpad, `m773/lib.mjs` CENSUS):** `shots.mjs` (the dictionary × 4 cells × grid / search / word window / panels), `tt.mjs` (the Trainer, `?parsha=Vayeshev&scope=a1`, sefaria.org let through; the reading and the settings drawer); `check.png`, `tt-check.png`.
+  - **Receipts:** "water" 41 words, מַיִם first; the word window's actions in one column with "Words from this root" in gold; the Trainer's week chip "This Shabbat: Shabbat Chanukah — day 1" / "השבת: שבת חנוכה — יום א׳" on 1 December 2026 (Chanukah begins the evening of the 4th).
+  - **Harness trap:** the m773 CENSUS cuts each text to 30 characters, so "This Shabbat: Shabbat Chanukah — day 1" reads as the shorter English of a longer Hebrew — compare the full strings before calling a translation short.
+  | found S790
+
 ## S789 (2026-12-01) — pass N on `flash_cards.html` (S723 → S789) + `hebrew_blend_generator.html` (S737 → S789); FOUND 0 on both
 
 - [ ] P4 (**NEW S789 Pass N — receipts**) | flash_cards.html, hebrew_blend_generator.html |
