@@ -4,6 +4,14 @@
 > previous session already refuted. Never read it whole. Entries are moved here verbatim from the ledger's Candidates
 > by `scripts/compact-ledger.mjs`; they are records, not open work. Full history: `docs/IMPROVEMENT_ARCHIVE.md`.
 
+## S789 (2026-12-01) — pass N on `flash_cards.html` (S723 → S789) + `hebrew_blend_generator.html` (S737 → S789); FOUND 0 on both
+
+- [ ] P4 (**NEW S789 Pass N — receipts**) | flash_cards.html, hebrew_blend_generator.html |
+  - **Harness `n789/` (scratchpad, `m773/lib.mjs` `serve`):** `n.mjs` (Flash Cards; `MEASURE` adds an `elementFromPoint` test of the drill buttons' centres), `cnt.mjs` (the card counter read from `#screenCard`'s text, and the flip class), `gen.mjs` (the generator; `MEASURE` taken from `n.mjs`).
+  - **Receipts:** the counter 1 of 10 → 2 of 11 → 3 of 12 → 2 of 12 on SE and iPhone 13 landscape (a Next on an ungraded card re-queues it once, `showSkippedAgain`); Flip turns `.fc-card` to `.fc-card.flipped` by tap; the generator's full screen on iPhone 13 landscape shows `#fsExitBtn` (× + "Exit Full Screen") at the top inline-end corner, the preview's Bingo cards print "CARD #1" in English (the sheet's header language).
+  - **Harness trap:** `offsetParent` is null for a `position: fixed` element, so a visibility test by `offsetParent` misses full screen's Exit button and every fixed bar — use the bounding box.
+  | found S789
+
 ## S788 (2026-12-01) — pass V over S722 → S787 (the 4th V); FOUND 1 (the loop's own probe), FIXED
 
 - [ ] P4 (**NEW S788 Pass V — receipts and the silent control**) | sw.js, scripts/loop/probes/S553-sw-precache-revalidates.mjs |
