@@ -4,6 +4,13 @@
 > previous session already refuted. Never read it whole. Entries are moved here verbatim from the ledger's Candidates
 > by `scripts/compact-ledger.mjs`; they are records, not open work. Full history: `docs/IMPROVEMENT_ARCHIVE.md`.
 
+## S785 (2026-12-01) — pass N on `letter_learner.html` (S719 → S785) + `parsha_emojis.html` (S719 → S785); FOUND 0 on both
+
+- [ ] P4 (**NEW S785 Pass N — receipts**) | letter_learner.html, parsha_emojis.html |
+  - **Harness `n785/` (scratchpad, `m773/lib.mjs` `serve`):** `n.mjs` (real descriptors: iPhone SE at 320×568, iPhone 13 + landscape, Pixel 7, Galaxy S8; the views by `tap()`; per view `scrollWidth − clientWidth`, text past the window's edge outside a scroller or a clipping box, a button or label whose text overflows without an ellipsis, an open dialog inside the window with its close in reach; shots at SE and iPhone 13), `slide.mjs` (a CDP `touchStart` / `touchMove` × 6 / `touchEnd` drag and a `touchscreen.tap`), `contact-S785.png` (iPhone 13 × EN light / HE dark, every view).
+  - **Receipts:** 688 / 688; the Letter Learner's card, Print several and the Parsha Emojis popup fill the phone (`100dvh`, no radius) with Close top-left in Hebrew and top-right in English; the coloring sliders 130 × 24 px follow a finger. Static: one viewport meta each (`width=device-width, initial-scale=1`), the two copies fields `inputmode="numeric"`.
+  | found S785
+
 ## S784 (2026-12-01) — pass B over S718 → S783 (the 44th B; FOUND 0)
 
 - [ ] P4 (**NEW S784 Pass B — receipts**) | the whole suite |
