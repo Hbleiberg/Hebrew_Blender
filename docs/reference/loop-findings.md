@@ -4,6 +4,14 @@
 > previous session already refuted. Never read it whole. Entries are moved here verbatim from the ledger's Candidates
 > by `scripts/compact-ledger.mjs`; they are records, not open work. Full history: `docs/IMPROVEMENT_ARCHIVE.md`.
 
+## S784 (2026-12-01) — pass B over S718 → S783 (the 44th B; FOUND 0)
+
+- [ ] P4 (**NEW S784 Pass B — receipts**) | the whole suite |
+  - **Harness `b784/` (scratchpad, `m773/lib.mjs`):** `crawl.mjs` (`PAGES=`, `Q=` extra query, `PLANT=1`; a per-page `PREP` opens folds — `.panel.collapsed` and closed `<details>` — runs `generate()` / `frSkip()` / opens the settings drawer; every visible enabled button, `[role=button]`, tab, checkbox, radio and `summary` pressed by a real click, two rounds, destructive labels in EN + HE skipped, print / `window.open` / download clicks stubbed, a navigation reloads and re-tags; `pageerror` and console errors attributed to the control pressed); `loads.mjs` (28 pages × EN light 1280 / HE dark 800: page errors, console errors and warnings, same-origin request failures and ≥ 400s); `pdf.mjs` (Export PDF with cdnjs aborted and let through); `bar.mjs`.
+  - **Receipts:** the generator 98 / 101 presses (EN / HE), the dashboard 33 / 33, the Tefillah Trainer 16 / 16 with Ashrei loaded; 0 page errors; the only console errors are Export PDF's "PDF library failed to load" with the CDN aborted, which the page turns into its status line. With cdnjs: `Hebrew_Blends.pdf`, 0 errors. Loads: 56, 0 findings once the harness's own lines are excluded.
+  - **Harness traps:** Playwright prints "Service Worker registration blocked by Playwright" as a console warning under `serviceWorkers: 'block'`; a status census by `[role=status]` textContent reads the generator's hidden `#lastSetupBar` ("Your last worksheet setup is back.", `display: none` until a saved setup is restored).
+  | found S784
+
 ## S783 (2026-12-01) — pass F, share buttons and their links (the 43rd F); FOUND 2, FIXED 1
 
 - [ ] P4 (**NEW S783 Pass F — receipts**) | 6 pages |
