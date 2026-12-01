@@ -4,6 +4,13 @@
 > previous session already refuted. Never read it whole. Entries are moved here verbatim from the ledger's Candidates
 > by `scripts/compact-ledger.mjs`; they are records, not open work. Full history: `docs/IMPROVEMENT_ARCHIVE.md`.
 
+## S787 (2026-12-01) — pass M on `Hebrew_Font_Maker.html` (S721 → S787) + `name_tags.html` (S721 → S787); FOUND 0 on both
+
+- [ ] P4 (**NEW S787 Pass M — receipts**) | Hebrew_Font_Maker.html, name_tags.html |
+  - **Harness `m787/` (scratchpad, `m773/lib.mjs` CENSUS):** `fm.mjs` (the wizard: `#wizName` / `#wizAuthor`, Next, the Draw tile by its label — the `.wiz-tile` intercepts a click on the radio — then Create; the workflow tabs; `openHelp()`), `nt.mjs`; `fm-check.png`, `nt-check.png`.
+  - **Not defects:** the Font Maker's `◀ Prev (ת)` / `Next (ב) ▶` / `Center ↔` carry their arrows in the string by S462's direction rule; the reference-font label's "emoji" is its `<select>`'s option text read through the label; the ruler corner (8.5 px) and the stage's SVG captions (10 px) are inside the stage, sized to the drawing; Name Tags' row-3 cell outline in a shot is the mouse's hover after Add; the footer's social-link labels are 1 px visually-hidden spans.
+  | found S787
+
 ## S786 (2026-12-01) — pass C on `name_tags.html` (S720 → S786) + `hebrew_dictionary.html` (S736 → S786); FOUND 0 on both
 
 - [ ] P4 (**NEW S786 Pass C — receipts**) | name_tags.html, hebrew_dictionary.html |
