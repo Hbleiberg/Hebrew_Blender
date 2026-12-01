@@ -4,6 +4,15 @@
 > previous session already refuted. Never read it whole. Entries are moved here verbatim from the ledger's Candidates
 > by `scripts/compact-ledger.mjs`; they are records, not open work. Full history: `docs/IMPROVEMENT_ARCHIVE.md`.
 
+## S800 (2026-12-01) — pass P on `flash_cards.html` (S739 → S800) + `hebrew_blend_generator.html` (S743 → S800); FOUND 0 on both
+
+- [ ] P4 (**NEW S800 Pass P — receipts**) | flash_cards.html, hebrew_blend_generator.html |
+  - **Harness `p800/` (scratchpad):** `flash.mjs` (a preset "Room 9" and a profile "Dana" with one result seeded before load; the Teacher Tools panel by its title; the deletes by their `flashcards.actions.delete_aria` names in `#presetList` / `#profileList`, `#deleteProfileBtn`, `#profileHistory [data-act=del]`; Advanced Settings, `#colorCodeToggle`'s switch, `#colorReset`), `gen.mjs` (the preset written from the page's own `getSettings()` and the page reloaded; the row's delete by `worksheet.presets.delete_title`; `#colorCodingToggle`, `button[onclick="resetNikudColors()"]`), `reg.py` (each key at the hub's five AllTools sites by brace-matched body), `ROOT=` the plant.
+  - **Flash Cards' one page commit since S739 is the drill hold (`_drillHeld`):** a `.ivrit` file cannot carry the older in-memory setup it keeps — `flashBackupSave()` is the page's only caller of the gather path and its button sits on `#screenSetup`, where `showScreen` has already released the hold.
+  - **Not a gap:** the generator's Real Words Clear asks a plain confirm — the pasted list lives only in memory, never synced; Start fresh asks none by design (its tooltip swaps to the `_cloud` twin signed in).
+  - **Harness trap:** a CSP census that treats a page as an account loader because its text names `js/ivrit-account.js` reads 79 false "missing origin" pages — every gtag snippet's comment names that file; match `<script … src=…ivrit-account.js` only (16 loaders).
+  | found S800
+
 ## S799 (2026-12-01) — pass L, the suite (S738 → S798); FOUND 0
 
 - [ ] P4 (**NEW S799 Pass L — receipts, so the next L extends rather than repeats them**) | suite-wide |
