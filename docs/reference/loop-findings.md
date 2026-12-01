@@ -4,6 +4,14 @@
 > previous session already refuted. Never read it whole. Entries are moved here verbatim from the ledger's Candidates
 > by `scripts/compact-ledger.mjs`; they are records, not open work. Full history: `docs/IMPROVEMENT_ARCHIVE.md`.
 
+## S783 (2026-12-01) — pass F, share buttons and their links (the 43rd F); FOUND 2, FIXED 1
+
+- [ ] P4 (**NEW S783 Pass F — receipts**) | 6 pages |
+  - **Harness `f783/` (scratchpad, `m773/lib.mjs`):** `share.mjs` (the cases list; an init script records `navigator.clipboard.writeText` and `execCommand('copy')`, or makes both refuse; a `window.__still` marker tells a page load from a same-document `replaceState`; the link opened in a fresh context seeded with a saved preset; a garbage `?s=` / `#s=` or every readable param set to `<script>x`); `share2.mjs` writes `share-b.mjs`, the second round with each page's setup (a typed title, the Teacher Tools panel opened, `?parsha=Vayeshev` / `?prayer=ashrei` with sefaria.org let through, the settings drawer's Share tab); `tt.mjs` / `tt2.mjs` (the Trainer's garbage links).
+  - **Receipts:** the generator's link `?s=` only when something differs from defaults (an all-default setup copies the bare page); the dictionary `?s=eyJxIjoid2F0ZXIifQ` for "water"; the Trainer `?parsha=Vayeshev&v=37:1`; the Tefillah Trainer `?prayer=ashrei&nusach=ashkenaz`; the copy toasts "Copied!" / "Link copied to clipboard" / "Link copied. It opens this exact setup on any device."; refused: no Copied anywhere, `letter_discrimination.html` alone says "Could not copy. The link is: …".
+  - **Harness traps:** `framenavigated` fires on `history.replaceState` (a same-document update, not a load); a junk regex with `/NaN/i` matches "Va'etchanan"; the Trainers hide `#ttShareWrap` until a reading's verses are loaded (`practiceLinkURL()` needs `currentVerses`); Flash Cards' link sits in the collapsed Teacher Tools panel.
+  | found S783
+
 ## S782 (2026-12-01) — pass H on `parsha_emojis.html` (S716 → S782) + `name_tags.html` (S726 → S782); FOUND 1 seed on Parsha Emojis, 0 on Name Tags
 
 - [ ] P4 (**NEW S782 Pass H — the lessons and their receipts**) | parsha_emojis.html, name_tags.html |
