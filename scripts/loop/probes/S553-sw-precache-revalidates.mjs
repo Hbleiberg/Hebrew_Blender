@@ -30,9 +30,12 @@ const version = swSrc.match(/const VERSION = '([^']+)'/)[1];
 const bumped = version.replace(/(\d+)$/, n => String(+n + 1));
 let sw2 = swSrc.replace(/const VERSION = '[^']+'/, `const VERSION = '${bumped}'`);
 if (CONTROL) {
-  const fixed = "cache.add(new Request(url, { cache: 'no-cache' }))";
-  if (!sw2.includes(fixed)) { console.error('control: the fixed install line is not in sw.js'); process.exit(2); }
-  sw2 = sw2.replace(fixed, 'cache.add(url)');
+  // The shell's install line, matched with its CORE_ASSETS.map so the data precache's own no-cache add (precacheData,
+  // earlier in the file) is never the one replaced: with a bare cache.add(...) match the control broke the data line
+  // and left the shell's revalidation in place, so it read fresh and stayed silent (S788).
+  const fixed = "CORE_ASSETS.map((url) => cache.add(new Request(url, { cache: 'no-cache' }))";
+  if (sw2.split(fixed).length !== 2) { console.error('control: the shell install line is not in sw.js exactly once'); process.exit(2); }
+  sw2 = sw2.replace(fixed, 'CORE_ASSETS.map((url) => cache.add(url)');
 }
 const override = new Map();   // the deploy, served on the same port once armed
 override.set('/sw.js', Buffer.from(sw2));
