@@ -4,6 +4,13 @@
 > previous session already refuted. Never read it whole. Entries are moved here verbatim from the ledger's Candidates
 > by `scripts/compact-ledger.mjs`; they are records, not open work. Full history: `docs/IMPROVEMENT_ARCHIVE.md`.
 
+## S797 (2026-12-01) — pass G on `flash_cards.html` (S734 → S797); FOUND 0
+
+- [ ] P4 (**NEW S797 Pass G — receipts**) | flash_cards.html |
+  - **Harness `g797/` (scratchpad, `m773/lib.mjs`):** `sheet.mjs` (the sheet built by `printCardSheet()` — S734's trap: the sheet menu closes on any scroll — with `sheetDuplex` set before; `page.pdf({ format })` at 0.4 in margins, the sheet setting no paper size; `pdftotext` per page; 25 dpi rasters), `ivr.mjs` (the Backup panel's `flashBackupSave()` button — not `ivritSaveFile()`, which this page calls only from code — and `#ivritFileInput`).
+  - **Receipts:** a duplex sheet's backs carry the page head in the UI language (no Hebrew on an English back, by design: the cards' backs are their translations); the file is `<date>_FlashCards_All.ivrit`.
+  | found S797
+
 ## S796 (2026-12-01) — pass P on `classroom_dashboard.html` (S733 → S796); FOUND 1, FIXED
 
 - [ ] P4 (**NEW S796 Pass P — receipts**) | classroom_dashboard.html, locales/ui-strings.csv |
