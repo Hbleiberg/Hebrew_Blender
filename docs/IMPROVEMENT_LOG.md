@@ -342,6 +342,8 @@ _(none)_
 
 ## Done
 
+- [x] 2026-12-01 | (S781 close-out) | branch/deploy note | **S781 = I over S715 → S780 (the 43rd I, 97 commits): FOUND 0.** Branch `claude/zen-euler-r7upd4`, draft PR #435; `sw.js` v1618 (no precached file changed). Decisions deferred to maintainer: none new.
+
 - [x] 2026-12-01 | (S780 close-out) | branch/deploy note | **S780 = D on `parsha_emojis.html` (S714 → S780) and, clean, on `name_tags.html` (S714 → S780): FOUND 0; + the S779 P3 FIXED.** Branch `claude/zen-euler-r7upd4`, draft PR #435; `sw.js` v1618. Decisions deferred to maintainer: none new.
 
 - [x] 2026-12-01 | 09538fb5 | hebrew_blend_generator.html | Real Words Number Practice and Gematria printed "Hebrew Blends" (sheet, key, QR) with the Title untouched; they take `rwSheetTitle('Hebrew Number Practice')` / `rwSheetTitle('Hebrew Gematria')`, blend Gematria unchanged (the S779 P3) | probe `d780/fix1.mjs` EN light 1280 / HE dark 800 × default / typed × 3 sheets: 36/36, control (HEAD) 8 …[full text: IMPROVEMENT_ARCHIVE.md]
@@ -352,15 +354,11 @@ _(none)_
 
 - [x] 2026-11-30 | (S777 close-out) | branch/deploy note | **S777 = H on `trope_tutor.html` (S711 → S777) and, clean, on `letter_learner.html` (S711 → S777): FOUND 0; + the S672 P4 answered: 1 carrier, FIXED.** Branch `claude/zen-euler-r7upd4`, continuing draft PR #434; `sw.js` v1616, the sitemap's Flash Cards `lastmod` (`5dcb2e8e`); nothing live. Decisions deferred to maintainer: none new.
 
-- [x] 2026-11-30 | (S776 close-out) | branch/deploy note | **S776 = K on `0b0632a6..50cfc4cc` (the 39th K, 88 commits): FOUND 3, all P3, FIXED 3 in 3 commits; a new pattern, `reading-named-in-english-in-the-hebrew-ui`.** Branch `claude/zen-euler-r7upd4`, continuing draft PR #434; `sw.js` v1615, the sitemap's Trainer `lastmod` (`e950218c`); nothing live. Decisions deferred to maintainer: none new.
-
-- [x] 2026-11-30 | eed70bb5 | torah_trainer.html | The empty card's parasha picker kept the language it was built in across a switch (54 / 54 options); `applyI18n`'s in-place card repair now relabels them through `parshaOptionText` (pattern pre-ready-i18n / never-re-rendered) | probe `S776-torah-labels-name-the-reading-in-the-ui-language.mjs` 6 / 6 (the tree before 1 / 6), value kept and the pick …[full text: IMPROVEMENT_ARCHIVE.md]
-
-- [x] 2026-11-30 | 30dee01f | trope_tutor.html | In the Hebrew UI each example's play button and YouTube link were named "…מ-Bereshit 1:1" beside the card's בְּרֵאשִׁית א׳:א׳ (340 / 356 rows over every melody); `exCiteParts()` gives them the citation's own halves (pattern reading-named-in-english-in-the-hebrew-ui) | probe `S776-tutor-example-names-cite-like-the-card.mjs` 10 / 10 (the tree before …[full text: IMPROVEMENT_ARCHIVE.md]
-
 ## Metrics
 
 ### Per-session log (one line per session)
+
+- 2026-12-01 | **S781** | iters: 1 | tools: none | patterns fixed: none | pass run: I (suite; FOUND 0) | gates: none
 
 - 2026-12-01 | **S780** | iters: 2 | tools: generator | patterns fixed: none | pass run: D (parsha_emojis + name_tags; FOUND 0) | gates: none
 
@@ -400,11 +398,9 @@ _(none)_
 
 - 2026-11-30 | **S762** | iters: 1 | tools: none | patterns fixed: none | pass run: N (fontmaker + dictionary; FOUND 0) | gates: none
 
-- 2026-11-30 | **S761** | iters: 1 | tools: none | patterns fixed: none | pass run: G (fontmaker + trope; FOUND 0) | gates: none
-
 ### Tool coverage (last-touched date per tool)
 
-- **Snapshot S780 (2026-12-01):** generator ×1 (Number Practice and Gematria's default title) · S779: generator ×2 (Matching's title; the footer-alone page attempted, reverted)
+- **Snapshot S781 (2026-12-01):** none (pass I, FOUND 0) · S780: generator ×1 (Number Practice and Gematria's default title)
 
 ### Pattern health (one status line per pattern — shape, owner, detection and record: docs/reference/loop-patterns.md)
 
@@ -800,7 +796,7 @@ _(none)_
 
 - D performance (one tool): 2026-12-01 (**S780 — `parsha_emojis.html` (S714 → S780, 0 page commits since) + `name_tags.html` (S714 → S780, 1: the focus after an import)**: `d780/perf.mjs` a buffered `longtask` observer, CDP throttling, cold × 1× / 4× × EN light 1280 / HE dark 800 and the heavy arms by real clicks: Parsha Emojis 1× top 82 ms (Colored in), 4× 367 (Print), the popup's re-fits …[full text: IMPROVEMENT_ARCHIVE.md]
 
-- I first-load & empty-state: 2026-11-29 (**S715 — 42nd I, S628 → S714 (the Tefillah Trainer's, the Holiday Guide's, the `holidays/` pages', the coloring hub's and `letter_discrimination.html`'s first I)**: `i715/gates.mjs` 29 pages × EN light 1280 / HE dark 800 (`?lang=he`) / iPhone 13 in virgin contexts — 0 page errors, 0 same-origin 404s, 0 SDK or project requests (the three same-origin …[full text: IMPROVEMENT_ARCHIVE.md]
+- I first-load & empty-state: 2026-12-01 (**S781 — 43rd I, S715 → S780 (97 commits; 9 pages and 9 CSV lines changed, no new storage key)**: `i781/gates.mjs` 29 pages (25 root + `parsha/bereshit`, `parsha/index`, `holidays/chanukah`, `holidays/index`) × EN light 1280 / HE dark 800 / EN dark 390 in a virgin context: 0 page errors, 0 same-origin ≥ 400, 0 SDK or project calls, 0 raw keys, `lang` / …[full text: IMPROVEMENT_ARCHIVE.md]
 
 - B console/error audit: 2026-11-29 (**S718 — 43rd B, S631 → S717 (the Tefillah Trainer's, the Holiday Guide's, the `holidays/` pages', the coloring hub's and `letter_discrimination.html`'s first B)**: the 87 load cells of S715's `i715/gates.mjs` (0 errors); `b718/crawl.mjs` — 25 pages × EN light 1280 / HE dark 800, two rounds of every visible enabled button, `[role=button]`, tab, checkbox, radio …[full text: IMPROVEMENT_ARCHIVE.md]
 
@@ -816,4 +812,4 @@ _(none)_
 
 - F cross-tool consistency: 2026-11-29 (**S717 — 42nd F, destructive-action confirms (S630's F-next; the affordance's first F)**: 93 `confirm()` sites on 14 pages by their keys — every item delete and every reset of a synced store asks its `_cloud` twin while a session is stored (generator, dashboard × 9, flash × 4, dictionary × 2, Trainer, Tefillah, Tutor × 2, Name Tags × 3, the hub's My Fonts, …[full text: IMPROVEMENT_ARCHIVE.md]
 
-**Next session (S781):** **Branch `claude/zen-euler-r7upd4` (S779–S780, draft PR #435): open → continue; merged → fresh branch off `origin/main`.** `sw.js` **v1618**, FM **6.0**, corpus ?v=**9**, catalog ?v=**9**. ⚑ drift: main=bb93e52 sw=v1618 fm=6.0 migration=0014_saves_tool_tefillah_trainer.sql live=yes functions=eb3e7ad sdk=2.116.0 config=58edf33 keepalive=aed4e7b (main = the S773–S778 merge; the branch adds S779–S780) ⚑ Stalest next (coverage): I (S715), H parsha_emojis (S716), F (S717), B (S718), N letter_learner + parsha_emojis (S719). ⚑ Open for the maintainer: the dictionary's "2L" badge in Hebrew and the Font Maker's guide labels (wording), the dictionary's gold header buttons (gate 3). ⚑ Harnesses: `ledger.py` (applies a close-out from a JSON spec), `d780/`, `g779/` (its `ctl/` a `git archive HEAD` tree), `m773/` (its `lib.mjs` the others import), `sdk/` (the 2.116.0 `--sdk` fixture) are scratchpad. ⚑ A closed `<details>` keeps its content's old rects (trap 616). ⚑ Queue: the generator's footer-alone page (S779 P4, fit the sheet), the FM Width dialog's 1.9 s scan @4× (S688 P3), the failed-locale raw keys (S685, a shared script), the dark pill outline (S695, gate 3). ⚑ Awaiting: S681, S662, S653, S652.
+**Next session (S782):** **Branch `claude/zen-euler-r7upd4` (S779–S781, draft PR #435): open → continue; merged → fresh branch off `origin/main`.** `sw.js` **v1618**, FM **6.0**, corpus ?v=**9**, catalog ?v=**9**. ⚑ drift: main=bb93e52 sw=v1618 fm=6.0 migration=0014_saves_tool_tefillah_trainer.sql live=yes functions=eb3e7ad sdk=2.116.0 config=58edf33 keepalive=aed4e7b (main = the S773–S778 merge; the branch adds S779–S781) ⚑ Stalest next (coverage): H parsha_emojis (S716), F (S717), B (S718), N letter_learner + parsha_emojis (S719), C name_tags (S720). ⚑ Open for the maintainer: the dictionary's "2L" badge in Hebrew and the Font Maker's guide labels (wording), the dictionary's gold header buttons (gate 3). ⚑ Harnesses: `ledger.py` (applies a close-out from a JSON spec), `i781/`, `d780/`, `g779/` (its `ctl/` a `git archive HEAD` tree), `m773/` (its `lib.mjs` the others import), `sdk/` (the 2.116.0 `--sdk` fixture) are scratchpad. ⚑ A closed `<details>` keeps its content's old rects (trap 616). ⚑ Queue: the generator's footer-alone page (S779 P4, fit the sheet), the FM Width dialog's 1.9 s scan @4× (S688 P3), the failed-locale raw keys (S685, a shared script), the dark pill outline (S695, gate 3). ⚑ Awaiting: S681, S662, S653, S652.

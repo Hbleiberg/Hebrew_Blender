@@ -4,6 +4,15 @@
 > previous session already refuted. Never read it whole. Entries are moved here verbatim from the ledger's Candidates
 > by `scripts/compact-ledger.mjs`; they are records, not open work. Full history: `docs/IMPROVEMENT_ARCHIVE.md`.
 
+## S781 (2026-12-01) — pass I over S715 → S780 (the 43rd I; FOUND 0)
+
+- [ ] P4 (**NEW S781 Pass I — receipts**) | the whole suite |
+  - **Harness `i781/` (scratchpad, `m773/lib.mjs`):** `gates.mjs` (`PAGES=`, `PLANT=1`, `W=1`; a virgin context per cell, `setItem` and `indexedDB.open` recorded from `addInitScript`; the gates as S715's); `tours.mjs` (the Trainer, the Tutor, Flash Cards and the generator × EN light 1280 / HE dark 800 / EN dark 390 by `#tourBtn` / `#tourNext`); `tt.mjs` (the Trainer's tour waiting out its reading hold).
+  - **Receipts:** 29 pages × 3 = 87 cells clean on every gate; the plant (a thrown error, a missing JSON, a raw key) fired 3 / 3. First-load writes = S715's (the Trainer `_settings` alone: its one-time hint shows only on a chantable reading). Tours: the Trainer 4 (its two reading steps skipped with no reading — `_tourHoldForReading` re-drives on failure and the counter says "of 4"), the Tutor 9 (the melody, key and phrases steps since S715), Flash Cards 6, the generator 7.
+  - **Not defects:** `trope_review.html` is English-only by design (no `i18n.js`; `SKIP_HTML`); the Trainer's lazy `hebrew-transliteration` load from jsDelivr is its transliteration library, not the account layer — an anonymous visit calls neither the SDK nor the project.
+  - **Harness traps:** the generated pages need their `.html` on `python3 -m http.server` (Pages serves them bare); an account-call filter by `/supabase/` catches the same-origin `js/supabase-config.js` every account page loads — filter `supabase.co` and `@supabase/`.
+  | found S781
+
 ## S780 (2026-12-01) — pass D on `parsha_emojis.html` (S714 → S780) + `name_tags.html` (S714 → S780); FOUND 0 on both
 
 - [ ] P4 (**NEW S780 Pass D — measurements**) | parsha_emojis.html, name_tags.html |
