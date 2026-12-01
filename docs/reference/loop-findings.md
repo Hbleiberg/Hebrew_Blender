@@ -4,6 +4,14 @@
 > previous session already refuted. Never read it whole. Entries are moved here verbatim from the ledger's Candidates
 > by `scripts/compact-ledger.mjs`; they are records, not open work. Full history: `docs/IMPROVEMENT_ARCHIVE.md`.
 
+## S788 (2026-12-01) — pass V over S722 → S787 (the 4th V); FOUND 1 (the loop's own probe), FIXED
+
+- [ ] P4 (**NEW S788 Pass V — receipts and the silent control**) | sw.js, scripts/loop/probes/S553-sw-precache-revalidates.mjs |
+  - **Harness `v788/` (scratchpad):** `off.mjs` (S722's design: `--proxy-server=direct://` + `--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE localhost`, an in-process server stopped by `close()` + `closeAllConnections()` and restarted on its port, `sw.js` from an override map; `PLANT=1` drops the first `/js/` entry), `httpcache.mjs` (Chromium 158's HTTP cache answers a repeated page fetch: 1 server hit), `swcache.mjs` (a worker's plain `cache.add` is answered by that cache, a `cache: 'no-cache'` one revalidates — the hazard S553 guards is live in this Chromium).
+  - **The silent control:** S553's `--control` swapped the first `cache.add(new Request(url, { cache: 'no-cache' }))` in `sw.js`, which since `precacheData` is the data precache's; the shell kept revalidating and the control read fresh 3/3. FIXED `0d484aab` (the `CORE_ASSETS.map` line, exactly once). A probe's control text that can match twice is the trap.
+  - **By design:** offline, an unknown same-origin navigation gets the hub shell (`caches.match('/index.html')`, status 200; a folder path redirects to `/`).
+  | found S788
+
 ## S787 (2026-12-01) — pass M on `Hebrew_Font_Maker.html` (S721 → S787) + `name_tags.html` (S721 → S787); FOUND 0 on both
 
 - [ ] P4 (**NEW S787 Pass M — receipts**) | Hebrew_Font_Maker.html, name_tags.html |
