@@ -4,6 +4,13 @@
 > previous session already refuted. Never read it whole. Entries are moved here verbatim from the ledger's Candidates
 > by `scripts/compact-ledger.mjs`; they are records, not open work. Full history: `docs/IMPROVEMENT_ARCHIVE.md`.
 
+## S798 (2026-12-01) — pass D on `classroom_dashboard.html` (S735 → S798); FOUND 0
+
+- [ ] P4 (**NEW S798 Pass D — measurements**) | classroom_dashboard.html |
+  - **Harness `d798/` (scratchpad, `m773/lib.mjs`):** `perf.mjs` (S735's trap kept: the clock mutates the DOM every second, so a fixed 3.5 s × the throttle after `load`; a 30-student class made through `IvritClasses` on `name_tags.html` first; the drawer's tabs by `#dashTab*`; the picker by its toggle label on the Class tab; `pickOne()`), `verify.mjs` (each arm's side effect).
+  - **Receipts:** see the D row; Weather and Hebcal aborted ("Weather unavailable"), nothing else changes.
+  | found S798
+
 ## S797 (2026-12-01) — pass G on `flash_cards.html` (S734 → S797); FOUND 0
 
 - [ ] P4 (**NEW S797 Pass G — receipts**) | flash_cards.html |

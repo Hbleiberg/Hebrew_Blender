@@ -342,6 +342,8 @@ _(none)_
 
 ## Done
 
+- [x] 2026-12-01 | (S798 close-out) | branch/deploy note | **S798 = D on `classroom_dashboard.html` (S735 → S798): FOUND 0. The last of the twenty sessions S779–S798 asked for in one run.** Branch `claude/zen-euler-r7upd4`, draft PR #435; `sw.js` v1619 (no precached file changed). Decisions deferred to maintainer: gate 1 (the S782 book-heading seed) and gate 2 (the S783 silent copy failure's …[full text: IMPROVEMENT_ARCHIVE.md]
+
 - [x] 2026-12-01 | (S797 close-out) | branch/deploy note | **S797 = G on `flash_cards.html` (S734 → S797): FOUND 0.** Branch `claude/zen-euler-r7upd4`, draft PR #435; `sw.js` v1619 (no precached file changed). Decisions deferred to maintainer: none new.
 
 - [x] 2026-12-01 | (S796 close-out) | branch/deploy note | **S796 = P on `classroom_dashboard.html` (S733 → S796): FOUND 1, FIXED 1.** Branch `claude/zen-euler-r7upd4`, draft PR #435; `sw.js` v1619. Live read-only: S793's same-day reads stand (no backend file changed since). Decisions deferred to maintainer: none new.
@@ -350,11 +352,11 @@ _(none)_
 
 - [x] 2026-12-01 | (S794 close-out) | branch/deploy note | **S794 = D on `Hebrew_Font_Maker.html` (S731 → S794), clean, and on `torah_trainer.html` (S735 → S794): FOUND 0 new (the S570 Translit P3 re-measured).** Branch `claude/zen-euler-r7upd4`, draft PR #435; `sw.js` v1618 (no precached file changed). Decisions deferred to maintainer: none new.
 
-- [x] 2026-12-01 | (S793 close-out) | branch/deploy note | **S793 = P on `Hebrew_Font_Maker.html` (S729 → S793) + `letter_learner.html` (S729 → S793): FOUND 0 on both.** Branch `claude/zen-euler-r7upd4`, draft PR #435; `sw.js` v1618 (no precached file changed); live read-only (migrations, advisors, functions, the keep-alive), nothing written. Decisions deferred to maintainer: none new.
-
 ## Metrics
 
 ### Per-session log (one line per session)
+
+- 2026-12-01 | **S798** | iters: 1 | tools: none | patterns fixed: none | pass run: D (dashboard; FOUND 0) | gates: 2 asked in the run's summary
 
 - 2026-12-01 | **S797** | iters: 1 | tools: none | patterns fixed: none | pass run: G (flash; FOUND 0) | gates: none
 
@@ -394,11 +396,9 @@ _(none)_
 
 - 2026-12-01 | **S779** | iters: 3 | tools: generator ×2 | patterns fixed: none | pass run: G (name_tags + generator; FOUND 3, FIXED 1) | gates: none
 
-- 2026-11-30 | **S778** | iters: 1 | tools: none | patterns fixed: none | pass run: P (name_tags + parsha_emojis; FOUND 0) | gates: none
-
 ### Tool coverage (last-touched date per tool)
 
-- **Snapshot S797 (2026-12-01):** none (pass G, FOUND 0) · S796: dashboard ×1 (a Hebrew confirm's term)
+- **Snapshot S798 (2026-12-01):** none (pass D, FOUND 0) · S797: none (pass G, FOUND 0)
 
 ### Pattern health (one status line per pattern — shape, owner, detection and record: docs/reference/loop-patterns.md)
 
@@ -792,7 +792,7 @@ _(none)_
 
 - G print & export fidelity (one tool): 2026-12-01 (**S797 — `flash_cards.html` (S734 → S797, 2 page commits: the sideways phone, a drill kept through a download)**: `g797/sheet.mjs` the card sheet (`printCardSheet`, `window.print` counted) for a 2-letter deck and a 6-word My Word Lists deck, plain and duplex, × Letter / A4 × EN light / HE dark: 32 / 32 — the PDF's pages = the `.fcs-page` count …[full text: IMPROVEMENT_ARCHIVE.md]
 
-- D performance (one tool): 2026-12-01 (**S794 — `Hebrew_Font_Maker.html` (S731 → S794) + `torah_trainer.html` (S735 → S794)**: `d794/perf.mjs` the Font Maker cold × 1× / 4× × EN light 1280 / HE dark 800, the wizard to a Draw font, the workflow tabs and the Draw arm S731 skipped: @1× load ≤ 64, Save letter & next (the tracer) 79–92, all else 0; @4× load 313–323, Create 179–183, Save & next …[full text: IMPROVEMENT_ARCHIVE.md]
+- D performance (one tool): 2026-12-01 (**S798 — `classroom_dashboard.html` (S735 → S798, 0 page commits)**: `d798/perf.mjs` cold × 1× / 4× × EN light 1280 / HE dark 800 with a 30-student class: FCP 64–68 @1× / 152–184 @4×, 1,799–1,812 nodes, 0 long tasks at load @1× (195–236 @4×); by real clicks the drawer, its 7 tabs, the Student Picker on, a pick, full screen, the dark toggle: every arm 0 @1×, …[full text: IMPROVEMENT_ARCHIVE.md]
 
 - I first-load & empty-state: 2026-12-01 (**S781 — 43rd I, S715 → S780 (97 commits; 9 pages and 9 CSV lines changed, no new storage key)**: `i781/gates.mjs` 29 pages (25 root + `parsha/bereshit`, `parsha/index`, `holidays/chanukah`, `holidays/index`) × EN light 1280 / HE dark 800 / EN dark 390 in a virgin context: 0 page errors, 0 same-origin ≥ 400, 0 SDK or project calls, 0 raw keys, `lang` / …[full text: IMPROVEMENT_ARCHIVE.md]
 
@@ -810,4 +810,4 @@ _(none)_
 
 - F cross-tool consistency: 2026-12-01 (**S783 — 43rd F, share buttons and their links (S717's F-next)**: 6 carriers — the generator `#shareBtn`, the dictionary `#dictShareBtn`, Flash Cards `#copyShareLinkBtn` (+ the results' `#shareDeckBtn`, the same writer), the Torah and Tefillah Trainers' `#ttShareBtn`, `letter_discrimination.html` `#ldLinkBtn`; `f783/share.mjs` by real clicks × clipboard …[full text: IMPROVEMENT_ARCHIVE.md]
 
-**Next session (S798):** **Branch `claude/zen-euler-r7upd4` (S779–S797, draft PR #435): open → continue; merged → fresh branch off `origin/main`.** `sw.js` **v1619**, FM **6.0**, corpus ?v=**9**, catalog ?v=**9**. ⚑ drift: main=bb93e52 sw=v1619 fm=6.0 migration=0014_saves_tool_tefillah_trainer.sql live=yes functions=eb3e7ad sdk=2.116.0 config=58edf33 keepalive=aed4e7b (main = the S773–S778 merge; the branch adds S779–S797) ⚑ Stalest next (coverage): D dashboard (S735), L (S738), P flash (S739), G chrome (S741), D generator + atlas (S744). ⚑ Gate questions batched for the end of this run: the S782 book-heading seed (gate 1), the S783 silent copy failure's wording (gate 2). ⚑ Open for the maintainer: the dictionary's "2L" badge in Hebrew and the Font Maker's guide labels (wording), the dictionary's gold header buttons (gate 3). ⚑ Harnesses: `ledger.py`, `ship.sh`, `g797/`, `p796/`, `h795/`, `d794/`, `p793/`, `h792/`, `n789/`, `v788/`, `c786/`, `n785/`, `f783/`, `i781/`, `g779/`, `m773/` (its `lib.mjs`), `sdk/` are scratchpad. ⚑ Queue: the generator's footer-alone page (S779 P4), the Translit first pass (S570 P3), the FM Width dialog's scan (S688 P3). ⚑ Awaiting: S681, S662, S653, S652.
+**Next session (S799):** **Branch `claude/zen-euler-r7upd4` (S779–S798, draft PR #435): open → continue; merged → fresh branch off `origin/main`.** `sw.js` **v1619**, FM **6.0**, corpus ?v=**9**, catalog ?v=**9**. ⚑ drift: main=bb93e52 sw=v1619 fm=6.0 migration=0014_saves_tool_tefillah_trainer.sql live=yes functions=eb3e7ad sdk=2.116.0 config=58edf33 keepalive=aed4e7b (main = the S773–S778 merge; the branch adds S779–S798) ⚑ Stalest next (coverage): L (S738 — a suite pass, 60 sessions), P flash (S739), G chrome (S741), D generator + atlas (S744), C atlas (S745); A last S746. ⚑ Gate questions asked in the S779–S798 summary: the S782 book-heading seed (gate 1), the S783 silent copy failure's wording (gate 2) — read the answer before building either. ⚑ Open for the maintainer: the dictionary's "2L" badge in Hebrew and the Font Maker's guide labels (wording), the dictionary's gold header buttons (gate 3). ⚑ Harnesses (scratchpad): `ledger.py` + `ship.sh` (a close-out from a JSON spec, then commit / push / PR section), `m773/lib.mjs`, `sdk/` (the 2.116.0 `--sdk` fixture), each session's own folder. ⚑ Queue: the generator's footer-alone page (S779 P4), the Translit first pass (S570 P3), the FM Width dialog's scan (S688 P3). ⚑ Awaiting: S681, S662, S653, S652.
