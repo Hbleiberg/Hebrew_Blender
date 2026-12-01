@@ -4,6 +4,13 @@
 > previous session already refuted. Never read it whole. Entries are moved here verbatim from the ledger's Candidates
 > by `scripts/compact-ledger.mjs`; they are records, not open work. Full history: `docs/IMPROVEMENT_ARCHIVE.md`.
 
+## S793 (2026-12-01) — pass P on `Hebrew_Font_Maker.html` (S729 → S793) + `letter_learner.html` (S729 → S793); FOUND 0 on both
+
+- [ ] P4 (**NEW S793 Pass P — receipts**) | Hebrew_Font_Maker.html, letter_learner.html |
+  - **Harness `p793/` (scratchpad):** the smokes' logs; `ll.mjs` (S778's confirm probe on `#llReset`: a stored session by the `sb-…-auth-token` key, `hebrewLetterLearner_settings` seeded with `wordAudio: true`, a non-default, so a reset would show; `ROOT=` the plant — `plant/` a `git archive` with the `_cloud` key swapped for its plain twin).
+  - **Receipts:** the smokes 47 + 63 + 264 + 63, all green; `smoke-tools --only Hebrew_Font_Maker.html` runs 0 checks — the Font Maker is covered by the required `smoke-fontmaker` (ops.md's table: `smoke-tools` = the nine wired tool pages and the hub). Live, read-only: the 14 recorded migrations; security advisors the two standing notes (`claim_assignment` callable by `authenticated` — the students' claim path, by design; leaked-password protection — a dashboard setting); `delete-account` and `manage-students` v9 with `verify_jwt`; the keep-alive's #79 and #78 scheduled runs green. Nothing from the live reads is recorded beyond these counts.
+  | found S793
+
 ## S792 (2026-12-01) — pass H on `Hebrew_Font_Maker.html` (S727 → S792) + `classroom_dashboard.html` (S730 → S792); FOUND 0 on both
 
 - [ ] P4 (**NEW S792 Pass H — the lessons and their receipts**) | Hebrew_Font_Maker.html, classroom_dashboard.html |
