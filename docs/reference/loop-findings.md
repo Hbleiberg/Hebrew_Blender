@@ -4,6 +4,13 @@
 > previous session already refuted. Never read it whole. Entries are moved here verbatim from the ledger's Candidates
 > by `scripts/compact-ledger.mjs`; they are records, not open work. Full history: `docs/IMPROVEMENT_ARCHIVE.md`.
 
+## S794 (2026-12-01) — pass D on `Hebrew_Font_Maker.html` (S731 → S794) + `torah_trainer.html` (S735 → S794); FOUND 0 new
+
+- [ ] P4 (**NEW S794 Pass D — measurements**) | Hebrew_Font_Maker.html, torah_trainer.html |
+  - **Harness `d794/` (scratchpad, `m773/lib.mjs`):** `perf.mjs` (a buffered `longtask` observer, `Emulation.setCPUThrottlingRate`; the wizard by `#wizNext` and the Draw tile's label, the tabs `#tabTrace` / `#tabAnchors` / `#tabAlign`, three mouse strokes on `#stage`, `drawCommit(true)` by its button; "1 / 27" read after as the side effect), `tt.mjs` (`?parsha=Vayeshev`, the trope-colour button by its text with the coloured-node count as the side effect, Translit by its label with 112 `.tt-translit` spans after).
+  - **Font Maker:** FCP 100–124 @1× / 260–264 @4×, DCL 186–204 / 873–890, 2,286–2,299 nodes. **Trainer:** FCP 60–88 @1× / 152–176 @4×, 6,632–6,645 nodes with the whole parasha; the S570 P3's first Translit pass is now 316–333 ms @1× (520 at S570).
+  | found S794
+
 ## S793 (2026-12-01) — pass P on `Hebrew_Font_Maker.html` (S729 → S793) + `letter_learner.html` (S729 → S793); FOUND 0 on both
 
 - [ ] P4 (**NEW S793 Pass P — receipts**) | Hebrew_Font_Maker.html, letter_learner.html |
