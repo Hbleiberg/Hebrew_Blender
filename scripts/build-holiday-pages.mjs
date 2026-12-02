@@ -10,7 +10,7 @@
  * and its six symbols — each drawing with its English and pointed Hebrew name and a sentence in both languages —
  * with the previous and next holiday's page. js/holiday-page.js adds the countdown and the UI-language chrome.
  *
- * The pages live in holidays/, with parsha/ and Stein_School/ a folder of pages outside the repo root: they fetch
+ * The pages live in holidays/, with parsha/ the other folder of pages outside the repo root: they fetch
  * nothing relatively (every path is absolute). Each carries the CSP, the gtag snippet with the cleaned
  * page_location, the no-flash IIFEs, the Google Fonts links, the palette and the header-icons and holiday-icons CSS
  * blocks copied from holiday_guide.html at build time (so the copies always match), and no account wiring.
