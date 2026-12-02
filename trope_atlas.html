@@ -1466,7 +1466,12 @@ function buildFilter() {
   }
   drawChips(document.getElementById('atGroups'), specs);
 }
-function setGroups(list) { settings.groups = list && list.length ? list : null; saveSettings(); buildAtlas(); }
+// A press on a chip that is already pressed (All while every reading shows, the view the table is in) changes nothing,
+// so it rebuilds nothing: a rebuild is ~1,200 staffs, a 250–320 ms freeze on a desktop, and stopped a figure singing.
+function setGroups(list) {
+  if (!(list && list.length) && !groupsVal()) return;
+  settings.groups = list && list.length ? list : null; saveSettings(); buildAtlas();
+}
 // Paper has no sideways scroll, so the Grid's one column per melody would print the first one or two: the sheet gets
 // the Stacked cards (never stored) and the screen its Grid back, scrolled where it was, once the dialog closes.
 let _printCards = null;   // the Grid's scroll offsets while the cards stand in for it on paper
@@ -1729,6 +1734,7 @@ function signInView() {
   return null;
 }
 function setView(v) {
+  if (v === viewVal()) return;   // already in this view (setGroups says why)
   const k = signInView();
   settings.view = v; saveSettings(); singStop(); buildAtlas();
   if (k) jumpToMark(k, true);
