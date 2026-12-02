@@ -112,7 +112,7 @@ try {
       await pg.goto(`${BASE}/parsha/${slug}.html`, { waitUntil: 'load' });
       await Promise.all([pg.waitForURL(/parsha_emojis\.html\?parsha=/), pg.click('.pp-primary')]);
       await pg.waitForSelector('#etCsOverlay:not([hidden])', { timeout: 8000 }).catch(() => {});
-      const chosen = await pg.$$eval('#etCsChips input:checked', (a) => a.map((x) => Number(x.value)));
+      const chosen = await pg.$$eval('#etCsChips .et-cs-chip input:checked', (a) => a.map((x) => Number(x.value)));
       const n = slugs.indexOf(slug) >= 0 ? order[slugs.indexOf(slug)] : 0;
       ok(chosen.length === 1 && chosen[0] === n - 1, `Print (${slug})`, `the popup chose ${JSON.stringify(chosen)}, expected [${n - 1}]`);
     }

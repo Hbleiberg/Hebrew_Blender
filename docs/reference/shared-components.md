@@ -762,7 +762,8 @@ header-icons and holiday-icons CSS blocks.
 - **Print** keeps the chosen view's cards on white paper, two across, none split between sheets; the header, view
   bar, footer and card links are hidden.
 - **Print coloring sheets** (disabled until `parshiyot.json` loads) opens a popup modelled on the Letter Learner's
-  bulk print: parasha chips under the five book headings (opened with the current view's parshiyot ticked, through
+  bulk print: parasha chips under the five book headings, each heading a checkbox that ticks or clears its book's
+  parashot and shows partly ticked (`indeterminate`) while only some are (opened with the current view's parshiyot ticked, through
   `etVisibleIdx()`, which `etRender` shares; the selection is never stored), copies 1–40 with collated sets or
   grouped by parasha, *Colored in* (off), portrait / landscape, Letter / A4, pages per sheet (1 / 2 / 4, each radio
   drawn as its paper), the printed text's language (English /

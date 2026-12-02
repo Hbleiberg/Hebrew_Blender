@@ -58,7 +58,7 @@ for (const cell of [{ lang: 'en', dark: false, w: 1280 }, { lang: 'he', dark: tr
       ok(!r.note.includes(r.all[5]) && r.note.includes(r.all[4]) && /49/.test(r.note), `${L}: five names in Torah order, the sixth counted ("${r.all[4]}" named, "${r.all[5]}" not, 49 more)`);
       // Clear, then tick by real clicks out of order: 7, then 6, then 3
       await page.click('#etCsNone');
-      const chips = page.locator('#etCsChips input[type="checkbox"]');
+      const chips = page.locator('#etCsChips .et-cs-chip input[type="checkbox"]');
       for (const i of [8, 2, 0, 5, 1, 3, 4]) await chips.nth(i).check();
       r = await read(7);
       ok(r.note.includes(r.want) && r.note.includes(r.all[0]) && !r.note.includes(r.all[5]) && /\b2\b/.test(r.note), `${L}: 7 ticked out of order → five in Torah order and 2 more ("${r.note.slice(0, 110)}")`);

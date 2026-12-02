@@ -39,7 +39,7 @@ for (const cell of [{ lang: 'en', dark: false, w: 1280 }, { lang: 'he', dark: tr
     const btns = cards.map(c => c.querySelector('.et-go-btn')).filter(Boolean);
     const sizes = btns.map(b => Math.round(b.getBoundingClientRect().height));
     const ov = document.getElementById('etCsOverlay');
-    const chips = [...document.querySelectorAll('#etCsChips input')];
+    const chips = [...document.querySelectorAll('#etCsChips .et-cs-chip input')];
     const a = document.activeElement;
     return { cards: cards.length, btns: btns.length, named: btns.filter(b => b.textContent.trim() && /\S/.test(b.getAttribute('aria-label') || '')).length,
       minH: sizes.length ? Math.min(...sizes) : 0, open: !!ov && !ov.hidden,

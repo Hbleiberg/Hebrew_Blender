@@ -458,7 +458,7 @@ async function render(list) {
       await pg.waitForSelector('#etCsPages .et-cs-sheet', { timeout: 15000 });
       await pg.evaluate(() => document.fonts.ready);
       await pg.waitForTimeout(700);   // the sheet's fit pass (etCsFitAll) settles after the fonts
-      const chosen = await pg.$$eval('#etCsChips input:checked', (a) => a.map((x) => Number(x.value)));
+      const chosen = await pg.$$eval('#etCsChips .et-cs-chip input:checked', (a) => a.map((x) => Number(x.value)));
       if (chosen.length !== 1 || chosen[0] !== ic.n - 1) die(`${slug}: the popup opened on ${JSON.stringify(chosen)}, not parasha ${ic.n}`);
       const out = path.join(ROOT, imgRel(ic));
       const sheet = await pg.$('#etCsPages .et-cs-sheet');

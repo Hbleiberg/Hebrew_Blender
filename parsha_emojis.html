@@ -459,7 +459,9 @@ html[lang="he"] .et-cs-set legend,html[lang="he"] .et-cs-legend{letter-spacing:n
 .et-cs-btns{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px;}
 .et-cs-btn{font-family:inherit;font-size:0.8rem;font-weight:700;padding:4px 10px;min-height:30px;border-radius:6px;border:1.5px solid var(--border);background:transparent;color:var(--text);cursor:pointer;}
 .et-cs-btn:hover{border-color:var(--gold);}
-.et-cs-book{font-size:0.8rem;font-weight:700;color:var(--muted);margin:8px 0 4px;}
+.et-cs-book{display:flex;align-items:center;gap:6px;width:fit-content;min-height:24px;font-size:0.8rem;font-weight:700;color:var(--muted);margin:8px 0 4px;cursor:pointer;}
+.et-cs-book:hover{color:var(--text);}
+.et-cs-book input{width:16px;height:16px;margin:0;flex:none;accent-color:var(--gold);}
 .et-cs-chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(94px,1fr));gap:6px;}
 .et-cs-chip{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 4px 5px;border:1.5px solid var(--border);border-radius:8px;background:var(--cream);color:var(--text);cursor:pointer;text-align:center;}
 .et-cs-chip input{position:absolute;inset-block-start:4px;inset-inline-start:4px;width:14px;height:14px;margin:0;accent-color:var(--gold);}
@@ -558,6 +560,7 @@ html[lang="he"] .et-cs-set legend,html[lang="he"] .et-cs-legend{letter-spacing:n
   .et-cs-x{width:44px;height:44px;}
   .et-cs-copies input{font-size:16px;min-height:40px;}
   .et-cs-chip{min-height:52px;}
+  .et-cs-book{min-height:40px;}
 }
 
 /* Phone widths: let the header button row wrap onto a second line instead of pushing the
@@ -1666,7 +1669,8 @@ function etCsSizeLabel(r) {
   r.setAttribute('aria-valuetext', txt);
   r.nextElementSibling.textContent = txt;
 }
-// The parasha chips under their books, each with its colour icon and its name in the site's language.
+// The parasha chips under their books, each with its colour icon and its name in the site's language. A book's heading
+// is a checkbox over its parashot (etCsSyncBooks shows ticked, clear or partly ticked).
 function etCsRenderChips() {
   const box = document.getElementById('etCsChips');
   box.textContent = '';
@@ -1674,9 +1678,11 @@ function etCsRenderChips() {
   ET_BOOKS.forEach(book => {
     const items = (etData || []).filter(p => p.book === book);
     if (!items.length) return;
-    const head = document.createElement('div');
+    const head = document.createElement('label');
     head.className = 'et-cs-book';
-    head.textContent = I18n.t('torah.custom.book_' + etBookKey(book));
+    const all = document.createElement('input');
+    all.type = 'checkbox'; all.dataset.book = book;
+    head.append(all, document.createTextNode(I18n.t('torah.custom.book_' + etBookKey(book))));
     box.appendChild(head);
     const grid = document.createElement('div');
     grid.className = 'et-cs-chips';
@@ -1695,6 +1701,17 @@ function etCsRenderChips() {
       grid.appendChild(lab);
     });
     box.appendChild(grid);
+  });
+  etCsSyncBooks();
+}
+// Each book's box from its parashot: ticked when all are, partly ticked (mixed) when some are — a press on a partly
+// ticked book ticks the rest (the browser clears indeterminate and checks it).
+function etCsSyncBooks() {
+  document.querySelectorAll('#etCsChips .et-cs-book input').forEach(all => {
+    const cbs = all.parentElement.nextElementSibling.querySelectorAll('input');
+    const on = [...cbs].filter(cb => cb.checked).length;
+    all.checked = on === cbs.length;
+    all.indeterminate = on > 0 && on < cbs.length;
   });
 }
 // The preview in line with the chosen parshiyot: a page per parasha in Torah order — a new one builds its sheet, a
@@ -1935,17 +1952,22 @@ function etCsWire() {
   document.getElementById('etCsChips').addEventListener('change', e => {
     const cb = e.target;
     if (!cb || cb.type !== 'checkbox') return;
-    if (cb.checked) _etCsChosen.add(Number(cb.value)); else _etCsChosen.delete(Number(cb.value));
+    const set = c => { c.checked = cb.checked; if (cb.checked) _etCsChosen.add(Number(c.value)); else _etCsChosen.delete(Number(c.value)); };
+    if (cb.dataset.book) cb.parentElement.nextElementSibling.querySelectorAll('input').forEach(set);   // a book: all its parashot follow
+    else set(cb);
+    etCsSyncBooks();
     etCsSync();
   });
   document.getElementById('etCsAll').addEventListener('click', () => {
     _etCsChosen = new Set((etData || []).map(p => p.n - 1));
-    document.querySelectorAll('#etCsChips input').forEach(cb => { cb.checked = true; });
+    document.querySelectorAll('#etCsChips .et-cs-chip input').forEach(cb => { cb.checked = true; });
+    etCsSyncBooks();
     etCsSync();
   });
   document.getElementById('etCsNone').addEventListener('click', () => {
     _etCsChosen = new Set();
-    document.querySelectorAll('#etCsChips input').forEach(cb => { cb.checked = false; });
+    document.querySelectorAll('#etCsChips .et-cs-chip input').forEach(cb => { cb.checked = false; });
+    etCsSyncBooks();
     etCsSync();
   });
   document.querySelectorAll('input[name="etCsPer"]').forEach(r => r.addEventListener('change', () => { if (r.checked) { etCsSet('perSheet', Number(r.value)); etCsRefresh(); } }));
