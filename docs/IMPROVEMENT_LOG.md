@@ -40,6 +40,8 @@ printed/exported artifact a student receives, (3) dual-audience (Hebrew + secula
 
 - [ ] P3 (**S410 D; S480 re-measured; `content-visibility` reverted**) | Hebrew_Font_Maker.html | **The Spacing tab rebuilds all kerning rows on each show, pair click, add and delete**: 2,000 pairs 213–251ms @1×, 1.0–1.2s @4× (S565: 302–502 @1×). Next: a pair click rebuilds the editor only (findings S480). | found S410
 
+- [ ] P3 (**NEW S802 N — gate 2, where a jump lands**) | torah_trainer.html | **After an aliyah chip's jump the gold chip and the "you are here" verse name the aliyah before it** (tap 2: chip 1 stays gold, the readout 37:7 at 1280, 41:14 on a phone): the jump centres the divider while the readout reads the top quarter of the screen, at every width, with motion or without (the full screen ‹ › were …[full text: IMPROVEMENT_ARCHIVE.md]
+
 - [ ] P3 (**NEW S672 P — a shared module, not small**) | js/ivrit-saves.js | **Two tabs that change the same settings field: the tab in use does not win, though the reference says it does**: a page write to a stale kind rewrites the memory to that tab's view (`persistStaleView`), so `actionFor` takes `keepMine`, never `tabMerge`'s focus rule; the other tab's value comes back with the both-changed …[full text: IMPROVEMENT_ARCHIVE.md]
 
 - [ ] P3 (**NEW S657 N; S662: not small — the Hebrew zoom conflicts; pattern `overflow-past-a-scrollers-start-edge`**) | hebrew_blend_generator.html | **In the Hebrew UI a left-to-right grid wider than its window runs off the right edge, out of reach** (Word Search 15 × 15 71–163 px on phones, 18 × 18 161–253; the Bingo caller list 3–139). `.main-content { direction: ltr }` would undo S657's …[full text: IMPROVEMENT_ARCHIVE.md]
@@ -342,6 +344,10 @@ _(none)_
 
 ## Done
 
+- [x] 2026-12-02 | (S802 close-out) | branch/deploy note | **S802 = N on `torah_trainer.html` (S742 → S802): FOUND 3, FIXED 2 + the new pattern's second carrier (Tefillah Trainer); 1 gate-2 candidate.** Branch `claude/zen-euler-r7upd4`, draft PR #435; `sw.js` v1619 → v1622. No live read this session. Decisions deferred to maintainer: where an aliyah chip's jump lands (gate 2, the new P3, asked in …[full text: IMPROVEMENT_ARCHIVE.md]
+
+- [x] 2026-12-02 | `cb092ac9` | torah_trainer.html | **An aliyah jump lands on its aliyah** (NEW pattern `jump-through-unrendered-rows-lands-off`: up to 983px off with Miketz's real text, full screen's › walked off, 2, off, 3) | probe `S802-torah-aliyah-jump-lands-on-its-aliyah.mjs` 28 / 28, the tree before 20 / 28; `n802/fix1.mjs` (real text) 29 / 29, before 22 / 29
+
 - [x] 2026-12-01 | (S801 close-out) | branch/deploy note | **S801 = G on the chrome bundle (S741 → S801) + `trope_atlas.html` (S749 → S801): FOUND 0 on both.** Branch `claude/zen-euler-r7upd4`, draft PR #435; `sw.js` v1619 (no precached file changed). No live read this session. Decisions deferred to maintainer: none new (the S782 and S783 gate questions stay open, unanswered).
 
 - [x] 2026-12-01 | (S800 close-out) | branch/deploy note | **S800 = P on `flash_cards.html` (S739 → S800) + `hebrew_blend_generator.html` (S743 → S800): FOUND 0 on both.** Branch `claude/zen-euler-r7upd4`, draft PR #435; `sw.js` v1619 (no precached file changed). Live read-only: the migration list, both advisors, both functions and the keep-alive read again — as S793. Decisions deferred to …[full text: IMPROVEMENT_ARCHIVE.md]
@@ -350,11 +356,11 @@ _(none)_
 
 - [x] 2026-12-01 | (S798 close-out) | branch/deploy note | **S798 = D on `classroom_dashboard.html` (S735 → S798): FOUND 0. The last of the twenty sessions S779–S798 asked for in one run.** Branch `claude/zen-euler-r7upd4`, draft PR #435; `sw.js` v1619 (no precached file changed). Decisions deferred to maintainer: gate 1 (the S782 book-heading seed) and gate 2 (the S783 silent copy failure's …[full text: IMPROVEMENT_ARCHIVE.md]
 
-- [x] 2026-12-01 | (S797 close-out) | branch/deploy note | **S797 = G on `flash_cards.html` (S734 → S797): FOUND 0.** Branch `claude/zen-euler-r7upd4`, draft PR #435; `sw.js` v1619 (no precached file changed). Decisions deferred to maintainer: none new.
-
 ## Metrics
 
 ### Per-session log (one line per session)
+
+- 2026-12-02 | **S802** | iters: 4 | tools: torah_trainer ×2, tefillah_trainer | patterns fixed: jump-through-unrendered-rows-lands-off (NEW; 2 carriers), logical-inset-mirrors-onto-pinned-content | pass run: N (torah; FOUND 3, FIXED 2 + 1 gate 2) | gates: gate 2 deferred (in the summary)
 
 - 2026-12-01 | **S801** | iters: 1 | tools: none | patterns fixed: none | pass run: G (chrome + atlas; FOUND 0) | gates: none
 
@@ -394,11 +400,9 @@ _(none)_
 
 - 2026-12-01 | **S783** | iters: 2 | tools: none (docs) | patterns fixed: none | pass run: F (share links; FOUND 2, FIXED 1) | gates: gate 2 deferred (batched)
 
-- 2026-12-01 | **S782** | iters: 1 | tools: none | patterns fixed: none | pass run: H (parsha_emojis + name_tags; FOUND 1 seed) | gates: gate 1 deferred (batched)
-
 ### Tool coverage (last-touched date per tool)
 
-- **Snapshot S801 (2026-12-01):** none (pass G, FOUND 0) · S800: none (pass P, FOUND 0)
+- **Snapshot S802 (2026-12-02):** torah_trainer ×2, tefillah_trainer (pass N) · S801: none (pass G, FOUND 0)
 
 ### Pattern health (one status line per pattern — shape, owner, detection and record: docs/reference/loop-patterns.md)
 
@@ -782,7 +786,7 @@ _(none)_
 
 - O deslop — AI-design-tell sweep (one surface): SKIP since S403 — the sandbox refuses to execute the third-party detector ("Code from External"); runs again once the maintainer commits a `.claude/settings.json` permission rule for it (`docs/reference/deslop-detector.md`). Last run 2026-09-08 (S346, `flash_cards.html`, 6th O; the S399/S403 refusals are in the archive).
 
-- N mobile & touch (one tool): 2026-12-01 (**S789 — `flash_cards.html` (S723 → S789, 2 page commits: the sideways-phone layout, a drill kept through a download) + `hebrew_blend_generator.html` (S737 → S789, 6: the titles, Bingo's fit, full screen's Exit and Quick start)**: arm 2 Flash Cards `viewport-fit=cover` with 4 `safe-area-inset` uses, the generator plain; arm 3 `100vh` only as a …[full text: IMPROVEMENT_ARCHIVE.md]
+- N mobile & touch (one tool): 2026-12-02 (**S802 — `torah_trainer.html` (S742 → S802, 2 page commits: the week step's Hebrew labels, the empty card's picker)**: `n802/n.mjs` on 320 SE, iPhone 13 + landscape, Pixel 7, Galaxy S8 × EN / HE × light / dark by taps with real text (Sefaria from a curl cache) — load, the week ›, aliyah chip 2, the drawer → Colors, × and Escape, the trope chip, a word, …[full text: IMPROVEMENT_ARCHIVE.md]
 
 - M aesthetics (one tool): 2026-12-01 (**S791 — `trope_tutor.html` (S725 → S791) + `hebrew_blend_generator.html` (S740 → S791)**: `m791/shots.mjs` the Tutor's Learn, Phrases, Drill and Settings × EN light 1280 / HE dark 800 / EN dark 1280 / HE light 800, `gen.mjs` the generator's Reading, Tracing, Matching, Real Words Reading and Word Search in the same four cells, the m773 CENSUS and the shots …[full text: IMPROVEMENT_ARCHIVE.md]
 
@@ -812,4 +816,4 @@ _(none)_
 
 - F cross-tool consistency: 2026-12-01 (**S783 — 43rd F, share buttons and their links (S717's F-next)**: 6 carriers — the generator `#shareBtn`, the dictionary `#dictShareBtn`, Flash Cards `#copyShareLinkBtn` (+ the results' `#shareDeckBtn`, the same writer), the Torah and Tefillah Trainers' `#ttShareBtn`, `letter_discrimination.html` `#ldLinkBtn`; `f783/share.mjs` by real clicks × clipboard …[full text: IMPROVEMENT_ARCHIVE.md]
 
-**Next session (S802):** **Branch `claude/zen-euler-r7upd4` (S779–S801, draft PR #435): open → continue; merged → fresh branch off `origin/main`.** `sw.js` **v1619**, FM **6.0**, corpus ?v=**9**, catalog ?v=**9**. ⚑ drift: main=bb93e52 sw=v1619 fm=6.0 migration=0014_saves_tool_tefillah_trainer.sql live=yes functions=eb3e7ad sdk=2.116.0 config=58edf33 keepalive=aed4e7b (main = the S773–S778 merge; the branch adds S779–S801) ⚑ Stalest next (coverage): N torah (S742), P atlas (S743), D generator + atlas (S744), C atlas (S745); A last S746. ⚑ Gate questions asked in the S779–S798 summary, still unanswered: the S782 book-heading seed (gate 1), the S783 silent copy failure's wording (gate 2) — read the answer before building either. ⚑ Open for the maintainer: the dictionary's "2L" badge in Hebrew and the Font Maker's guide labels (wording), the dictionary's gold header buttons (gate 3). ⚑ Harnesses (scratchpad): `ledger.py` + `ship.sh`, `m773/lib.mjs`, `sdk/` (the 2.116.0 `--sdk` fixture), `g801/` (`fonts.mjs`: the real web fonts by curl), each session's own folder. ⚑ Queue: the generator's footer-alone page (S779 P4), the Translit first pass (S570 P3), the FM Width dialog's scan (S688 P3). ⚑ Awaiting: S681, S662, S653, S652.
+**Next session (S803):** **Branch `claude/zen-euler-r7upd4` (S779–S802, draft PR #435): open → continue; merged → fresh branch off `origin/main`.** `sw.js` **v1622**, FM **6.0**, corpus ?v=**9**, catalog ?v=**9**. ⚑ drift: main=bb93e52 sw=v1622 fm=6.0 migration=0014_saves_tool_tefillah_trainer.sql live=yes functions=eb3e7ad sdk=2.116.0 config=58edf33 keepalive=aed4e7b (main = the S773–S778 merge; the branch adds S779–S802) ⚑ Stalest next (coverage): P atlas (S743), D generator + atlas (S744), C atlas (S745); A last S746; N atlas + chrome (S747). ⚑ Gate questions asked in the summaries, still unanswered: the S782 book-heading seed (gate 1), the S783 silent copy failure's wording (gate 2), the S802 aliyah jump's landing (gate 2) — read the answer before building any. ⚑ Open for the maintainer: the dictionary's "2L" badge in Hebrew and the Font Maker's guide labels (wording), the dictionary's gold header buttons (gate 3). ⚑ Harnesses (scratchpad): `ledger.py` + `ship.sh`, `m773/lib.mjs`, `sdk/` (the 2.116.0 `--sdk` fixture), `g801/` (`fonts.mjs`), `n802/` (`lib.mjs`: real descriptors + Sefaria from a curl cache — the sandbox reaches it), each session's own folder. ⚑ Queue: the generator's footer-alone page (S779 P4), the Translit first pass (S570 P3), the FM Width dialog's scan (S688 P3). ⚑ Awaiting: S681, S662, S653, S652.

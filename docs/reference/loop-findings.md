@@ -4,6 +4,15 @@
 > previous session already refuted. Never read it whole. Entries are moved here verbatim from the ledger's Candidates
 > by `scripts/compact-ledger.mjs`; they are records, not open work. Full history: `docs/IMPROVEMENT_ARCHIVE.md`.
 
+## S802 (2026-12-02) — pass N on `torah_trainer.html` (S742 → S802); FOUND 3, FIXED 2 + the new pattern's second carrier on the Tefillah Trainer, 1 gate 2
+
+- [ ] P4 (**NEW S802 Pass N — receipts**) | torah_trainer.html, tefillah_trainer.html |
+  - **Harness `n802/` (scratchpad):** `lib.mjs` (real descriptors; Sefaria answered from a curl cache — the sandbox reaches www.sefaria.org through the proxy; Google Fonts from `g801/fc`), `n.mjs` (the walk), `chip.mjs` / `chip-cv.mjs` (`CV=1`: the rows `content-visibility:visible`, the control), `fix1.mjs` (`PAGE=head`), `fsx.mjs` (`PAGE=head`, `PLANT=1`: a 400-character status), `tef.mjs` (the Tefillah Trainer's full Amidah; `CV=1`, `PAGE=head`), `perf.mjs` (iPhone 13 @4×); `sheet-*.png` the phone contact sheets, `fix2-before-after-1024-he.png`.
+  - **Measured:** with `content-visibility` off every smooth jump lands on the instant one's place (the defect is the placeholders, not the scroll); a jump's resting offset is 22px (33 at 320) from the viewport's centre by the html's `scroll-padding-block`, never 0; Bereshit stubbed with verses of 1–9 trope examples reproduces it (1,551px) where 31 identical verses would not.
+  - **Traps:** (1) the drawer's first `.settings-close` is its dark toggle (`#drawerDarkBtn`) — close by `.settings-close:not(#drawerDarkBtn)`; (2) an `elementFromPoint` cover test on a scrolling page reads controls passing under the sticky jump bar or the audio bar (S742's trap) — bring each to mid-screen first; (3) the aliyah chips jump within the full parsha, so the Reading picker stays `parsha-full`; (4) a chant in full screen scrolls the status line off a phone's top — assert the line on screen before a Range ∩ result counts (three false clears); (5) a `.tt-flash` lookup right after Enter can find the previous line (the flash lasts 1.6 s) — find the target by its number; (6) a CDP `touchStart` + `touchEnd` is a tap (it chanted a word and reloaded the aliyah) — a drag needs `touchMove` steps; (7) on the Tefillah Trainer the range box shows only with *Select lines* on.
+  - **Clean arms:** 2 one viewport shape (no `viewport-fit`, no `safe-area`); 3 `100vh` only as the body's `min-height` and the `100vh; 100dvh` pair; 5 the custom-range fields `type=number`, code words `autocapitalize=none`; 6 every view escapable (the drawer by × and Escape, the picture by ×, the tour by Close, full screen by Exit); 7 iPhone 13 @4×: the reading in 954–1,033 ms, 0 long tasks in six jumps before and after the fix.
+  | found S802
+
 ## S801 (2026-12-01) — pass G on the chrome bundle (S741 → S801) + `trope_atlas.html` (S749 → S801); FOUND 0 on both
 
 - [ ] P4 (**NEW S801 Pass G — receipts**) | index.html, resources.html, contact.html, privacy.html, terms.html, 404.html, account.html, trope_atlas.html |
