@@ -962,6 +962,7 @@ body.dark #tipFloat{background:#0a0f1c;}
   max-width: 88vw;
   width: max-content;   /* a fixed box at left:50% otherwise shrinks to half the viewport, and the 88vw cap never applies */
   text-align: center;
+  overflow-wrap: anywhere;   /* a word longer than the box (a link) wraps inside it instead of running past its edge */
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.2s ease, transform 0.2s ease;
@@ -6275,7 +6276,7 @@ function copyDictShareLink(btn) {
     announce(I18n.t('dictionary.copy.link_copied_toast'));
     setTimeout(() => { lbl.textContent = I18n.t('dictionary.toolbar.copy_link'); btn.classList.remove('copied'); }, 1500);
   };
-  dictCopyText(url, btn, done);
+  dictCopyText(url, btn, done, () => showAppToast(I18n.t(url.length <= 300 ? 'shared.toast.copy_link_failed' : 'shared.toast.copy_link_blocked', { url })));   // both routes refused: show the link (it is in the address bar too)
 }
 
 function resetDictFilters() {
@@ -6570,13 +6571,13 @@ function closeWordModal() {
 // textarea route, for a browser without it and for one that refuses it (a page framed in an LMS without clipboard
 // permission — which used to flash "Copied!" over an empty clipboard): only a copy that happened calls done, and
 // the focus select() moved goes back to the button.
-function dictCopyText(text, btn, done) {
+function dictCopyText(text, btn, done, failed) {   // failed: optional, when both routes refuse
   const viaTextarea = () => {
     const ta = document.createElement('textarea'); ta.value = text; ta.style.cssText = 'position:fixed;inset-block-start:0;opacity:0;';
     document.body.appendChild(ta); ta.select();
     let ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
     document.body.removeChild(ta); if (btn) btn.focus();
-    if (ok) done();
+    if (ok) done(); else if (failed) failed();
   };
   if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, viaTextarea);
   else viaTextarea();

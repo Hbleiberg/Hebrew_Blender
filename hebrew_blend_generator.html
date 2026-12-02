@@ -2526,6 +2526,7 @@ header{--kin-pt:14px;--kin-pb:14px;--kin-gap:16px;}   /* this header's block pad
   max-width: 88vw;
   width: max-content;   /* a fixed box at left:50% otherwise shrinks to half the viewport, and the 88vw cap never applies */
   text-align: center;
+  overflow-wrap: anywhere;   /* a word longer than the box (a link) wraps inside it instead of running past its edge */
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.2s ease, transform 0.2s ease;
@@ -14874,14 +14875,15 @@ function openInFlashCards() {
 function copyShareLink(btnId) {
   const url = serializeSettings();
   try { history.replaceState(null, '', url); } catch(e) {}
-  // The check and the announcement only once a route copied: the link is still in the address bar
+  // The check and the announcement only once a route copied; when both refuse, the toast shows the link (it is in the
+  // address bar too)
   const viaTextarea = () => {
     const ta = document.createElement('textarea');
     ta.value = url; document.body.appendChild(ta); ta.select();
     let ok = false;
     try { ok = document.execCommand('copy'); } catch(e) {}
     document.body.removeChild(ta);
-    if (ok) shareLinkCopied();
+    if (ok) shareLinkCopied(); else showAppToast(I18n.t(url.length <= 300 ? 'shared.toast.copy_link_failed' : 'shared.toast.copy_link_blocked', { url }));
   };
   if (navigator.clipboard) navigator.clipboard.writeText(url).then(shareLinkCopied, viaTextarea); else viaTextarea();
 }

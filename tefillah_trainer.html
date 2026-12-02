@@ -388,6 +388,7 @@ body.dark .ivrit-ask-btn[data-act="merge"]:hover { background:var(--gold,#c9922a
   max-width: 88vw;
   width: max-content;   /* a fixed box at left:50% otherwise shrinks to half the viewport, and the 88vw cap never applies */
   text-align: center;
+  overflow-wrap: anywhere;   /* a word longer than the box (a link) wraps inside it instead of running past its edge */
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.2s ease, transform 0.2s ease;
@@ -7404,26 +7405,26 @@ function buildCopyHTML(verses) {
 
 // The single clipboard writer for the page. `html` is optional — when omitted (or when
 // color-coded copy is off) this is byte-for-byte the plain-text path it has always been.
-function ttCopyToClipboard(text, done, html) {
+function ttCopyToClipboard(text, done, html, failed) {   // failed: optional, when every route refuses
   if (html && window.ClipboardItem && navigator.clipboard && navigator.clipboard.write) {
     try {
       const item = new ClipboardItem({
         'text/html':  new Blob([html], { type: 'text/html' }),
         'text/plain': new Blob([text], { type: 'text/plain' })
       });
-      navigator.clipboard.write([item]).then(done).catch(() => _ttCopyRichFallback(text, done, html));
+      navigator.clipboard.write([item]).then(done).catch(() => _ttCopyRichFallback(text, done, html, failed));
       return;
     } catch (e) { /* ClipboardItem unavailable or blob-shape rejected — fall through */ }
   }
-  if (html) { _ttCopyRichFallback(text, done, html); return; }
+  if (html) { _ttCopyRichFallback(text, done, html, failed); return; }
   if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(text).then(done).catch(() => _ttCopyFallback(text, done));
-  } else { _ttCopyFallback(text, done); }
+    navigator.clipboard.writeText(text).then(done).catch(() => _ttCopyFallback(text, done, failed));
+  } else { _ttCopyFallback(text, done, failed); }
 }
 // Rich fallback for engines without ClipboardItem write support: selecting a hidden
 // contenteditable and running execCommand('copy') still puts a text/html flavor on the
 // clipboard. Degrades to the plain textarea path if the command reports failure.
-function _ttCopyRichFallback(text, done, html) {
+function _ttCopyRichFallback(text, done, html, failed) {
   const prev = document.activeElement;   // selecting inside the editable div takes the focus; it goes back below
   const d = document.createElement('div');
   d.setAttribute('contenteditable', 'true');
@@ -7438,11 +7439,11 @@ function _ttCopyRichFallback(text, done, html) {
   try { ok = document.execCommand('copy'); } catch (e) {}
   sel.removeAllRanges(); d.remove();
   if (prev && prev !== document.body && prev.focus) prev.focus({ preventScroll: true });
-  if (ok) done(); else _ttCopyFallback(text, done);
+  if (ok) done(); else _ttCopyFallback(text, done, failed);
 }
 // Only a copy that happened says so (a page framed in an LMS refuses the async clipboard, and a
 // refused fallback used to toast "Copied!" over the old clipboard); the focus select() took goes back.
-function _ttCopyFallback(text, done) {
+function _ttCopyFallback(text, done, failed) {
   const prev = document.activeElement;
   const ta = document.createElement('textarea');
   ta.value = text; ta.setAttribute('readonly', '');
@@ -7452,7 +7453,7 @@ function _ttCopyFallback(text, done) {
   try { ok = document.execCommand('copy'); } catch (e) {}
   ta.remove();
   if (prev && prev !== document.body && prev.focus) prev.focus({ preventScroll: true });
-  if (ok) done();
+  if (ok) done(); else if (failed) failed();
 }
 function toggleBulkSelectMode(on, keepSelection) {
   ttBulkMode = on;
@@ -8087,7 +8088,8 @@ function copyPracticeLink() {
     }
     showAppToast(msg);
   };
-  ttCopyToClipboard(url, done);   // the page's one writer: a refused clipboard tries the textarea route, and only a copy says so
+  // the page's one writer: a refused clipboard tries the textarea route, only a copy says so, and when both refuse the toast shows the link
+  ttCopyToClipboard(url, done, null, () => showAppToast(I18n.t(url.length <= 300 ? 'shared.toast.copy_link_failed' : 'shared.toast.copy_link_blocked', { url })));
 }
 
 // ── Copy: lines by their key (data-vk) ──

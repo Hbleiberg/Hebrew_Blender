@@ -1356,6 +1356,7 @@ body.dark .lc-mark { color: var(--navy-deep); }
   max-width: 88vw;
   width: max-content;   /* a fixed box at left:50% otherwise shrinks to half the viewport, and the 88vw cap never applies */
   text-align: center;
+  overflow-wrap: anywhere;   /* a word longer than the box (a link) wraps inside it instead of running past its edge */
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.2s ease, transform 0.2s ease;
@@ -5786,10 +5787,12 @@ function _copyShareLinkFrom(btnId, labelKey, onCopied) {
     lbl.textContent = I18n.t('flashcards.share.copied');
     setTimeout(() => lbl.textContent = I18n.t(labelKey), 1500);
   };
+  // both routes refused: the link, shown — up to 300 characters; a deck's link runs to thousands, a screenful, so past that it only says so
+  const failed = () => showAppToast(I18n.t(url.length <= 300 ? 'shared.toast.copy_link_failed' : 'shared.toast.copy_link_blocked', { url }));
   if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(url).then(done, () => copyViaTextarea(url, done));
+    navigator.clipboard.writeText(url).then(done, () => copyViaTextarea(url, done, failed));
   } else {
-    copyViaTextarea(url, done);
+    copyViaTextarea(url, done, failed);
   }
 }
 /* ── Hand this deck's letters + vowels to the Worksheet Generator (S253 micro-feature) ─────
@@ -5849,13 +5852,14 @@ function openInWorksheet() {
   window.open('hebrew_blend_generator.html?s=' + b64, '_blank', 'noopener');
 }
 // execCommand fallback for a value that lives in no on-page field (the share URL).
-function copyViaTextarea(text, done) {
+function copyViaTextarea(text, done, failed) {
   const ta = document.createElement('textarea');
   ta.value = text; document.body.appendChild(ta); ta.select();
   let ok = false;
   try { ok = document.execCommand('copy'); } catch (e) {}
   document.body.removeChild(ta);
   if (ok) done();   // claimed only once it copied
+  else if (failed) failed();
 }
 function shareErr(msg) {
   const el = document.getElementById('shareCodeError');

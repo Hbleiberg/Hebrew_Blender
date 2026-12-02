@@ -6495,6 +6495,8 @@
   "shared.resize.sidebar_title": "Drag to resize the sidebar (double-click to reset)",
   "shared.tip.aria_more_info": "More information",
   "shared.toast.copied": "Copied!",
+  "shared.toast.copy_link_blocked": "Could not copy the link: this browser blocked copying.",
+  "shared.toast.copy_link_failed": "Could not copy. The link is: {url}",
   "shared.toast.imported": "Imported successfully.",
   "shared.tour.back": "Back",
   "shared.tour.done": "Done",

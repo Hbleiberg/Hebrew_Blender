@@ -1039,7 +1039,12 @@ Writing a link **never navigates**; loading a link **never clobbers** the user's
   textarea took handed back to the button. **Implemented on:** the dictionary (`dictCopyText`, every copy
   button), the Torah and Tefillah Trainers (`ttCopyToClipboard`, verse copies and Copy link), the generator
   (`copyShareLink`), Flash Cards (`copyViaTextarea`), the hub, the dashboard and `letter_discrimination.html`
-  (`ldCopyLink`, which alone also shows the link when both routes refuse — the others then say nothing).
+  (`ldCopyLink`). **When both routes refuse, a Copy link button says so** where the page confirms a copy:
+  `shared.toast.copy_link_failed` ("Could not copy. The link is: {url}") for a link up to 300 characters,
+  `shared.toast.copy_link_blocked` past it (a Flash Cards deck's link runs to thousands, a screenful) — on the
+  generator, the dictionary, Flash Cards (both its buttons) and the Tefillah Trainer in the app toast, on the Torah
+  Trainer in its hint toast (selectable while shown); `letter_discrimination.html` shows its study link inline, at any
+  length. Both toasts wrap a word longer than their box (`overflow-wrap`; a link has no spaces).
 
 ### 4. Reduced motion
 Every page must carry a `@media (prefers-reduced-motion: reduce)` block, and **every** animation added

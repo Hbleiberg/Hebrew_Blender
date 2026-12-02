@@ -918,6 +918,7 @@ html[lang="he"] .hk-subhead{letter-spacing:normal;text-transform:none;}
   max-width: 88vw;
   width: max-content;   /* a fixed box at left:50% otherwise shrinks to half the viewport, and the 88vw cap never applies */
   text-align: center;
+  overflow-wrap: anywhere;   /* a word longer than the box (a link) wraps inside it instead of running past its edge */
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.2s ease, transform 0.2s ease;

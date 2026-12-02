@@ -4144,6 +4144,8 @@ shared.resize.sidebar_title,Drag to resize the sidebar (double-click to reset),�
 shared.resize.drawer_title,Drag to resize the settings drawer (double-click to reset),גרירה לשינוי רוחב חלונית ההגדרות (לחיצה כפולה לאיפוס),Settings-drawer resize handle — title + aria-label,"shared (carriers: dashboard, torah, trope)"
 shared.resize.rail_title,Drag to resize this column (double-click to reset),גרירה לשינוי רוחב העמודה הזו (לחיצה כפולה לאיפוס),Dashboard rail resize handle — title + aria-label,shared (carrier: dashboard)
 shared.toast.copied,Copied!,הועתק!,Copy-button feedback,shared
+shared.toast.copy_link_failed,Could not copy. The link is: {url},ההעתקה נכשלה. הקישור הוא: {url},"Copy-link feedback when the browser refuses both copy routes (Worksheet Generator, Dictionary, Flash Cards, Torah and Tefillah Trainers); {url} is the link itself",do not translate {…}; shared
+shared.toast.copy_link_blocked,Could not copy the link: this browser blocked copying.,לא ניתן להעתיק את הקישור: הדפדפן הזה חסם את ההעתקה.,"Copy-link feedback when the browser refuses both copy routes and the link is too long to show (over 300 characters, as a Flash Cards deck's)",shared
 shared.toast.imported,Imported successfully.,הייבוא הצליח.,Import success toast,shared
 shared.tour.back,Back,אחורה,Guided tour nav button,shared
 shared.tour.done,Done,סיום,Guided tour final button,shared

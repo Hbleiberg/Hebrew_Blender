@@ -6495,6 +6495,8 @@
   "shared.resize.sidebar_title": "גרירה לשינוי רוחב הסרגל (לחיצה כפולה לאיפוס)",
   "shared.tip.aria_more_info": "מידע נוסף",
   "shared.toast.copied": "הועתק!",
+  "shared.toast.copy_link_blocked": "לא ניתן להעתיק את הקישור: הדפדפן הזה חסם את ההעתקה.",
+  "shared.toast.copy_link_failed": "ההעתקה נכשלה. הקישור הוא: {url}",
   "shared.toast.imported": "הייבוא הצליח.",
   "shared.tour.back": "אחורה",
   "shared.tour.done": "סיום",
