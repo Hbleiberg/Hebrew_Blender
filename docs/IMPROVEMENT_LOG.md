@@ -68,8 +68,6 @@ printed/exported artifact a student receives, (3) dual-audience (Hebrew + secula
 
 - [ ] P3 (**NEW 2026-09-26**) | torah_trainer.html | **The karaoke highlight likely runs a word off in the 19 TIMING_SLIPS stretches** (Shemini 6 from Leviticus 11:8 on), where a timing file slips while its count still matches. | found 2026-09-26
 
-- [ ] P4 (**NEW S803 — the S802 jump's Page-view remainder**) | torah_trainer.html | **In Page view an aliyah chip's jump still leaves the gold chip and the readout on the aliyah before it** (4 of 6 cells): the aliyah's marker sits inline, sharing a line with the previous verse's tail, so the line under the jump bar belongs to that verse; side by side, interlinear and staff are right since …[full text: IMPROVEMENT_ARCHIVE.md]
-
 - [ ] P4 (**S563 G, re-found S779 — attempted, reverted**) | hebrew_blend_generator.html | **A long Real Words sheet or key can print its footer alone on a page** (16 of 484 seeded pages, Letter: Reverse, Reading, ID Parts of Speech, Gematria; findings S779): `break-before: avoid` on the footer makes Chrome move the whole `.rw-grid` over, leaving page 1 the header alone — fit the sheet instead. | …[full text: IMPROVEMENT_ARCHIVE.md]
 
 - [ ] P4 | hebrew_blend_generator.html | Real Words Bingo's too-few-words note reads "Only 8 match your filters" for an imported list or a saved word list (no filter was set) and does not name the smaller grid that would fit (3 × 3 needs 8): a wording change, gate 2 | found S772
@@ -81,6 +79,8 @@ printed/exported artifact a student receives, (3) dual-audience (Hebrew + secula
 - [ ] P4 (**NEW S724 M — a wording call first**) | hebrew_dictionary.html | **The word-length badge reads "2L" / "3L" in the Hebrew interface** (`${w.len}L` in the card builder and `_wmBadge('b-len', w.len + 'L')`, no key): a key `{n}L` with a Hebrew abbreviation ("2 אות׳"?) would follow the UI. | found S724
 
 - [ ] P4 (**NEW S721 M — a wording call first**) | Hebrew_Font_Maker.html | **The stage's guide labels stay English in the Hebrew interface** (`GUIDE_LBL`: top, cap, x-height, asc, lamed, desc; the baseline's label is translated): type-design abbreviations in monospace — translate them or mark them `i18n-ignore` as terms. | found S721
+
+- [ ] P4 (**NEW S803 — the S802 jump's Page-view remainder**) | torah_trainer.html | **In Page view an aliyah chip's jump still leaves the gold chip and the readout on the aliyah before it** (4 of 6 cells): the aliyah's marker sits inline, sharing a line with the previous verse's tail, so the line under the jump bar belongs to that verse; side by side, interlinear and staff are right since …[full text: IMPROVEMENT_ARCHIVE.md]
 
 - [ ] P4 (**NEW S769 M — gate 2 (a shorter label) or the page's `.radio-group` (every segmented control)**) | classroom_dashboard.html | **The drawer's Group Maker mode wraps "Groups of N" onto two lines in both UIs** (קבוצות של / N): the two labels share a 169–181 px group beside a 156–168 px row label, "Groups of N" needs 78–84 px of text in an 80–86 px button with its padding; S701's shot …[full text: IMPROVEMENT_ARCHIVE.md]
 
@@ -340,6 +340,10 @@ _(none)_
 
 ## Done
 
+- [x] 2026-12-02 | (S804 close-out) | branch/deploy note | **S804 = D on `hebrew_blend_generator.html` (S744 → S804) + `trope_atlas.html` (S744 → S804): FOUND 0 on the generator, 1 on the Atlas, FIXED.** Branch `claude/upbeat-meitner-bj0i0x` (S803's draft PR #437, still open); `sw.js` v1625 → v1626. No live write; no live read this session. The S665 Atlas probe re-trued (its Tab count, stale …[full text: IMPROVEMENT_ARCHIVE.md]
+
+- [x] 2026-12-02 | `509dc73d` | trope_atlas.html | **A press on an already-pressed chip (Grid, Stacked, All) rebuilds nothing** (it redrew ~1,200 staffs, 246–321 ms @1× / 1.2–1.5 s @4×, and the view chips stopped a figure singing) | probe `S804-atlas-pressed-chip-keeps-the-table.mjs` 24 / 24, the tree before 15 / 24 (the three pressed steps × 3 cells); the S577, S620, S628, S671 probes green, …[full text: IMPROVEMENT_ARCHIVE.md]
+
 - [x] 2026-12-02 | (S803 close-out) | branch/deploy note | **S803 = P on `trope_atlas.html` (S743 → S803) + the chrome bundle (S748 → S803): FOUND 0 on both; then the three gate questions the S798–S802 summaries left open, answered and shipped: 2 fixes + the S782 micro-feature.** Branch `claude/upbeat-meitner-bj0i0x` (fresh off `origin/main` after #435 merged); `sw.js` v1622 → v1625. No live …[full text: IMPROVEMENT_ARCHIVE.md]
 
 - [x] 2026-12-02 | `30ee5c30` | generator, dictionary, flash_cards, torah_trainer, tefillah_trainer | **A Copy link both copy routes refuse says so and shows the link** ("Could not copy. The link is: …"; past 300 characters the link-free line; the shared app toast wraps) | probe `S803-copy-link-shows-the-link-when-refused.mjs` 75 / 75; the tree before fails every refused cell (14 / 14 reached)
@@ -354,11 +358,11 @@ _(none)_
 
 - [x] 2026-12-01 | (S800 close-out) | branch/deploy note | **S800 = P on `flash_cards.html` (S739 → S800) + `hebrew_blend_generator.html` (S743 → S800): FOUND 0 on both.** Branch `claude/zen-euler-r7upd4`, draft PR #435; `sw.js` v1619 (no precached file changed). Live read-only: the migration list, both advisors, both functions and the keep-alive read again — as S793. Decisions deferred to …[full text: IMPROVEMENT_ARCHIVE.md]
 
-- [x] 2026-12-01 | (S799 close-out) | branch/deploy note | **S799 = L, the suite's search check (S738 → S798, 85 commits): FOUND 0.** Branch `claude/zen-euler-r7upd4`, draft PR #435; `sw.js` v1619 (no precached file changed). Decisions deferred to maintainer: none new (the S782 and S783 gate questions stay open, unanswered).
-
 ## Metrics
 
 ### Per-session log (one line per session)
+
+- 2026-12-02 | **S804** | iters: 2 | tools: trope_atlas | patterns fixed: none | pass run: D (generator + atlas; FOUND 1, FIXED 1) | gates: none
 
 - 2026-12-02 | **S803** | iters: 4 | tools: torah_trainer ×2, tefillah_trainer, generator, dictionary, flash_cards, parsha_emojis ×2 | patterns fixed: copy-claims-success-on-a-refused-clipboard (its silent twin, 5 carriers) | pass run: P (atlas + chrome; FOUND 0) | gates: 1 + 2 + 2 answered (the …[full text: IMPROVEMENT_ARCHIVE.md]
 
@@ -398,11 +402,9 @@ _(none)_
 
 - 2026-12-01 | **S785** | iters: 1 | tools: none | patterns fixed: none | pass run: N (letter_learner + parsha_emojis; FOUND 0) | gates: none
 
-- 2026-12-01 | **S784** | iters: 1 | tools: none | patterns fixed: none | pass run: B (suite; FOUND 0) | gates: none
-
 ### Tool coverage (last-touched date per tool)
 
-- **Snapshot S803 (2026-12-02):** torah_trainer ×2, tefillah_trainer, generator, dictionary, flash_cards, parsha_emojis ×2 (pass P on atlas + chrome, FOUND 0) · S802: torah_trainer ×2, tefillah_trainer (pass N)
+- **Snapshot S804 (2026-12-02):** trope_atlas (pass D on generator + atlas, FOUND 1, FIXED 1) · S803: torah_trainer ×2, tefillah_trainer, generator, dictionary, flash_cards, parsha_emojis ×2 (pass P)
 
 ### Pattern health (one status line per pattern — shape, owner, detection and record: docs/reference/loop-patterns.md)
 
@@ -798,7 +800,7 @@ _(none)_
 
 - G print & export fidelity (one tool): 2026-12-01 (**S801 — the chrome bundle (index, resources, contact, privacy, terms, 404, account; S741 → S801, 1 page commit: the 404's tool list links the Atlas) + `trope_atlas.html` (S749 → S801, 0)**: `g801/print.mjs` 7 pages × EN light / EN dark Letter, HE dark / HE light A4 with the real web fonts: the hub 3 / 2 sheets, Resources 6, Contact 1, Privacy …[full text: IMPROVEMENT_ARCHIVE.md]
 
-- D performance (one tool): 2026-12-01 (**S798 — `classroom_dashboard.html` (S735 → S798, 0 page commits)**: `d798/perf.mjs` cold × 1× / 4× × EN light 1280 / HE dark 800 with a 30-student class: FCP 64–68 @1× / 152–184 @4×, 1,799–1,812 nodes, 0 long tasks at load @1× (195–236 @4×); by real clicks the drawer, its 7 tabs, the Student Picker on, a pick, full screen, the dark toggle: every arm 0 @1×, …[full text: IMPROVEMENT_ARCHIVE.md]
+- D performance (one tool): 2026-12-02 (**S804 — `hebrew_blend_generator.html` (S744 → S804, 7 page commits: the Real Words titles, full screen) + `trope_atlas.html` (S744 → S804, 0)**: `d804/perf.mjs` cold × 1× / 4× × EN light 1280 / HE dark 800, every arm by a real click; the generator: FCP 88–152 @1×, ~2,350 nodes, load ≤ 88 @1× / ≤ 240 @4×; after one Generate (live preview arms then) the type …[full text: IMPROVEMENT_ARCHIVE.md]
 
 - I first-load & empty-state: 2026-12-01 (**S781 — 43rd I, S715 → S780 (97 commits; 9 pages and 9 CSV lines changed, no new storage key)**: `i781/gates.mjs` 29 pages (25 root + `parsha/bereshit`, `parsha/index`, `holidays/chanukah`, `holidays/index`) × EN light 1280 / HE dark 800 / EN dark 390 in a virgin context: 0 page errors, 0 same-origin ≥ 400, 0 SDK or project calls, 0 raw keys, `lang` / …[full text: IMPROVEMENT_ARCHIVE.md]
 
@@ -816,4 +818,4 @@ _(none)_
 
 - F cross-tool consistency: 2026-12-01 (**S783 — 43rd F, share buttons and their links (S717's F-next)**: 6 carriers — the generator `#shareBtn`, the dictionary `#dictShareBtn`, Flash Cards `#copyShareLinkBtn` (+ the results' `#shareDeckBtn`, the same writer), the Torah and Tefillah Trainers' `#ttShareBtn`, `letter_discrimination.html` `#ldLinkBtn`; `f783/share.mjs` by real clicks × clipboard …[full text: IMPROVEMENT_ARCHIVE.md]
 
-**Next session (S804):** **Branch `claude/upbeat-meitner-bj0i0x` (S803, its draft PR): open → continue; merged → fresh branch off `origin/main`.** `sw.js` **v1625**, FM **6.0**, corpus ?v=**9**, catalog ?v=**9**. ⚑ drift: main=0984080 sw=v1625 fm=6.0 migration=0014_saves_tool_tefillah_trainer.sql live=yes functions=eb3e7ad sdk=2.116.0 config=58edf33 keepalive=aed4e7b (main = the S779–S802 merge; the branch adds S803) ⚑ Stalest next (coverage): D generator + atlas (S744), C atlas (S745); A last S746; N atlas + chrome (S747); P torah + tefillah (S751). ⚑ The three open gate questions (S782, S783, S802) were answered and shipped in S803; the S802 jump leaves a Page-view P4 (filed S803). ⚑ Open for the maintainer: the dictionary's "2L" badge in Hebrew and the Font Maker's guide labels (wording), the dictionary's gold header buttons (gate 3). ⚑ Harnesses (scratchpad): `sdk/` (the 2.116.0 `--sdk` fixture), `p803/` (`static.mjs`, `registry.mjs`), `before/` (a `git archive` of the tree before S803), each session's own folder. ⚑ Queue: the generator's footer-alone page (S779 P4), the Translit first pass (S570 P3), the FM Width dialog's scan (S688 P3). ⚑ Awaiting: S681, S662, S653, S652.
+**Next session (S805):** **Branch `claude/upbeat-meitner-bj0i0x` (S803–S804, draft PR #437): open → continue; merged → fresh branch off `origin/main`.** `sw.js` **v1626**, FM **6.0**, corpus ?v=**9**, catalog ?v=**9**. ⚑ drift: main=0984080 sw=v1626 fm=6.0 migration=0014_saves_tool_tefillah_trainer.sql live=yes functions=eb3e7ad sdk=2.116.0 config=58edf33 keepalive=aed4e7b (main = the S779–S802 merge; the branch adds S803–S804) ⚑ Stalest next (coverage): C atlas (S745); A last S746; N atlas + chrome (S747); H tefillah + atlas (S750); P torah + tefillah (S751). ⚑ Open for the maintainer: the dictionary's "2L" badge in Hebrew and the Font Maker's guide labels (wording), the dictionary's gold header buttons (gate 3). ⚑ Harnesses (scratchpad): `sdk/` (the 2.116.0 `--sdk` fixture), `d804/` (`perf.mjs`, `trace.mjs`, `prof.mjs`, `noop.mjs`), `before804/` (a `git archive` of the tree before S804), each session's own folder. ⚑ Queue: the generator's footer-alone page (S779 P4), the Translit first pass (S570 P3), the FM Width dialog's scan (S688 P3: `saPlan` plans the whole font through `gxPlan`, so a split is an engine change), the Page-view aliyah readout (S803 P4: the "you are here" band also drives the resume position). ⚑ Awaiting: S681, S662, S653, S652.

@@ -4,6 +4,16 @@
 > previous session already refuted. Never read it whole. Entries are moved here verbatim from the ledger's Candidates
 > by `scripts/compact-ledger.mjs`; they are records, not open work. Full history: `docs/IMPROVEMENT_ARCHIVE.md`.
 
+## S804 (2026-12-02) — pass D on `hebrew_blend_generator.html` (S744 → S804) + `trope_atlas.html` (S744 → S804); FOUND 0 on the generator, 1 on the Atlas, FIXED
+
+- [ ] P4 (**NEW S804 Pass D — measurements and receipts**) | hebrew_blend_generator.html, trope_atlas.html |
+  - **Harness `d804/` (scratchpad):** `perf.mjs` (`PAGE=gen|atlas`, `RATES=1,4`; a buffered `longtask` observer and a `MutationObserver` quiet window × the throttle; every arm by a real click with its side effect read before and after), `trace.mjs` (a devtools trace around one arm: each task ≥ 50 ms split into script / style / layout / paint, `ROOT=` another tree), `prof.mjs` (a sampled JS profile of one Atlas press, self time by function), `noop.mjs` (the already-pressed chips).
+  - **Traps:** the generator's live preview arms only after the first Generate, so type switches on a fresh load redraw nothing (S744's "Generate (Bingo 30) 0" was that); the Atlas's view and filter chips sit above the table, not in the sticky `#atBar` — a press at their box after scrolling into the table hits nothing (the control caught it: a real Stacked press read "kept").
+  - **The generator:** Bingo at 200 cards is one task of 220–247 ms @1× / 1,159–1,181 @4×, mostly the layout of ~12,950 nodes (796–881 ms @4× of a 1.3–1.5 s task) — the same on S744's tree (`git archive 1d372f89`): S220's measurement, kept out of live preview by `liveIsHeavyMode()`. Everything else ≤ 88 ms @1×.
+  - **The Atlas:** a table redraw is script 660–890 + style 270–370 + layout 200–370 ms @4×, the script spread over the staff engine and DOM building (no function above 110 ms self, `prof.mjs`) — S579's "fewer nodes per staff" stands as the way down.
+  - **The fix (`509dc73d`):** Grid while the Grid shows, Stacked while Stacked shows and All while every reading shows each redrew all ~1,200 staffs (246–321 ms @1×), and the view chips also stopped a figure singing; `setView` / `setGroups` now return when nothing would change. The S665 probe's groups cell had failed since `b5a7cf6b` (the phrase bar's Note names box added a Tab stop before the clause chips): re-trued to four Tabs, 6 / 6.
+  | found S804
+
 ## S803 (2026-12-02) — pass P on `trope_atlas.html` (S743 → S803) + the chrome bundle (S748 → S803); FOUND 0 on both
 
 - [ ] P4 (**NEW S803 Pass P — receipts**) | trope_atlas.html, index.html, resources.html, contact.html, privacy.html, terms.html, 404.html, account.html, torah_trainer.html, parsha_emojis.html, the five Copy link pages |

@@ -61,7 +61,8 @@ for (const c of [{ lang: 'en', dark: false, w: 1280 }, { lang: 'he', dark: true,
     report(start.host === 'atGroups' && start.at === 1 && a.host === 'atGroups' && a.at === 1 && a.pressed === 'true' && a.ring && b.host === 'atGroups' && b.at === 1 && b.pressed === 'false' && n.host === 'atGroups' && n.at === 2 && all.host === 'atGroups' && all.at === 0 && all.pressed === 'true' && cols1 < cols2 && errs.length === 0,
       `${tag} readings: Space → ${say(a)} (${cols1} columns); Enter → ${say(b)}; Tab → ${say(n)}; Enter on All → ${say(all)} (${cols2} columns); errors ${errs.length}`);
     // groups
-    await page.locator('#atMel').focus(); await page.keyboard.press('Tab'); await page.keyboard.press('Tab'); await page.keyboard.press('Tab');
+    // from Melody: the phrase browser's Note names box, All, the first group, then the second (unpressed) group
+    await page.locator('#atMel').focus(); for (let i = 0; i < 4; i++) await page.keyboard.press('Tab');
     const rowsNow = () => page.evaluate(() => [...document.querySelectorAll('#atPhraseRows .at-prow .num')].map((n) => n.textContent.trim()).join(' '));
     const g0 = await page.evaluate(where); const rows0 = await rowsNow();
     await page.keyboard.press('Space'); await settle(page);
