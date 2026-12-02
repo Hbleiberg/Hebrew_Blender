@@ -7649,10 +7649,35 @@ function flashVerse(vk) {
   if (!el) return;
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   try { el.scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' }); } catch (e) { el.scrollIntoView(); }
+  settleScrollOn(el);
   el.classList.remove('tt-flash');
   void el.offsetWidth;   // restart the animation
   el.classList.add('tt-flash');
   setTimeout(() => el.classList.remove('tt-flash'), 1600);
+}
+/* A scroll is aimed at where its target sits BEFORE it moves, and the verses it passes or lands among
+   swap their content-visibility placeholder (140px) for their real height, so a jump could stop a
+   screen or more off — smooth, an aliyah's first verses scrolled away above the top; instant, still
+   tens of px. Once the scroll has rested (~100 ms still, at most ~3 s), one instant scrollIntoView
+   lands it where it was aimed (it moves nothing when the scroll is already there); a newer jump, or
+   the reader taking over the scroll, cancels it. */
+let _settleTok = 0;
+function settleScrollOn(el) {
+  const tok = ++_settleTok, evs = ['wheel', 'touchstart', 'keydown', 'pointerdown'];
+  let last = NaN, still = 0, frames = 0, taken = false, armed = false;
+  const take = () => { taken = true; };
+  const done = () => { if (armed) evs.forEach(t => removeEventListener(t, take)); };
+  const tick = () => {
+    if (tok !== _settleTok || taken || !el.isConnected) return done();
+    // Listening starts on the first frame, after the key press or tap that asked for the jump has finished.
+    if (!armed) { armed = true; evs.forEach(t => addEventListener(t, take, { passive: true })); }
+    const y = window.scrollY;
+    still = (y === last) ? still + 1 : 0; last = y;
+    if (still < 6 && ++frames < 180) { requestAnimationFrame(tick); return; }
+    done();
+    el.scrollIntoView({ block: 'center', behavior: 'auto' });
+  };
+  requestAnimationFrame(tick);
 }
 
 /* ══════════════════════════════════════════════════════

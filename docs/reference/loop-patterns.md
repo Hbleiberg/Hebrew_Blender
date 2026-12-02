@@ -17,7 +17,15 @@
 >
 > _(history)_ **The per-sweep result rows (S141–S357, 83 rows) moved verbatim to `docs/IMPROVEMENT_ARCHIVE.md` in S361 ("Sweep-status rows moved out of the ledger"); the current state of every pattern lives in Pattern health above.** Grep …[full text: IMPROVEMENT_ARCHIVE.md]
 
-## Active, draft and guard patterns (171; newest first, as the ledger lists them)
+## Active, draft and guard patterns (172; newest first, as the ledger lists them)
+
+## `jump-through-unrendered-rows-lands-off`
+- **Status:** ACTIVE · **Owner:** N · **Consequence:** normal · **Last:** S802 · **Streak:** 0 · **Hits:** 1 · **Detector:** recipe
+- **Shape:** a far `scrollIntoView` into a list whose rows carry `content-visibility:auto` (a placeholder `contain-intrinsic-size` until they first render) lands off its target: the destination is fixed before the scroll moves, and the rows it passes (smooth) or lands among (instant) swap their placeholder for their real height on the way — the chosen row ends up tens of px off, or a screen and more past it.
+- **Detection (recipe):** static — pages with `content-visibility:auto` on a list AND a `scrollIntoView` / `scrollTo` into that list whose distance can be long (a jump chip, a typed range, a resume or deep link; a karaoke follow-scroll to the next lines is short and exempt); runtime — fresh load, jump to the far targets by real taps / clicks under motion and under reduced motion, let the scroll rest, read the target's offset: one value for every jump, the same in both modes. Control: inject `content-visibility:visible!important` on the rows — every jump then lands on that value (the defect is the placeholders, not the harness).
+- **Fix shape:** keep the scroll as it is and, once it rests (a few still frames, a cap of ~3 s), take one instant `scrollIntoView` to the same target (a no-op when already there); cancel it on a newer jump and on the reader's own wheel / touch / key / pointer (listening from the next frame, so the key press that asked for the jump is not taken for one). Never drop `content-visibility` (the restyle cost it saves) or the motion.
+- **Carriers:** torah_trainer `flashVerse` (aliyah chips, full screen's ‹ ›, the resume chip, a typed copy range, a deep link) FIXED S802; tefillah_trainer `flashVerse` (the copy range, a copied line) open.
+- **Record (S802, N — NEW):** on the Torah Trainer a smooth aliyah jump landed up to 1,551px off (Bereshit stubbed; 983px with Miketz's real text on a phone in landscape, the aliyah's first verses above the top), and full screen's › walked off, 2, off, 3; under reduced motion one instant jump was 75px off. FIXED (`settleScrollOn`); probe `scripts/loop/probes/S802-torah-aliyah-jump-lands-on-its-aliyah.mjs` 28 / 28, the tree before 20 / 28; the control (rows `visible`) lands every jump, smooth or not.
 
 ## `reading-named-in-english-in-the-hebrew-ui`
 - **Status:** ACTIVE · **Owner:** K · **Consequence:** normal · **Last:** S776 · **Streak:** 0 · **Hits:** 2 · **Detector:** recipe
