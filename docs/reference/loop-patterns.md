@@ -630,7 +630,8 @@
 - **Record (ledger row at S544):** - **`panel-title-keyed-on-an-inner-span`** (NEW S429; S439 generator FIXED `1ce9eabd`, torah stale — no collapsing panels left): ACTIVE, streak 0. Detection: a `.panel-title` with no own `data-i18n`, then toggle + reload.
 
 ## `copy-claims-success-on-a-refused-clipboard`
-- **Status:** ACTIVE · **Owner:** F · **Consequence:** normal · **Last:** S445 · **Streak:** 0 · **Detector:** recipe
+- **Status:** ACTIVE · **Owner:** F · **Consequence:** normal · **Last:** S803 · **Streak:** 0 · **Detector:** recipe
+- **Record (S803, the silent twin):** FIXED `30ee5c30` — once no Copy link claimed a copy it had not made, five said nothing at all when both routes refused (the S783 F candidate): the generator, dictionary, Flash Cards and Tefillah Trainer now show "Could not copy. The link is: {url}" in the app toast, the Torah Trainer in its hint toast, past 300 characters a line without the link, and the shared toast wraps. Detection adds: every copy route's last `else` reaches a visible message.
 - **Detection:** every `execCommand('copy')` whose
 - **Record (ledger row at S544):** - **`copy-claims-success-on-a-refused-clipboard`** (NEW S428; FIXED `bbd5f65`, `0d2a941`; S444 index `90e1a057`, dashboard `18344f69`; **S445 generator `3dad5c11`, flash `58ee7a4f` — all 7 carriers fixed, 0 open**): ACTIVE, streak 0. Detection: every `execCommand('copy')` whose
 - **Archived full text (latest compaction copy):** - **`copy-claims-success-on-a-refused-clipboard`** (NEW S428; FIXED `bbd5f65`, `0d2a941`; S444 index `90e1a057`, dashboard `18344f69`; **S445 generator `3dad5c11`, flash `58ee7a4f` — all 7 carriers fixed, 0 open**): ACTIVE, streak 0. Detection: every `execCommand('copy')` whose …[full text: IMPROVEMENT_ARCHIVE.md]

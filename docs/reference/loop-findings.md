@@ -4,6 +4,16 @@
 > previous session already refuted. Never read it whole. Entries are moved here verbatim from the ledger's Candidates
 > by `scripts/compact-ledger.mjs`; they are records, not open work. Full history: `docs/IMPROVEMENT_ARCHIVE.md`.
 
+## S803 (2026-12-02) — pass P on `trope_atlas.html` (S743 → S803) + the chrome bundle (S748 → S803); FOUND 0 on both
+
+- [ ] P4 (**NEW S803 Pass P — receipts**) | trope_atlas.html, index.html, resources.html, contact.html, privacy.html, terms.html, 404.html, account.html, torah_trainer.html, parsha_emojis.html, the five Copy link pages |
+  - **Harness `p803/` (scratchpad):** `static.mjs` (a page's written keys at the hub's five AllTools sites, the account origins in its CSP, the `gtag` snippet's keys against `AUTH_QUERY_KEYS`; `index-plant1.html` the control), `registry.mjs` (every registry `lsKey` at the five sites; `saves-plant.js` the control), `run.mjs`, `smokes.log`; `sdk/` the 2.116.0 `--sdk` fixture (`npm pack`, its SRI equal to the pin).
+  - **Clean arms:** the four smokes with the fixture (account 112, saves 15, tools 249, account page 65); the Atlas writes no key of its own and loads no account script (no project origin in its CSP); the chrome pages that offer accounts carry both origins and the snippet; `CORE_ASSETS` holds no harness; `TOOLS` matches the CHECK of `0014`.
+  - **Trap:** a literal grep for a key inside a page's `IVRIT_CFG` reads false failures — the pages gather and apply through helper functions, so the registry arm checks the hub's five sites and resolves the page side through its helpers.
+  - **The aliyah readout (fix `4434b62a`):** with the divider placed at the top the readout's line (`scroll-padding-top` + 2) falls on the aliyah's first verse in side by side, interlinear and staff (34 / 34); in Page view the marker shares a line with the previous verse's tail, so 4 of 6 cells still name the aliyah before — filed P4, not chased.
+  - **The copy failure (fix `30ee5c30`):** a Flash Cards deck's link ran to 2,398 characters — 1,504 px of unbroken text in a 373 px toast before `overflow-wrap:anywhere`; the maintainer chose the 300-character cap, past which the line names no link. The Tefillah Trainer's Share tab shows only with a siddur loaded: the probe answers Sefaria with one public-domain version.
+  | found S803
+
 ## S802 (2026-12-02) — pass N on `torah_trainer.html` (S742 → S802); FOUND 3, FIXED 2 + the new pattern's second carrier on the Tefillah Trainer, 1 gate 2
 
 - [ ] P4 (**NEW S802 Pass N — receipts**) | torah_trainer.html, tefillah_trainer.html |
