@@ -71,7 +71,8 @@ for (const [name, d, lang, dark] of CELLS) {
       if (d.hasTouch && d.viewport.width >= 390) {
         await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' })); await press(page, d, '#fsBtn'); await page.waitForTimeout(700);
         const seq = []; for (let i = 0; i < 4; i++) { await press(page, d, '#ttFsAliyahNext'); await settle(page);
-          seq.push(await page.evaluate(() => { for (const n of [7, 6, 5, 4, 3, 2]) { const e = document.getElementById('tt-aliyah-' + n); if (!e) return 'gone'; const r = e.getBoundingClientRect(); if (Math.abs(r.top + r.height / 2 - innerHeight / 2) <= 40) return n; } return 'off'; })); }
+          // S803: an aliyah jump lands its divider at the top, under the jump bar (the root's scroll-padding-top), no longer centred
+          seq.push(await page.evaluate(() => { const line = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop); for (const n of [7, 6, 5, 4, 3, 2]) { const e = document.getElementById('tt-aliyah-' + n); if (!e) return 'gone'; const r = e.getBoundingClientRect(); if (Math.abs(r.top - line) <= 40) return n; } return 'off'; })); }
         report(seq.join() === '2,3,4,5', `${tag} (b): full screen's › walks the dividers ${seq.join(', ')}`);
       }
     }

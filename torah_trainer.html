@@ -4100,22 +4100,22 @@ function toggleFsReveal(which) {
 }
 /* Which aliyah SECTION the viewport is showing, as an index into _aliyahStarts.
    Deliberately NOT aliyahNumForLabel(_currentVerseLabel): that answers a different question —
-   which verse the reader is on — and the two genuinely disagree at a boundary. jumpToAliyah
-   centres the divider, and the IntersectionObserver then reports the verse just ABOVE it (jump
-   to aliyah 2 and _currentVerseLabel reads 2:3, the last verse of aliyah 1), so stepping from
-   it recomputed the same target forever and › could never get past the first divider. The
-   dividers' own positions answer the section question directly, and stay right when the teacher
-   scrolls by hand instead of pressing the button. Aliyah 1 has no visible divider — its id sits
-   on the first verse — so every entry resolves. */
+   which verse the reader is on — and the two can disagree at a boundary (a jump that centred
+   the divider left the band on the verse just ABOVE it, so stepping from it recomputed the same
+   target forever and › could never get past the first divider). The dividers' own positions
+   answer the section question directly, and stay right when the teacher scrolls by hand instead
+   of pressing the button. The line is where jumpToAliyah lands a divider — the top of the reading,
+   under the jump bar (the root's scroll-padding-top) — so an aliyah shorter than half a screen is
+   still a stop of its own. Aliyah 1 has no visible divider — its id sits on the first verse — so
+   every entry resolves. */
 function fsAliyahIndexAtViewport() {
   if (!_aliyahStarts || !_aliyahStarts.length) return 0;
-  const mid = window.innerHeight / 2;
+  const line = (parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0) + 2;   // +2px: a landed divider sits ON the line
   let idx = 0;
   for (let i = 0; i < _aliyahStarts.length; i++) {
     const el = document.getElementById('tt-aliyah-' + _aliyahStarts[i].num);
     if (!el) continue;
-    // +2px of tolerance: a centred divider lands ON the midline, not measurably above it.
-    if (el.getBoundingClientRect().top <= mid + 2) idx = i; else break;
+    if (el.getBoundingClientRect().top <= line) idx = i; else break;
   }
   return idx;
 }
@@ -7564,7 +7564,10 @@ function buildJumpNav() {
 function jumpToAliyah(n) {
   // Aliyah 1 has no visible divider (it'd duplicate the header) — its id sits on
   // the first verse element instead; flashVerse resolves the id either way.
-  flashVerse('tt-aliyah-' + n);
+  // The divider lands at the top, under the jump bar: the "you are here" band (setupVerseObserver)
+  // and fsAliyahIndexAtViewport read the top of the reading, so the gold chip and the readout then
+  // name the aliyah tapped (centred, they named the one before it — its last verses filled the top).
+  flashVerse('tt-aliyah-' + n, 'start');
 }
 // The aliyah number containing a "C:V" label, or null. Pure — reads _aliyahStarts, touches no
 // DOM. Lifted out of updateJumpNavState so the chip highlight and the fullscreen steppers
@@ -7643,13 +7646,15 @@ function maybeShowResumeChip() {
   root.insertBefore(chip, root.firstChild);
 }
 // Scroll a verse into view and briefly flash it (instant + steady tint under
-// reduced motion). Shared by the resume chip and the jump nav (Section 4).
-function flashVerse(vk) {
+// reduced motion). Shared by the resume chip and the jump nav (Section 4). block 'start' lands it
+// under the sticky jump bar (the root's scroll-padding), as a link to a section does — an aliyah jump.
+function flashVerse(vk, block) {
   const el = document.querySelector(`#ttReading [data-vk="${vk}"]`) || document.getElementById(vk);
   if (!el) return;
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  try { el.scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' }); } catch (e) { el.scrollIntoView(); }
-  settleScrollOn(el);
+  block = block || 'center';
+  try { el.scrollIntoView({ block, behavior: reduce ? 'auto' : 'smooth' }); } catch (e) { el.scrollIntoView(); }
+  settleScrollOn(el, block);
   el.classList.remove('tt-flash');
   void el.offsetWidth;   // restart the animation
   el.classList.add('tt-flash');
@@ -7662,7 +7667,7 @@ function flashVerse(vk) {
    lands it where it was aimed (it moves nothing when the scroll is already there); a newer jump, or
    the reader taking over the scroll, cancels it. */
 let _settleTok = 0;
-function settleScrollOn(el) {
+function settleScrollOn(el, block) {
   const tok = ++_settleTok, evs = ['wheel', 'touchstart', 'keydown', 'pointerdown'];
   let last = NaN, still = 0, frames = 0, taken = false, armed = false;
   const take = () => { taken = true; };
@@ -7675,7 +7680,7 @@ function settleScrollOn(el) {
     still = (y === last) ? still + 1 : 0; last = y;
     if (still < 6 && ++frames < 180) { requestAnimationFrame(tick); return; }
     done();
-    el.scrollIntoView({ block: 'center', behavior: 'auto' });
+    el.scrollIntoView({ block: block || 'center', behavior: 'auto' });
   };
   requestAnimationFrame(tick);
 }
