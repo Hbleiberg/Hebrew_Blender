@@ -542,7 +542,7 @@ _(none)_
 
 - `account-wide-delete-confirm-without-signed-in-wording` | ACTIVE | owner P | det: recipe | last S663 | streak 1
 
-- `logical-inset-mirrors-onto-pinned-content` | ACTIVE | owner H | det: recipe | last S773 | streak 0 | hits 6
+- `logical-inset-mirrors-onto-pinned-content` | ACTIVE | owner H | det: recipe | last S802 | streak 0 | hits 7
 
 - `tip-name-joins-its-field's-name` | ACTIVE | owner A | det: recipe | last S607 | streak 0
 
