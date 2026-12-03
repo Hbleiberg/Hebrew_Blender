@@ -904,7 +904,7 @@ body.dark .emoji-gender-btn.active{background:#0a0f1c;}
 .emoji-cat-row.is-cat{font-weight:600;}
 .emoji-cat-row.is-sub{padding-inline-start:29px;font-size:0.7rem;color:var(--muted);}
 .emoji-cat-row > span:not(.emoji-cat-arrow):not(.emoji-cat-count),.emoji-cat-lbl > span:not(.emoji-cat-count){overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;}
-.emoji-cat-lbl{display:flex;align-items:center;gap:5px;flex:1;min-width:0;cursor:pointer;}   /* a category's row: its ▾ (the disclosure button), then the label of its checkbox, name and count */
+.emoji-cat-lbl{display:flex;align-items:center;gap:5px;flex:1;min-width:0;align-self:stretch;margin-block:-2px;cursor:pointer;}   /* a category's row: its ▾ (the disclosure button), then the label of its checkbox, name and count — the label fills the row's 24px, its padding too (the target the whole row was) */
 .emoji-cat-arrow{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;margin-block:-2px;padding:0;border:0;border-radius:3px;background:none;font:inherit;font-size:0.65rem;color:var(--muted);cursor:pointer;transition:transform 0.15s;flex-shrink:0;}
 .emoji-cat-group.collapsed .emoji-cat-arrow{transform:rotate(-90deg);}
 .emoji-cat-group.collapsed .emoji-sub-list{display:none;}

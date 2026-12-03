@@ -1880,14 +1880,14 @@ body.dark .emoji-gender-btn:hover { background:#2a4060; }
 body.dark .emoji-gender-btn.active { background:#0a0f1c; color:#fff; }
 #emojiCatTree { display:grid; grid-template-columns:1fr 1fr; column-gap:8px; align-items:start; }
 .emoji-cat-group { break-inside:avoid; }
-.emoji-cat-row { display:flex; align-items:center; gap:5px; padding:2px 0; font-size:0.74rem; cursor:pointer; user-select:none; }
+.emoji-cat-row { display:flex; align-items:center; gap:5px; padding:2px 0; min-height:24px; box-sizing:border-box; font-size:0.74rem; cursor:pointer; user-select:none; }   /* 24px rows and a 24×24 ▾, as the dictionary's twin: WCAG 2.5.8 */
 .emoji-cat-row input { accent-color:var(--gold); width:12px; height:12px; cursor:pointer; flex-shrink:0; }
 .emoji-cat-row.is-cat { font-weight:600; color:var(--ink); }
-.emoji-cat-row.is-sub { padding-inline-start:14px; font-size:0.7rem; color:var(--muted); }
+.emoji-cat-row.is-sub { padding-inline-start:29px; font-size:0.7rem; color:var(--muted); }   /* under the category's box: the ▾'s 24px + the gap */
 .emoji-cat-row > span:not(.emoji-cat-arrow):not(.emoji-cat-count), .emoji-cat-lbl > span:not(.emoji-cat-count) { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; min-width:0; }
 /* a category's row: its ▾ (the disclosure button), then the label of its checkbox, name and count */
-.emoji-cat-lbl { display:flex; align-items:center; gap:5px; flex:1; min-width:0; cursor:pointer; }
-.emoji-cat-arrow { display:inline-flex; align-items:center; justify-content:center; width:14px; align-self:stretch; padding:0; margin-inline-end:-3px; border:0; border-radius:3px; background:none; font:inherit; font-size:0.65rem; color:var(--muted); cursor:pointer; transition:transform 0.15s; flex-shrink:0; }
+.emoji-cat-lbl { display:flex; align-items:center; gap:5px; flex:1; min-width:0; align-self:stretch; margin-block:-2px; cursor:pointer; }   /* fills the row's 24px, its padding too */
+.emoji-cat-arrow { display:inline-flex; align-items:center; justify-content:center; width:24px; height:24px; margin-block:-2px; padding:0; border:0; border-radius:3px; background:none; font:inherit; font-size:0.65rem; color:var(--muted); cursor:pointer; transition:transform 0.15s; flex-shrink:0; }
 .emoji-cat-arrow:focus-visible { outline:2px solid var(--focus-ring); outline-offset:1px; }
 .emoji-cat-group.collapsed .emoji-cat-arrow { transform:rotate(-90deg); }
 .emoji-cat-group.collapsed .emoji-sub-list { display:none; }
