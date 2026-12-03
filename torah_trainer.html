@@ -10330,6 +10330,16 @@ function favActKeepFocus(b, name, fn) {
   const btn = t && [...t.children].filter(x => x.tagName === 'BUTTON')[i];
   (btn || document.getElementById('ttFavAddBtn')).focus();
 }
+// The list's rows read their favorite through one parse per change of the store, not one per row: the store holds
+// each favorite's settings, and a parse per row made a redraw of 100 favorites take ~50 ms, ~200 ms on a slow phone
+// (pattern parse-per-call on a growing store). The copy is kept against the stored text, so a write (this tab's, a
+// download's) is read afresh by the next row; a row only reads it (its actions go by name).
+let _favRowMap = null;   // { raw, map }
+function favRowRead() {
+  const raw = localStorage.getItem(FAV_KEY) || '{}';
+  if (!_favRowMap || _favRowMap.raw !== raw) _favRowMap = { raw, map: readFavorites() };
+  return _favRowMap.map;
+}
 function renderFavorites() {
   if (!window.I18n || !document.getElementById('ttFavList')) return;
   const map = readFavorites();
@@ -10342,7 +10352,7 @@ function renderFavorites() {
     listItemNames: () => Object.keys(readFavorites()),
     buildItemRow: (name) => {
       const f = document.createDocumentFragment();
-      const fav = readFavorites()[name] || {};
+      const fav = favRowRead()[name] || {};
       // A leading '<' means an inline SVG from the shared icon set (static markup in this file, never user data);
       // such a button carries no text, so it always takes the title as its accessible name.
       const mk = (txt, title, cls, fn) => {
