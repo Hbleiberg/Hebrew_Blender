@@ -7462,6 +7462,7 @@ function currentReadingChantable() {
    ══════════════════════════════════════════════════════ */
 let _verseObserver = null;
 let _currentVerseLabel = null;
+let _aliyahPin = null;   // Page view: the label of the aliyah just jumped to, until the reader scrolls (jumpToAliyah)
 let _lastPosSaveTimer = null;
 let _resumeDismissedFor = null;   // readingKey dismissed this session
 const LASTPOS_MIN_VERSES = 12;    // resume is noise on short readings
@@ -7479,6 +7480,7 @@ function getCurrentVerseLabel() { return _currentVerseLabel; }
 function setupVerseObserver() {
   if (_verseObserver) { _verseObserver.disconnect(); _verseObserver = null; }
   _currentVerseLabel = null;
+  _aliyahPin = null;
   const root = document.getElementById('ttReading');
   const verseEls = root ? root.querySelectorAll('[data-vk]') : [];
   if (!verseEls.length) return;
@@ -7496,6 +7498,7 @@ function setupVerseObserver() {
     // reading starts under the controls) and after a jump back to the top. "You are here" is then the first
     // verse, not a blank readout or the last verse the band saw (S422).
     if (!best && !visible.size && verseEls[0].getBoundingClientRect().top > 70) best = verseEls[0].dataset.vk;
+    if (_aliyahPin && visible.has(_aliyahPin)) best = _aliyahPin;   // Page view: the aliyah just jumped to (jumpToAliyah)
     if (best && best !== _currentVerseLabel) {
       _currentVerseLabel = best;
       onCurrentVerseChanged();      // Section 4: active jump-chip + position readout
@@ -7569,7 +7572,14 @@ function jumpToAliyah(n) {
   // and fsAliyahIndexAtViewport read the top of the reading, so the gold chip and the readout then
   // name the aliyah tapped (centred, they named the one before it — its last verses filled the top).
   flashVerse('tt-aliyah-' + n, 'start');
+  // Page view runs the verses inline, so the aliyah's marker shares its line with the tail of the verse before it, and
+  // the band (the earliest-starting verse it sees) would name that verse. The aliyah's first verse is "you are here"
+  // while the band still sees it, until the reader scrolls by hand (wheel, touch, key or pointer).
+  const el = document.getElementById('tt-aliyah-' + n), a = _aliyahStarts && _aliyahStarts.find(x => x.num === n);
+  _aliyahPin = (el && a && el.classList.contains('tt-aliyah-inline')) ? a.label : null;
+  if (_aliyahPin) { _currentVerseLabel = _aliyahPin; onCurrentVerseChanged(); }
 }
+['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(t => addEventListener(t, () => { _aliyahPin = null; }, { passive: true, capture: true }));
 // The aliyah number containing a "C:V" label, or null. Pure — reads _aliyahStarts, touches no
 // DOM. Lifted out of updateJumpNavState so the chip highlight and the fullscreen steppers
 // cannot drift apart on what "the aliyah you are in" means.
