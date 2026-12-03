@@ -5,6 +5,14 @@
 > by `scripts/compact-ledger.mjs`; they are records, not open work. Full history: `docs/IMPROVEMENT_ARCHIVE.md`.
 
 
+## S812 (2026-12-03) — pass C on `tefillah_trainer.html` (S753 → S812) + `hebrew_blend_generator.html` (S758 → S812); FOUND 0 on both
+
+- [ ] P4 (**NEW S812 Pass C — receipts**) | tefillah_trainer.html, hebrew_blend_generator.html |
+  - **Harness `c812/` (scratchpad; on `h808/lib.mjs`: Sefaria from its curl cache, the worker blocked, other origins aborted):** `lib.mjs` (names by CDP's accessibility tree, contrast composited through the opacity chain, text under 12px, 24px targets with 2.5.8's spacing circle, a Tab walk: ring, on screen, `elementFromPoint` cover), `a11y.mjs` + `behave.mjs` (the Tefillah Trainer), `gen.mjs` + `genb.mjs` (the generator), `ins.mjs`, `ctl.mjs` (a planted nameless button and a 1.92:1 line, both caught).
+  - **The Tefillah Trainer:** 44 Tab stops at 1280 / 30 at 390, the skip link first and its target inside the reading; the drawer opens into itself, arrows rove its tabs (mirrored in Hebrew), Tab stays inside (120 / 120), Escape returns to the gear; the favorite dialog opens on its name field, traps Tab (30 / 30), Escape returns to its button and a second Escape to the gear; the tour opens on Next and Escape returns to its button. **Settled, not filed:** the te'amim row and the trope set at 2.1–4.1:1 on a siddur text are disabled (`optShowCantillation.disabled`, the trope radios disabled, a note beside them); the drawer's tab labels at 9.6px (S682's gate-3 list); at 390 the small-target flags are controls behind the open drawer.
+  - **The generator:** 159 Tab stops at 1280 / 146 at 390; the eleven switch inputs read 0×0 (`:focus-visible + .slider` rings them), `#sidebarSplit` is the separator. Generate by Enter keeps the focus; the tour's Escape returns to its button; the sidebar's hide / show tabs hand the focus to each other. **Settled, not filed:** Tracing's `.trace-copy` 1.66–2.04:1 (S574 (a)), `.tooltip-wrap` 15×15 at 9.6–10.4px (S369, S469), `#sidebarToggleBtn` 16×52 (S686). **Trap:** headless Chromium's Escape does not leave native fullscreen, so a full screen entered from the keyboard reads stuck — the page leaves it on `fullscreenchange`; and a fixed element's `offsetParent` is null, so it reads hidden.
+  | found S812
+
 ## S811 (2026-12-03) — pass N on `tefillah_trainer.html` + `trope_tutor.html` (S752 → S811) + `hebrew_dictionary.html` (S762 → S811); FOUND 0 + 0 + 1, FIXED
 
 - [ ] P4 (**NEW S811 Pass N — receipts and traps**) | tefillah_trainer.html, trope_tutor.html, hebrew_dictionary.html |

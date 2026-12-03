@@ -102232,6 +102232,8 @@ _(prior)_ **Next session (S810):** **Branch `claude/beautiful-maxwell-87za5h` (S
 
 _(prior)_ **Next session (S811):** **Branch `claude/beautiful-maxwell-87za5h` (S808–S810, draft PR #438): open → continue; merged → fresh branch off `origin/main`.** `sw.js` **v1641**, FM **6.0**, corpus ?v=**10**, catalog ?v=**9**. ⚑ drift: main=af2ad2b sw=v1641 fm=6.0 migration=0014_saves_tool_tefillah_trainer.sql live=yes functions=eb3e7ad sdk=2.116.0 config=58edf33 keepalive=aed4e7b (main = the S803–S807 merge; the branch adds S808–S810) ⚑ Stalest next (coverage): N tefillah + trope (S752); C tefillah (S753); G torah + tefillah (S754); the oldest suite pass is E (S775). ⚑ Queue: the RTL fold-arrow convention (F), the FM Enter flake (S807 P4), the generator's footer-alone page (S779 P4), the Translit first pass (S570 P3), the FM Width dialog's scan (S688 P3). ⚑ Awaiting: S681, S662, S653, S652.
 
+_(prior)_ **Next session (S812):** **Branch `claude/beautiful-maxwell-87za5h` (S808–S811, draft PR #438): open → continue; merged → fresh branch off `origin/main`.** `sw.js` **v1642**, FM **6.0**, corpus ?v=**10**, catalog ?v=**9**. ⚑ drift: main=af2ad2b sw=v1642 fm=6.0 migration=0014_saves_tool_tefillah_trainer.sql live=yes functions=eb3e7ad sdk=2.116.0 config=58edf33 keepalive=aed4e7b (main = the S803–S807 merge; the branch adds S808–S811) ⚑ Stalest next (coverage): C tefillah (S753); G torah + tefillah (S754); D tefillah + chrome (S755); the oldest suite pass is E (S775). ⚑ Queue: the RTL fold-arrow convention (F), the FM Enter flake (S807 P4), the generator's footer-alone page (S779 P4), the Translit first pass (S570 P3), the FM Width dialog's scan (S688 P3) — none small. ⚑ Awaiting: S681, S662, S653, S652.
+
 
 <!-- archived by compact-ledger at the S811 boundary, 2026-12-03 -->
 ## Compaction (S811, 2026-12-03) — moved verbatim from the live ledger
@@ -102289,3 +102291,25 @@ _(prior)_ **Next session (S811):** **Branch `claude/beautiful-maxwell-87za5h` (S
 ### from Discovery-pass rotation (run one per session, stalest first)
 
 - N mobile & touch (one tool): 2026-12-03 (**S811 — `tefillah_trainer.html` + `trope_tutor.html` (S752 → S811) + `hebrew_dictionary.html` (S762 → S811)**: `n811/` six real descriptors (320 SE EN light, iPhone 13 EN dark / HE light + landscape HE dark, Pixel 7 HE dark, Galaxy S8 EN light) by taps, the real web fonts: the Tefillah Trainer (Ashrei, Find + typed search, Translit and Translation bars, a word and its copy button, the settings drawer to its end and its close, the Share tab's Copy link, the favorite window, fullscreen and its exit), the Trope Tutor (Learn and a family chip, Phrases, a Drill answered, Settings to its end) and the dictionary (typed search, the Hebrew keyboard, a word card's window and its close, the sidebar, Word Lists): 0 overflow, 0 escapes, 0 clipped text, 0 page errors, every dialog's close on screen and hit-testable; arms 2–3 unchanged (the favorites dialog's 88vh settled S587); 4× CPU the Tefillah render 634 ms, the Tutor's Learn 570 / Drill 465 ms. FOUND 1 by eye on the dictionary (the census sees no fixed overlap): on a landscape phone the show-sidebar tab covered the word count by 4px — FIXED `2890f59`. N-next: fontmaker (S762), then dashboard + name_tags (S767).)
+
+
+<!-- archived by compact-ledger at the S813 boundary, 2026-12-03 -->
+## Compaction (S813, 2026-12-03) — moved verbatim from the live ledger
+
+### from Done
+
+- [x] 2026-12-03 | (S812 close-out) | branch/deploy note | **S812 = C on `tefillah_trainer.html` (S753 → S812), clean, so a second surface: `hebrew_blend_generator.html` (S758 → S812), clean too; the queue held no small item, so the session stops at the pass.** Branch `claude/beautiful-maxwell-87za5h` (draft PR #438, S808–S812); no page changed, `sw.js` stays v1642; deploy `success` is confirmed after the maintainer's merge. Decisions deferred to maintainer: none.
+
+- [x] 2026-12-03 | (S807 close-out) | branch/deploy note | **S807 = N on `trope_atlas.html` + the chrome bundle (both S747 → S807): FOUND 0 on both; then 4 queued S806 P4s, FIXED in 4 commits (one repairs a target fix 1 shrank).** Branch `claude/upbeat-meitner-bj0i0x` (draft PR #437, open); `sw.js` v1632 → v1636. No live write. Decisions deferred to maintainer: none new (the RTL fold-arrow …[full text: IMPROVEMENT_ARCHIVE.md]
+
+- [x] 2026-12-03 | `4168fe70` | Hebrew_Font_Maker.html | **An upload zone shows the hand only where a click picks a file** (the letter and custom-mark zones take a click only on "browse": `.drop:has(.drop-browse)` draws the ordinary cursor) | probe `S807-fontmaker-drop-zone-points-only-where-it-clicks.mjs` 14 / 14, the tree before 10 / 14
+
+- [x] 2026-12-03 | `93ca8c6b` | classroom_dashboard.html | **The Current Location button keeps its name while it looks up the place** ("…" alone → the label + "…"; the card's button no longer shrinks to one character; pattern `symbol-only accessible name`, a transient carrier) | probe `S807-dashboard-location-button-keeps-its-name.mjs` 15 / 15, the tree before 9 / 15
+
+### from Per-session log (one line per session)
+
+- 2026-12-01 | **S792** | iters: 1 | tools: none | patterns fixed: none | pass run: H (fontmaker + dashboard; FOUND 0) | gates: none
+
+### from Discovery-pass rotation (run one per session, stalest first)
+
+- C accessibility (one tool): 2026-12-03 (**S812 — `tefillah_trainer.html` (S753 → S812, 8 page commits: the search count, the typed-line jump, plain transliteration) + `hebrew_blend_generator.html` (S758 → S812, 6 page commits)**: `c812/` × EN light 1280 / HE dark 800 / EN dark 390 / HE light 1280 — the Tefillah Trainer at load, Ashrei and each of the drawer's five tabs, the generator at load, every menu open, generated and four types: 0 page errors, 0 nameless controls (a planted one caught), every Tab stop ringed, on screen and uncovered bar the 0×0 switch inputs (their `.slider` ringed), the drawer, the favorite dialog and the tours trap Tab and Escape back to their openers, 0 motion over 1 ms under reduce (465 / 406 without); the contrast and target flags are disabled rows, Tracing's model letters, `.tip-wrap` / `.tooltip-wrap` and the edge tab, all on record; FOUND 0 + 0. C-next: torah (S758), then trope + dashboard (S760).)
