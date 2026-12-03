@@ -4,6 +4,13 @@
 > previous session already refuted. Never read it whole. Entries are moved here verbatim from the ledger's Candidates
 > by `scripts/compact-ledger.mjs`; they are records, not open work. Full history: `docs/IMPROVEMENT_ARCHIVE.md`.
 
+## S809 (2026-12-03) — pass H on `trope_atlas.html` + `hebrew_dictionary.html` (S750 / S757 → S809); FOUND 0 + 1, FIXED 1
+
+- [ ] P4 (**NEW S809 Pass H — receipts**) | trope_atlas.html, hebrew_dictionary.html, data/hebrew_words.json |
+  - **Harness `h809/` (scratchpad):** `a1.mjs` (the Atlas's controls census), `a2.mjs` (the EN lesson: Torah filter, a sign link, Common melody's Etnachta clause sung, key C, reload), `a3.mjs` (every clause chip's count against its rows on 5 melodies: all match), `a4.mjs` (HE dark 800: the drawer, Moroccan, sung), `s1.mjs` (the student cell), `d1.mjs` / `d2.mjs` (the dictionary census and 5 searches), `fold.cjs` (the corpus fold and its before → after table, `fold.tsv`).
+  - **Measured, not defects:** the Atlas's frictions are its four seeded S-items (a figure to its phrases, print one melody, a link carrying group and key, the phrase browser to the Tutor); the Common melody's syllables read "Mer — chaw", "es — nach — taw" (the chart's own Lithuanian vowels); Escape does not stop a tune (S750).
+  - **The corpus fold (`629b6b4`):** 352 entries held letters outside ASCII once the stress acute is set aside — ʾ ×102, macron ×102, dot below ×87, ʿ ×73, macron below ×47, caron ×38, ə ×22, ɔ ×15 … 122 of the 272 roots. Convention read off the plain entries: qof is k in 1,876 of 1,931 words and q in every plain root; an initial vocal shva is an apostrophe in 1,044 of 1,588 ("e" in 201). Kept as they were: 4 entries whose only non-ASCII is punctuation (’ ״ –); "mereš" for מֶרֶס became "meres" (the source had the wrong letter).
+
 ## S808 (2026-12-03) — pass H on `tefillah_trainer.html` (S750 → S808); FOUND 3 + 1 gate, FIXED 2
 
 - [ ] P4 (**NEW S808 Pass H — receipts**) | tefillah_trainer.html, torah_trainer.html, hebrew_dictionary.html, flash_cards.html, hebrew_blend_generator.html |
