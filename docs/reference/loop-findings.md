@@ -5,6 +5,15 @@
 > by `scripts/compact-ledger.mjs`; they are records, not open work. Full history: `docs/IMPROVEMENT_ARCHIVE.md`.
 
 
+## S813 (2026-12-03) — pass G on `torah_trainer.html` + `tefillah_trainer.html` (S754 → S813); FOUND 1 + 0, 1 re-found
+
+- [ ] P4 (**NEW S813 Pass G — receipts**) | torah_trainer.html, tefillah_trainer.html |
+  - **Harness `g813/` (scratchpad; Sefaria stubbed as `S684-torah-print-carries-its-credits.mjs` does, the Tefillah catalog and transliteration module as `S676-tefillah-credits-never-print-alone.mjs` does):** `torah.mjs` (a 34-verse stub of Atlas example phrases, 4 layouts × translation on / off × Letter / A4 × EN light / HE dark / EN dark / HE light, the handout in each layout; sheets, Hebrew on the first and last sheet, blank sheets, the darkest 20 dpi raster), `tef.mjs` (a 26-line vocabulary fixture, 3 layouts × Translit on / off × the same cells + the handout), `exp.mjs` (the credits experiment: print-CSS variants × 10 lengths × 2 layouts × 2 formats, the sheets with and without the footer). The regression probes S684 (18 / 18), S676 (5 / 5) and S674 (23 / 23) pass.
+  - **Clean:** no page error in 120 PDFs; no blank sheet; no dark ink (the darkest raster 0.5–2.9% near-black, the same in both themes, the sheet count too); the Hebrew UI's sheets read right to left, its margin-box counter on the left; the Tefillah handout drops Translit as designed.
+  - **The staff race (P3, verify first):** under `emulateMedia('print')` + `page.pdf` the order is beforeprint's paper render, then a screen render about 300 ms later, then afterprint: the ResizeObserver on `#ttReading` saw the print width and `staffRelayoutSoon`'s 150 ms timer re-rendered with lazy SVGs. Whether the snapshot comes before or after it is chance (15 of 40 PDFs printed the words without staffs, 7–9 sheets instead of 9–11). A real `window.print()` blocks script, so it may never happen there; a guard in the timer (skip while the paper wrap is shown and `matchMedia('print')` matches) would be cheap.
+  - **The credits-only sheet (S684, re-queued P4):** with the footer hidden the readings take one sheet fewer at Line by line 34 verses on Letter and 36 on A4, Page view 36 and 38 on Letter and 40 on A4. A `break-before:avoid` on the footer alone changed nothing; flattening `main`, `.tt-page`, `#ttReading` and its layout wrapper too saved 3 of the 6 but widened the reading (sheet 1 of Page view went from 981 to 1,100–1,155 Hebrew letters: `.tt-page`'s padding gone). **Trap:** in Page view the last sheet holds the translation block, so "no Hebrew on the last sheet" is not a credits-only test there; compare the sheet counts with and without the footer.
+  | found S813
+
 ## S812 (2026-12-03) — pass C on `tefillah_trainer.html` (S753 → S812) + `hebrew_blend_generator.html` (S758 → S812); FOUND 0 on both
 
 - [ ] P4 (**NEW S812 Pass C — receipts**) | tefillah_trainer.html, hebrew_blend_generator.html |

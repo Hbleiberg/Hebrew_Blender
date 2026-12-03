@@ -102313,3 +102313,35 @@ _(prior)_ **Next session (S812):** **Branch `claude/beautiful-maxwell-87za5h` (S
 ### from Discovery-pass rotation (run one per session, stalest first)
 
 - C accessibility (one tool): 2026-12-03 (**S812 — `tefillah_trainer.html` (S753 → S812, 8 page commits: the search count, the typed-line jump, plain transliteration) + `hebrew_blend_generator.html` (S758 → S812, 6 page commits)**: `c812/` × EN light 1280 / HE dark 800 / EN dark 390 / HE light 1280 — the Tefillah Trainer at load, Ashrei and each of the drawer's five tabs, the generator at load, every menu open, generated and four types: 0 page errors, 0 nameless controls (a planted one caught), every Tab stop ringed, on screen and uncovered bar the 0×0 switch inputs (their `.slider` ringed), the drawer, the favorite dialog and the tours trap Tab and Escape back to their openers, 0 motion over 1 ms under reduce (465 / 406 without); the contrast and target flags are disabled rows, Tracing's model letters, `.tip-wrap` / `.tooltip-wrap` and the edge tab, all on record; FOUND 0 + 0. C-next: torah (S758), then trope + dashboard (S760).)
+
+_(prior)_ **Next session (S813):** **Branch `claude/beautiful-maxwell-87za5h` (S808–S812, draft PR #438): open → continue; merged → fresh branch off `origin/main`.** `sw.js` **v1642**, FM **6.0**, corpus ?v=**10**, catalog ?v=**9**. ⚑ drift: main=af2ad2b sw=v1642 fm=6.0 migration=0014_saves_tool_tefillah_trainer.sql live=yes functions=eb3e7ad sdk=2.116.0 config=58edf33 keepalive=aed4e7b (main = the S803–S807 merge; the branch adds S808–S812) ⚑ Stalest next (coverage): G torah + tefillah (S754); D tefillah + chrome (S755); M tefillah + atlas (S756); the oldest suite pass is E (S775). ⚑ Queue: the RTL fold-arrow convention (F), the FM Enter flake (S807 P4), the generator's footer-alone page (S779 P4), the Translit first pass (S570 P3), the FM Width dialog's scan (S688 P3) — none small. ⚑ Awaiting: S681, S662, S653, S652.
+
+
+<!-- archived by compact-ledger at the S814 boundary, 2026-12-03 -->
+## Compaction (S814, 2026-12-03) — moved verbatim from the live ledger
+
+### from Candidates (prioritized, top = next)
+
+- [ ] P3 (**NEW S813 G — verify on a real print dialog first**) | torah_trainer.html | **In the Trope staff layout a print can lose every staff**: under print emulation the ResizeObserver's 150 ms re-wrap (`staffRelayoutSoon`) lands between beforeprint's paper render and the snapshot and redraws the screen wrap lazily, so the sheets carry the words without their staffs (15 of 40 headless PDFs, the same cell either way; findings S813) — a guard is cheap, the question is whether a real dialog runs that timer. | found S813
+
+- [ ] P4 (**S684 G, re-found S813 — not small**) | torah_trainer.html | **A printed reading can end on a sheet holding only the credits strip** (34 verses in Line by line on Letter, 36 on A4; Page view 36–40: the credits add a sheet in 4 of 20 cells per layout; findings S813): flattening `main`, `.tt-page` and `#ttReading` with the footer's `break-before:avoid` saved 3 of them and widened the reading. | found S684
+
+### from Done
+
+- [x] 2026-12-03 | (S813 close-out) | branch/deploy note | **S813 = G on `torah_trainer.html` + `tefillah_trainer.html` (S754 → S813): the Tefillah Trainer clean; on the Trainer 1 new (the staff print race, P3, verify first) and the S684 credits-only sheet re-found and re-queued with measurements (not small); the queue held no small item, so the session stops at the pass.** Branch `claude/beautiful-maxwell-87za5h` (draft PR #438, S808–S813); no page changed, `sw.js` stays v1642; deploy `success` is confirmed after the merge. Nothing live. Decisions deferred to maintainer: none new.
+
+- [x] 2026-12-03 | `64c5448` | tefillah_trainer.html, torah_trainer.html, hebrew_dictionary.html, flash_cards.html, hebrew_blend_generator.html | **The plain transliteration styles sound a vocal shva as e and never double a letter** (gate 2 answered S808: `VOCAL_SHEVA:'e'`, `DAGESH_CHAZAQ:false`; "lkha dodi … pne shabbat nkabbla" → "lekha dodi … pene shabat nekabela") | probe …[full text: IMPROVEMENT_ARCHIVE.md]
+
+- [x] 2026-12-03 | (S808 close-out) | branch/deploy note | **S808 = H on `tefillah_trainer.html` (S750 → S808; a Shabbat unit, food blessings, Havdalah in Hebrew, the student cell): FOUND 3 + 1 gate; FIXED 2.** Branch `claude/beautiful-maxwell-87za5h` (fresh off `origin/main` af2ad2b after PR #437 merged; draft PR opened at close-out); `sw.js` v1636 → v1638. No live write. Gate 2 asked and …[full text: IMPROVEMENT_ARCHIVE.md]
+
+- [x] 2026-12-03 | `b8cb88a` | tefillah_trainer.html, torah_trainer.html, hebrew_dictionary.html, flash_cards.html, hebrew_blend_generator.html | **The plain transliteration styles print plain letters** (`SEGOL_YOD`, `MS_SUFX`, an empty `ADDITIONAL_FEATURES`, Ashkenazi `TET` / `QOF`: no more lfanêkha, malakhāyw, shamayīm, mīn, ṭ, q) | probe `S808-translit-plain-styles-print-plain-letters.mjs` 5 / …[full text: IMPROVEMENT_ARCHIVE.md]
+
+- [x] 2026-12-03 | `c040f71` | tefillah_trainer.html | **The prayer search counts the prayer on screen when it matches** ("modeh" with Modeh Ani open said "No prayer matches") | probe `S808-tefillah-search-counts-the-prayer-on-screen.mjs` 4 / 4, the tree before 0 / 4; recipe × 4 cells: 0 page errors
+
+### from Per-session log (one line per session)
+
+- 2026-12-01 | **S793** | iters: 1 | tools: none | patterns fixed: none | pass run: P (fontmaker + letter_learner; FOUND 0) | gates: none
+
+### from Discovery-pass rotation (run one per session, stalest first)
+
+- G print & export fidelity (one tool): 2026-12-03 (**S813 — `torah_trainer.html` + `tefillah_trainer.html` (S754 → S813)**: `g813/torah.mjs` 4 layouts × translation on / off × Letter / A4 × EN light / HE dark / EN dark / HE light + the handout, a 34-verse stub; `tef.mjs` 3 layouts × Translit on / off × the same 8 cells + the handout: 0 page errors, no blank sheet, no dark ink; the Trainer's staff race (P3) and its credits-only sheet (S684, re-queued); findings S813. G-next: trope S761, then fontmaker S761)
