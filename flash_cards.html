@@ -5516,9 +5516,11 @@ function mountFolderTree(cfg){
   // cycle inside it (the menu sits at the end of <body>, so Tab would otherwise walk out of the page),
   // and Escape closes it and returns focus to the trigger — stopped there, so a page-level Escape (a
   // settings drawer) does not also fire. An outside click keeps its own target; a chosen destination
-  // re-renders the tree, so focus is put back on the moved node's own Move button.
+  // re-renders the tree, so focus is put back on the moved node's own Move button. A scroll or resize
+  // closes it too (it is placed against its button): Page Down or End scroll the page, and the menu
+  // removed under the focus dropped it to <body>, so the button takes it back, the page left where it is.
   let menuBtn = null;
-  function closeMenu(refocus){ if (openMenu){ openMenu.remove(); openMenu = null; document.removeEventListener('click', onDoc, true); window.removeEventListener('resize', closeMenu); window.removeEventListener('scroll', closeMenu, true); if (menuBtn){ menuBtn.setAttribute('aria-expanded','false'); if (refocus === true) menuBtn.focus(); menuBtn = null; } } }
+  function closeMenu(refocus){ if (openMenu){ const held = openMenu.contains(document.activeElement); openMenu.remove(); openMenu = null; document.removeEventListener('click', onDoc, true); window.removeEventListener('resize', closeMenu); window.removeEventListener('scroll', closeMenu, true); if (menuBtn){ menuBtn.setAttribute('aria-expanded','false'); if (refocus === true) menuBtn.focus(); else if (held && refocus instanceof Event) menuBtn.focus({ preventScroll: true }); menuBtn = null; } } }
   function onDoc(e){ if (openMenu && !openMenu.contains(e.target)) closeMenu(); }
   function moveBtnFor(node){ const rows = [...container.querySelectorAll(node.t==='folder' ? '[data-ft-folder]' : '[data-ft-item]')]; const row = rows.find(r => node.t==='folder' ? r.dataset.ftFolder===node.id : r.dataset.ftItem===node.name); return row && row.querySelector(node.t==='folder' ? ':scope > .ft-folder-head [aria-haspopup]' : '.ft-move-btn'); }
   function openMoveMenu(btn, node){
