@@ -1543,6 +1543,7 @@ header{--kin-pt:10px;--kin-pb:10px;--kin-gap:14px;}   /* this header's block pad
     transition: all 0.15s; font-size: 0.8rem; cursor: pointer;
   }
   .drop.drag { border-color: var(--gold); background: rgba(201,146,42,0.1); }
+  .drop:has(.drop-browse) { cursor: default; }   /* this zone takes a click only on its word "browse" (the letter's, a custom mark's): the hand stays on the word */
   .drop-browse { padding: 0; border: 0; background: none; font: inherit; color: inherit; text-decoration: underline; cursor: pointer; }   /* the word "browse", a button */
   .drop-browse:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 1px; border-radius: 2px; }
   /* ── Paste SVG: the canvas as a drop target, and the dialog ── */
