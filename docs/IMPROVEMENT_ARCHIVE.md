@@ -102324,7 +102324,7 @@ _(prior)_ **Next session (S813):** **Branch `claude/beautiful-maxwell-87za5h` (S
 
 - [ ] P3 (**NEW S813 G — verify on a real print dialog first**) | torah_trainer.html | **In the Trope staff layout a print can lose every staff**: under print emulation the ResizeObserver's 150 ms re-wrap (`staffRelayoutSoon`) lands between beforeprint's paper render and the snapshot and redraws the screen wrap lazily, so the sheets carry the words without their staffs (15 of 40 headless PDFs, the same cell either way; findings S813) — a guard is cheap, the question is whether a real dialog runs that timer. | found S813
 
-- [ ] P4 (**S684 G, re-found S813 — not small**) | torah_trainer.html | **A printed reading can end on a sheet holding only the credits strip** (34 verses in Line by line on Letter, 36 on A4; Page view 36–40: the credits add a sheet in 4 of 20 cells per layout; findings S813): flattening `main`, `.tt-page` and `#ttReading` with the footer's `break-before:avoid` saved 3 of them and widened the reading. | found S684
+- [ ] P4 (**S684 G, re-found S813 — not small**) | torah_trainer.html | **A printed reading can end on a sheet holding only the credits strip** (34 verses in Line by line on Letter, 36 on A4; Page view 36–40: the credits add a sheet in 5 of 40 fixture cells; findings S813): flattening `main`, `.tt-page` and `#ttReading` with the footer's `break-before:avoid` saved 4, cost 2 others and widened the reading. | found S684
 
 ### from Done
 
