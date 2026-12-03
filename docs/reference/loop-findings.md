@@ -5,6 +5,14 @@
 > by `scripts/compact-ledger.mjs`; they are records, not open work. Full history: `docs/IMPROVEMENT_ARCHIVE.md`.
 
 
+## S814 (2026-12-03) — pass D on `tefillah_trainer.html` + the chrome bundle (S755 → S814); FOUND 0 + 0
+
+- [ ] P4 (**NEW S814 Pass D — receipts**) | tefillah_trainer.html, index.html, resources.html, contact.html, privacy.html, terms.html, 404.html, account.html |
+  - **Harness `d814/` (scratchpad):** `perf.mjs` (`RATES=1,4`; a buffered `longtask` observer, a `MutationObserver` quiet window × the throttle, a before/after signature per arm — the reading's markup length, the first word's size and colour, the root's style — and with `NOOP=1` a count of the reading's childList mutations; `REAL=1` the real catalog), `chrome.mjs` (each chrome page: the scroll, the footer folds, the language select, the theme).
+  - **Traps:** the layout radios sit on the drawer's Text tab, so open the drawer and the tab first; `#prayerFindBtn` shows only at phone width (desktop arms skip search typing); Playwright's `selectOption` fires `change` even for the selected value, which no real select does — the same-nusach redraw it showed is not a defect; only resources has footer `details` (the other chrome pages' 0 folds is their markup, not an unmatched handle).
+  - **The Tefillah Trainer:** a 180-line prayer: the layout switch is one task (side by side 417–452 @4×, the largest) — nothing above 100 @1×; the transliteration cost is S570's P3 (the stub's module is instant, so this run does not re-measure it).
+  | found S814
+
 ## S813 (2026-12-03) — pass G on `torah_trainer.html` + `tefillah_trainer.html` (S754 → S813); FOUND 1 + 0, 1 re-found
 
 - [ ] P4 (**NEW S813 Pass G — receipts**) | torah_trainer.html, tefillah_trainer.html |

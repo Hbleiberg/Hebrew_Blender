@@ -102345,3 +102345,29 @@ _(prior)_ **Next session (S813):** **Branch `claude/beautiful-maxwell-87za5h` (S
 ### from Discovery-pass rotation (run one per session, stalest first)
 
 - G print & export fidelity (one tool): 2026-12-03 (**S813 — `torah_trainer.html` + `tefillah_trainer.html` (S754 → S813)**: `g813/torah.mjs` 4 layouts × translation on / off × Letter / A4 × EN light / HE dark / EN dark / HE light + the handout, a 34-verse stub; `tef.mjs` 3 layouts × Translit on / off × the same 8 cells + the handout: 0 page errors, no blank sheet, no dark ink; the Trainer's staff race (P3) and its credits-only sheet (S684, re-queued); findings S813. G-next: trope S761, then fontmaker S761)
+
+_(prior)_ **Next session (S814):** **Branch `claude/beautiful-maxwell-87za5h` (S808–S813, draft PR #438): open → continue; merged → fresh branch off `origin/main`.** `sw.js` **v1642**, FM **6.0**, corpus ?v=**10**, catalog ?v=**9**. ⚑ drift: main=af2ad2b sw=v1642 fm=6.0 migration=0014_saves_tool_tefillah_trainer.sql live=yes functions=eb3e7ad sdk=2.116.0 config=58edf33 keepalive=aed4e7b (main = the S803–S807 merge; the branch adds S808–S813) ⚑ Stalest next (coverage): D tefillah + chrome (S755); M tefillah + atlas (S756); C torah (S758); the oldest suite pass is E (S775). ⚑ Queue: the staff print race (S813 P3, verify first), the RTL fold-arrow convention (F), the FM Enter flake (S807 P4), the generator's footer-alone page (S779 P4), the Translit first pass (S570 P3), the FM Width dialog's scan (S688 P3) — none small. ⚑ Awaiting: S681, S662, S653, S652.
+
+
+<!-- archived by compact-ledger at the S815 boundary, 2026-12-03 -->
+## Compaction (S815, 2026-12-03) — moved verbatim from the live ledger
+
+### from Candidates — aged P4 (found more than 90 sessions before S815)
+
+- [ ] P4 (**NEW S724 M — a wording call first**) | hebrew_dictionary.html | **The word-length badge reads "2L" / "3L" in the Hebrew interface** (`${w.len}L` in the card builder and `_wmBadge('b-len', w.len + 'L')`, no key): a key `{n}L` with a Hebrew abbreviation ("2 אות׳"?) would follow the UI. | found S724
+
+### from Done
+
+- [x] 2026-12-03 | (S814 close-out) | branch/deploy note | **S814 = D on `tefillah_trainer.html` (S755 → S814), clean, so a second surface: the chrome bundle (S755 → S814), clean too; the queue held no small item, so the session stops at the pass.** Branch `claude/beautiful-maxwell-87za5h` (draft PR #438, S808–S814); no page changed, `sw.js` stays v1642; deploy `success` is confirmed after the maintainer's merge.
+
+- [x] 2026-12-03 | (S809 close-out) | branch/deploy note | **S809 = H on `trope_atlas.html` (S750 → S809) + `hebrew_dictionary.html` (S757 → S809): FOUND 0 on the Atlas (its frictions are the four seeded S-items), 1 on the dictionary, FIXED; first the approved shva P2.** Branch `claude/beautiful-maxwell-87za5h` (draft PR #438, continued); `sw.js` v1638 → v1640; corpus `hebrew_words.json` ?v=9 → …[full text: IMPROVEMENT_ARCHIVE.md]
+
+- [x] 2026-12-03 | `629b6b4` | data/hebrew_words.json, hebrew_dictionary.html, flash_cards.html, hebrew_blend_generator.html | **348 corpus transliterations in academic / IPA letters use the plain ones** ("šévet" → "shévet", "ʔɔrɔḏ" → "arad", "gēṭ" → "get", roots "ʾ-b-d" → "'-b-d"; no other field changed; ?v=10 on all three fetchers) | probe `S809-corpus-translit-plain-letters.mjs` passes, the …[full text: IMPROVEMENT_ARCHIVE.md]
+
+### from Per-session log (one line per session)
+
+- 2026-12-01 | **S794** | iters: 1 | tools: none | patterns fixed: none | pass run: D (fontmaker + torah; FOUND 0 new) | gates: none
+
+### from Discovery-pass rotation (run one per session, stalest first)
+
+- D performance (one tool): 2026-12-03 (**S814 — `tefillah_trainer.html` (S755 → S814, 8 page commits) + the chrome bundle (index, resources, contact, privacy, terms, 404, account; S755 → S814)**: `d814/perf.mjs` cold × 1× / 4× × EN light 1280 / HE dark 800, every arm by a real click (a 180-line stub prayer + a 60-line one, Sefaria and the transliteration module stubbed): ready 211–277 @1× / 806–956 @4× (~5,800 nodes), every arm ≤ 100 @1×; @4× side by side 417–452, Page 287–306, the rest ≤ 265; `NOOP=1 REAL=1` (the real catalog): an already-pressed layout, colour mode and TaL AM redraw nothing; `chrome.mjs` 7 pages: ready ≤ 150 @1× / ≤ 485 @4×, the longest task 88 @4× (contact's language switch), the resources folds, the language and the theme by real input. 0 page errors. FOUND 0. D-next: dictionary (S763), trope (S763).)
