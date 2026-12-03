@@ -4,6 +4,16 @@
 > previous session already refuted. Never read it whole. Entries are moved here verbatim from the ledger's Candidates
 > by `scripts/compact-ledger.mjs`; they are records, not open work. Full history: `docs/IMPROVEMENT_ARCHIVE.md`.
 
+
+## S810 (2026-12-03) — pass P on `torah_trainer.html` + `tefillah_trainer.html` (S751 → S810) + `hebrew_dictionary.html` + `trope_tutor.html` (S768 → S810); FOUND 0 on both pairs
+
+- [ ] P4 (**NEW S810 Pass P — receipts**) | torah_trainer.html, tefillah_trainer.html, hebrew_dictionary.html, trope_tutor.html, index.html, js/ivrit-saves.js |
+  - **Harness `p810/` (scratchpad):** `sdk/` the 2.116.0 fixture (`npm pack`; its sha384 equals `sdkIntegrity`), `static.mjs` (the account scripts loaded, both CSP origins, the CSP first after `<meta charset>` past its comment, the `gtag` key list against `AUTH_QUERY_KEYS`, `CORE_ASSETS`; `ROOT=` a copy with three plants — the project origin removed, a fifth auth key, the Trainer out of `CORE_ASSETS` — fired all three), an `awk` map of each key to the hub function it sits in.
+  - **Trap:** the first CSP check required `<meta http-equiv>` straight after `<meta charset>` and failed both Trainers — a comment sits between them; the rule is about the tag order, so the check skips comments.
+  - **Clean arms:** the smokes listed in the rotation row; the Trainers' six rows at export / import / erase / `gather` / `apply`, their tour / hint / width / assignment-fold flags in erase only; the Trope progress and the word lists imported through their merge helpers (`tropeProgressMerge`, `wlMergeIntoStorage`), not by key name; the folder delete's plain confirm deletes nothing (its contents move out), so it needs no `_cloud` twin.
+  - **The Page-view aliyah (fix `a634ebb`):** before, chips 2…7 left the gold chip and the readout on the verse before in every cell (30/44); the pin holds only while the band still sees the verse and ends at the reader's first wheel, touch, key or pointer.
+  | found S810
+
 ## S809 (2026-12-03) — pass H on `trope_atlas.html` + `hebrew_dictionary.html` (S750 / S757 → S809); FOUND 0 + 1, FIXED 1
 
 - [ ] P4 (**NEW S809 Pass H — receipts**) | trope_atlas.html, hebrew_dictionary.html, data/hebrew_words.json |

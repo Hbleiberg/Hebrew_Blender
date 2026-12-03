@@ -84,8 +84,6 @@ printed/exported artifact a student receives, (3) dual-audience (Hebrew + secula
 
 - [ ] P4 (**S806 A; S807: a suite convention, F-shaped — not one arrow**) | flash_cards.html, hebrew_dictionary.html, every fold arrow | **In the Hebrew interface every shut fold arrow but one points right**, away from where its list reads (the emoji ▾, the panel, advanced-section, part-of-speech, vowel-group and folder-tree twisties: `rotate(-90deg)` with no RTL twin; only the dashboard's …[full text: IMPROVEMENT_ARCHIVE.md]
 
-- [ ] P4 (**NEW S803 — the S802 jump's Page-view remainder**) | torah_trainer.html | **In Page view an aliyah chip's jump still leaves the gold chip and the readout on the aliyah before it** (4 of 6 cells): the aliyah's marker sits inline, sharing a line with the previous verse's tail, so the line under the jump bar belongs to that verse; side by side, interlinear and staff are right since …[full text: IMPROVEMENT_ARCHIVE.md]
-
 - [ ] P4 (**NEW S769 M — gate 2 (a shorter label) or the page's `.radio-group` (every segmented control)**) | classroom_dashboard.html | **The drawer's Group Maker mode wraps "Groups of N" onto two lines in both UIs** (קבוצות של / N): the two labels share a 169–181 px group beside a 156–168 px row label, "Groups of N" needs 78–84 px of text in an 80–86 px button with its padding; S701's shot …[full text: IMPROVEMENT_ARCHIVE.md]
 
 - [ ] P4 (**NEW S685 D**) | js/i18n.js, 10 tool pages | **A failed locale fetch leaves every JS-built string a raw key until a retry lands** (the census's failed arm: 25 cells on the tool pages — quick-start chips, nusach names, filter heads; static text keeps its English, the retry heals on `online` / a visible tab / 3 tries): an English fallback for JS strings is a shared-script question …[full text: IMPROVEMENT_ARCHIVE.md]
@@ -344,6 +342,10 @@ _(none)_
 
 ## Done
 
+- [x] 2026-12-03 | (S810 close-out) | branch/deploy note | **S810 = P on `torah_trainer.html` + `tefillah_trainer.html` (S751 → S810), clean, so a second pair: `hebrew_dictionary.html` + `trope_tutor.html` (S768 → S810), clean; then the Page-view aliyah P4 (S803), FIXED.** Branch `claude/beautiful-maxwell-87za5h` (draft PR #438, continued); `sw.js` v1640 → v1641; no corpus, FM or backend change; …[full text: IMPROVEMENT_ARCHIVE.md]
+
+- [x] 2026-12-03 | `a634ebb` | torah_trainer.html | **In Page view an aliyah chip lights the aliyah tapped**: the jump pins the aliyah's first verse as "you are here" while the band still sees it, until the reader scrolls by hand (the inline marker shares its line with the verse before) | probe `S810-torah-page-view-aliyah-chip-lights-the-aliyah-tapped.mjs` 44/44 (5 cells × reduced motion on/off; …[full text: IMPROVEMENT_ARCHIVE.md]
+
 - [x] 2026-12-03 | (S809 close-out) | branch/deploy note | **S809 = H on `trope_atlas.html` (S750 → S809) + `hebrew_dictionary.html` (S757 → S809): FOUND 0 on the Atlas (its frictions are the four seeded S-items), 1 on the dictionary, FIXED; first the approved shva P2.** Branch `claude/beautiful-maxwell-87za5h` (draft PR #438, continued); `sw.js` v1638 → v1640; corpus `hebrew_words.json` ?v=9 → …[full text: IMPROVEMENT_ARCHIVE.md]
 
 - [x] 2026-12-03 | `629b6b4` | data/hebrew_words.json, hebrew_dictionary.html, flash_cards.html, hebrew_blend_generator.html | **348 corpus transliterations in academic / IPA letters use the plain ones** ("šévet" → "shévet", "ʔɔrɔḏ" → "arad", "gēṭ" → "get", roots "ʾ-b-d" → "'-b-d"; no other field changed; ?v=10 on all three fetchers) | probe `S809-corpus-translit-plain-letters.mjs` passes, the …[full text: IMPROVEMENT_ARCHIVE.md]
@@ -376,15 +378,13 @@ _(none)_
 
 - [x] 2026-12-03 | `77c812ee` | flash_cards.html | **An emoji category's subcategories open from the keyboard** (the ▾ was a click-only span inside the checkbox's label; a tick rebuilt the tree shut with the focus on `<body>`; NEW pattern `pointer-only-control`) | probe `S806-flash-emoji-category-opens-by-keyboard.mjs` 21 / 21, the tree before 3 / 21
 
-- [x] 2026-12-03 | (S805 close-out) | branch/deploy note | **S805 = C on `trope_atlas.html` (S745 → S805) + `flash_cards.html` (S753 → S805): FOUND 0 on the Atlas; 1 on Flash Cards (the card-sheet menu), FIXED, and its shape in the shared folder-tree Move menu, FIXED on all six carriers; NEW pattern `popup-closed-by-scroll-drops-focus`.** Branch `claude/upbeat-meitner-bj0i0x` (S803's draft PR …[full text: IMPROVEMENT_ARCHIVE.md]
-
-- [x] 2026-12-03 | `736b5ada` | flash_cards.html | **The card-sheet menu hands the keyboard back when a scroll closes it** (↓ / ↑ / Page Down scrolled the page and closed it under the focus: `<body>`, the next Tab left the page; NEW pattern `popup-closed-by-scroll-drops-focus`) | probe `S805-flash-sheet-menu-scroll-keeps-the-focus.mjs` 24 / 24, the tree before 12 / 24 (steps 2–5 in every cell)
-
 ## Metrics
 
 ### Per-session log (one line per session)
 
 - 2026-12-03 | **S809** | iters: 3 | tools: dictionary ×2, flash_cards ×2, generator ×2, tefillah_trainer, torah_trainer | patterns fixed: none | pass run: H (atlas + dictionary; FOUND 0 + 1) | gates: none
+
+- 2026-12-03 | **S810** | iters: 2 | tools: torah_trainer | patterns fixed: none | pass run: P (torah + tefillah, then dictionary + trope; FOUND 0 + 0) | gates: none
 
 - 2026-12-03 | **S808** | iters: 3 | tools: tefillah_trainer ×2, torah_trainer, dictionary, flash_cards, generator | patterns fixed: none | pass run: H (tefillah; FOUND 3 + 1 gate) | gates: 2 → shva as e, no doubles (queued P2)
 
@@ -422,11 +422,9 @@ _(none)_
 
 - 2026-12-01 | **S791** | iters: 1 | tools: none | patterns fixed: none | pass run: M (trope + generator; FOUND 0) | gates: none
 
-- 2026-12-01 | **S790** | iters: 1 | tools: none | patterns fixed: none | pass run: M (dictionary + torah; FOUND 0) | gates: none
-
 ### Tool coverage (last-touched date per tool)
 
-- **Snapshot S809 (2026-12-03):** hebrew_dictionary ×2, flash_cards ×2, hebrew_blend_generator ×2, tefillah_trainer, torah_trainer, data/hebrew_words.json (the shva P2; pass H on the Atlas + the dictionary: 1 found, FIXED) · S808: tefillah_trainer ×2, torah_trainer, hebrew_dictionary, flash_cards, hebrew_blend_generator (pass H)
+- **Snapshot S810 (2026-12-03):** torah_trainer (pass P on torah + tefillah, then dictionary + trope: 0 found; the Page-view aliyah P4 FIXED) · S809: hebrew_dictionary ×2, flash_cards ×2, hebrew_blend_generator ×2, tefillah_trainer, torah_trainer, data/hebrew_words.json (the shva P2; pass H)
 
 ### Pattern health (one status line per pattern — shape, owner, detection and record: docs/reference/loop-patterns.md)
 
@@ -810,7 +808,7 @@ _(none)_
 
 ### Discovery-pass rotation (run one per session, stalest first)
 
-- P accounts & cloud (one surface): 2026-12-02 (**S803 — `trope_atlas.html` (S743 → S803) + the chrome bundle (S748 → S803)**: with the 2.116.0 `--sdk` fixture `smoke-account` 112 / 112, `smoke-saves` 15 / 15, `smoke-tools` 249 / 249, `smoke-account-page` 65 / 65; static: the registry rows at the hub's five AllTools sites, the account origins in CSP only where the account scripts load, …[full text: IMPROVEMENT_ARCHIVE.md]
+- P accounts & cloud (one surface): 2026-12-03 (**S810 — `torah_trainer.html` + `tefillah_trainer.html` (S751 → S810) + `hebrew_dictionary.html` + `trope_tutor.html` (S768 → S810)**: with the 2.116.0 `--sdk` fixture (SRI equal to the pin) `smoke-tools` torah 27 / 27, tefillah 16 / 16, dictionary 22 / 22, trope 14 / 14, `smoke-assignments` 150 / 150, `smoke-migration` 63 / 63, `smoke-sync` 264 / …[full text: IMPROVEMENT_ARCHIVE.md]
 
 - O deslop — AI-design-tell sweep (one surface): SKIP since S403 — the sandbox refuses to execute the third-party detector ("Code from External"); runs again once the maintainer commits a `.claude/settings.json` permission rule for it (`docs/reference/deslop-detector.md`). Last run 2026-09-08 (S346, `flash_cards.html`, 6th O; the S399/S403 refusals are in the archive).
 
@@ -844,4 +842,4 @@ _(none)_
 
 - F cross-tool consistency: 2026-12-01 (**S783 — 43rd F, share buttons and their links (S717's F-next)**: 6 carriers — the generator `#shareBtn`, the dictionary `#dictShareBtn`, Flash Cards `#copyShareLinkBtn` (+ the results' `#shareDeckBtn`, the same writer), the Torah and Tefillah Trainers' `#ttShareBtn`, `letter_discrimination.html` `#ldLinkBtn`; `f783/share.mjs` by real clicks × clipboard …[full text: IMPROVEMENT_ARCHIVE.md]
 
-**Next session (S810):** **Branch `claude/beautiful-maxwell-87za5h` (S808–S809, draft PR #438): open → continue; merged → fresh branch off `origin/main`.** `sw.js` **v1640**, FM **6.0**, corpus ?v=**10**, catalog ?v=**9**. ⚑ drift: main=af2ad2b sw=v1640 fm=6.0 migration=0014_saves_tool_tefillah_trainer.sql live=yes functions=eb3e7ad sdk=2.116.0 config=58edf33 keepalive=aed4e7b (main = the S803–S807 merge; the branch adds S808–S809) ⚑ Stalest next (coverage): P torah + tefillah (S751); N tefillah + trope (S752); C tefillah (S753); G torah + tefillah (S754); the oldest suite pass is E (S775). ⚑ Corpus: 4 transliterations keep punctuation (’ ״ –) by design (`S809-corpus-translit-plain-letters.mjs` allows them). ⚑ Queue: the RTL fold-arrow convention (F), the FM Enter flake (S807 P4), the generator's footer-alone page (S779 P4), the Translit first pass (S570 P3), the FM Width dialog's scan (S688 P3), the Page-view aliyah readout (S803 P4). ⚑ Awaiting: S681, S662, S653, S652.
+**Next session (S811):** **Branch `claude/beautiful-maxwell-87za5h` (S808–S810, draft PR #438): open → continue; merged → fresh branch off `origin/main`.** `sw.js` **v1641**, FM **6.0**, corpus ?v=**10**, catalog ?v=**9**. ⚑ drift: main=af2ad2b sw=v1641 fm=6.0 migration=0014_saves_tool_tefillah_trainer.sql live=yes functions=eb3e7ad sdk=2.116.0 config=58edf33 keepalive=aed4e7b (main = the S803–S807 merge; the branch adds S808–S810) ⚑ Stalest next (coverage): N tefillah + trope (S752); C tefillah (S753); G torah + tefillah (S754); the oldest suite pass is E (S775). ⚑ Queue: the RTL fold-arrow convention (F), the FM Enter flake (S807 P4), the generator's footer-alone page (S779 P4), the Translit first pass (S570 P3), the FM Width dialog's scan (S688 P3). ⚑ Awaiting: S681, S662, S653, S652.
