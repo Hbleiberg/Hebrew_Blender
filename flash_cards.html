@@ -1884,8 +1884,11 @@ body.dark .emoji-gender-btn.active { background:#0a0f1c; color:#fff; }
 .emoji-cat-row input { accent-color:var(--gold); width:12px; height:12px; cursor:pointer; flex-shrink:0; }
 .emoji-cat-row.is-cat { font-weight:600; color:var(--ink); }
 .emoji-cat-row.is-sub { padding-inline-start:14px; font-size:0.7rem; color:var(--muted); }
-.emoji-cat-row > span:not(.emoji-cat-arrow):not(.emoji-cat-count) { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; min-width:0; }
-.emoji-cat-arrow { display:inline-block; width:9px; font-size:0.65rem; color:var(--muted); transition:transform 0.15s; flex-shrink:0; }
+.emoji-cat-row > span:not(.emoji-cat-arrow):not(.emoji-cat-count), .emoji-cat-lbl > span:not(.emoji-cat-count) { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; min-width:0; }
+/* a category's row: its ▾ (the disclosure button), then the label of its checkbox, name and count */
+.emoji-cat-lbl { display:flex; align-items:center; gap:5px; flex:1; min-width:0; cursor:pointer; }
+.emoji-cat-arrow { display:inline-flex; align-items:center; justify-content:center; width:14px; align-self:stretch; padding:0; margin-inline-end:-3px; border:0; border-radius:3px; background:none; font:inherit; font-size:0.65rem; color:var(--muted); cursor:pointer; transition:transform 0.15s; flex-shrink:0; }
+.emoji-cat-arrow:focus-visible { outline:2px solid var(--focus-ring); outline-offset:1px; }
 .emoji-cat-group.collapsed .emoji-cat-arrow { transform:rotate(-90deg); }
 .emoji-cat-group.collapsed .emoji-sub-list { display:none; }
 .emoji-cat-count { margin-inline-start:auto; font-size:0.6rem; color:var(--muted); font-weight:400; flex-shrink:0; }
@@ -3344,6 +3347,7 @@ let emojiShowTranslit = true;
 let emojiShowGender = true;
 let emojiGenderSide = 'both';           // 'emoji' | 'hebrew' | 'both' (where ♂/♀ glyph appears)
 let selectedEmojiSubs = new Set();      // "Category|Subcategory" strings; populated after fetch
+const _emojiOpenCats = new Set();       // the categories opened by their ▾: a tick rebuilds the tree, and they stay open
 // ── Words sub-mode ──
 let wordsSource = 'mylists';            // 'mylists' | 'alldict'
 let selectedWordListIds = new Set();   // runtime, by store id (settings persists NAMES)
@@ -4406,6 +4410,8 @@ function renderEmojiCatTree() {
     tree.appendChild(note);
     return;
   }
+  // A tick rebuilds the tree: the focused box or ▾ is replaced, so its replacement takes the focus back (below).
+  const hadFocus = tree.contains(document.activeElement) ? document.activeElement.dataset.emojiFocus : null;
   // Pre-count entries per subcategory
   const subCounts = {};
   EMOJI_DATA.emojis.forEach(e => {
@@ -4420,27 +4426,42 @@ function renderEmojiCatTree() {
     const noneSelected = totalSelected === 0;
     const totalCount = subs.reduce((n, s) => n + (subCounts[c.name + '|' + s] || 0), 0);
     const group = document.createElement('div');
-    group.className = 'emoji-cat-group collapsed';
-    const catRow = document.createElement('label');
+    group.className = 'emoji-cat-group' + (_emojiOpenCats.has(c.name) ? '' : ' collapsed');
+    const catRow = document.createElement('div');
     catRow.className = 'emoji-cat-row is-cat';
-    const arrow = document.createElement('span');
+    // The ▾ is the category's disclosure button (Enter / Space open and close it, aria-expanded states it): as a span
+    // with only a click listener it was the one way to the subcategories, and no keyboard reached it. It sits beside the
+    // checkbox's label, not in it, so the checkbox keeps its name (pattern pointer-only-control).
+    const arrow = document.createElement('button');
+    arrow.type = 'button';
     arrow.className = 'emoji-cat-arrow';
     arrow.textContent = '▾';
-    arrow.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); group.classList.toggle('collapsed'); });
+    arrow.dataset.emojiFocus = 'open|' + c.name;
+    arrow.setAttribute('aria-expanded', String(_emojiOpenCats.has(c.name)));
+    arrow.setAttribute('aria-label', I18n.t('flashcards.mode.emoji_subcats_aria', { name: c.name }));
+    arrow.addEventListener('click', () => {
+      const open = !group.classList.toggle('collapsed');
+      if (open) _emojiOpenCats.add(c.name); else _emojiOpenCats.delete(c.name);
+      arrow.setAttribute('aria-expanded', String(open));
+    });
+    const catLbl = document.createElement('label');
+    catLbl.className = 'emoji-cat-lbl';
     const cb = document.createElement('input');
     cb.type = 'checkbox';
     cb.checked = allSelected;
     cb.indeterminate = !allSelected && !noneSelected;
+    cb.dataset.emojiFocus = 'cat|' + c.name;
     cb.addEventListener('change', e => toggleEmojiCat(c.name, e.target.checked));
-    catRow.appendChild(arrow);
-    catRow.appendChild(cb);
+    catLbl.appendChild(cb);
     const nameSpan = document.createElement('span');
     nameSpan.textContent = c.name;
-    catRow.appendChild(nameSpan);
+    catLbl.appendChild(nameSpan);
     const cnt = document.createElement('span');
     cnt.className = 'emoji-cat-count';
     cnt.textContent = totalCount;
-    catRow.appendChild(cnt);
+    catLbl.appendChild(cnt);
+    catRow.appendChild(arrow);
+    catRow.appendChild(catLbl);
     group.appendChild(catRow);
     const subList = document.createElement('div');
     subList.className = 'emoji-sub-list';
@@ -4450,6 +4471,7 @@ function renderEmojiCatTree() {
       const scb = document.createElement('input');
       scb.type = 'checkbox';
       scb.checked = selectedEmojiSubs.has(c.name + '|' + s);
+      scb.dataset.emojiFocus = 'sub|' + c.name + '|' + s;
       scb.addEventListener('change', e => toggleEmojiSub(c.name, s, e.target.checked));
       subRow.appendChild(scb);
       const sn = document.createElement('span');
@@ -4464,6 +4486,7 @@ function renderEmojiCatTree() {
     group.appendChild(subList);
     tree.appendChild(group);
   });
+  if (hadFocus) { const el = [...tree.querySelectorAll('[data-emoji-focus]')].find(e => e.dataset.emojiFocus === hadFocus); if (el) el.focus({ preventScroll: true }); }
 }
 
 function toggleEmojiCat(catName, checked) {

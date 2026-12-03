@@ -1353,6 +1353,7 @@ flashcards.mode.range_label,Range:,טווח:,numbers mode range label,
 flashcards.mode.select_all,All,הכל,color/emoji selection button,
 flashcards.mode.select_main_colors,Main Colors,צבעים עיקריים,colors selection button,
 flashcards.mode.select_none,None,ללא,color/emoji selection button,
+flashcards.mode.emoji_subcats_aria,{name} subcategories,תת-קטגוריות של {name},emoji category ▾ disclosure button aria-label (aria-expanded says open or closed; the name is directory data),do not translate {…}
 flashcards.mode.show_number,Show Number,הצג מספר,numbers front pill,
 flashcards.mode.show_transliteration,Show transliteration,הצג תעתיק,checkbox label (shared across sub-modes),
 flashcards.mode.show_words,Show Words,הצג מילים,numbers front pill,
