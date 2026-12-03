@@ -8345,7 +8345,14 @@ function _sheetMenuDoc(e) {
   const m = document.getElementById('sheetMenu'), b = document.getElementById('printSheetBtn');
   if (!m.contains(e.target) && !b.contains(e.target)) closeSheetMenu();
 }
-function _sheetMenuScroll() { closeSheetMenu(); }
+// A scroll or resize closes the menu (it is placed against its button). With the keyboard inside it, ↓ / ↑ / Page Down
+// scroll the page (its switches and Print take none of them): hidden under the focus, the menu dropped it to <body>
+// and the next Tab left the page. The button takes it back, and the page stays where the key scrolled it.
+function _sheetMenuScroll() {
+  const inside = document.getElementById('sheetMenu').contains(document.activeElement);
+  closeSheetMenu();
+  if (inside) document.getElementById('printSheetBtn').focus({ preventScroll: true });
+}
 function _sheetMenuKey(e) {
   if (e.key === 'Escape') { e.preventDefault(); closeSheetMenu(true); return; }
   if (e.key !== 'Tab') return;

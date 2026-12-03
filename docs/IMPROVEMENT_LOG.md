@@ -408,6 +408,8 @@ _(none)_
 
 ### Pattern health (one status line per pattern — shape, owner, detection and record: docs/reference/loop-patterns.md)
 
+- `popup-closed-by-scroll-drops-focus` | ACTIVE | owner C | det: recipe | last S805 | streak 0
+
 - `jump-through-unrendered-rows-lands-off` | ACTIVE | owner N | det: recipe | last S802 | streak 0 | hits 2
 
 - `reading-named-in-english-in-the-hebrew-ui` | ACTIVE | owner K | det: recipe | last S776 | streak 0 | hits 2

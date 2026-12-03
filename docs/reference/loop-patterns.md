@@ -17,7 +17,15 @@
 >
 > _(history)_ **The per-sweep result rows (S141–S357, 83 rows) moved verbatim to `docs/IMPROVEMENT_ARCHIVE.md` in S361 ("Sweep-status rows moved out of the ledger"); the current state of every pattern lives in Pattern health above.** Grep …[full text: IMPROVEMENT_ARCHIVE.md]
 
-## Active, draft and guard patterns (172; newest first, as the ledger lists them)
+## Active, draft and guard patterns (173; newest first, as the ledger lists them)
+
+## `popup-closed-by-scroll-drops-focus`
+- **Status:** ACTIVE · **Owner:** C · **Consequence:** normal · **Last:** S805 · **Streak:** 0 · **Detector:** recipe
+- **Shape:** a popup placed against its trigger (`position:fixed`, at the end of `<body>`) closes itself on `scroll` / `resize` and moves the keyboard into itself on open, but its scroll / resize close returns no focus (a listener-called `close(e)` sees an Event where its `refocus === true` test wants `true`): a key the popup does not take — ↓ / ↑ where it has no arrow handling, Page Down, Home / End, or a rotation — scrolls the page, the popup hides under the focus, the focus falls to `<body>` and the next Tab leaves the page or starts again at its skip link (either way the keyboard's place is lost).
+- **Detection (recipe):** static — `addEventListener('scroll', <close>, true)` (or `'resize'`) beside a `.focus()` into the popup on open, where the close called by those listeners hands no focus back; runtime — reach the trigger by Tab, Enter, press ↓ and Page Down with the page room to scroll (from its top: at the foot nothing scrolls and nothing closes), then read `activeElement` and Tab once more: the trigger, then a control, never `<body>`. Controls: Escape closes back to the trigger; an outside click keeps its own target.
+- **Fix shape:** on a scroll / resize close, if the focus was inside the popup, `trigger.focus({ preventScroll: true })` (the page stays where the key scrolled it); an outside click keeps its target, Escape keeps its own refocus.
+- **Carriers:** flash_cards `#sheetMenu` (`_sheetMenuScroll`; no arrow handling, so ↓ closes it) FIXED S805; the shared folder-tree block's Move menu (`closeMenu`, 6 carriers: index, flash_cards, generator, dashboard, tefillah, torah — ↓ / ↑ handled; measured S805 on Flash Cards' presets: Page Down, End and a resize close it, `<body>`, the next Tab at the skip link) open; classroom_dashboard's week-day menu (`closeWeekDayMenu`, the same code, not yet run) open. Exempt: tooltips that hide on scroll (the focus is on the trigger, never inside them) and the tours' `_tourReposition` (repositions, never closes).
+- **Record (S805, C — NEW):** Flash Cards' card-sheet menu, by real keys from Start: Enter opens it into its first switch, ↓ scrolls the page 40px and closes it, `activeElement` = `<body>` and the next Tab leaves the page (EN light 1280, HE dark 800, EN dark 390); Page Down and a resize the same. FIXED; probe `scripts/loop/probes/S805-flash-sheet-menu-scroll-keeps-the-focus.mjs` 24 / 24, the tree before 12 / 24 (steps 2–5 in every cell; both controls pass on both trees).
 
 ## `jump-through-unrendered-rows-lands-off`
 - **Status:** ACTIVE · **Owner:** N · **Consequence:** normal · **Last:** S802 · **Streak:** 0 · **Hits:** 2 · **Detector:** recipe
