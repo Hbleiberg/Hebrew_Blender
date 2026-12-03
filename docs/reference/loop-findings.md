@@ -5,6 +5,15 @@
 > by `scripts/compact-ledger.mjs`; they are records, not open work. Full history: `docs/IMPROVEMENT_ARCHIVE.md`.
 
 
+## S811 (2026-12-03) — pass N on `tefillah_trainer.html` + `trope_tutor.html` (S752 → S811) + `hebrew_dictionary.html` (S762 → S811); FOUND 0 + 0 + 1, FIXED
+
+- [ ] P4 (**NEW S811 Pass N — receipts and traps**) | tefillah_trainer.html, trope_tutor.html, hebrew_dictionary.html |
+  - **Harness `n811/` (scratchpad):** `lib.mjs` (re-exports `h808/lib.mjs`'s server, its Sefaria and Google Fonts curl cache and `open()`, with the six S807 descriptors and the `census()` of overflow, elements escaping the screen and clipped text), `tef.mjs` + `tef2.mjs` + `tef3.mjs`, `tut.mjs`, `dict.mjs`, `tab.mjs` (text rects under the show-sidebar tab), `perf.mjs`, `after.mjs`; every step by `tap()`.
+  - **Clean:** see the rotation row; the favorite name field has no `autocapitalize` (iOS's default sentence case suits a name), the dictionary search `autocapitalize=none`, `autocorrect=off`.
+  - **The defect the census missed:** a fixed edge tab over text is neither overflow nor an escape — a screenshot showed it; `tab.mjs` measures it (4px on iPhone 13 and Pixel 7 landscape only, never at 800 / 1024×600 / 1280).
+  - **Traps:** (1) in the default Ashkenaz text Ashrei renders as one `.tt-verse`, so `.tt-verse:nth(3)` waits out its timeout — take the first; the reading's rows are `.tt-verse`, not `[data-vk]` / `.tt-line` (the Torah Trainer's). (2) The Tefillah `#ttShareBtn` sits in the drawer's Share tab. (3) The Tutor's Drill choices re-render after an answer: one 320px run hit a detached element; re-run alone it passed. (4) The Tutor's "Audio unavailable" toast is the aborted audio origin, not a defect.
+  | found S811
+
 ## S810 (2026-12-03) — pass P on `torah_trainer.html` + `tefillah_trainer.html` (S751 → S810) + `hebrew_dictionary.html` + `trope_tutor.html` (S768 → S810); FOUND 0 on both pairs
 
 - [ ] P4 (**NEW S810 Pass P — receipts**) | torah_trainer.html, tefillah_trainer.html, hebrew_dictionary.html, trope_tutor.html, index.html, js/ivrit-saves.js |

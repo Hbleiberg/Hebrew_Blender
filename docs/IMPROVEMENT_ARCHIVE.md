@@ -102230,6 +102230,8 @@ _(prior)_ **Next session (S809):** **Branch `claude/beautiful-maxwell-87za5h` (S
 
 _(prior)_ **Next session (S810):** **Branch `claude/beautiful-maxwell-87za5h` (S808–S809, draft PR #438): open → continue; merged → fresh branch off `origin/main`.** `sw.js` **v1640**, FM **6.0**, corpus ?v=**10**, catalog ?v=**9**. ⚑ drift: main=af2ad2b sw=v1640 fm=6.0 migration=0014_saves_tool_tefillah_trainer.sql live=yes functions=eb3e7ad sdk=2.116.0 config=58edf33 keepalive=aed4e7b (main = the S803–S807 merge; the branch adds S808–S809) ⚑ Stalest next (coverage): P torah + tefillah (S751); N tefillah + trope (S752); C tefillah (S753); G torah + tefillah (S754); the oldest suite pass is E (S775). ⚑ Corpus: 4 transliterations keep punctuation (’ ״ –) by design (`S809-corpus-translit-plain-letters.mjs` allows them). ⚑ Queue: the RTL fold-arrow convention (F), the FM Enter flake (S807 P4), the generator's footer-alone page (S779 P4), the Translit first pass (S570 P3), the FM Width dialog's scan (S688 P3), the Page-view aliyah readout (S803 P4). ⚑ Awaiting: S681, S662, S653, S652.
 
+_(prior)_ **Next session (S811):** **Branch `claude/beautiful-maxwell-87za5h` (S808–S810, draft PR #438): open → continue; merged → fresh branch off `origin/main`.** `sw.js` **v1641**, FM **6.0**, corpus ?v=**10**, catalog ?v=**9**. ⚑ drift: main=af2ad2b sw=v1641 fm=6.0 migration=0014_saves_tool_tefillah_trainer.sql live=yes functions=eb3e7ad sdk=2.116.0 config=58edf33 keepalive=aed4e7b (main = the S803–S807 merge; the branch adds S808–S810) ⚑ Stalest next (coverage): N tefillah + trope (S752); C tefillah (S753); G torah + tefillah (S754); the oldest suite pass is E (S775). ⚑ Queue: the RTL fold-arrow convention (F), the FM Enter flake (S807 P4), the generator's footer-alone page (S779 P4), the Translit first pass (S570 P3), the FM Width dialog's scan (S688 P3). ⚑ Awaiting: S681, S662, S653, S652.
+
 
 <!-- archived by compact-ledger at the S811 boundary, 2026-12-03 -->
 ## Compaction (S811, 2026-12-03) — moved verbatim from the live ledger
@@ -102251,3 +102253,39 @@ _(prior)_ **Next session (S810):** **Branch `claude/beautiful-maxwell-87za5h` (S
 ### from Discovery-pass rotation (run one per session, stalest first)
 
 - P accounts & cloud (one surface): 2026-12-03 (**S810 — `torah_trainer.html` + `tefillah_trainer.html` (S751 → S810) + `hebrew_dictionary.html` + `trope_tutor.html` (S768 → S810)**: with the 2.116.0 `--sdk` fixture (SRI equal to the pin) `smoke-tools` torah 27 / 27, tefillah 16 / 16, dictionary 22 / 22, trope 14 / 14, `smoke-assignments` 150 / 150, `smoke-migration` 63 / 63, `smoke-sync` 264 / 264 alone (D31 red once in the parallel run: the S573 candidate); static: the 6 Trainer rows + Trope progress / settings and the word lists at the hub's five sites, erase-only flags in erase, every reset / delete confirm with its `_cloud` twin, both CSP origins, the `gtag` keys equal to `AUTH_QUERY_KEYS`, the five modules + `account.html` in `CORE_ASSETS` (3 plants fired); `TOOLS` = the CHECK of `0014`; live read-only: 14 migrations, the two advisors known, both functions JWT-on, the keep-alive green. FOUND 0 + 0; findings S810. P-next: parsha_emojis + name_tags (S778).)
+
+
+<!-- archived by compact-ledger at the S812 boundary, 2026-12-03 -->
+## Compaction (S812, 2026-12-03) — moved verbatim from the live ledger
+
+### from Candidates — aged P4 (found more than 90 sessions before S812)
+
+- [ ] P4 (**NEW S721 M — a wording call first**) | Hebrew_Font_Maker.html | **The stage's guide labels stay English in the Hebrew interface** (`GUIDE_LBL`: top, cap, x-height, asc, lamed, desc; the baseline's label is translated): type-design abbreviations in monospace — translate them or mark them `i18n-ignore` as terms. | found S721
+
+### from Done
+
+- [x] 2026-12-03 | (S811 close-out) | branch/deploy note | **S811 = N on `tefillah_trainer.html` + `trope_tutor.html` (S752 → S811), clean, so a second surface: `hebrew_dictionary.html` (S762 → S811), 1 found, FIXED; the queue held no small item (the fold-arrow convention is F's, the footer-alone page was reverted, Translit and the Width scan are not small), so the session stops at 2 iterations.** Branch `claude/beautiful-maxwell-87za5h` (draft PR #438, continued); `sw.js` v1641 → v1642; no corpus, FM or backend change; no live read (N needs none). Decisions deferred to maintainer: none new.
+
+- [x] 2026-12-03 | `2890f59` | hebrew_dictionary.html | **On a phone held sideways the word count clears the show-sidebar tab**: the tab (fixed at 50vh, 24px) landed on the toolbar's first row over its 20px start padding; under `(pointer:coarse) and (max-height:500px)`, while the sidebar is hidden, the row starts 30px in | probe `S811-dictionary-landscape-phone-count-clears-the-sidebar-tab.mjs` 6/6 (iPhone 13 + Pixel 7 landscape × EN/HE, desktop 1280 × EN/HE keeps 20px), control (HEAD before) 4/6 fail; 0 page errors at 1280 light / 800 HE dark; check-i18n clean
+
+- [x] 2026-12-03 | `b7659cc7` | hebrew_dictionary.html, flash_cards.html | **The emoji category tree's targets fill 24px rows** (fix 1 had left the dictionary's category label 14px tall in its row; Flash Cards' rows 22px, ▾ 14×18 → the dictionary's measures; pattern `sub-floor touch target`) | an edge-click check, both pages × 3 cells: 24 / 24, the previous commit 12 / 24; the S806 / S807 tree …[full text: IMPROVEMENT_ARCHIVE.md]
+
+- [x] 2026-12-03 | `e7e12c64` | hebrew_dictionary.html | **An emoji category's ▾ sits beside its checkbox, and a tick keeps the list open** (the ▾'s name led every category checkbox's; a tick shut the open category and dropped the focus; Flash Cards' S806 shape) | probe `S807-dictionary-emoji-category-keeps-its-place.mjs` 30 / 30, the tree before 9 / 30
+
+- [x] 2026-12-03 | (S806 close-out) | branch/deploy note | **S806 = A (45th, `b5774d1a..c7680346`: 94 commits, nearly all loop fixes): the four ACTIVE recipe patterns never swept, suite-wide, + a NEW recipe `pointer-only-control`: FOUND 4 (parse-per-call ×2, pointer-only ×2), FIXED all in 3 commits, + S805's queued P4 (the dashboard day menu).** Branch `claude/upbeat-meitner-bj0i0x` (S803's draft …[full text: IMPROVEMENT_ARCHIVE.md]
+
+- [x] 2026-12-03 | `8088ff1e` | classroom_dashboard.html | **The week editor's ⋯ day menu hands the keyboard back when a scroll or resize closes it** (Page Down, End and a resize left `<body>`, outside the editor's Tab trap; pattern `popup-closed-by-scroll-drops-focus`, its third carrier) | probe `S806-dashboard-day-menu-scroll-keeps-the-focus.mjs` 27 / 27, the tree before 18 / 27
+
+- [x] 2026-12-03 | `82a39c09` | torah_trainer.html, tefillah_trainer.html | **The Favorites list parses its store once per change, not once per row** (102 parses per redraw of 100 favorites, 211–264 ms at 4×; pattern `parse-per-call on a growing store`) | probe `S806-trainer-favorites-list-parses-once.mjs` 24 / 24, the tree before 16 / 24
+
+- [x] 2026-12-03 | `0bf1efbc` | Hebrew_Font_Maker.html | **The upload zone's "browse" picks a file from the keyboard** (a span with an onclick: the zone took a file only by a drag or a mouse; NEW pattern `pointer-only-control`) | probe `S806-fontmaker-browse-picks-a-file-by-keyboard.mjs` 13 / 13, the tree before 4 / 13
+
+- [x] 2026-12-03 | `77c812ee` | flash_cards.html | **An emoji category's subcategories open from the keyboard** (the ▾ was a click-only span inside the checkbox's label; a tick rebuilt the tree shut with the focus on `<body>`; NEW pattern `pointer-only-control`) | probe `S806-flash-emoji-category-opens-by-keyboard.mjs` 21 / 21, the tree before 3 / 21
+
+### from Per-session log (one line per session)
+
+- 2026-12-01 | **S791** | iters: 1 | tools: none | patterns fixed: none | pass run: M (trope + generator; FOUND 0) | gates: none
+
+### from Discovery-pass rotation (run one per session, stalest first)
+
+- N mobile & touch (one tool): 2026-12-03 (**S811 — `tefillah_trainer.html` + `trope_tutor.html` (S752 → S811) + `hebrew_dictionary.html` (S762 → S811)**: `n811/` six real descriptors (320 SE EN light, iPhone 13 EN dark / HE light + landscape HE dark, Pixel 7 HE dark, Galaxy S8 EN light) by taps, the real web fonts: the Tefillah Trainer (Ashrei, Find + typed search, Translit and Translation bars, a word and its copy button, the settings drawer to its end and its close, the Share tab's Copy link, the favorite window, fullscreen and its exit), the Trope Tutor (Learn and a family chip, Phrases, a Drill answered, Settings to its end) and the dictionary (typed search, the Hebrew keyboard, a word card's window and its close, the sidebar, Word Lists): 0 overflow, 0 escapes, 0 clipped text, 0 page errors, every dialog's close on screen and hit-testable; arms 2–3 unchanged (the favorites dialog's 88vh settled S587); 4× CPU the Tefillah render 634 ms, the Tutor's Learn 570 / Drill 465 ms. FOUND 1 by eye on the dictionary (the census sees no fixed overlap): on a landscape phone the show-sidebar tab covered the word count by 4px — FIXED `2890f59`. N-next: fontmaker (S762), then dashboard + name_tags (S767).)
