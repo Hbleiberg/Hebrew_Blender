@@ -80,6 +80,8 @@ printed/exported artifact a student receives, (3) dual-audience (Hebrew + secula
 
 - [ ] P4 (**NEW S721 M — a wording call first**) | Hebrew_Font_Maker.html | **The stage's guide labels stay English in the Hebrew interface** (`GUIDE_LBL`: top, cap, x-height, asc, lamed, desc; the baseline's label is translated): type-design abbreviations in monospace — translate them or mark them `i18n-ignore` as terms. | found S721
 
+- [ ] P4 (**NEW S805 C — pattern `popup-closed-by-scroll-drops-focus`, its third carrier; the session's cap on the pattern**) | classroom_dashboard.html | **The week editor's ⋯ day menu closes on scroll or resize without handing the focus back** (`closeWeekDayMenu(refocus)` tests `refocus === true`, and its listeners pass an Event): Page Down or End in it leaves `<body>` — the fix the Move menu …[full text: IMPROVEMENT_ARCHIVE.md]
+
 - [ ] P4 (**NEW S803 — the S802 jump's Page-view remainder**) | torah_trainer.html | **In Page view an aliyah chip's jump still leaves the gold chip and the readout on the aliyah before it** (4 of 6 cells): the aliyah's marker sits inline, sharing a line with the previous verse's tail, so the line under the jump bar belongs to that verse; side by side, interlinear and staff are right since …[full text: IMPROVEMENT_ARCHIVE.md]
 
 - [ ] P4 (**NEW S769 M — gate 2 (a shorter label) or the page's `.radio-group` (every segmented control)**) | classroom_dashboard.html | **The drawer's Group Maker mode wraps "Groups of N" onto two lines in both UIs** (קבוצות של / N): the two labels share a 169–181 px group beside a 156–168 px row label, "Groups of N" needs 78–84 px of text in an 80–86 px button with its padding; S701's shot …[full text: IMPROVEMENT_ARCHIVE.md]
@@ -340,6 +342,10 @@ _(none)_
 
 ## Done
 
+- [x] 2026-12-03 | (S805 close-out) | branch/deploy note | **S805 = C on `trope_atlas.html` (S745 → S805) + `flash_cards.html` (S753 → S805): FOUND 0 on the Atlas; 1 on Flash Cards (the card-sheet menu), FIXED, and its shape in the shared folder-tree Move menu, FIXED on all six carriers; NEW pattern `popup-closed-by-scroll-drops-focus`.** Branch `claude/upbeat-meitner-bj0i0x` (S803's draft PR …[full text: IMPROVEMENT_ARCHIVE.md]
+
+- [x] 2026-12-03 | `736b5ada` | flash_cards.html | **The card-sheet menu hands the keyboard back when a scroll closes it** (↓ / ↑ / Page Down scrolled the page and closed it under the focus: `<body>`, the next Tab left the page; NEW pattern `popup-closed-by-scroll-drops-focus`) | probe `S805-flash-sheet-menu-scroll-keeps-the-focus.mjs` 24 / 24, the tree before 12 / 24 (steps 2–5 in every cell)
+
 - [x] 2026-12-02 | (S804 close-out) | branch/deploy note | **S804 = D on `hebrew_blend_generator.html` (S744 → S804) + `trope_atlas.html` (S744 → S804): FOUND 0 on the generator, 1 on the Atlas, FIXED.** Branch `claude/upbeat-meitner-bj0i0x` (S803's draft PR #437, still open); `sw.js` v1625 → v1626. No live write; no live read this session. The S665 Atlas probe re-trued (its Tab count, stale …[full text: IMPROVEMENT_ARCHIVE.md]
 
 - [x] 2026-12-02 | `509dc73d` | trope_atlas.html | **A press on an already-pressed chip (Grid, Stacked, All) rebuilds nothing** (it redrew ~1,200 staffs, 246–321 ms @1× / 1.2–1.5 s @4×, and the view chips stopped a figure singing) | probe `S804-atlas-pressed-chip-keeps-the-table.mjs` 24 / 24, the tree before 15 / 24 (the three pressed steps × 3 cells); the S577, S620, S628, S671 probes green, …[full text: IMPROVEMENT_ARCHIVE.md]
@@ -356,11 +362,11 @@ _(none)_
 
 - [x] 2026-12-01 | (S801 close-out) | branch/deploy note | **S801 = G on the chrome bundle (S741 → S801) + `trope_atlas.html` (S749 → S801): FOUND 0 on both.** Branch `claude/zen-euler-r7upd4`, draft PR #435; `sw.js` v1619 (no precached file changed). No live read this session. Decisions deferred to maintainer: none new (the S782 and S783 gate questions stay open, unanswered).
 
-- [x] 2026-12-01 | (S800 close-out) | branch/deploy note | **S800 = P on `flash_cards.html` (S739 → S800) + `hebrew_blend_generator.html` (S743 → S800): FOUND 0 on both.** Branch `claude/zen-euler-r7upd4`, draft PR #435; `sw.js` v1619 (no precached file changed). Live read-only: the migration list, both advisors, both functions and the keep-alive read again — as S793. Decisions deferred to …[full text: IMPROVEMENT_ARCHIVE.md]
-
 ## Metrics
 
 ### Per-session log (one line per session)
+
+- 2026-12-03 | **S805** | iters: 3 | tools: flash_cards ×2, index, generator, dashboard, tefillah_trainer, torah_trainer | patterns fixed: popup-closed-by-scroll-drops-focus (NEW; 2 of 3 carriers) | pass run: C (atlas + flash; FOUND 0 + 1, FIXED) | gates: none
 
 - 2026-12-02 | **S804** | iters: 2 | tools: trope_atlas | patterns fixed: none | pass run: D (generator + atlas; FOUND 1, FIXED 1) | gates: none
 
@@ -400,11 +406,9 @@ _(none)_
 
 - 2026-12-01 | **S786** | iters: 1 | tools: none | patterns fixed: none | pass run: C (name_tags + dictionary; FOUND 0) | gates: none
 
-- 2026-12-01 | **S785** | iters: 1 | tools: none | patterns fixed: none | pass run: N (letter_learner + parsha_emojis; FOUND 0) | gates: none
-
 ### Tool coverage (last-touched date per tool)
 
-- **Snapshot S804 (2026-12-02):** trope_atlas (pass D on generator + atlas, FOUND 1, FIXED 1) · S803: torah_trainer ×2, tefillah_trainer, generator, dictionary, flash_cards, parsha_emojis ×2 (pass P)
+- **Snapshot S805 (2026-12-03):** flash_cards ×2, index, generator, dashboard, tefillah_trainer, torah_trainer (pass C on atlas + flash, FOUND 1 + its shared twin, FIXED 2) · S804: trope_atlas (pass D)
 
 ### Pattern health (one status line per pattern — shape, owner, detection and record: docs/reference/loop-patterns.md)
 
@@ -796,7 +800,7 @@ _(none)_
 
 - K i18n / localization audit: 2026-11-30 (**S776 — 39th K, `0b0632a6..50cfc4cc` (88 commits, 9 CSV lines)**: `check-i18n` A–E clean (A's 17 baselined; the one C warning by design since S623); the 9 new keys referenced, in Hebrew with `{name}` filled; the blind arm over the added lines 0 (the Real Words titles are paper); `k776/live.mjs` 25 pages × cold EN light 1280 / HE dark 800 + a switch the …[full text: IMPROVEMENT_ARCHIVE.md]
 
-- C accessibility (one tool): 2026-12-01 (**S786 — `name_tags.html` (S720 → S786, 1 page commit: the focus after an import) + `hebrew_dictionary.html` (S736 → S786, 0)**: `c786/a11y.mjs` / `dict.mjs` × EN light 1280 / HE dark 800 + reduced motion: a 160-Tab walk (160 distinct elements, every stop visible with a ring, no trap), 0 nameless controls, every radio group named, contrast and the 11.2 px …[full text: IMPROVEMENT_ARCHIVE.md]
+- C accessibility (one tool): 2026-12-03 (**S805 — `trope_atlas.html` (S745 → S805, 1 page commit: S804's pressed chips) + `flash_cards.html` (S753 → S805, 2 page commits: the copy-failure toast, a drill kept through a download)**: `c805/a11y.mjs` × EN light 1280 / HE dark 800 / EN dark 390 / HE light 1280, Grid and Stacked, each Flash Cards screen (setup, a card, results): 0 page errors, 0 …[full text: IMPROVEMENT_ARCHIVE.md]
 
 - A recurring-pattern sweep: 2026-11-29 (**S746 — 44th A, `26421db7..` (S666 → S745: 483 commits, 40,323 added lines in pages and `js/`)**: five static arms over the added lines — `unescaped-input / unsafe-parse` (one bare `JSON.parse`: `ivritSafeParse`'s own body), `blocking-alert-for-a-routine-path` (8 `alert(` sites, all inside the shared `ivritsuite-fonts` / `.ivrit` engine blocks pasted …[full text: IMPROVEMENT_ARCHIVE.md]
 
@@ -820,4 +824,4 @@ _(none)_
 
 - F cross-tool consistency: 2026-12-01 (**S783 — 43rd F, share buttons and their links (S717's F-next)**: 6 carriers — the generator `#shareBtn`, the dictionary `#dictShareBtn`, Flash Cards `#copyShareLinkBtn` (+ the results' `#shareDeckBtn`, the same writer), the Torah and Tefillah Trainers' `#ttShareBtn`, `letter_discrimination.html` `#ldLinkBtn`; `f783/share.mjs` by real clicks × clipboard …[full text: IMPROVEMENT_ARCHIVE.md]
 
-**Next session (S805):** **Branch `claude/upbeat-meitner-bj0i0x` (S803–S804, draft PR #437): open → continue; merged → fresh branch off `origin/main`.** `sw.js` **v1626**, FM **6.0**, corpus ?v=**9**, catalog ?v=**9**. ⚑ drift: main=0984080 sw=v1626 fm=6.0 migration=0014_saves_tool_tefillah_trainer.sql live=yes functions=eb3e7ad sdk=2.116.0 config=58edf33 keepalive=aed4e7b (main = the S779–S802 merge; the branch adds S803–S804) ⚑ Stalest next (coverage): C atlas (S745); A last S746; N atlas + chrome (S747); H tefillah + atlas (S750); P torah + tefillah (S751). ⚑ Open for the maintainer: the dictionary's "2L" badge in Hebrew and the Font Maker's guide labels (wording), the dictionary's gold header buttons (gate 3). ⚑ Harnesses (scratchpad): `sdk/` (the 2.116.0 `--sdk` fixture), `d804/` (`perf.mjs`, `trace.mjs`, `prof.mjs`, `noop.mjs`), `before804/` (a `git archive` of the tree before S804), each session's own folder. ⚑ Queue: the generator's footer-alone page (S779 P4), the Translit first pass (S570 P3), the FM Width dialog's scan (S688 P3: `saPlan` plans the whole font through `gxPlan`, so a split is an engine change), the Page-view aliyah readout (S803 P4: the "you are here" band also drives the resume position). ⚑ Awaiting: S681, S662, S653, S652.
+**Next session (S806):** **Branch `claude/upbeat-meitner-bj0i0x` (S803–S805, draft PR #437): open → continue; merged → fresh branch off `origin/main`.** `sw.js` **v1628**, FM **6.0**, corpus ?v=**9**, catalog ?v=**9**. ⚑ drift: main=0984080 sw=v1628 fm=6.0 migration=0014_saves_tool_tefillah_trainer.sql live=yes functions=eb3e7ad sdk=2.116.0 config=58edf33 keepalive=aed4e7b (main = the S779–S802 merge; the branch adds S803–S805) ⚑ Stalest next (coverage): A last S746; N atlas + chrome (S747); H tefillah + atlas (S750); P torah + tefillah (S751); C tefillah (S753). ⚑ Open for the maintainer: the dictionary's "2L" badge in Hebrew and the Font Maker's guide labels (wording), the dictionary's gold header buttons (gate 3). ⚑ Harnesses (scratchpad): `c805/` (`lib.mjs` server + `open()` with dialogs accepted, `a11y.mjs` `PAGE=` `READY=` `PREP=` census, `behave.mjs` the Atlas, `fcbehave.mjs`, `move.mjs`, `loads.mjs`), `sdk/`, `d804/`, `before805/` (a `git archive` of the tree before S805). Run one Playwright probe at a time: a pair back to back killed the worker once (exit 137). ⚑ Queue: the dashboard's ⋯ day menu (S805 P4, pattern `popup-closed-by-scroll-drops-focus`, a one-line twin of `6d6ef2d6`), the generator's footer-alone page (S779 P4), the Translit first pass (S570 P3), the FM Width dialog's scan (S688 P3), the Page-view aliyah readout (S803 P4). ⚑ Awaiting: S681, S662, S653, S652.
