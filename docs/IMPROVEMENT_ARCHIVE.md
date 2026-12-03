@@ -102119,3 +102119,25 @@ _(prior)_ **Next session (S805):** **Branch `claude/upbeat-meitner-bj0i0x` (S803
 ### from Done
 
 - [x] 2026-12-03 | `6d6ef2d6` | index, flash_cards, generator, dashboard, tefillah_trainer, torah_trainer (the shared folder-tree block) | **The Move ▾ menu hands the keyboard back when a scroll or resize closes it** (Page Down, End or a rotation left `<body>`, the next Tab at the skip link; its close read the listener's Event as `refocus`) | probe …[full text: IMPROVEMENT_ARCHIVE.md]
+
+
+<!-- archived by compact-ledger at the S807 boundary, 2026-12-03 -->
+## Compaction (S807, 2026-12-03) — moved verbatim from the live ledger
+
+### from Done
+
+- [x] 2026-12-03 | (S806 close-out) | branch/deploy note | **S806 = A (45th, `b5774d1a..c7680346`: 94 commits, nearly all loop fixes): the four ACTIVE recipe patterns never swept, suite-wide, + a NEW recipe `pointer-only-control`: FOUND 4 (parse-per-call ×2, pointer-only ×2), FIXED all in 3 commits, + S805's queued P4 (the dashboard day menu).** Branch `claude/upbeat-meitner-bj0i0x` (S803's draft PR #437, still open); `sw.js` v1628 → v1632. No live write. Decisions deferred to maintainer: none new.
+
+- [x] 2026-12-01 | (S801 close-out) | branch/deploy note | **S801 = G on the chrome bundle (S741 → S801) + `trope_atlas.html` (S749 → S801): FOUND 0 on both.** Branch `claude/zen-euler-r7upd4`, draft PR #435; `sw.js` v1619 (no precached file changed). No live read this session. Decisions deferred to maintainer: none new (the S782 and S783 gate questions stay open, unanswered).
+
+### from Per-session log (one line per session)
+
+- 2026-12-03 | **S806** | iters: 5 | tools: flash_cards, fontmaker, torah_trainer, tefillah_trainer, dashboard | patterns fixed: pointer-only-control (NEW; 2 carriers), parse-per-call on a growing store (2 carriers), popup-closed-by-scroll-drops-focus (its third carrier) | pass run: A (45th; 5 patterns suite-wide; FOUND 4, FIXED 4) | gates: none
+
+- 2026-12-01 | **S786** | iters: 1 | tools: none | patterns fixed: none | pass run: C (name_tags + dictionary; FOUND 0) | gates: none
+
+### from Discovery-pass rotation (run one per session, stalest first)
+
+- A recurring-pattern sweep: 2026-12-03 (**S806 — 45th A, `b5774d1a..c7680346` (S746 → S805: 94 commits, 52 files, nearly all loop fixes), so the four ACTIVE recipe patterns never swept, suite-wide**: `a806/ax.mjs` the AX census, 25 pages × EN light 1280 / HE dark 800 — `symbol-only accessible name` 0 (the FM's disabled separator option exempt; the static arm's 42 sites named or hidden), `nameless-adjacent-text-labeled control` 0, plants 3 / 3; `silent-external-media-failure` static, no new media; `parse-per-call` ×2 (both Trainers' Favorites rows) FIXED `82a39c09`; NEW `pointer-only-control` (`a806/ptr.mjs`, 43 own-listener hits → 2 carriers) FIXED `77c812ee`, `0bf1efbc`; S805's P4 FIXED `8088ff1e`. A-next: the 46th over the delta from S806; A2 at the 48th.)
+
+_(prior)_ **Next session (S806):** **Branch `claude/upbeat-meitner-bj0i0x` (S803–S805, draft PR #437): open → continue; merged → fresh branch off `origin/main`.** `sw.js` **v1628**, FM **6.0**, corpus ?v=**9**, catalog ?v=**9**. ⚑ drift: main=0984080 sw=v1628 fm=6.0 migration=0014_saves_tool_tefillah_trainer.sql live=yes functions=eb3e7ad sdk=2.116.0 config=58edf33 keepalive=aed4e7b (main = the S779–S802 merge; the branch adds S803–S805) ⚑ Stalest next (coverage): A last S746; N atlas + chrome (S747); H tefillah + atlas (S750); P torah + tefillah (S751); C tefillah (S753). ⚑ Open for the maintainer: the dictionary's "2L" badge in Hebrew and the Font Maker's guide labels (wording), the dictionary's gold header buttons (gate 3). ⚑ Harnesses (scratchpad): `c805/` (`lib.mjs` server + `open()` with dialogs accepted, `a11y.mjs` `PAGE=` `READY=` `PREP=` census, `behave.mjs` the Atlas, `fcbehave.mjs`, `move.mjs`, `loads.mjs`), `sdk/`, `d804/`, `before805/` (a `git archive` of the tree before S805). Run one Playwright probe at a time: a pair back to back killed the worker once (exit 137). ⚑ Queue: the dashboard's ⋯ day menu (S805 P4, pattern `popup-closed-by-scroll-drops-focus`, a one-line twin of `6d6ef2d6`), the generator's footer-alone page (S779 P4), the Translit first pass (S570 P3), the FM Width dialog's scan (S688 P3), the Page-view aliyah readout (S803 P4). ⚑ Awaiting: S681, S662, S653, S652.
