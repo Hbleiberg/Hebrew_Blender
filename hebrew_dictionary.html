@@ -903,8 +903,9 @@ body.dark .emoji-gender-btn.active{background:#0a0f1c;}
 .emoji-cat-row input{accent-color:var(--gold);width:12px;height:12px;cursor:pointer;flex-shrink:0;}
 .emoji-cat-row.is-cat{font-weight:600;}
 .emoji-cat-row.is-sub{padding-inline-start:29px;font-size:0.7rem;color:var(--muted);}
-.emoji-cat-row > span:not(.emoji-cat-arrow):not(.emoji-cat-count){overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;}
-.emoji-cat-arrow{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;margin-block:-2px;font-size:0.65rem;color:var(--muted);transition:transform 0.15s;flex-shrink:0;}
+.emoji-cat-row > span:not(.emoji-cat-arrow):not(.emoji-cat-count),.emoji-cat-lbl > span:not(.emoji-cat-count){overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;}
+.emoji-cat-lbl{display:flex;align-items:center;gap:5px;flex:1;min-width:0;cursor:pointer;}   /* a category's row: its ▾ (the disclosure button), then the label of its checkbox, name and count */
+.emoji-cat-arrow{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;margin-block:-2px;padding:0;border:0;border-radius:3px;background:none;font:inherit;font-size:0.65rem;color:var(--muted);cursor:pointer;transition:transform 0.15s;flex-shrink:0;}
 .emoji-cat-group.collapsed .emoji-cat-arrow{transform:rotate(-90deg);}
 .emoji-cat-group.collapsed .emoji-sub-list{display:none;}
 .emoji-cat-count{margin-inline-start:auto;font-size:0.68rem;color:var(--muted);font-weight:400;flex-shrink:0;}   /* the page's hint size (was 9.6px, under every other label) */
@@ -5394,6 +5395,7 @@ let emojiMode = false;
 let emojiGender = 'all';        // 'all' | 'masc' | 'fem'
 let _emojiGenderPicked = false;   // a gender chosen on this page (until then a stored one this build lacks is kept)
 let emojiSelectedSubs = null;   // Set of "Category|Subcategory" — null = all selected
+const _emojiOpenCats = new Set();      // the categories opened by their ▾: a tick rebuilds the tree, and they stay open
 let emojiFiltered = [];
 
 // Parse JSON from possibly-imported input, dropping keys that could pollute Object.prototype.
@@ -5566,6 +5568,8 @@ function renderEmojiCatTree() {
     const k = e.category + '|' + e.subcategory;
     subCounts[k] = (subCounts[k] || 0) + 1;
   });
+  // A tick rebuilds the tree: the focused box or ▾ is replaced, so its replacement takes the focus back (below).
+  const hadFocus = tree.contains(document.activeElement) ? document.activeElement.dataset.emojiFocus : null;
   tree.innerHTML = '';
   EMOJI_DATA.categories.forEach(c => {
     const subs = c.subcategories;
@@ -5574,39 +5578,42 @@ function renderEmojiCatTree() {
     const noneSelected = totalSelected === 0;
     const totalCount = subs.reduce((n,s) => n + (subCounts[c.name + '|' + s] || 0), 0);
     const group = document.createElement('div');
-    group.className = 'emoji-cat-group collapsed';
-    const catRow = document.createElement('label');
+    group.className = 'emoji-cat-group' + (_emojiOpenCats.has(c.name) ? '' : ' collapsed');
+    const catRow = document.createElement('div');
     catRow.className = 'emoji-cat-row is-cat';
-    const arrow = document.createElement('span');
+    // The ▾ is the category's disclosure button, beside the checkbox's label, not in it: inside, its name led the
+    // checkbox's own ("Animal subcategories Animal 120"). Flash Cards' twin has the same shape.
+    const arrow = document.createElement('button');
+    arrow.type = 'button';
     arrow.className = 'emoji-cat-arrow';
     arrow.textContent = '▾';
-    arrow.tabIndex = 0;
-    arrow.setAttribute('role', 'button');
     arrow.dataset.cat = c.name;   // applyI18n relabels the arrows in place (a re-render would fold every open group)
+    arrow.dataset.emojiFocus = 'open|' + c.name;
     arrow.setAttribute('aria-label', I18n.t('dictionary.filters.emoji_subcats_aria', { name: c.name }));
-    arrow.setAttribute('aria-expanded', 'false');
-    arrow.addEventListener('click', e => {
-      e.preventDefault(); e.stopPropagation();
-      group.classList.toggle('collapsed');
-      arrow.setAttribute('aria-expanded', group.classList.contains('collapsed') ? 'false' : 'true');
+    arrow.setAttribute('aria-expanded', String(_emojiOpenCats.has(c.name)));
+    arrow.addEventListener('click', () => {
+      const open = !group.classList.toggle('collapsed');
+      if (open) _emojiOpenCats.add(c.name); else _emojiOpenCats.delete(c.name);
+      arrow.setAttribute('aria-expanded', String(open));
     });
-    arrow.addEventListener('keydown', e => {
-      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); arrow.click(); }
-    });
+    const catLbl = document.createElement('label');
+    catLbl.className = 'emoji-cat-lbl';
     const cb = document.createElement('input');
     cb.type = 'checkbox';
     cb.checked = allSelected;
     cb.indeterminate = !allSelected && !noneSelected;
+    cb.dataset.emojiFocus = 'cat|' + c.name;
     cb.addEventListener('change', e => toggleEmojiCat(c.name, e.target.checked));
-    catRow.appendChild(arrow);
-    catRow.appendChild(cb);
+    catLbl.appendChild(cb);
     const nameSpan = document.createElement('span');
     nameSpan.textContent = c.name;
-    catRow.appendChild(nameSpan);
+    catLbl.appendChild(nameSpan);
     const cnt = document.createElement('span');
     cnt.className = 'emoji-cat-count';
     cnt.textContent = totalCount;
-    catRow.appendChild(cnt);
+    catLbl.appendChild(cnt);
+    catRow.appendChild(arrow);
+    catRow.appendChild(catLbl);
     group.appendChild(catRow);
     const subList = document.createElement('div');
     subList.className = 'emoji-sub-list';
@@ -5616,6 +5623,7 @@ function renderEmojiCatTree() {
       const scb = document.createElement('input');
       scb.type = 'checkbox';
       scb.checked = emojiSelectedSubs.has(c.name + '|' + s);
+      scb.dataset.emojiFocus = 'sub|' + c.name + '|' + s;
       scb.addEventListener('change', e => toggleEmojiSub(c.name, s, e.target.checked));
       subRow.appendChild(scb);
       const sn = document.createElement('span');
@@ -5630,6 +5638,7 @@ function renderEmojiCatTree() {
     group.appendChild(subList);
     tree.appendChild(group);
   });
+  if (hadFocus) { const el = [...tree.querySelectorAll('[data-emoji-focus]')].find(e => e.dataset.emojiFocus === hadFocus); if (el) el.focus({ preventScroll: true }); }
 }
 
 function emojiKey(e) { return e.emoji + '|' + e.english; }
