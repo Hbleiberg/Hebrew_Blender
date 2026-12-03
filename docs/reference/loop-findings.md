@@ -4,6 +4,15 @@
 > previous session already refuted. Never read it whole. Entries are moved here verbatim from the ledger's Candidates
 > by `scripts/compact-ledger.mjs`; they are records, not open work. Full history: `docs/IMPROVEMENT_ARCHIVE.md`.
 
+## S808 (2026-12-03) — pass H on `tefillah_trainer.html` (S750 → S808); FOUND 3 + 1 gate, FIXED 2
+
+- [ ] P4 (**NEW S808 Pass H — receipts**) | tefillah_trainer.html, torah_trainer.html, hebrew_dictionary.html, flash_cards.html, hebrew_blend_generator.html |
+  - **Harness `h808/` (scratchpad):** `lib.mjs` (an in-process server; Sefaria, esm.sh, jsDelivr (never the SDK) and Google Fonts by curl into a disk cache; every other origin aborted; SW blocked; `settle()` on the page's `_readingLoading`), `l1.mjs` / `l1b.mjs` (the Shabbat unit), `l2.mjs` (blessings + handout), `l3.mjs` (Havdalah HE dark + 24 searches), `st.mjs` (the student cell), `tl.mjs` / `mac.mjs` / `keys.mjs` / `mac2.mjs` (the transliteration census), `recipe.mjs`.
+  - **Measured, not defects:** Birkat HaMazon (Ashkenaz) opens with Al Naharot (the source's weekday psalm, 55 lines); `birkat-hamazon-short` has no source and is not listed (by design); HaMotzi's Daat text writes the Name as יְ‑יָ where the other blessings print יהוה (each source's own); Candle lighting's Ashkenaz reads Koren (its pinned source).
+  - **Search (the S674 aliases seed, re-measured):** "kidush", "קידוש" (plene; the name is קִדּוּשׁ), "bread", "wine", "grace", "bentching", "lcha", "shabbat", "borei", "shehechiyanu" find nothing.
+  - **Transliteration census (`mac.mjs`, 15 prayers, Modern Israeli):** before `b8cb88a` 1–40 words a prayer carried SBL marks (Ashrei 18, the Shema 11, Birkat HaMazon 40 of 1,142); the source is `SEGOL_YOD` ê, `MS_SUFX` āyw, SBL's one `ADDITIONAL_FEATURES` rule (a macron on an accented hiriq / qubuts in a syllable without a mater) and Ashkenazi `TET` ṭ / `QOF` q. Left: Sefaria's U+2011 hyphen in יְ‑יָ reaches the line as U+2010 (`yya‐`).
+  - **The shva gate (`tl.mjs`, the page's own module):** VOCAL_SHEVA 'e' + DAGESH_CHAZAQ false gives "lekha dodi likrat kala", "pene shabat nekabela", "shema yisrael", "leshem uletiferet velithila", "mekadesh hashabat", "barukh ata"; answered: both.
+
 ## S807 (2026-12-03) — pass N on `trope_atlas.html` (S747 → S807) + the chrome bundle (S747 → S807); FOUND 0 on both, then 4 queued S806 P4s FIXED
 
 - [ ] P4 (**NEW S807 Pass N — receipts and traps**) | trope_atlas.html, index.html, resources.html, contact.html, privacy.html, terms.html, 404.html, account.html, hebrew_dictionary.html, flash_cards.html, classroom_dashboard.html, Hebrew_Font_Maker.html |
