@@ -10342,16 +10342,20 @@ else ivritInit();
   // Keyboard contract — the folder-tree Move ▾ menu's: focus moves to the first item on open,
   // Tab/Shift+Tab and ↓/↑ cycle inside (the menu sits at the end of <body>, outside the editor's
   // Tab trap, so it was unreachable by keyboard), Escape closes and refocuses the trigger. A chosen
-  // item re-renders the grid, so focus goes back to the same day's ⋯ (or the anchor by id).
+  // item re-renders the grid, so focus goes back to the same day's ⋯ (or the anchor by id). A scroll or
+  // resize closes it too (it is placed against its ⋯): Page Down or End scroll the editor, and the menu
+  // removed under the focus dropped it to <body>, outside the editor's trap, so the ⋯ takes it back, the
+  // editor left where it scrolled (pattern popup-closed-by-scroll-drops-focus, as the Move ▾ menu does).
   function closeWeekDayMenu(refocus) {
     if (!_swmMenuEl) return;
+    const held = _swmMenuEl.contains(document.activeElement);
     _swmMenuEl.remove();
     _swmMenuEl = null;
     document.removeEventListener('click', _swmMenuDocClick, true);
     window.removeEventListener('resize', closeWeekDayMenu);
     window.removeEventListener('scroll', closeWeekDayMenu, true);
     const a = _swmMenuAnchor; _swmMenuAnchor = null;
-    if (a) { if (a.hasAttribute('aria-haspopup')) a.setAttribute('aria-expanded', 'false'); if (refocus === true) a.focus(); }
+    if (a) { if (a.hasAttribute('aria-haspopup')) a.setAttribute('aria-expanded', 'false'); if (refocus === true) a.focus(); else if (held && refocus instanceof Event) a.focus({ preventScroll: true }); }
   }
   function _swmRefocusAnchor(a) {
     const again = a.isConnected ? a
