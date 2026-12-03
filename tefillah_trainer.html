@@ -7769,10 +7769,10 @@ function populatePrayerPicker() {
   syncFindFold(narrowed);
   let shown = 0;
   const curKey = (currentPrayer() || {}).key || '';
+  const fits = p => (service === 'all' || p.service.includes(service)) && (day === 'all' || p.days.includes(day)) && prayerMatchesSearch(p, q.trim());
   for (const g of catalog.groups) {
     const list = catalog.prayers.filter(p => p.group === g.key && prayerSources(p).length && (
-      p.key === curKey ||                       // the prayer on screen stays listed, so the box never names another
-      ((service === 'all' || p.service.includes(service)) && (day === 'all' || p.days.includes(day)) && prayerMatchesSearch(p, q.trim()))));
+      p.key === curKey || fits(p)));            // the prayer on screen stays listed, so the box never names another
     if (!list.length) continue;
     const og = document.createElement('optgroup');
     og.label = catalogName(g);
@@ -7781,7 +7781,8 @@ function populatePrayerPicker() {
       o.value = p.key;
       o.textContent = prayerOptionText(p);
       og.appendChild(o);
-      if (p.key !== curKey || !narrowed) shown++;
+      // The count is of the matches: the prayer on screen counts when it is one (searching for it is not "no match").
+      if (!narrowed || fits(p)) shown++;
     }
     sel.appendChild(og);
   }
