@@ -68,15 +68,9 @@ printed/exported artifact a student receives, (3) dual-audience (Hebrew + secula
 
 - [ ] P3 (**NEW 2026-09-26**) | torah_trainer.html | **The karaoke highlight likely runs a word off in the 19 TIMING_SLIPS stretches** (Shemini 6 from Leviticus 11:8 on), where a timing file slips while its count still matches. | found 2026-09-26
 
-- [ ] P4 (**NEW S806 A — next to the fixed shape**) | hebrew_dictionary.html | **The emoji filter's ▾ sits inside its category checkbox's label**, so the checkbox's name begins with the ▾'s own, "{name} subcategories" (the ▾ is a reachable `role=button` span; Flash Cards' S806 fix `77c812ee` moves it beside the label as a button) | found S806
+- [ ] P4 (**NEW S807 — probe or product, not yet known**) | Hebrew_Font_Maker.html, scripts/loop/probes/S806-fontmaker-browse-picks-a-file-by-keyboard.mjs | **Enter on the letter zone's focused "browse" sometimes opens no file chooser** (1 fresh load in 6, both trees: the focus on the button, no rebuild, no dialog open; Space and a click always do), so the S806 probe's step (3) fails in about 1 …[full text: IMPROVEMENT_ARCHIVE.md]
 
-- [ ] P4 (**NEW S806 A**) | flash_cards.html, hebrew_dictionary.html | **In the Hebrew interface a shut emoji category's ▾ turns to point right**, away from where its list reads (`.emoji-cat-group.collapsed .emoji-cat-arrow { rotate(-90deg) }` on both pages, not mirrored for RTL) | found S806
-
-- [ ] P4 (**NEW S806 A**) | Hebrew_Font_Maker.html | **The upload zone (`.drop`) draws a pointer cursor over its whole area, but only the word "browse" takes a click** (a drop needs no pointer; a click elsewhere does nothing) | found S806
-
-- [ ] P4 (**NEW S806 A — transient**) | classroom_dashboard.html | **The "Current location" button is named "…" while it looks up the place** (`b.textContent = '…'` with the button disabled: a screen reader hears no name for that moment) | found S806
-
-- [ ] P4 (**NEW S806 A — C owns target size**) | flash_cards.html | **The emoji tree's ▾, boxes and rows are under 24px tall** (one line of small text each; the S806 fix kept the drawn size) | found S806
+- [ ] P4 (**S806 A; S807: a suite convention, F-shaped — not one arrow**) | flash_cards.html, hebrew_dictionary.html, every fold arrow | **In the Hebrew interface every shut fold arrow but one points right**, away from where its list reads (the emoji ▾, the panel, advanced-section, part-of-speech, vowel-group and folder-tree twisties: `rotate(-90deg)` with no RTL twin; only the dashboard's …[full text: IMPROVEMENT_ARCHIVE.md]
 
 - [ ] P4 (**S563 G, re-found S779 — attempted, reverted**) | hebrew_blend_generator.html | **A long Real Words sheet or key can print its footer alone on a page** (16 of 484 seeded pages, Letter: Reverse, Reading, ID Parts of Speech, Gematria; findings S779): `break-before: avoid` on the footer makes Chrome move the whole `.rw-grid` over, leaving page 1 the header alone — fit the sheet instead. | …[full text: IMPROVEMENT_ARCHIVE.md]
 
@@ -350,6 +344,16 @@ _(none)_
 
 ## Done
 
+- [x] 2026-12-03 | (S807 close-out) | branch/deploy note | **S807 = N on `trope_atlas.html` + the chrome bundle (both S747 → S807): FOUND 0 on both; then 4 queued S806 P4s, FIXED in 4 commits (one repairs a target fix 1 shrank).** Branch `claude/upbeat-meitner-bj0i0x` (draft PR #437, open); `sw.js` v1632 → v1636. No live write. Decisions deferred to maintainer: none new (the RTL fold-arrow …[full text: IMPROVEMENT_ARCHIVE.md]
+
+- [x] 2026-12-03 | `b7659cc7` | hebrew_dictionary.html, flash_cards.html | **The emoji category tree's targets fill 24px rows** (fix 1 had left the dictionary's category label 14px tall in its row; Flash Cards' rows 22px, ▾ 14×18 → the dictionary's measures; pattern `sub-floor touch target`) | an edge-click check, both pages × 3 cells: 24 / 24, the previous commit 12 / 24; the S806 / S807 tree …[full text: IMPROVEMENT_ARCHIVE.md]
+
+- [x] 2026-12-03 | `4168fe70` | Hebrew_Font_Maker.html | **An upload zone shows the hand only where a click picks a file** (the letter and custom-mark zones take a click only on "browse": `.drop:has(.drop-browse)` draws the ordinary cursor) | probe `S807-fontmaker-drop-zone-points-only-where-it-clicks.mjs` 14 / 14, the tree before 10 / 14
+
+- [x] 2026-12-03 | `93ca8c6b` | classroom_dashboard.html | **The Current Location button keeps its name while it looks up the place** ("…" alone → the label + "…"; the card's button no longer shrinks to one character; pattern `symbol-only accessible name`, a transient carrier) | probe `S807-dashboard-location-button-keeps-its-name.mjs` 15 / 15, the tree before 9 / 15
+
+- [x] 2026-12-03 | `e7e12c64` | hebrew_dictionary.html | **An emoji category's ▾ sits beside its checkbox, and a tick keeps the list open** (the ▾'s name led every category checkbox's; a tick shut the open category and dropped the focus; Flash Cards' S806 shape) | probe `S807-dictionary-emoji-category-keeps-its-place.mjs` 30 / 30, the tree before 9 / 30
+
 - [x] 2026-12-03 | (S806 close-out) | branch/deploy note | **S806 = A (45th, `b5774d1a..c7680346`: 94 commits, nearly all loop fixes): the four ACTIVE recipe patterns never swept, suite-wide, + a NEW recipe `pointer-only-control`: FOUND 4 (parse-per-call ×2, pointer-only ×2), FIXED all in 3 commits, + S805's queued P4 (the dashboard day menu).** Branch `claude/upbeat-meitner-bj0i0x` (S803's draft …[full text: IMPROVEMENT_ARCHIVE.md]
 
 - [x] 2026-12-03 | `8088ff1e` | classroom_dashboard.html | **The week editor's ⋯ day menu hands the keyboard back when a scroll or resize closes it** (Page Down, End and a resize left `<body>`, outside the editor's Tab trap; pattern `popup-closed-by-scroll-drops-focus`, its third carrier) | probe `S806-dashboard-day-menu-scroll-keeps-the-focus.mjs` 27 / 27, the tree before 18 / 27
@@ -374,13 +378,11 @@ _(none)_
 
 - [x] 2026-12-02 | `4434b62a` | torah_trainer.html | **An aliyah chip's jump lands its divider at the top, so the chip tapped lights** (the readout reads the line under the jump bar) | probe `S803-torah-aliyah-chip-lights-the-aliyah-tapped.mjs` 34 / 34, the control fails; S802's probe 28 / 28
 
-- [x] 2026-12-02 | (S802 close-out) | branch/deploy note | **S802 = N on `torah_trainer.html` (S742 → S802): FOUND 3, FIXED 2 + the new pattern's second carrier (Tefillah Trainer); 1 gate-2 candidate.** Branch `claude/zen-euler-r7upd4`, draft PR #435; `sw.js` v1619 → v1622. No live read this session. Decisions deferred to maintainer: where an aliyah chip's jump lands (gate 2, the new P3, asked in …[full text: IMPROVEMENT_ARCHIVE.md]
-
-- [x] 2026-12-02 | `cb092ac9` | torah_trainer.html | **An aliyah jump lands on its aliyah** (NEW pattern `jump-through-unrendered-rows-lands-off`: up to 983px off with Miketz's real text, full screen's › walked off, 2, off, 3) | probe `S802-torah-aliyah-jump-lands-on-its-aliyah.mjs` 28 / 28, the tree before 20 / 28; `n802/fix1.mjs` (real text) 29 / 29, before 22 / 29
-
 ## Metrics
 
 ### Per-session log (one line per session)
+
+- 2026-12-03 | **S807** | iters: 5 | tools: dictionary ×2, dashboard, fontmaker, flash_cards | patterns fixed: symbol-only accessible name (a transient carrier), sub-floor touch target (2 twins) | pass run: N (atlas + chrome; FOUND 0) | gates: none
 
 - 2026-12-03 | **S806** | iters: 5 | tools: flash_cards, fontmaker, torah_trainer, tefillah_trainer, dashboard | patterns fixed: pointer-only-control (NEW; 2 carriers), parse-per-call on a growing store (2 carriers), popup-closed-by-scroll-drops-focus (its third carrier) | pass run: A (45th; 5 …[full text: IMPROVEMENT_ARCHIVE.md]
 
@@ -420,15 +422,13 @@ _(none)_
 
 - 2026-12-01 | **S788** | iters: 2 | tools: none (a loop probe) | patterns fixed: none | pass run: V (suite; FOUND 1, FIXED 1) | gates: none
 
-- 2026-12-01 | **S787** | iters: 1 | tools: none | patterns fixed: none | pass run: M (fontmaker + name_tags; FOUND 0) | gates: none
-
 ### Tool coverage (last-touched date per tool)
 
-- **Snapshot S806 (2026-12-03):** flash_cards, fontmaker, torah_trainer, tefillah_trainer, dashboard (pass A, 45th: 4 found + S805's P4, FIXED in 4 commits) · S805: flash_cards ×2, index, generator, dashboard, tefillah_trainer, torah_trainer (pass C)
+- **Snapshot S807 (2026-12-03):** hebrew_dictionary ×2, classroom_dashboard, Hebrew_Font_Maker, flash_cards (pass N on the Atlas + chrome: 0 found; 4 queued P4s FIXED) · S806: flash_cards, fontmaker, torah_trainer, tefillah_trainer, dashboard (pass A)
 
 ### Pattern health (one status line per pattern — shape, owner, detection and record: docs/reference/loop-patterns.md)
 
-- `pointer-only-control` | ACTIVE | owner A | det: recipe | last S806 | streak 0 | hits 2
+- `pointer-only-control` | ACTIVE | owner A | det: recipe | last S807 | streak 0 | hits 2
 
 - `popup-closed-by-scroll-drops-focus` | ACTIVE | owner C | det: recipe | last S806 | streak 0 | hits 3
 
@@ -662,7 +662,7 @@ _(none)_
 
 - `light-literal-text-on-the-gold-token` | ACTIVE | owner A | det: recipe | last S399 | streak 0
 
-- `sub-floor touch target` | ACTIVE | owner E | det: recipe | last S656 | streak 0
+- `sub-floor touch target` | ACTIVE | owner E | det: recipe | last S807 | streak 0
 
 - `vh-capped-sheet-without-dvh-twin` | ACTIVE | owner A | det: recipe | last S668 | streak 0
 
@@ -794,7 +794,7 @@ _(none)_
 
 - `ivrit-gather-gap` | DRAFT | owner A | det: none | last S185 | streak 0
 
-- `symbol-only accessible name` | ACTIVE | owner A | det: recipe | last S806 | streak 1
+- `symbol-only accessible name` | ACTIVE | owner A | det: recipe | last S807 | streak 0
 
 - `nameless-adjacent-text-labeled control` | ACTIVE | owner A | det: recipe | last S806 | streak 1
 
@@ -812,7 +812,7 @@ _(none)_
 
 - O deslop — AI-design-tell sweep (one surface): SKIP since S403 — the sandbox refuses to execute the third-party detector ("Code from External"); runs again once the maintainer commits a `.claude/settings.json` permission rule for it (`docs/reference/deslop-detector.md`). Last run 2026-09-08 (S346, `flash_cards.html`, 6th O; the S399/S403 refusals are in the archive).
 
-- N mobile & touch (one tool): 2026-12-02 (**S802 — `torah_trainer.html` (S742 → S802, 2 page commits: the week step's Hebrew labels, the empty card's picker)**: `n802/n.mjs` on 320 SE, iPhone 13 + landscape, Pixel 7, Galaxy S8 × EN / HE × light / dark by taps with real text (Sefaria from a curl cache) — load, the week ›, aliyah chip 2, the drawer → Colors, × and Escape, the trope chip, a word, …[full text: IMPROVEMENT_ARCHIVE.md]
+- N mobile & touch (one tool): 2026-12-03 (**S807 — `trope_atlas.html` (S747 → S807, 1 page commit: S804's pressed chips) + the chrome bundle (S747 → S807, 2 page commits: the 404's tool list, the folder trees' Move menu)**: `n807/` six real descriptors (320 SE EN light, iPhone 13 EN dark / HE light + landscape HE dark, Pixel 7 HE dark, Galaxy S8 EN light) by taps, the real web fonts: 0 overflow, …[full text: IMPROVEMENT_ARCHIVE.md]
 
 - M aesthetics (one tool): 2026-12-01 (**S791 — `trope_tutor.html` (S725 → S791) + `hebrew_blend_generator.html` (S740 → S791)**: `m791/shots.mjs` the Tutor's Learn, Phrases, Drill and Settings × EN light 1280 / HE dark 800 / EN dark 1280 / HE light 800, `gen.mjs` the generator's Reading, Tracing, Matching, Real Words Reading and Word Search in the same four cells, the m773 CENSUS and the shots …[full text: IMPROVEMENT_ARCHIVE.md]
 
@@ -842,4 +842,4 @@ _(none)_
 
 - F cross-tool consistency: 2026-12-01 (**S783 — 43rd F, share buttons and their links (S717's F-next)**: 6 carriers — the generator `#shareBtn`, the dictionary `#dictShareBtn`, Flash Cards `#copyShareLinkBtn` (+ the results' `#shareDeckBtn`, the same writer), the Torah and Tefillah Trainers' `#ttShareBtn`, `letter_discrimination.html` `#ldLinkBtn`; `f783/share.mjs` by real clicks × clipboard …[full text: IMPROVEMENT_ARCHIVE.md]
 
-**Next session (S807):** **Branch `claude/upbeat-meitner-bj0i0x` (S803–S806, draft PR #437): open → continue; merged → fresh branch off `origin/main`.** `sw.js` **v1632**, FM **6.0**, corpus ?v=**9**, catalog ?v=**9**. ⚑ drift: main=0984080 sw=v1632 fm=6.0 migration=0014_saves_tool_tefillah_trainer.sql live=yes functions=eb3e7ad sdk=2.116.0 config=58edf33 keepalive=aed4e7b (main = the S779–S802 merge; the branch adds S803–S806) ⚑ Stalest next (coverage): N atlas + chrome (S747); H tefillah + atlas (S750); P torah + tefillah (S751); C tefillah (S753); the oldest suite pass is E (S775). ⚑ Open for the maintainer: the dictionary's "2L" badge in Hebrew and the Font Maker's guide labels (wording), the dictionary's gold header buttons (gate 3). ⚑ Harnesses (scratchpad): `a806/` (`ax.mjs` the AX name census, `ptr.mjs` the pointer-only census, `static_sym.py`, `ppc.py` the parse-site lister; `PAGES=` `PLANT=1`), `c805/lib.mjs` (server + `open()`), `before806/` (a `git archive` of the tree before S806). Run one Playwright probe at a time. ⚑ Queue: the S806 P4s (the dictionary's ▾ in its label, the RTL ▾, the FM drop cursor, the location button's "…", the emoji tree's small targets), the generator's footer-alone page (S779 P4), the Translit first pass (S570 P3), the FM Width dialog's scan (S688 P3), the Page-view aliyah readout (S803 P4). ⚑ Awaiting: S681, S662, S653, S652.
+**Next session (S808):** **Branch `claude/upbeat-meitner-bj0i0x` (S803–S807, draft PR #437): open → continue; merged → fresh branch off `origin/main`.** `sw.js` **v1636**, FM **6.0**, corpus ?v=**9**, catalog ?v=**9**. ⚑ drift: main=0984080 sw=v1636 fm=6.0 migration=0014_saves_tool_tefillah_trainer.sql live=yes functions=eb3e7ad sdk=2.116.0 config=58edf33 keepalive=aed4e7b (main = the S779–S802 merge; the branch adds S803–S807) ⚑ Stalest next (coverage): H tefillah + atlas (S750); P torah + tefillah (S751); N tefillah + trope (S752); C tefillah (S753); the oldest suite pass is E (S775). ⚑ Open for the maintainer: the dictionary's "2L" badge in Hebrew and the Font Maker's guide labels (wording), the dictionary's gold header buttons (gate 3). ⚑ Harnesses (scratchpad): `n807/` (`lib.mjs` six descriptors + the Google Fonts from `fc/`, `atlas.mjs`, `chrome.mjs`, `perf.mjs`), `f807/` (`fix4.mjs` the edge-click check, `flake.mjs` the S806 Enter flake), `before807/`, `head807/`. Run one Playwright probe at a time. ⚑ Queue: the RTL fold-arrow convention (F), the FM Enter flake (S807 P4), the generator's footer-alone page (S779 P4), the Translit first pass (S570 P3), the FM Width dialog's scan (S688 P3), the Page-view aliyah readout (S803 P4). ⚑ Awaiting: S681, S662, S653, S652.

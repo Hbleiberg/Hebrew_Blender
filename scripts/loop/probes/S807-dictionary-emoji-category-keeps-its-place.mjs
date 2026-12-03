@@ -13,10 +13,12 @@
 //   without ticking its category; (6) control: Space on the opened category's box still flips all of its
 //   subcategories, the focus kept, it stays open and the shut one stays shut; (7) a mouse click on a subcategory's
 //   name ticks it (the label still works) and its category stays open; (8) a switch to Hebrew / English relabels the
-//   ▾ in place, the open category still open; 0 page errors.
+//   ▾ in place, the open category still open; (9) the category's label fills its 24px row (a click at the row's top
+//   edge ticks it); 0 page errors.
 //
 //   node scripts/loop/probes/S807-dictionary-emoji-category-keeps-its-place.mjs     exit 1 on any failure
-//   ROOT=<a git archive of another tree> runs that copy (the tree before S807 fails (1), (3), (4), (6)–(8): 9 / 27)
+//   ROOT=<a git archive of another tree> runs that copy (the tree before S807 fails (1), (3), (4), (6)–(9): 9 / 30,
+//   its row being the label; e7e12c64 alone fails (9), a 14px label: 27 / 30)
 import pkg from '/opt/node22/lib/node_modules/playwright/index.js';
 import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path';
 const { chromium } = pkg;
@@ -107,6 +109,13 @@ for (const [name, w, h, lang, dark] of [['EN light 1280', 1280, 900, 'en', false
   const s8 = await page.evaluate(() => { const gs = document.querySelectorAll('#emojiCatTree .emoji-cat-group'); const a = gs[1].querySelector('.emoji-cat-arrow'); return { lab: a.getAttribute('aria-label'), open: !gs[1].classList.contains('collapsed'), exp: a.getAttribute('aria-expanded') }; });
   const heNow = other === 'he';
   report((heNow ? /תת-קטגוריות/ : /subcategories/).test(s8.lab || '') && s8.open && s8.exp === 'true', tag(`(8) the switch to ${other} relabels the ▾ in place ${JSON.stringify(s8)}`));
+  // (9) the category's label fills its 24px row: a click 1px inside the row's top edge, in the name's column, flips it
+  const row9 = await page.locator(G(1)).locator('.emoji-cat-row.is-cat').boundingBox();
+  const nm9 = await page.locator(G(1)).locator('.emoji-cat-row.is-cat label span').first().boundingBox().catch(() => null);
+  const was9 = await page.evaluate(() => document.querySelectorAll('#emojiCatTree .emoji-cat-group')[1].querySelector('.emoji-cat-row.is-cat input').checked);
+  if (row9 && nm9) { await page.mouse.click(nm9.x + 3, row9.y + 1); await page.waitForTimeout(250); }
+  const s9 = await page.evaluate(() => { const r = document.querySelectorAll('#emojiCatTree .emoji-cat-group')[1].querySelector('.emoji-cat-row.is-cat'); const l = r.querySelector('label') || r; return { row: Math.round(r.getBoundingClientRect().height), label: Math.round(l.getBoundingClientRect().height), checked: r.querySelector('input').checked }; });
+  report(!!nm9 && s9.row >= 24 && s9.label >= s9.row && s9.checked === !was9, tag(`(9) the category's label fills its row and takes a click at its top edge ${JSON.stringify(s9)} (was ${was9})`));
   report(errors.length === 0, tag(`page errors ${errors.length} ${errors.join(' | ')}`));
   await ctx.close();
 }
