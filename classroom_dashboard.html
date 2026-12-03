@@ -5194,7 +5194,9 @@ const ICON_RESET_SM = '<svg class="hi hi-sm hi-reset" viewBox="0 0 24 24" width=
       btns.forEach(b => { b.textContent = I18n.t('dashboard.display.current_location'); b.disabled = false; });
       if (pressed && (!document.activeElement || document.activeElement === document.body)) pressed.focus();
     };
-    btns.forEach(b => { b.textContent = '…'; b.disabled = true; });
+    // Busy, the label stays with an ellipsis: "…" alone left the control without a name for a screen reader (pattern
+    // symbol-only accessible name) and shrank the card's button to one character.
+    btns.forEach(b => { b.textContent = I18n.t('dashboard.display.current_location') + '…'; b.disabled = true; });
     navigator.geolocation.getCurrentPosition(async pos => {
       const { latitude, longitude } = pos.coords;
       try {
