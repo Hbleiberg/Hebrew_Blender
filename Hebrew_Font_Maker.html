@@ -1543,6 +1543,8 @@ header{--kin-pt:10px;--kin-pb:10px;--kin-gap:14px;}   /* this header's block pad
     transition: all 0.15s; font-size: 0.8rem; cursor: pointer;
   }
   .drop.drag { border-color: var(--gold); background: rgba(201,146,42,0.1); }
+  .drop-browse { padding: 0; border: 0; background: none; font: inherit; color: inherit; text-decoration: underline; cursor: pointer; }   /* the word "browse", a button */
+  .drop-browse:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 1px; border-radius: 2px; }
   /* ── Paste SVG: the canvas as a drop target, and the dialog ── */
   .stage-wrap.drag { outline: 2px dashed var(--gold); outline-offset: -5px; }
   label.fld textarea { border: 1px solid var(--border); border-radius: 5px; padding: 6px 8px; font: 400 0.78rem/1.4 ui-monospace, Menlo, Consolas, monospace;
@@ -9218,12 +9220,14 @@ function _pT(k, fallback, p) {
   return v === key ? fallback : v;
 }
 /* Drop-zone fragments. The "browse" word is the only click path into the file input
-   (wireDrop binds drag events only), so it travels as a {browse} param — the span and its
-   static onclick stay in code, never in the CSV. */
+   (wireDrop binds drag events only), so it travels as a {browse} param — the button and its
+   static onclick stay in code, never in the CSV. A button, drawn as the underlined word: as a
+   span only a pointer reached it, and the keyboard had no way to pick a file
+   (pattern pointer-only-control). */
 function _dropKind(svg) { return svg ? _pT('drop_kind_svg', 'an <b>SVG</b>') : _pT('drop_kind_img', 'an image'); }
 function _dropBrowse(inputId) {
-  return '<span style="text-decoration:underline;cursor:pointer;" onclick="document.getElementById(\'' + inputId + '\').click()">'
-       + _pT('drop_browse', 'browse') + '</span>';
+  return '<button type="button" class="drop-browse" onclick="document.getElementById(\'' + inputId + '\').click()">'
+       + _pT('drop_browse', 'browse') + '</button>';
 }
 function _cgT(k, fallback) {
   const key = 'fontmaker.panels.custom_' + k;
