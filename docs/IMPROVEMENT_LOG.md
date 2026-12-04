@@ -342,6 +342,8 @@ _(none)_
 
 ## Done
 
+- [x] 2026-12-04 | (S815 close-out) | branch/deploy note | **S815 = M on `tefillah_trainer.html` + `trope_atlas.html` (S756 → S815): 1 found on the Tefillah Trainer and FIXED, the Atlas clean; the queue held no small item, so the session stops at 2 iterations.** Branch `claude/beautiful-maxwell-87za5h` (draft PR #438, S808–S815); `sw.js` v1642 → v1643; no corpus, FM or backend change; deploy …[full text: IMPROVEMENT_ARCHIVE.md]
+
 - [x] 2026-12-03 | (S814 close-out) | branch/deploy note | **S814 = D on `tefillah_trainer.html` (S755 → S814), clean, so a second surface: the chrome bundle (S755 → S814), clean too; the queue held no small item, so the session stops at the pass.** Branch `claude/beautiful-maxwell-87za5h` (draft PR #438, S808–S814); no page changed, `sw.js` stays v1642; deploy `success` is confirmed after the …[full text: IMPROVEMENT_ARCHIVE.md]
 
 - [x] 2026-12-03 | (S813 close-out) | branch/deploy note | **S813 = G on `torah_trainer.html` + `tefillah_trainer.html` (S754 → S813): the Tefillah Trainer clean; on the Trainer 1 new (the staff print race, P3, verify first) and the S684 credits-only sheet re-found and re-queued with measurements (not small); the queue held no small item, so the session stops at the pass.** Branch …[full text: IMPROVEMENT_ARCHIVE.md]
@@ -351,10 +353,6 @@ _(none)_
 - [x] 2026-12-03 | (S811 close-out) | branch/deploy note | **S811 = N on `tefillah_trainer.html` + `trope_tutor.html` (S752 → S811), clean, so a second surface: `hebrew_dictionary.html` (S762 → S811), 1 found, FIXED; the queue held no small item (the fold-arrow convention is F's, the footer-alone page was reverted, Translit and the Width scan are not small), so the session stops at 2 …[full text: IMPROVEMENT_ARCHIVE.md]
 
 - [x] 2026-12-03 | `2890f59` | hebrew_dictionary.html | **On a phone held sideways the word count clears the show-sidebar tab**: the tab (fixed at 50vh, 24px) landed on the toolbar's first row over its 20px start padding; under `(pointer:coarse) and (max-height:500px)`, while the sidebar is hidden, the row starts 30px in | probe `S811-dictionary-landscape-phone-count-clears-the-sidebar-tab.mjs` …[full text: IMPROVEMENT_ARCHIVE.md]
-
-- [x] 2026-12-03 | (S810 close-out) | branch/deploy note | **S810 = P on `torah_trainer.html` + `tefillah_trainer.html` (S751 → S810), clean, so a second pair: `hebrew_dictionary.html` + `trope_tutor.html` (S768 → S810), clean; then the Page-view aliyah P4 (S803), FIXED.** Branch `claude/beautiful-maxwell-87za5h` (draft PR #438, continued); `sw.js` v1640 → v1641; no corpus, FM or backend change; …[full text: IMPROVEMENT_ARCHIVE.md]
-
-- [x] 2026-12-03 | `a634ebb` | torah_trainer.html | **In Page view an aliyah chip lights the aliyah tapped**: the jump pins the aliyah's first verse as "you are here" while the band still sees it, until the reader scrolls by hand (the inline marker shares its line with the verse before) | probe `S810-torah-page-view-aliyah-chip-lights-the-aliyah-tapped.mjs` 44/44 (5 cells × reduced motion on/off; …[full text: IMPROVEMENT_ARCHIVE.md]
 
 ## Metrics
 
@@ -371,6 +369,8 @@ _(none)_
 - 2026-12-03 | **S813** | iters: 1 | tools: none | patterns fixed: none | pass run: G (torah + tefillah; FOUND 1 + 0, 1 re-found) | gates: none
 
 - 2026-12-03 | **S814** | iters: 1 | tools: none | patterns fixed: none | pass run: D (tefillah, then chrome; FOUND 0 + 0) | gates: none
+
+- 2026-12-04 | **S815** | iters: 2 | tools: tefillah_trainer | patterns fixed: none | pass run: M (tefillah + atlas; FOUND 1 + 0, FIXED 1) | gates: none
 
 - 2026-12-03 | **S808** | iters: 3 | tools: tefillah_trainer ×2, torah_trainer, dictionary, flash_cards, generator | patterns fixed: none | pass run: H (tefillah; FOUND 3 + 1 gate) | gates: 2 → shva as e, no doubles (queued P2)
 
@@ -398,11 +398,9 @@ _(none)_
 
 - 2026-12-01 | **S796** | iters: 2 | tools: dashboard (locale) | patterns fixed: none | pass run: P (dashboard; FOUND 1, FIXED 1) | gates: none
 
-- 2026-12-01 | **S795** | iters: 1 | tools: none | patterns fixed: none | pass run: H (flash; FOUND 0) | gates: none
-
 ### Tool coverage (last-touched date per tool)
 
-- **Snapshot S814 (2026-12-03):** none (pass D on tefillah + chrome, 0 found) · S813: none (pass G on torah + tefillah: 1 new, 1 re-found, both queued) · S812: none (pass C on tefillah + generator, 0 found) · S811: hebrew_dictionary (pass N on tefillah + trope, then the dictionary: 1 found, the landscape count under the sidebar tab FIXED) · S810: torah_trainer (pass P; the Page-view aliyah P4) · S809: hebrew_dictionary ×2, flash_cards ×2, hebrew_blend_generator ×2, tefillah_trainer, torah_trainer, data/hebrew_words.json (the shva P2; pass H)
+- **Snapshot S815 (2026-12-04):** tefillah_trainer (pass M on tefillah + atlas: the settings note's gap FIXED) · S814: none (pass D on tefillah + chrome, 0 found) · S813: none (pass G on torah + tefillah: 1 new, 1 re-found, both queued) · S812: none (pass C on tefillah + generator, 0 found) · S811: hebrew_dictionary (pass N on tefillah + trope, then the dictionary: 1 found, the landscape count under the sidebar tab FIXED) · S810: torah_trainer (pass P; the Page-view aliyah P4) · S809: hebrew_dictionary ×2, flash_cards ×2, …[full text: IMPROVEMENT_ARCHIVE.md]
 
 ### Pattern health (one status line per pattern — shape, owner, detection and record: docs/reference/loop-patterns.md)
 
@@ -792,7 +790,7 @@ _(none)_
 
 - N mobile & touch (one tool): 2026-12-03 (**S811 — `tefillah_trainer.html` + `trope_tutor.html` (S752 → S811) + `hebrew_dictionary.html` (S762 → S811)**: `n811/` six real descriptors (320 SE EN light, iPhone 13 EN dark / HE light + landscape HE dark, Pixel 7 HE dark, Galaxy S8 EN light) by taps, the real web fonts: the Tefillah Trainer (Ashrei, Find + typed search, Translit and Translation bars, …[full text: IMPROVEMENT_ARCHIVE.md]
 
-- M aesthetics (one tool): 2026-12-01 (**S791 — `trope_tutor.html` (S725 → S791) + `hebrew_blend_generator.html` (S740 → S791)**: `m791/shots.mjs` the Tutor's Learn, Phrases, Drill and Settings × EN light 1280 / HE dark 800 / EN dark 1280 / HE light 800, `gen.mjs` the generator's Reading, Tracing, Matching, Real Words Reading and Word Search in the same four cells, the m773 CENSUS and the shots …[full text: IMPROVEMENT_ARCHIVE.md]
+- M aesthetics (one tool): 2026-12-04 (**S815 — `tefillah_trainer.html` + `trope_atlas.html` (S756 → S815)**: `m815/shots.mjs` × EN light 1280 / HE dark 800 / EN dark 1280 / HE light 800 — the Tefillah Trainer at load, with the Translit and Translation bars, the drawer and its Text and Colors tabs, Side by side, Page view and the footer (Sefaria and the transliteration module stubbed); the Atlas …[full text: IMPROVEMENT_ARCHIVE.md]
 
 - K i18n / localization audit: 2026-11-30 (**S776 — 39th K, `0b0632a6..50cfc4cc` (88 commits, 9 CSV lines)**: `check-i18n` A–E clean (A's 17 baselined; the one C warning by design since S623); the 9 new keys referenced, in Hebrew with `{name}` filled; the blind arm over the added lines 0 (the Real Words titles are paper); `k776/live.mjs` 25 pages × cold EN light 1280 / HE dark 800 + a switch the …[full text: IMPROVEMENT_ARCHIVE.md]
 
@@ -820,4 +818,4 @@ _(none)_
 
 - F cross-tool consistency: 2026-12-01 (**S783 — 43rd F, share buttons and their links (S717's F-next)**: 6 carriers — the generator `#shareBtn`, the dictionary `#dictShareBtn`, Flash Cards `#copyShareLinkBtn` (+ the results' `#shareDeckBtn`, the same writer), the Torah and Tefillah Trainers' `#ttShareBtn`, `letter_discrimination.html` `#ldLinkBtn`; `f783/share.mjs` by real clicks × clipboard …[full text: IMPROVEMENT_ARCHIVE.md]
 
-**Next session (S815):** **Branch `claude/beautiful-maxwell-87za5h` (S808–S814, draft PR #438): open → continue; merged → fresh branch off `origin/main`.** `sw.js` **v1642**, FM **6.0**, corpus ?v=**10**, catalog ?v=**9**. ⚑ drift: main=af2ad2b sw=v1642 fm=6.0 migration=0014_saves_tool_tefillah_trainer.sql live=yes functions=eb3e7ad sdk=2.116.0 config=58edf33 keepalive=aed4e7b (main = the S803–S807 merge; the branch adds S808–S814) ⚑ Stalest next (coverage): M tefillah + atlas (S756); C torah (S758); C trope + dashboard (S760); the oldest suite pass is E (S775). ⚑ Queue: the staff print race (S813 P3, verify first), the RTL fold-arrow convention (F), the FM Enter flake (S807 P4), the generator's footer-alone page (S779 P4), the Translit first pass (S570 P3), the FM Width dialog's scan (S688 P3) — none small. ⚑ Awaiting: S681, S662, S653, S652.
+**Next session (S816):** **Branch `claude/beautiful-maxwell-87za5h` (S808–S815, draft PR #438): open → continue; merged → fresh branch off `origin/main`.** `sw.js` **v1643**, FM **6.0**, corpus ?v=**10**, catalog ?v=**9**. ⚑ drift: main=af2ad2b sw=v1642 fm=6.0 migration=0014_saves_tool_tefillah_trainer.sql live=yes functions=eb3e7ad sdk=2.116.0 config=58edf33 keepalive=aed4e7b (main = the S803–S807 merge; the branch adds S808–S815, and its `sw.js` is v1643) ⚑ Stalest next (coverage): H torah (S757); C torah (S758); C trope + dashboard (S760); the oldest suite pass is E (S775). ⚑ Queue: the staff print race (S813 P3, verify first), the RTL fold-arrow convention (F), the FM Enter flake (S807 P4), the generator's footer-alone page (S779 P4), the Translit first pass (S570 P3), the FM Width dialog's scan (S688 P3) — none small. ⚑ Awaiting: S681, S662, S653, S652.

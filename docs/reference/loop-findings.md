@@ -5,6 +5,13 @@
 > by `scripts/compact-ledger.mjs`; they are records, not open work. Full history: `docs/IMPROVEMENT_ARCHIVE.md`.
 
 
+## S815 (2026-12-04) — pass M on `tefillah_trainer.html` + `trope_atlas.html` (S756 → S815); FOUND 1 + 0
+
+- [ ] P4 (**NEW S815 Pass M — receipts**) | tefillah_trainer.html, trope_atlas.html |
+  - **Harness `m815/` (scratchpad):** `shots.mjs` (`ONLY=tef|atl`; the Tefillah Trainer with Sefaria answered by a 22-line stub and the transliteration module faked, the bars by their labels, the drawer by `#gearBtn`, the tabs `#ttTabText` / `#ttTabColors`, the layouts by `label[for=ttLayout*]`; the Atlas by scroll and `#atViewCards`), `gap.mjs` (`TAG=before|after`; each note's bottom to its next sibling's top, then the note hidden as the control), `bidi.mjs` (per-character `Range` rects).
+  - **Refuted:** the Atlas's Hebrew zarka note (`atlas.signs.zarka_alt`, `dir=auto` inside the `dir=ltr` Unicode cell) looks at 1× as if its parentheses were reversed; measured by character, "(" is rightmost and ")" leftmost — correct RTL. The footer's Sefaria badge shows as a broken image only because the harness aborts foreign origins.
+  | found S815
+
 ## S814 (2026-12-03) — pass D on `tefillah_trainer.html` + the chrome bundle (S755 → S814); FOUND 0 + 0
 
 - [ ] P4 (**NEW S814 Pass D — receipts**) | tefillah_trainer.html, index.html, resources.html, contact.html, privacy.html, terms.html, 404.html, account.html |
