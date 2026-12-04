@@ -102400,3 +102400,31 @@ _(prior)_ **Next session (S815):** **Branch `claude/beautiful-maxwell-87za5h` (S
 ### from Discovery-pass rotation (run one per session, stalest first)
 
 - M aesthetics (one tool): 2026-12-04 (**S815 — `tefillah_trainer.html` + `trope_atlas.html` (S756 → S815)**: `m815/shots.mjs` × EN light 1280 / HE dark 800 / EN dark 1280 / HE light 800 — the Tefillah Trainer at load, with the Translit and Translation bars, the drawer and its Text and Colors tabs, Side by side, Page view and the footer (Sefaria and the transliteration module stubbed); the Atlas at load, the signs table, the melody cards and the footer. 0 page errors. FOUND 1 on the Tefillah Trainer (a shown settings note sat flush on the row under it, FIXED `e7fc08a`), 0 on the Atlas (the HE zarka note's parentheses measured, correct). M-next: flash (S759), chrome (S759).)
+
+_(prior)_ **Next session (S816):** **Branch `claude/beautiful-maxwell-87za5h` (S808–S815, draft PR #438): open → continue; merged → fresh branch off `origin/main`.** `sw.js` **v1643**, FM **6.0**, corpus ?v=**10**, catalog ?v=**9**. ⚑ drift: main=af2ad2b sw=v1642 fm=6.0 migration=0014_saves_tool_tefillah_trainer.sql live=yes functions=eb3e7ad sdk=2.116.0 config=58edf33 keepalive=aed4e7b (main = the S803–S807 merge; the branch adds S808–S815, and its `sw.js` is v1643) ⚑ Stalest next (coverage): H torah (S757); C torah (S758); C trope + dashboard (S760); the oldest suite pass is E (S775). ⚑ Queue: the staff print race (S813 P3, verify first), the RTL fold-arrow convention (F), the FM Enter flake (S807 P4), the generator's footer-alone page (S779 P4), the Translit first pass (S570 P3), the FM Width dialog's scan (S688 P3) — none small. ⚑ Awaiting: S681, S662, S653, S652.
+
+
+<!-- archived by compact-ledger at the S817 boundary, 2026-12-04 -->
+## Compaction (S817, 2026-12-04) — moved verbatim from the live ledger
+
+### from Done
+
+- [x] 2026-12-04 | (S816 close-out) | branch/deploy note | **S816 = H on `torah_trainer.html` (S757 → S816): 1 found and FIXED; the queue held no small item, so the session stops at 2 iterations.** Branch `claude/beautiful-maxwell-87za5h` (draft PR #438, S808–S816); `sw.js` v1643 → v1644; no corpus, FM or backend change; deploy `success` is confirmed after the merge. Decisions deferred to maintainer: none.
+
+- [x] 2026-12-04 | `8af5c3c` | torah_trainer.html | **The Hebrew UI's header names a holiday reading's reference in Hebrew** ("חנוכה — יום א׳ — במדבר ז׳:א׳–י״ז", was "… — Numbers 7:1-17"): `holidayLabel` takes resolveRef's `he` flag (the whole reading and its haftarah) and `headerRangeLabel` no longer skips a holiday entry; stored labels keep the English | `h816/fix.mjs` 3 entries (whole, haftarah, a megillah chapter) × EN/HE × light/dark × 1280/800 vs a HEAD copy: HE refs Hebrew 8/8 (HEAD English 4/4 of the ref-bearing), EN identical 6/6, the stored label untouched; `live.mjs` a live switch both ways; 0 page errors; check-i18n, check-inline-js clean
+
+- [x] 2026-12-03 | (S811 close-out) | branch/deploy note | **S811 = N on `tefillah_trainer.html` + `trope_tutor.html` (S752 → S811), clean, so a second surface: `hebrew_dictionary.html` (S762 → S811), 1 found, FIXED; the queue held no small item (the fold-arrow convention is F's, the footer-alone page was reverted, Translit and the Width scan are not small), so the session stops at 2 …[full text: IMPROVEMENT_ARCHIVE.md]
+
+- [x] 2026-12-03 | `2890f59` | hebrew_dictionary.html | **On a phone held sideways the word count clears the show-sidebar tab**: the tab (fixed at 50vh, 24px) landed on the toolbar's first row over its 20px start padding; under `(pointer:coarse) and (max-height:500px)`, while the sidebar is hidden, the row starts 30px in | probe `S811-dictionary-landscape-phone-count-clears-the-sidebar-tab.mjs` …[full text: IMPROVEMENT_ARCHIVE.md]
+
+### from Per-session log (one line per session)
+
+- 2026-12-01 | **S796** | iters: 2 | tools: dashboard (locale) | patterns fixed: none | pass run: P (dashboard; FOUND 1, FIXED 1) | gates: none
+
+### from Tool coverage (last-touched date per tool)
+
+- **Snapshot S816 (2026-12-04):** torah_trainer (pass H on torah: the Hebrew holiday header FIXED) · S815: tefillah_trainer (pass M on tefillah + atlas: the settings note's gap FIXED) · S814: none (pass D on tefillah + chrome, 0 found) · S813: none (pass G on torah + tefillah: 1 new, 1 re-found, both queued) · S812: none (pass C on tefillah + generator, 0 found) · S811: hebrew_dictionary (pass N on tefillah + trope, then the dictionary: 1 found, the landscape count under the sidebar tab FIXED) · S810: torah_trainer (pass P; the Page-view aliyah P4) · S809: hebrew_dictionary ×2, flash_cards ×2, …[full text: IMPROVEMENT_ARCHIVE.md]
+
+### from Discovery-pass rotation (run one per session, stalest first)
+
+- H teacher walkthrough / paper-cuts (one tool): 2026-12-04 (**S816 — `torah_trainer.html` (S757 → S816)**: `h816/lesson.mjs` a Chanukah lesson × EN light 1366×768 / HE dark 1024×768 — the Calendar tab's holiday list (17), Chanukah day 1 by a click, the Colors tab, a favorite saved (its name prefilled), the practice link copied (`?holiday=chanukah-1&v=7:1`) and opened in a fresh profile, a reload (the reading back); `student.mjs` the student cell — this week's parasha in fullscreen at 1024×768 by its bar (A+ ×2, next aliyah, Translit, the exit button), then a verse's Read at 1366×768 (the audio bar rises). 0 page errors. FOUND 1: the Hebrew UI's holiday header named its reference in English ("Numbers 7:1-17") under a picker that names it in Hebrew, FIXED `8af5c3c`. H-next: chrome (S766), generator (S772).)

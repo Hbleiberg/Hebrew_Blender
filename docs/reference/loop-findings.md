@@ -5,6 +5,14 @@
 > by `scripts/compact-ledger.mjs`; they are records, not open work. Full history: `docs/IMPROVEMENT_ARCHIVE.md`.
 
 
+## S816 (2026-12-04) — pass H on `torah_trainer.html` (S757 → S816); FOUND 1, FIXED 1
+
+- [ ] P4 (**NEW S816 Pass H — receipts**) | torah_trainer.html |
+  - **Harness `h816/` (scratchpad):** `lib.mjs` (Sefaria answered by a 12-verse stub of the Torah phrase examples, every other foreign origin aborted, clipboard granted), `lesson.mjs` (the holiday by its button's text in `#ttHolidayPicker`, `#ttFavAddBtn` → `#ttFavSaveBtn`, `#ttShareBtn` then `navigator.clipboard.readText()`), `student.mjs` (`#fsBtn`, `#ttFsSizeUp`, `#ttFsAliyahNext`, `#ttFsTranslit`, `#fsExitBtn`), `fix.mjs` (`ROOT=…/head` for the control), `live.mjs` (`select.i18n-select`).
+  - **Trap:** headless Escape never leaves fullscreen (the browser, not the page, consumes it in a real window) — exit by `#fsExitBtn`, which `fullscreenchange` follows.
+  - **By design, not re-filed:** the fullscreen A± size carries back to the windowed page (one Hebrew size); "No transliteration" in a harness that aborts the module; the English header's hyphen ("7:1-17") matches every weekly reading's header, the picker's en dash is its own.
+  | found S816
+
 ## S815 (2026-12-04) — pass M on `tefillah_trainer.html` + `trope_atlas.html` (S756 → S815); FOUND 1 + 0
 
 - [ ] P4 (**NEW S815 Pass M — receipts**) | tefillah_trainer.html, trope_atlas.html |
