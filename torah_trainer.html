@@ -4414,13 +4414,13 @@ function resolveRef(opt) {
     const h = settings.holidayKey ? holidayByKey(settings.holidayKey) : null;
     const part = h ? holidayPartKey(h) : null;
     if (h && part === 'haftarah' && settings.customRef === h.haftarah) {
-      return { ref: h.haftarah, label: holidayLabel(h, part), parshahEntry: null, aliyahNum: null, isHaftarah: true, custom: true, holiday: h, part };
+      return { ref: h.haftarah, label: holidayLabel(h, part, he), parshahEntry: null, aliyahNum: null, isHaftarah: true, custom: true, holiday: h, part };
     }
     if (h && part && part.startsWith('ch:') && settings.customRef === holidayPartRef(h, part)) {   // one chapter of a megillah
-      return { ref: settings.customRef, label: holidayLabel(h, part), parshahEntry: null, aliyahNum: null, isHaftarah: false, custom: true, holiday: h, part, megillah: true };
+      return { ref: settings.customRef, label: holidayLabel(h, part, he), parshahEntry: null, aliyahNum: null, isHaftarah: false, custom: true, holiday: h, part, megillah: true };
     }
     const whole = !!(h && !part && settings.customRef === h.ref);
-    const label = whole ? holidayLabel(h, null) : (settings.customLabel || settings.customRef);
+    const label = whole ? holidayLabel(h, null, he) : (settings.customLabel || settings.customRef);
     // Holiday/custom ranges sit inside a weekly parsha; expose it so the reading
     // stays chantable (PocketTorah audio is keyed by parsha + aliyah). A megillah sits in none.
     const pe = parshaContainingRef(settings.customRef);
@@ -4864,11 +4864,12 @@ function holidayPartFor(h, part) {
 }
 function holidayPartKey(h) { return holidayPartFor(h, settings.holidayPart); }   // the part the settings name
 function holidayPartRef(h, part) { return part === 'haftarah' ? h.haftarah : part && part.startsWith('ch:') ? `${h.book} ${part.slice(3)}` : h.ref; }
-// The reading header's label for an entry (or a part of it), in the UI's language.
-function holidayLabel(h, part) {
-  if (part === 'haftarah') return I18n.t('torah.reading.holiday_haftarah_label', { name: holidayName(h), ref: prettyRef(h.haftarah) });
+// The reading header's label for an entry (or a part of it), in the UI's language; `he`: its reference in Hebrew too,
+// for the Hebrew interface's header only (resolveRef's opt.he), as a weekly reading's is.
+function holidayLabel(h, part, he) {
+  if (part === 'haftarah') return I18n.t('torah.reading.holiday_haftarah_label', { name: holidayName(h), ref: he ? heRef(h.haftarah) : prettyRef(h.haftarah) });
   if (part && part.startsWith('ch:')) return I18n.t('torah.reading.holiday_chapter_label', { name: holidayName(h), n: part.slice(3) });
-  return `${holidayName(h)} — ${h.ref}`;
+  return `${holidayName(h)} — ${he ? heRef(h.ref) : h.ref}`;
 }
 // A reading's customary tunes (HOLIDAY_READINGS[].tunes), the chosen one (settings.staffTuneChoice) or the first.
 function readingTunes(h) { return Array.isArray(h.tunes) && h.tunes.length ? h.tunes : ['haftarah']; }
@@ -4904,7 +4905,7 @@ function uiHe() { return !!(window.I18n && I18n.lang === 'he'); }
 // and a Hebrew reference, the English name kept in parentheses. Display only — the option's value stays p.en.
 function parshaOptionText(p) { return uiHe() ? `${p.n}. ${p.he} (${p.en}) — ${heRef(p.ref)}` : `${p.n}. ${p.en} (${p.he}) — ${p.ref}`; }
 function headerRangeLabel() {
-  if (!window.I18n || I18n.lang !== 'he' || settings.scope === 'custom') return currentRangeLabel;
+  if (!window.I18n || I18n.lang !== 'he' || (settings.scope === 'custom' && !settings.holidayKey)) return currentRangeLabel;   // a HOLIDAY_READINGS entry has its Hebrew label (holidayLabel)
   try { const r = resolveRef(); if (!r || r.label !== currentRangeLabel) return currentRangeLabel; const h = resolveRef({ he: true }); return (h && h.label) || currentRangeLabel; } catch (e) { return currentRangeLabel; }
 }
 // The book a ref opens ("I Kings", "Song of Songs", "Genesis"): everything before the first digit, de-underscored.
