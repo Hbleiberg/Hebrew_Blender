@@ -13,7 +13,7 @@ import pkg from '/opt/node22/lib/node_modules/playwright/index.js';
 import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path';
 const { chromium } = pkg;
 const ROOT = process.env.ROOT || path.resolve(path.dirname(new URL(import.meta.url).pathname), '..', '..', '..');
-const PAGES = (process.env.PAGES || 'torah_trainer.html,tefillah_trainer.html').split(',');
+const PAGES = (process.env.PAGES || 'torah_trainer.html,tefillah_trainer.html,classroom_dashboard.html,hebrew_blend_generator.html').split(',');
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.json': 'application/json', '.webmanifest': 'application/manifest+json', '.svg': 'image/svg+xml', '.png': 'image/png', '.ttf': 'font/ttf', '.woff2': 'font/woff2', '.css': 'text/css' };
 const server = http.createServer((req, res) => {
   const p = path.join(ROOT, decodeURIComponent(new URL(req.url, 'http://x').pathname));
@@ -28,7 +28,7 @@ for (const file of PAGES) for (const [lang, dark, w, h] of [['en', false, 1280, 
   const notes = []; const need = (ok, what) => { if (!ok) notes.push(what); };
   const ctx = await browser.newContext({ viewport: { width: w, height: h }, serviceWorkers: 'block' });
   await ctx.addInitScript(([l, d]) => { try { if (sessionStorage.getItem('seeded')) return; sessionStorage.setItem('seeded', '1'); localStorage.setItem('hebrewBlender_lang', l); localStorage.setItem('hebrewBlender_darkMode', d ? '1' : '0');
-    for (const k of ['hebrewTorahTrainer_tourSeen', 'hebrewTorahTrainer_hintSeen', 'hebrewTefillahTrainer_tourSeen']) localStorage.setItem(k, '1'); } catch (e) {} }, [lang, dark]);
+    for (const k of ['hebrewTorahTrainer_tourSeen', 'hebrewTorahTrainer_hintSeen', 'hebrewTefillahTrainer_tourSeen', 'hebrewDashboard_setupSeen', 'hebrewDashboard_tourSeen', 'hebrewBlender_tourSeen']) localStorage.setItem(k, '1'); } catch (e) {} }, [lang, dark]);
   const page = await ctx.newPage(); const errors = []; page.on('pageerror', e => errors.push(e.message));
   await page.route('**/*', r => { const u = r.request().url(); return (u.startsWith(BASE) || u.startsWith('data:') || u.startsWith('blob:')) ? r.continue() : r.abort(); });
   try {

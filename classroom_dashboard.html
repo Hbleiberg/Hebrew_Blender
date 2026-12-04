@@ -12660,8 +12660,12 @@ async function onUploadEngFontPick(input){
     applyTimerVisibility();
     applyStudentPickerVisibility();
     updateDashboardGrid();   // fullscreen-only timer/picker visibility can empty a rail — recompute zone collapse
-    if (isFs) { acquireWakeLock(); showFsStrip(); }
+    // The header (and #fsBtn in it) hides in full screen, and the Exit button and the strip hide on the way out: a
+    // keyboard user who pressed one stood on <body>. The pressed button's twin takes the focus, each way.
+    const fsAe = document.activeElement, fsBtnEl = document.getElementById('fsBtn'), fsExitEl = document.getElementById('fsExitBtn');
+    if (isFs) { acquireWakeLock(); showFsStrip(); if (fsAe === fsBtnEl) fsExitEl.focus({ preventScroll: true }); }
     else {
+      if (fsAe && fsAe.closest && fsAe.closest('#fsExitBtn, #fsStrip')) fsBtnEl.focus({ preventScroll: true });
       if (_fsStripTimer) clearTimeout(_fsStripTimer);
       document.getElementById('fsStrip').classList.remove('visible');
       document.getElementById('fsTimerPop').style.display = 'none';
