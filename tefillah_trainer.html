@@ -3237,7 +3237,13 @@ document.addEventListener('fullscreenchange', () => {
   document.body.classList.toggle('fullscreen', isFs);
   const btn = document.getElementById('fsBtn');
   if (btn) btn.innerHTML = isFs ? FS_EXIT : FS_ENTER;
-  if (isFs) { syncFsBar(); showFsBar(); }
+  if (isFs) {
+    syncFsBar(); showFsBar();
+    // The header (and #fsBtn in it) hides in full screen, so a keyboard user who pressed the button lands on <body>
+    // and hears nothing. Hand focus to its twin, the Exit button — only from the button or <body>, never from a reader.
+    const ae = document.activeElement, ex = document.getElementById('fsExitBtn');
+    if (ex && (!ae || ae === document.body || ae === btn)) ex.focus({ preventScroll: true });
+  }
   else {
     if (_fsBarTimer) { clearTimeout(_fsBarTimer); _fsBarTimer = null; }
     const bar = document.getElementById('ttFsBar');
