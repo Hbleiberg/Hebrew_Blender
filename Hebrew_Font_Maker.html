@@ -3038,6 +3038,11 @@ function toggleFullscreen() {
 }
 document.addEventListener('fullscreenchange', () => {
   document.body.classList.toggle('fullscreen', !!document.fullscreenElement);
+  // Full screen hides the header, and #fsBtn with it: a key press on it hands the focus to the Exit button, and
+  // the Exit button hands it back on the way out. Only for a key press (:focus-visible): after a mouse press the
+  // focus falls to the page as before, so the next Enter or Space is the editor's shortcut, not the button's.
+  { const on = !!document.fullscreenElement, ae = document.activeElement, fb = document.getElementById('fsBtn'), ex = document.getElementById('fsExitBtn');
+    if (fb && ex && ae === (on ? fb : ex) && ae.matches(':focus-visible')) (on ? ex : fb).focus({ preventScroll: true }); }
   // Fullscreen Draw sizes the workspace to the screen, but Full Screen is pressed from the header, so the page
   // arrives at its top with the canvas under the letter grid (its baseline below a 768px window): bring the
   // workspace up to meet the screen it was sized for, and where the two-column layout runs a few pixels past the
