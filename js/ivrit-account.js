@@ -895,6 +895,7 @@
     if (r.left + dx < 6) dx = 6 - r.left;
     if (dx) m.style.transform = 'translateX(' + Math.round(dx) + 'px)';
   }
+  var menuOpener = null;   // the page's own button that opened the menu through IvritAccount.openMenu(), if any
   function openMenu() {
     if (!chip || chip.open) return;
     renderMenu();
@@ -937,7 +938,12 @@
     // Hand the focus back to the chip only while it is still in the menu or nowhere: a code sign-in's SIGNED_IN
     // listeners open the "Sync settings…" window before verifyOtp resolves, and that window keeps the focus.
     var a = document.activeElement;
-    if (refocus && (!a || a === document.body || a === chip.btn || chip.menu.contains(a))) chip.btn.focus();
+    // A page's own "Sign in" button that opened the menu gets the focus back, while it is still shown: inside a
+    // settings drawer the chip sits under the backdrop, outside the drawer's Tab loop.
+    var o = menuOpener; menuOpener = null;
+    if (refocus && (!a || a === document.body || a === chip.btn || chip.menu.contains(a))) {
+      if (o && o.isConnected && o.getClientRects().length && typeof o.focus === 'function') o.focus(); else chip.btn.focus();
+    }
   }
   function setNote(text, isError) {
     noteState = text ? { text: text, isError: !!isError } : null;
@@ -1336,7 +1342,7 @@
     openNameStep: openNameStep,
     sessionSource: function () { return sessionSource; },
     // A page's own "Sign in" button opens the chip's menu; { stage: 'student' } opens it on the student form (where offered).
-    openMenu: function (opts) { if (!chip || !mounted) return false; if (opts && opts.stage === 'student' && initOpts && initOpts.studentSignIn) { menuStage = 'student'; noteState = null; } openMenu(); if (opts && opts.stage === 'student') { var u = chip.menu.querySelector('[data-ivk="username"]'); if (u) u.focus(); } return true; },
+    openMenu: function (opts) { if (!chip || !mounted) return false; if (opts && opts.stage === 'student' && initOpts && initOpts.studentSignIn) { menuStage = 'student'; noteState = null; } var o = document.activeElement; menuOpener = (!chip.open && o && o !== document.body && !chip.root.contains(o)) ? o : menuOpener; openMenu(); if (opts && opts.stage === 'student') { var u = chip.menu.querySelector('[data-ivk="username"]'); if (u) u.focus(); } return true; },
     focusChip: function () { if (!chip || !mounted || !chip.btn.getClientRects().length) return false; chip.btn.focus(); return true; },
     profile: profile,
     setDisplayName: setDisplayName,
