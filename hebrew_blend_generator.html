@@ -7864,6 +7864,10 @@ document.addEventListener('fullscreenchange', () => {
     btn.setAttribute('data-i18n-title', fk);   // keep localized so a later language switch re-resolves it
     btn.title = window.I18n ? I18n.t(fk) : (on ? 'Exit full screen' : 'Full screen');
   }
+  // The header (and #fsBtn in it) hides in full screen, and the Exit button hides on the way out: a keyboard user who
+  // pressed one stood on <body>. The pressed button's twin takes the focus, each way.
+  const ae = document.activeElement, ex = document.getElementById('fsExitBtn');
+  if (btn && ex && ae === (on ? btn : ex)) (on ? ex : btn).focus({ preventScroll: true });
 });
 
 function initZoom() {
