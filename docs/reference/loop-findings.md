@@ -5,6 +5,15 @@
 > by `scripts/compact-ledger.mjs`; they are records, not open work. Full history: `docs/IMPROVEMENT_ARCHIVE.md`.
 
 
+## S818 (2026-12-04) — pass M on `flash_cards.html` + the chrome bundle (S759 → S818); FOUND 0; + full screen's keyboard focus on the dashboard and the generator from the queue
+
+- [ ] P4 (**NEW S818 Pass M — receipts**) | flash_cards.html, index.html, resources.html, contact.html, privacy.html, terms.html, 404.html, account.html |
+  - **Harness `m818/` (scratchpad):** `shots.mjs` (Flash Cards: setup, *Expand all menus*, Other and its four kinds with the first emoji category open, the share code, Start, a flip, three grades, *End Practice Early* with the confirm accepted, the results; a census per view: sideways scroll, clipped labels, text under 11px), `menu.mjs` (the card-sheet menu), `chrome.mjs` (the seven chrome pages full length, the same census) × EN light 1280 / HE dark 800 / EN dark 1280 / HE light 800: 76 views, 0 page errors, 0 sideways, 0 clipped.
+  - **Settled, not findings:** the census's small text (letter names 9.92, stat labels 9.6, the emoji counts 9.6, the colour tiles 8.32: S588 / S683), the colour tiles' and emoji categories' English names in the Hebrew UI (gate 2, in the ledger), the contact form's dark field borders (the S675 suite census, gate 3).
+  - **Trap:** `page.click('#printSheetBtn')` opens no menu — Playwright scrolls the sticky button "into view" first, and that scroll's event lands after the click and closes the menu (it closes on any scroll). Press it with `page.mouse.click` at its box, or by Enter. A person cannot reproduce it: the button is sticky, already in view.
+  - **The fixes:** the S817 probe (its `PAGES` now four pages, the dashboard's first-run mark seeded) 16 / 16; on the tree before, the dashboard and the generator 0 / 8. Both pages hand the focus only from the pressed button (`ae === btn`), never from `<body>`: a dashboard is projected, and a focus given after a shortcut key would ring the Exit button and keep it from fading.
+  | found S818
+
 ## S817 (2026-12-04) — pass C on `torah_trainer.html` (S758 → S817); FOUND 1, FIXED 1 (+ its Tefillah twin)
 
 - [ ] P4 (**NEW S817 Pass C — receipts**) | torah_trainer.html, tefillah_trainer.html |

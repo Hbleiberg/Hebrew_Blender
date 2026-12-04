@@ -102458,3 +102458,33 @@ _(prior)_ **Next session (S817):** **Branch `claude/beautiful-maxwell-87za5h` (S
 ### from Discovery-pass rotation (run one per session, stalest first)
 
 - C accessibility (one tool): 2026-12-04 (**S817 — `torah_trainer.html` (S758 → S817, 11 page commits: the aliyah jumps, Page view's chip, full screen's Exit, Copy link's refusal, plain transliteration, the Hebrew holiday header)**: `c817/a11y.mjs` × EN light 1280 / HE dark 800 / EN dark 390 / HE light 1280 — load, a Tab walk (95–107 stops), the drawer's seven tabs: 0 nameless, 0 low contrast, 0 page errors, the two reveal switches' 0×0 inputs (ringed by `.slider`, S441), the drawer's arrows in DOM order (RTL-correct), 0 / 150 Tab escapes, Escape back to the gear; `behave.mjs`: aliyah chips and the layouts keep the focus, a holiday by Enter keeps it, reduced motion 0 running (7 without); full screen by Enter left `<body>` FIXED `db83de3` + the Tefillah twin `6df7322`; `fsfocus.mjs`: the dashboard, generator and Font Maker share it (queued). C-next: trope + dashboard (S760), then fontmaker + chrome (S764).)
+
+_(prior)_ **Next session (S818):** **Branch `claude/beautiful-maxwell-87za5h` (S808–S817, draft PR #438): open → continue; merged → fresh branch off `origin/main`.** `sw.js` **v1646**, FM **6.0**, corpus ?v=**10**, catalog ?v=**9**. ⚑ drift: main=af2ad2b sw=v1646 fm=6.0 migration=0014_saves_tool_tefillah_trainer.sql live=yes functions=eb3e7ad sdk=2.116.0 config=58edf33 keepalive=aed4e7b (main = the S803–S807 merge, sw v1642 there; the branch adds S808–S817, and its `sw.js` is v1646) ⚑ Stalest next (coverage): C trope + dashboard (S760); D dictionary + trope (S763); the oldest suite pass is E (S775). ⚑ Queue: full screen's keyboard focus on the dashboard / generator / FM (S817 P3, small — the probe is ready), the staff print race (S813 P3, verify first), the RTL fold-arrow convention (F), the FM Enter flake (S807 P4), the generator's footer-alone page (S779 P4), the Translit first pass (S570 P3), the FM Width dialog's scan (S688 P3). ⚑ Awaiting: S681, S662, S653, S652.
+
+- M aesthetics (one tool): 2026-12-04 (**S815 — `tefillah_trainer.html` + `trope_atlas.html` (S756 → S815)**: `m815/shots.mjs` × EN light 1280 / HE dark 800 / EN dark 1280 / HE light 800 — the Tefillah Trainer at load, with the Translit and Translation bars, the drawer and its Text and Colors tabs, Side by side, Page view and the footer (Sefaria and the transliteration module stubbed); the Atlas …[full text: IMPROVEMENT_ARCHIVE.md]
+
+
+<!-- archived by compact-ledger at the S819 boundary, 2026-12-04 -->
+## Compaction (S819, 2026-12-04) — moved verbatim from the live ledger
+
+### from Candidates (prioritized, top = next)
+
+- [ ] P3 (**S817 C; S818: the dashboard `cb93582` and the generator `d8032ad` FIXED — the Font Maker waits on the pattern cap**) | Hebrew_Font_Maker.html | **Entering full screen by keyboard leaves the focus on `<body>`** (the header hides `#fsBtn`; `fsfocus` in findings S817): hand it to the page's visible exit control and back, as the other four pages do; add the page to the S817 probe's `PAGES`. | found S817
+
+### from Done
+
+- [x] 2026-12-04 | (S818 close-out) | branch/deploy note | **S818 = M on `flash_cards.html` + the chrome bundle (S759 → S818): 0 found; from the queue, full screen's keyboard focus FIXED on the dashboard and the generator (the Font Maker waits on the pattern cap).** Branch `claude/beautiful-maxwell-87za5h` (draft PR #438, S808–S818); `sw.js` v1646 → v1648; no gate asked, nothing deferred; no backend file touched. The maintainer: merge the PR, then confirm the Pages run.
+
+- [x] 2026-12-03 | (S813 close-out) | branch/deploy note | **S813 = G on `torah_trainer.html` + `tefillah_trainer.html` (S754 → S813): the Tefillah Trainer clean; on the Trainer 1 new (the staff print race, P3, verify first) and the S684 credits-only sheet re-found and re-queued with measurements (not small); the queue held no small item, so the session stops at the pass.** Branch …[full text: IMPROVEMENT_ARCHIVE.md]
+
+### from Per-session log (one line per session)
+
+- 2026-12-01 | **S798** | iters: 1 | tools: none | patterns fixed: none | pass run: D (dashboard; FOUND 0) | gates: 2 asked in the run's summary
+
+### from Tool coverage (last-touched date per tool)
+
+- **Snapshot S818 (2026-12-04):** classroom_dashboard, hebrew_blend_generator (pass M on flash + chrome, 0 found; full screen's keyboard focus FIXED on both) · S817: torah_trainer, tefillah_trainer (pass C on torah: full screen's keyboard focus FIXED on both Trainers) · S816: torah_trainer (pass H on torah: the Hebrew holiday header FIXED) · S815: tefillah_trainer (pass M on tefillah + atlas: the settings note's gap FIXED) · S814: none (pass D on tefillah + chrome, 0 found) · S813: none (pass G on torah + tefillah: 1 new, 1 re-found, both queued) · S812: none (pass C on tefillah + generator, 0 found) · S811: hebrew_dictionary (pass N on tefillah + trope, then the …[full text: IMPROVEMENT_ARCHIVE.md]
+
+### from Discovery-pass rotation (run one per session, stalest first)
+
+- M aesthetics (one tool): 2026-12-04 (**S818 — `flash_cards.html` (S759 → S818, 9 page commits: the emoji category tree's arrows and rows, the card-sheet menu, Copy link's refusal, plain transliteration) + the chrome bundle (index, resources, contact, privacy, terms, 404, account; S759 → S818)**: `m818/shots.mjs` × EN light 1280 / HE dark 800 / EN dark 1280 / HE light 800 — setup, every panel open, Other's four kinds (the emoji tree open), the card-sheet menu, the share code, a card, its back, the results; `chrome.mjs` the seven pages full length: 76 views, 0 page errors, 0 sideways scroll, 0 clipped labels; the small-text hits and the dark field borders are settled questions (S588, S683, the S675 census). FOUND 0. M-next: dashboard (S769), then letter_learner + parsha_emojis (S773).)
