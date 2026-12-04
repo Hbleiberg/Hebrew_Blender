@@ -5,6 +5,14 @@
 > by `scripts/compact-ledger.mjs`; they are records, not open work. Full history: `docs/IMPROVEMENT_ARCHIVE.md`.
 
 
+## S817 (2026-12-04) — pass C on `torah_trainer.html` (S758 → S817); FOUND 1, FIXED 1 (+ its Tefillah twin)
+
+- [ ] P4 (**NEW S817 Pass C — receipts**) | torah_trainer.html, tefillah_trainer.html |
+  - **Harness `c817/` (scratchpad):** `a11y.mjs` (h816's Sefaria stub + c812's CDP nameless / contrast / target census and Tab walk; load, the walk, the drawer by Enter on the gear and its seven tabs, arrows on the tablist, 150 Tabs inside, Escape), `behave.mjs` (aliyah chips by Enter in Line by line and Page view, the layout radios by arrows, a holiday by Enter, full screen by Enter and a Tab walk in it, reduced motion), `fsfocus.mjs` (Enter on `#fsBtn` on every page that has one).
+  - **Clean:** 0 nameless, 0 low contrast, 0 page errors in 4 cells; the small text is the known jump label / chip / verse-number set; the targets the known verse buttons (spacing exception) and `.tip-wrap`; the drawer traps Tab and returns to the gear; the tablist arrows walk DOM order (in Hebrew ArrowLeft is next, as the tabs run right to left); reduced motion 0 running animations (7 without).
+  - **Stub artifact, not a defect:** after a chip's Enter no chip carried `aria-current` — the 12-verse stub holds none of the later aliyot's verses (S810's probe proves the lighting on real ranges).
+  - **`fsfocus.mjs`:** Enter on `#fsBtn` left `<body>` on the Torah and Tefillah Trainers (FIXED), the dashboard, generator and Font Maker (queued); Flash Cards, the dictionary, the Trope Tutor and the Letter Learner keep the button on screen and the focus on it; the Atlas and Parsha Emojis have none.
+
 ## S816 (2026-12-04) — pass H on `torah_trainer.html` (S757 → S816); FOUND 1, FIXED 1
 
 - [ ] P4 (**NEW S816 Pass H — receipts**) | torah_trainer.html |

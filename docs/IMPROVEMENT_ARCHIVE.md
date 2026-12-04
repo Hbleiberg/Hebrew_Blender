@@ -102428,3 +102428,33 @@ _(prior)_ **Next session (S816):** **Branch `claude/beautiful-maxwell-87za5h` (S
 ### from Discovery-pass rotation (run one per session, stalest first)
 
 - H teacher walkthrough / paper-cuts (one tool): 2026-12-04 (**S816 — `torah_trainer.html` (S757 → S816)**: `h816/lesson.mjs` a Chanukah lesson × EN light 1366×768 / HE dark 1024×768 — the Calendar tab's holiday list (17), Chanukah day 1 by a click, the Colors tab, a favorite saved (its name prefilled), the practice link copied (`?holiday=chanukah-1&v=7:1`) and opened in a fresh profile, a reload (the reading back); `student.mjs` the student cell — this week's parasha in fullscreen at 1024×768 by its bar (A+ ×2, next aliyah, Translit, the exit button), then a verse's Read at 1366×768 (the audio bar rises). 0 page errors. FOUND 1: the Hebrew UI's holiday header named its reference in English ("Numbers 7:1-17") under a picker that names it in Hebrew, FIXED `8af5c3c`. H-next: chrome (S766), generator (S772).)
+
+_(prior)_ **Next session (S817):** **Branch `claude/beautiful-maxwell-87za5h` (S808–S816, draft PR #438): open → continue; merged → fresh branch off `origin/main`.** `sw.js` **v1644**, FM **6.0**, corpus ?v=**10**, catalog ?v=**9**. ⚑ drift: main=af2ad2b sw=v1643 fm=6.0 migration=0014_saves_tool_tefillah_trainer.sql live=yes functions=eb3e7ad sdk=2.116.0 config=58edf33 keepalive=aed4e7b (main = the S803–S807 merge, sw v1642 there; the branch adds S808–S816, and its `sw.js` is v1644) ⚑ Stalest next (coverage): C torah (S758); C trope + dashboard (S760); D dictionary + trope (S763); the oldest suite pass is E (S775). ⚑ Queue: the staff print race (S813 P3, verify first), the RTL fold-arrow convention (F), the FM Enter flake (S807 P4), the generator's footer-alone page (S779 P4), the Translit first pass (S570 P3), the FM Width dialog's scan (S688 P3) — none small. ⚑ Awaiting: S681, S662, S653, S652.
+
+
+<!-- archived by compact-ledger at the S818 boundary, 2026-12-04 -->
+## Compaction (S818, 2026-12-04) — moved verbatim from the live ledger
+
+### from Candidates (prioritized, top = next)
+
+- [ ] P3 (**NEW S817 C — the pattern cap**) | classroom_dashboard.html, hebrew_blend_generator.html, Hebrew_Font_Maker.html | **Entering full screen by keyboard leaves the focus on `<body>`** (the header hides `#fsBtn`; `fsfocus` in findings S817): hand it to the page's visible exit control from the button or `<body>` only, as the Trainers do (`db83de3`); extend the S817 probe's `PAGES`. | found S817
+
+### from Done
+
+- [x] 2026-12-04 | (S817 close-out) | branch/deploy note | **S817 = C on `torah_trainer.html` (S758 → S817): 1 found (full screen entered by keyboard leaves the focus on `<body>`), FIXED on both Trainers; the dashboard, generator and Font Maker share the shape and wait on the pattern cap (queued P3).** Branch `claude/beautiful-maxwell-87za5h` (draft PR #438, S808–S817); `sw.js` v1644 → v1646; no corpus, FM or backend change; deploy `success` is confirmed after the merge. Decisions deferred to maintainer: none.
+
+- [x] 2026-12-04 | db83de3 | torah_trainer.html | **P3 (S817 C) entering full screen by keyboard left the focus on `<body>` (the header hides `#fsBtn`); it goes to `#fsExitBtn`, as leaving already hands it back** (pattern `button-focus-lost-to-its-own-rebuild`) | probe torah 4 / 4 (EN light 1280 / HE dark 800 × keyboard / mouse; a mouse press shows no ring and Exit still fades), the tree before 0 / 4
+
+- [x] 2026-12-03 | (S812 close-out) | branch/deploy note | **S812 = C on `tefillah_trainer.html` (S753 → S812), clean, so a second surface: `hebrew_blend_generator.html` (S758 → S812), clean too; the queue held no small item, so the session stops at the pass.** Branch `claude/beautiful-maxwell-87za5h` (draft PR #438, S808–S812); no page changed, `sw.js` stays v1642; deploy `success` is confirmed …[full text: IMPROVEMENT_ARCHIVE.md]
+
+### from Per-session log (one line per session)
+
+- 2026-12-01 | **S797** | iters: 1 | tools: none | patterns fixed: none | pass run: G (flash; FOUND 0) | gates: none
+
+### from Tool coverage (last-touched date per tool)
+
+- **Snapshot S817 (2026-12-04):** torah_trainer, tefillah_trainer (pass C on torah: full screen's keyboard focus FIXED on both Trainers) · S816: torah_trainer (pass H on torah: the Hebrew holiday header FIXED) · S815: tefillah_trainer (pass M on tefillah + atlas: the settings note's gap FIXED) · S814: none (pass D on tefillah + chrome, 0 found) · S813: none (pass G on torah + tefillah: 1 new, 1 re-found, both queued) · S812: none (pass C on tefillah + generator, 0 found) · S811: hebrew_dictionary (pass N on tefillah + trope, then the dictionary: 1 found, the landscape count under the sidebar tab FIXED) · S810: torah_trainer (pass P; the Page-view …[full text: IMPROVEMENT_ARCHIVE.md]
+
+### from Discovery-pass rotation (run one per session, stalest first)
+
+- C accessibility (one tool): 2026-12-04 (**S817 — `torah_trainer.html` (S758 → S817, 11 page commits: the aliyah jumps, Page view's chip, full screen's Exit, Copy link's refusal, plain transliteration, the Hebrew holiday header)**: `c817/a11y.mjs` × EN light 1280 / HE dark 800 / EN dark 390 / HE light 1280 — load, a Tab walk (95–107 stops), the drawer's seven tabs: 0 nameless, 0 low contrast, 0 page errors, the two reveal switches' 0×0 inputs (ringed by `.slider`, S441), the drawer's arrows in DOM order (RTL-correct), 0 / 150 Tab escapes, Escape back to the gear; `behave.mjs`: aliyah chips and the layouts keep the focus, a holiday by Enter keeps it, reduced motion 0 running (7 without); full screen by Enter left `<body>` FIXED `db83de3` + the Tefillah twin `6df7322`; `fsfocus.mjs`: the dashboard, generator and Font Maker share it (queued). C-next: trope + dashboard (S760), then fontmaker + chrome (S764).)
