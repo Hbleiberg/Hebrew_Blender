@@ -102488,3 +102488,36 @@ _(prior)_ **Next session (S818):** **Branch `claude/beautiful-maxwell-87za5h` (S
 ### from Discovery-pass rotation (run one per session, stalest first)
 
 - M aesthetics (one tool): 2026-12-04 (**S818 — `flash_cards.html` (S759 → S818, 9 page commits: the emoji category tree's arrows and rows, the card-sheet menu, Copy link's refusal, plain transliteration) + the chrome bundle (index, resources, contact, privacy, terms, 404, account; S759 → S818)**: `m818/shots.mjs` × EN light 1280 / HE dark 800 / EN dark 1280 / HE light 800 — setup, every panel open, Other's four kinds (the emoji tree open), the card-sheet menu, the share code, a card, its back, the results; `chrome.mjs` the seven pages full length: 76 views, 0 page errors, 0 sideways scroll, 0 clipped labels; the small-text hits and the dark field borders are settled questions (S588, S683, the S675 census). FOUND 0. M-next: dashboard (S769), then letter_learner + parsha_emojis (S773).)
+
+<!-- replaced in place at the S819 close-out, 2026-12-04 -->
+### from Discovery-pass rotation (run one per session, stalest first)
+
+- C accessibility (one tool): 2026-12-04 (**S817 — `torah_trainer.html` (S758 → S817, 11 page commits: the aliyah jumps, Page view's chip, full screen's Exit, Copy link's refusal, plain transliteration, the Hebrew holiday header)**: `c817/a11y.mjs` × EN light 1280 / HE dark 800 / EN dark 390 / HE light 1280 — load, a Tab walk (95–107 stops), the drawer's seven tabs: 0 nameless, 0 low contrast, 0 …[full text: IMPROVEMENT_ARCHIVE.md]
+
+_(prior)_ **Next session (S819):** **Branch `claude/beautiful-maxwell-87za5h` (S808–S818, draft PR #438): open → continue; merged → fresh branch off `origin/main`.** `sw.js` **v1648**, FM **6.0**, corpus ?v=**10**, catalog ?v=**9**. ⚑ drift: main=af2ad2b sw=v1648 fm=6.0 migration=0014_saves_tool_tefillah_trainer.sql live=yes functions=eb3e7ad sdk=2.116.0 config=58edf33 keepalive=aed4e7b (main = the S803–S807 merge, sw v1642 there; the branch adds S808–S818, and its `sw.js` is v1648) ⚑ Stalest next (coverage): C trope + dashboard (S760); G trope + fontmaker (S761); N fontmaker (S762); the oldest suite pass is E (S775). ⚑ Queue: full screen's keyboard focus on the Font Maker (S817 P3, small — the probe is ready), the staff print race (S813 P3, verify first), the RTL fold-arrow convention (F), the FM Enter flake (S807 P4), the generator's footer-alone page (S779 P4), the Translit first pass (S570 P3), the FM Width dialog's scan (S688 P3). ⚑ Awaiting: S681, S662, S653, S652.
+
+
+<!-- archived by compact-ledger at the S820 boundary, 2026-12-04 -->
+## Compaction (S820, 2026-12-04) — moved verbatim from the live ledger
+
+### from Done
+
+- [x] 2026-12-04 | (S819 close-out) | branch/deploy note | **S819 = C on `trope_tutor.html` (clean) + `classroom_dashboard.html` (S760 → S819): 1 found (Escape from the account menu a drawer's Sign in opened left the focus behind the drawer; a shared script) and FIXED; from the queue, full screen's keyboard focus FIXED on the Font Maker (the pattern's last carrier).** Branch `claude/beautiful-maxwell-87za5h` (draft PR #438, S808–S819); `sw.js` v1648 → v1650; no corpus, FM version or backend change, nothing live touched; deploy `success` is confirmed after the merge. Decisions deferred to maintainer: none.
+
+- [x] 2026-12-04 | 3b92677 | Hebrew_Font_Maker.html | **P3 (S817 C) full screen entered by keyboard hands the focus to the Exit button, and back to `#fsBtn` on the way out** (pattern `button-focus-lost-to-its-own-rebuild`; only after a key press, so a mouse press leaves Enter and Space to the editor's shortcuts) | probe `S817-fullscreen-entry-hands-focus-to-exit.mjs`, now five pages, 20 / 20; the Font Maker's keyboard cells 0 / 2 on the tree before; `check-inline-js` clean
+
+- [x] 2026-12-04 | ffc9eb0 | js/ivrit-account.js | **P3 (S819 C) Escape from the account menu that a settings drawer's own Sign in button opened put the focus on the header chip, under the backdrop and outside the drawer's Tab loop; it returns to the button that opened the menu while that button is shown** (the Dashboard and both Trainers) | probe `S819-sign-in-menu-returns-focus-to-its-opener.mjs` 6 / 6, the tree before 0 / 6; with the 2.116.0 `--sdk` fixture `smoke-account` 112 / 112, `smoke-saves` 15 / 15, `smoke-tools` 249 / 249, `smoke-sync` 264 / 264, `smoke-fontmaker` 63 / 63, `smoke-account-page` 65 / 65, `smoke-assignments` 150 / 150, `smoke-migration` 63 / 63
+
+- [x] 2026-12-03 | (S814 close-out) | branch/deploy note | **S814 = D on `tefillah_trainer.html` (S755 → S814), clean, so a second surface: the chrome bundle (S755 → S814), clean too; the queue held no small item, so the session stops at the pass.** Branch `claude/beautiful-maxwell-87za5h` (draft PR #438, S808–S814); no page changed, `sw.js` stays v1642; deploy `success` is confirmed after the …[full text: IMPROVEMENT_ARCHIVE.md]
+
+### from Per-session log (one line per session)
+
+- 2026-12-01 | **S799** | iters: 1 | tools: none | patterns fixed: none | pass run: L (suite; FOUND 0) | gates: none
+
+### from Tool coverage (last-touched date per tool)
+
+- **Snapshot S819 (2026-12-04):** js/ivrit-account.js, Hebrew_Font_Maker (pass C on trope + dashboard: the account menu's Escape FIXED; full screen's keyboard focus FIXED on the Font Maker) · S818: classroom_dashboard, hebrew_blend_generator (pass M on flash + chrome, 0 found; full screen's keyboard focus FIXED on both) · S817: torah_trainer, tefillah_trainer (pass C on torah: full screen's keyboard focus FIXED on both Trainers) · S816: torah_trainer (pass H on torah: the Hebrew holiday header FIXED) · S815: tefillah_trainer (pass M on tefillah + atlas: the settings note's gap FIXED) · S814: none (pass D on tefillah + chrome, 0 found) · S813: none (pass G on torah + tefillah: 1 new, 1 re-found, both …[full text: IMPROVEMENT_ARCHIVE.md]
+
+### from Discovery-pass rotation (run one per session, stalest first)
+
+- C accessibility (one tool): 2026-12-04 (**S819 — `trope_tutor.html` (S760 → S819) + `classroom_dashboard.html` (S760 → S819)**: `c819/tut.mjs` × EN light 1280 / HE dark 800 / EN dark 390 / HE light 1280 — Learn, Phrases, Drill, Settings and a drill in progress: 0 nameless, 0 low contrast, Tab walks 71 / 42 stops clean, text spacing (WCAG 1.4.12) 0 new clips in 20 views, every kind of control keeps the focus after its key: CLEAN. `dash.mjs` × 2 cells — the board and the drawer's seven tabs: 0 nameless, text spacing 0 sideways, each layer a key opens returns to its button on Escape — except the account menu opened by the drawer's Sign in: FOUND 1, FIXED `ffc9eb0` (a shared script; the Trainers' drawers too). Receipts: findings S819. C-next: fontmaker + chrome (S764), then letter_learner + parsha_emojis (S774).)
