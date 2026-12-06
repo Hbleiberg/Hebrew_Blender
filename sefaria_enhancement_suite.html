@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<!-- Content-Security-Policy (defense-in-depth). Placed right after <meta charset> so it applies before
+     any script/style loads. script-src keeps 'unsafe-inline' because all app JS is inline by design; the
+     value here is blocking REMOTE script injection, object/base-uri hijacks, and unexpected connect/frame
+     origins. Note: meta CSP can't express frame-ancestors or report-uri and does not cover content parsed
+     before this tag. Update this when adding any external script/font/fetch/iframe (see CLAUDE.md). -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://www.googletagmanager.com https://*.google-analytics.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=4">
+<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=4">
+<link rel="icon" type="image/svg+xml" href="favicon.svg?v=4">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=3">
+<link rel="manifest" href="manifest.webmanifest?v=3">
+<meta name="theme-color" content="#1a2744">
+<script src="/pwa.js" defer></script>
+<script src="/js/i18n.js" defer></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CMLC81Z0HC"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  // The sign-in return leg carries ?code= (and ?error…): the Supabase SDK still needs them in the URL,
+  // and js/ivrit-account.js strips them — but only once it has run, which is after this tag. Report the
+  // cleaned URL so no authorization code or error text ever reaches Analytics. The key list mirrors
+  // AUTH_QUERY_KEYS in js/ivrit-account.js; a deferred module cannot be read from here. An emailed
+  // sign-in link lands with its code in the hash (#ivsignin=, LINK_HASH_KEY there): that hash is dropped.
+  gtag('config', 'G-CMLC81Z0HC', { page_location: (function () {
+    try { var u = new URL(location.href); ['code', 'error', 'error_code', 'error_description'].forEach(function (k) { u.searchParams.delete(k); }); if (/(^#|&)ivsignin=/.test(u.hash)) u.hash = ''; return u.toString(); }
+    catch (e) { return location.href; }
+  })() });
+</script>
+<title>Sefaria Enhancement Suite: Reading Tools for Sefaria | IvritSuite</title>
+<meta name="description" content="Sefaria Enhancement Suite is a free browser extension that adds optional reading tools to Sefaria: dark mode, Hebrew fonts, color-coded vowels, transliteration and Torah chant-along. Its privacy policy is on this page.">
+<link rel="canonical" href="https://ivritsuite.com/sefaria_enhancement_suite.html">
+<!-- Unlisted for now: no link from the home page, not in sitemap.xml or llms.txt, and kept out of search (docs/reference/ops.md, An unlisted page). -->
+<meta name="robots" content="noindex, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="IvritSuite">
+<meta property="og:title" content="Sefaria Enhancement Suite: Reading Tools for Sefaria | IvritSuite">
+<meta property="og:description" content="Sefaria Enhancement Suite is a free browser extension that adds optional reading tools to Sefaria: dark mode, Hebrew fonts, color-coded vowels, transliteration and Torah chant-along. Its privacy policy is on this page.">
+<meta property="og:url" content="https://ivritsuite.com/sefaria_enhancement_suite.html">
+<meta property="og:image" content="https://ivritsuite.com/og-card.png?v=6">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="IvritSuite — free tools for Hebrew teachers and learners: customizable worksheets, flash cards, classroom assets, Torah and trope practice, and a font maker">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Sefaria Enhancement Suite: Reading Tools for Sefaria | IvritSuite">
+<meta name="twitter:description" content="Sefaria Enhancement Suite is a free browser extension that adds optional reading tools to Sefaria: dark mode, Hebrew fonts, color-coded vowels, transliteration and Torah chant-along. Its privacy policy is on this page.">
+<meta name="twitter:image" content="https://ivritsuite.com/og-card.png?v=6">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "IvritSuite", "item": "https://ivritsuite.com/" },
+    { "@type": "ListItem", "position": 2, "name": "Sefaria Enhancement Suite", "item": "https://ivritsuite.com/sefaria_enhancement_suite.html" }
+  ]
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Source+Sans+3:wght@400;600;700&display=swap" media="print" onload="this.media='all'" rel="stylesheet">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet"></noscript>
+<script>(function(){try{var s=localStorage.getItem('hebrewBlender_darkMode');if(s==='1'||(s===null&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)){document.documentElement.classList.add('dark-early');}}catch(e){}})()</script>
+<script>
+  /* No-flash UI-language IIFE — mirrors the dark-mode one; sets dir/lang before paint so Hebrew
+     never flashes LTR->RTL. Authoritative set happens later in /js/i18n.js. */
+  (function () {
+    try {
+      var p = new URLSearchParams(location.search).get('lang');
+      var l = (p === 'en' || p === 'he') ? p : (localStorage.getItem('hebrewBlender_lang') || 'en');
+      if (l !== 'en' && l !== 'he') l = 'en';
+      document.documentElement.lang = l;
+      document.documentElement.dir = (l === 'he' ? 'rtl' : 'ltr');
+    } catch (e) {}
+  })();
+</script>
+<style>
+@font-face{font-family:'Ezra SIL SR';src:url('/fonts/EzraSIL-SR.woff2') format('woff2');font-weight:400;font-display:swap;}
+@font-face{font-family:'IvritSuite Taamim';src:url('/fonts/NotoSerifHebrew-Taamim.ttf') format('truetype');font-weight:400;font-display:swap;}
+:root {
+  --navy:#1a2744;--gold:#c9922a;--focus-ring:#a0701c;--gold-light:#f0d080;--cream:#fdf8ef;
+  --warm-gray:#e8e0d0;--text:#1a2744;--muted:#6b6050;--border:#c8bfa8;--white:#ffffff;
+  --gold-text:#7f5a13;   /* readable gold for small text on light surfaces (WCAG ≥4.5:1) */
+  --gold-text-hover:#5c4010;  /* hover darkens on a light ground; dark mode keeps --gold-light below */
+}
+html.dark-early body,body.dark {
+  --navy:#1a2744;--gold:#e0a832;--focus-ring:var(--gold);--gold-light:#f5d97a;--cream:#161c2a;
+  --warm-gray:#1e2535;--text:#dde4f0;--muted:#8a94a8;--border:#2a3349;--white:#1e2535;--gold-text:var(--gold);--gold-text-hover:var(--gold-light);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Source Sans 3',sans-serif;background:var(--cream);color:var(--text);min-height:100vh;display:flex;flex-direction:column;}
+/* ───── Skip link (house pattern; the same rule on every page) ───── */
+/* Visually hidden until keyboard focus reaches it, then it drops in at the top inline start. */
+.skip-link {
+  position:absolute; inset-inline-start:8px; top:-48px; z-index:200;
+  background:var(--navy); color:#fff; padding:8px 14px;
+  border-radius:0 0 6px 6px; font-size:0.8rem; font-weight:600;
+  text-decoration:none;
+}
+.skip-link:focus { top:0; outline:2px solid var(--focus-ring); outline-offset:2px; }
+main:focus { outline:none; }   /* the skip link's target: it takes the focus without a ring around the whole column */
+header{background:var(--navy);color:#fff;padding:22px 40px;display:flex;align-items:center;gap:16px;border-bottom:4px solid var(--gold);}
+header .brand-title{font-family:'Libre Baskerville',serif;font-size:1.5rem;font-weight:700;letter-spacing:0.01em;}
+header p{font-size:0.85rem;color:var(--gold-light);margin-top:3px;}
+header .hright{margin-inline-start:auto;display:flex;gap:10px;align-items:center;}
+.hbtn{background:none;border:1px solid var(--gold-light);color:var(--gold-light);border-radius:6px;padding:5px 14px;font-size:0.8rem;cursor:pointer;font-family:'Source Sans 3',sans-serif;text-decoration:none;min-height:30px;display:inline-flex;align-items:center;gap:6px;justify-content:center;}
+.hbtn:hover{background:rgba(255,255,255,0.1);}
+.dark-btn{background:none;border:1px solid var(--gold-light);color:var(--gold-light);border-radius:6px;padding:5px 14px;font-size:0.8rem;cursor:pointer;font-family:'Source Sans 3',sans-serif;min-height:30px;display:inline-flex;align-items:center;justify-content:center;gap:6px;}
+.dark-btn:hover{background:rgba(255,255,255,0.1);}
+:focus-visible{outline:2px solid var(--focus-ring);outline-offset:2px;}
+header :focus-visible{outline-color:var(--gold-light);}
+
+main{flex:1;width:100%;max-width:1000px;margin:0 auto;padding:44px 24px 64px;}
+main h1.page-title{font-family:'Libre Baskerville',serif;font-size:2.1rem;line-height:1.2;color:var(--text);margin-bottom:14px;}
+main h2{font-family:'Libre Baskerville',serif;font-size:1.3rem;color:var(--text);margin:44px 0 14px;border-bottom:1px solid var(--border);padding-bottom:6px;}
+main h3{font-family:'Libre Baskerville',serif;font-size:1.02rem;color:var(--text);margin-bottom:6px;}
+main p,main li{font-size:0.98rem;line-height:1.65;color:var(--text);margin-bottom:12px;}
+main ul{padding-inline-start:24px;margin-bottom:12px;}
+main li{margin-bottom:8px;}
+main a{color:var(--gold-text);text-decoration:underline;}
+main a:hover{color:var(--gold-text-hover);}
+main strong{font-weight:700;}
+.ses-prose{max-width:720px;}   /* a reading measure for the paragraphs; the hero and the pictures use the full column */
+
+/* The top of the page: what it is on one side, an example on the other. */
+.ses-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:40px;align-items:center;}
+.ses-hero .ses-lead{font-size:1.12rem;line-height:1.6;}
+.ses-get-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;}
+main a.ses-get{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border-radius:8px;background:var(--navy);color:#fff;font-weight:600;text-decoration:none;border:1px solid var(--navy);}
+body.dark main a.ses-get,html.dark-early main a.ses-get{background:var(--gold);border-color:var(--gold);color:#1a2744;}
+main a.ses-get:hover{color:#fff;filter:brightness(1.15);}
+body.dark main a.ses-get:hover{color:#1a2744;}
+.ses-soon{margin-top:18px;padding:10px 14px;border-inline-start:4px solid var(--gold);background:var(--white);border-radius:6px;font-weight:600;}
+[hidden]{display:none !important;}
+
+/* The example: a drawing of what the tools do, in fixed colors (it is a picture of a light page in both themes).
+   The vowel colors are the extension's own default palette. */
+.ses-card{background:#fdf8ef;border:1px solid #d9d2c3;border-radius:16px;padding:26px 26px 20px;box-shadow:0 10px 28px rgba(0,0,0,0.14);color:#141414;}
+.ses-heb{font-family:'Ezra SIL SR','Frank Ruhl Libre','IvritSuite Taamim',serif;font-size:2.15rem;line-height:1.6;text-align:start;}
+.ses-heb span{white-space:nowrap;}
+.ses-lit{background:#ffe066;border-radius:4px;padding:0 4px;margin:0 -4px;}
+.ses-tr{margin-top:8px;font-family:'Libre Baskerville',serif;font-style:italic;font-size:0.95rem;line-height:1.5;color:#4a4f5c;text-align:left;}   /* a transliteration is Latin text: it stays left-to-right in the Hebrew UI too */
+.ses-player{margin-top:18px;display:flex;align-items:center;gap:12px;padding:8px 14px;background:#fff;border:1px solid #d9d2c3;border-radius:24px;}
+.ses-play{width:28px;height:28px;border-radius:50%;background:#1a2744;display:flex;align-items:center;justify-content:center;gap:4px;flex:none;}
+.ses-play i{width:3px;height:11px;background:#fff;border-radius:1px;}
+.ses-ref{font-size:0.85rem;font-weight:600;color:#1a2744;white-space:nowrap;}
+.ses-track{flex:1;height:5px;border-radius:3px;background:#e3ddcf;position:relative;overflow:hidden;}
+.ses-track b{position:absolute;inset-inline-start:0;top:0;bottom:0;width:34%;background:#c9922a;}
+
+/* The five tools. */
+.ses-tools{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-bottom:14px;}
+.ses-tools li{background:var(--white);border:1px solid var(--border);border-radius:10px;padding:16px 18px;margin:0;}
+.ses-tools li p{margin:0;font-size:0.93rem;line-height:1.55;}
+
+/* The pictures. */
+.ses-shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;}
+.ses-shots figure{margin:0;}
+.ses-shots figure:first-child{grid-column:1 / -1;}   /* the first picture takes the full row, the other four pair up */
+.ses-shots img{display:block;width:100%;height:auto;border:1px solid var(--border);border-radius:10px;background:var(--white);}
+.ses-shots figcaption{font-size:0.88rem;color:var(--muted);margin-top:8px;line-height:1.45;}
+.ses-note{font-size:0.85rem;color:var(--muted);margin-top:14px;}
+
+.ses-independent{margin-top:36px;padding:16px 20px;border-inline-start:4px solid var(--gold);background:var(--white);border-radius:8px;}
+.ses-independent p{margin:0;}
+
+@media (max-width:820px){
+  .ses-hero{grid-template-columns:minmax(0,1fr);gap:28px;}
+  .ses-card{max-width:440px;}
+}
+@media (max-width:640px){
+  header{padding:16px 20px;}
+  header .brand-title{font-size:1.2rem;letter-spacing:normal;}
+  main{padding:28px 18px 48px;}
+  main h1.page-title{font-size:1.55rem;}
+  .ses-shots{grid-template-columns:minmax(0,1fr);}
+  .ses-heb{font-size:1.75rem;}
+}
+@media (max-width:380px){
+  .ses-heb{font-size:1.5rem;}
+  .ses-card{padding:20px 18px 16px;}
+}
+/* Phone widths: let the header button row wrap onto a second line instead of pushing the page sideways
+   (WCAG 1.4.10 reflow). The buttons are the privacy page's and so is this gate; measured here, with the buttons on a
+   row of their own (the rule at the end of this sheet), the row spills only under a finger at 320-322px. */
+@media (max-width:521px), (pointer:coarse) and (max-width:531px){
+  header{flex-wrap:wrap;}
+  header .hright{flex-wrap:wrap;max-width:100%;justify-content:flex-end;}
+}
+footer a { display: inline-block; padding-block: 5px; }
+@media print {
+  body, body.dark, html.dark-early body {
+    --navy:#1a2744;--gold:#c9922a;--gold-light:#f0d080;--cream:#fff;
+    --warm-gray:#e8e0d0;--text:#1a2744;--muted:#6b6050;--border:#c8bfa8;--white:#fff;--gold-text:#7f5a13;--gold-text-hover:#5c4010;
+    background:#fff !important; color:#1a2744 !important;
+  }
+  header .hright { display: none !important; }
+  header, body.dark header { background:#fff !important; color:#1a2744; }
+  header p { color:#6b6050; }
+  .ses-get-row { display:none !important; }
+  .ses-card { box-shadow:none; }
+  main h2, main h3 { break-after: avoid; page-break-after: avoid; }
+  .ses-shots figure, .ses-tools li { break-inside: avoid; }
+}
+/* The header's title row (docs/reference/shared-components.md → Header lockup): up to 780px the title beside the
+   buttons is squeezed onto two lines — measured in the real UI fonts (the title is the same in both languages), the
+   one-row header is taller there than the lockup and title on one row with the buttons on a row of their own — so the
+   buttons take their own row. 790px under a finger, where the language select is 10px wider. Re-measure whenever the
+   title, the tagline or a header control changes width. */
+@media (max-width:780px), (pointer:coarse) and (max-width:790px){
+  header{flex-wrap:wrap;row-gap:8px;}
+  header > .brand-lockup + *{flex-basis:calc(100% - var(--bl-row));}
+}
+/* ═══ header-icons CSS ═══ shared block, byte-identical on: index, hebrew_blend_generator, hebrew_dictionary, classroom_dashboard, flash_cards, torah_trainer, trope_tutor, Hebrew_Font_Maker, resources, contact, privacy, terms, account, 404, letter_learner, parsha_emojis, name_tags, trope_atlas, letter_discrimination, reading_assignments, holiday_guide, tefillah_trainer, sefaria_enhancement_suite, the generated parsha/ pages (copied from parsha_emojis by scripts/build-parsha-pages.mjs), the generated holidays/ pages (copied from holiday_guide by scripts/build-holiday-pages.mjs) and the generated jewish-coloring-pages (copied from parsha_emojis by scripts/build-coloring-hub.mjs) (docs/reference/shared-components.md → Header icons).
+   The header controls and the in-page control buttons (play, pause, stop, reset, retry, loop, sound) carry inline
+   SVGs from one shared set (.hi-*); ink is currentColor, so each button's own colour applies. .hi-sm is the 13px
+   size the tiny settings buttons take, .hi-btn lines an icon up with its label inside a button.
+   The dark toggle holds both the moon and the sun and body.dark picks one; scripts change only the .hi-lbl text beside it. */
+.hi{width:16px;height:16px;flex-shrink:0;display:inline-block;vertical-align:-0.2em;}
+.hi-sm{width:13px;height:13px;}
+.hi-btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;}
+.hi-sun{display:none;}
+body.dark .hi-moon{display:none;}
+body.dark .hi-sun{display:inline-block;}
+[dir="rtl"] .hi-arrow{transform:scaleX(-1);}
+/* The brand lockup leads every header (docs/reference/shared-components.md → Header lockup): the cube and the
+   IvritSuite wordmark as drawn for the navy bar (brand/ivritsuite-lockup-english-dark.svg) — the home page's and the
+   404's <h1>, a link home before the page's own title everywhere else (.bl-div draws the divider between them).
+   Every page prints economy, so paper drops the navy bar: print swaps in the standard lockup (navy wordmark). */
+.brand-lockup{display:flex;align-items:center;flex-shrink:0;margin:0;line-height:0;text-decoration:none;}
+.brand-lockup a{display:block;}
+.bl-div{padding-inline-end:14px;border-inline-end:1px solid rgba(253,248,239,0.3);}
+.bl-img{display:block;height:var(--lockup-h,38px);width:auto;max-width:none;}
+.bl-print{display:none;}
+header{--bl-row:160px;}   /* the lockup, its divider and the header's gap: what a page's title-row rule leaves beside the title */
+@media (max-width:600px){.bl-img{height:var(--lockup-h-sm,32px);}header{--bl-row:140px;}}
+@media print{.bl-screen{display:none !important;}.bl-print{display:block !important;}.bl-div{border-inline-end-color:#c5ccd8;}}
+/* The footer's social links (docs/reference/shared-components.md → Footer social links): each platform's mark beside its
+   name, the last row of every footer (inline among the Font Maker's one-row credits, .is-inline); the ink is the
+   page's own footer link colour, and the page's 5px link padding keeps each a 24px target. */
+.footer-social{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:0 18px;margin-block-start:6px;}
+.footer-social a{display:inline-flex;align-items:center;gap:5px;}
+.footer-social.is-inline{display:inline-flex;margin-block-start:0;gap:0 12px;}
+/* Kintsugi in the header (every page but the home page, which places its own cracks from the edges of its bar): the
+   gold cracks sit in the gap between the page's title and its controls. .kin-gap is a spacer in the header's row,
+   after the title block: it takes the row's free space, reaches the bar's top and bottom edges (the page states its
+   own header's block padding and gap just below this block: --kin-pt, --kin-pb, --kin-gap) and a container query
+   shows as many drawings as it has room for, so a crack is never nearer than 6px to the title or a control. A title
+   block that grows to fill the row (flex:1) carries .kin-title: from 1280px it is as wide as its text and no wider,
+   and nothing after it shrinks, so the title alone gives way when the row is tight, as it did when it filled the row.
+   From 1280px only, as on the home page, and never on paper. The positions and steps are printed by
+   scripts/build-kintsugi.mjs --print and checked by its --check (docs/reference/home.md, Kintsugi cracks). */
+.kin-gap{display:none;}
+@media screen and (min-width:1280px){
+  header > .brand-lockup + .kin-title{flex:0 1 auto;}
+  header > .brand-lockup + .kin-title ~ *{flex-shrink:0;}
+  .kin-gap{display:block;flex:1 1 0;min-inline-size:0;align-self:stretch;position:relative;overflow:hidden;pointer-events:none;container-type:inline-size;margin-block:calc(var(--kin-pt,0px) * -1) calc(var(--kin-pb,0px) * -1);margin-inline-end:calc(var(--kin-gap,0px) * -1);}
+  .kin-gap img{position:absolute;display:none;max-inline-size:none;}
+  [dir="rtl"] .kin-gap img{transform:scaleX(-1);}
+  .kin-gap .kg-h1{inset-block-start:-6px;inset-inline-start:calc(50% - var(--kg-half) + 0px);}
+  .kin-gap .kg-h2{inset-block-end:-10px;inset-inline-start:calc(50% - var(--kg-half) + 155px);}
+  .kin-gap .kg-h3{inset-block-start:-6px;inset-inline-start:calc(50% - var(--kg-half) + 234px);}
+  .kin-gap .kg-h4{inset-block-end:-12px;inset-inline-start:calc(50% - var(--kg-half) + 680px);}
+  @container (min-width:64px){.kin-gap img{--kg-half:26px;}.kin-gap .kg-h1{display:block;}}
+  @container (min-width:232px){.kin-gap img{--kg-half:110px;}.kin-gap .kg-h1,.kin-gap .kg-h2{display:block;}}
+  @container (min-width:320px){.kin-gap img{--kg-half:154px;}.kin-gap .kg-h1,.kin-gap .kg-h2,.kin-gap .kg-h3{display:block;}}
+  @container (min-width:736px){.kin-gap img{--kg-half:362px;}.kin-gap .kg-h1,.kin-gap .kg-h2,.kin-gap .kg-h3,.kin-gap .kg-h4{display:block;}}
+  .kin-gap.kg-b .kg-h5{inset-block-start:-6px;inset-inline-start:calc(50% - 43.5px);}
+  @container (min-width:99px){.kin-gap.kg-b .kg-h5{display:block;}}
+}
+@media (forced-colors:active){.kin-gap{display:none;}}
+/* The navy footer (every page; docs/reference/home.md, Footer). <footer class="site-footer"> holds .page-help, the page's
+   own fold-outs on the page's ground (where it has any), and .sf-bar, the navy bar: the lockup and credits, columns of
+   links and the social buttons, and on a tool page its Related Hebrew Tools list (.sf-tools) and its source credits
+   (.hf-src). The bar is navy in both themes. The home page (.sf-home) adds its settings column. */
+footer.site-footer{margin-block-start:40px;padding:0;border:0;background:none;}
+body.dark footer.site-footer{background:none;}   /* a page's own dark footer ground gives way: the bar inside is navy in both themes */
+footer.site-footer.sf-home{margin-block-start:72px;}
+.sf-bar,.sf-bar *,.page-help{box-sizing:border-box;}
+.page-help{max-inline-size:1280px;margin-inline:auto;padding:0 40px 22px;}
+.sf-bar{position:relative;border-top:4px solid var(--gold,#c9922a);background:#1a2744;color:#dde4f0;font-size:0.9375rem;line-height:1.5;text-align:start;}
+.hf-inner{position:relative;display:flex;flex-wrap:wrap;gap:32px 56px;max-inline-size:1280px;margin-inline:auto;padding:40px 40px 20px;}
+.hf-brand{flex:1 1 280px;display:flex;flex-direction:column;align-items:flex-start;gap:12px;}
+.hf-brand .brand-lockup{--lockup-h:48px;--lockup-h-sm:38px;}
+.hf-credits{display:flex;flex-direction:column;gap:6px;max-inline-size:340px;color:#c9d2e3;}
+.hf-credit{margin:0;}
+.hf-by{display:block;}
+.hf-col{flex:0 1 200px;display:flex;flex-direction:column;align-items:flex-start;gap:4px;}
+.hf-follow{flex-basis:180px;gap:10px;}
+.hf-head{margin:0;margin-block-end:4px;font-size:inherit;font-weight:700;color:#f0d080;}
+.hf-follow .hf-head{margin-block-end:0;}
+.sf-bar a,.hf-link{display:inline-flex;align-items:center;min-block-size:24px;padding:0;border:none;background:none;font:inherit;color:#fdf8ef;text-decoration:none;cursor:pointer;}
+.sf-bar a:hover,.hf-link:hover{color:#f0d080;text-decoration:underline;}
+.sf-bar :focus-visible{outline:2px solid #f0d080;outline-offset:2px;}
+.sf-bar .hf-credit a,.sf-bar .hf-src a{text-decoration:underline;}   /* a link inside a sentence: not told apart by colour alone */
+.hf-sefaria{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0;}
+.sf-bar .sefaria-attr img{block-size:28px;inline-size:auto;vertical-align:middle;}   /* Sefaria's file is a "Powered by Sefaria" badge: under 28px its wordmark is too small to read */
+.sf-bar .hf-src .sefaria-attr img{block-size:22px;}
+/* the bar is navy in both themes, so the screen always shows Sefaria's dark-ground badge; paper shows the other */
+.sf-bar .sefaria-attr .sefaria-light{display:none;}
+.sf-bar .sefaria-attr .sefaria-dark{display:inline-block;}
+.lbl-short,.hf-fold{display:none;}
+.hf-tip{min-block-size:0;font-size:0.8125rem;color:#c9d2e3;opacity:0;transition:opacity 0.25s;}
+.hf-tip.show{opacity:1;}
+/* the social links as round icon buttons: the platform names stay in the markup for a screen reader */
+.sf-bar .footer-social{justify-content:flex-start;gap:10px;margin-block-start:0;}
+.sf-bar .footer-social{font-size:inherit;}
+.sf-bar .footer-social a{justify-content:center;inline-size:44px;block-size:44px;border:1px solid #4a5878;border-radius:50%;background:#1a2744;color:#fdf8ef;}
+.sf-bar .footer-social a:hover{border-color:#f0d080;text-decoration:none;}
+.sf-bar .footer-social .hi{inline-size:20px;block-size:20px;}
+.sf-bar .footer-social span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;}
+/* a tool page: its Related Hebrew Tools in two columns, and its own source credits on one small line along the bottom */
+.hf-tools ul{list-style:none;margin:0;padding:0;columns:2;column-gap:24px;inline-size:100%;}
+.hf-tools li{break-inside:avoid;min-block-size:24px;}
+.sf-bar .hf-tools a{display:inline-block;min-block-size:0;padding-block:2px;font-size:0.9rem;line-height:1.3;}
+.hf-tools a::first-letter{text-transform:uppercase;}   /* the links keep their descriptive wording; a list reads better capitalised */
+.hf-src{flex:1 1 100%;display:flex;flex-wrap:wrap;gap:0 20px;align-items:center;padding-block-start:10px;border-block-start:1px solid #33415f;font-size:0.78rem;line-height:1.6;color:#c9d2e3;}
+.hf-seam{display:none;}
+@media (min-width:601px){
+  .sf-tools .hf-inner{gap:20px 36px;padding-block:34px 18px;}
+  .sf-tools .hf-brand{flex:0 1 250px;}
+  .sf-tools .hf-tools{flex:1 1 430px;}
+  .sf-tools .hf-about{flex:0 0 140px;}
+  .sf-tools .hf-follow{flex:0 0 152px;}
+}
+@media (min-width:1280px){
+  /* a seam on each side of the tool list: a spacer as wide as the column gap it replaces, holding one drawing from the bar's top edge */
+  .sf-tools .hf-inner{gap:20px 0;}
+  .sf-tools .hf-tools a{white-space:nowrap;}
+  .sf-tools .hf-about{margin-inline-end:30px;}
+  .hf-seam{display:block;flex:0 0 60px;align-self:stretch;position:relative;margin-block-start:-34px;overflow:hidden;pointer-events:none;}
+}
+@media (max-width:600px){
+  footer.site-footer,footer.site-footer.sf-home{margin-block-start:32px;}
+  .page-help{padding:0 20px 16px;}
+  .hf-inner,.sf-tools .hf-inner{display:grid;grid-template-columns:1fr auto;grid-template-areas:"logo social" "tools tools" "set set" "about about" "credit credit" "src src";align-items:center;gap:0 12px;padding:22px 20px 26px;}
+  .hf-brand{display:contents;}
+  .hf-brand .brand-lockup{grid-area:logo;justify-self:start;}
+  .hf-follow{grid-area:social;}
+  .sf-bar .footer-social{gap:8px;}
+  .hf-settings{grid-area:set;margin-block-start:16px;}
+  .hf-about{grid-area:about;margin-block-start:16px;}
+  .hf-settings + .hf-about,.hf-seam + .hf-about{margin-block-start:0;}
+  .hf-settings,.hf-about{flex-direction:row;flex-wrap:wrap;gap:0 18px;}
+  .hf-head{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;}
+  .sf-bar .hf-col a,.hf-link{min-block-size:40px;}
+  .hf-credits{grid-area:credit;max-inline-size:none;margin-block-start:12px;font-size:0.8125rem;}
+  .lbl-long{display:none;}
+  .lbl-short{display:inline;}
+  /* the tool list folds away under its heading: a button there, the plain heading everywhere else */
+  .hf-tools{grid-area:tools;margin-block-start:12px;}
+  .hf-fold{display:inline-flex;align-items:center;gap:10px;min-block-size:40px;padding:0;border:none;background:none;font:inherit;font-weight:700;color:#f0d080;cursor:pointer;}
+  .hf-fold::after{content:"";inline-size:7px;block-size:7px;border:solid #f0d080;border-width:0 2px 2px 0;transform:translateY(-3px) rotate(45deg);}
+  .hf-tools.open .hf-fold::after{transform:translateY(1px) rotate(-135deg);}
+  .hf-tools ul{display:none;column-gap:14px;}
+  .hf-tools.open ul{display:block;margin-block-end:6px;}
+  .sf-bar .hf-tools a{padding-block:6px;font-size:0.875rem;}
+  .hf-src{grid-area:src;margin-block-start:12px;}
+}
+@media (max-width:339px){.sf-bar .footer-social a{inline-size:40px;block-size:40px;}}   /* the lockup and three 44px buttons need a 327px screen: under that the row of buttons would break in two */
+/* Kintsugi: gold cracks in the navy bars (decorative; brand/kintsugi/, built by scripts/build-kintsugi.mjs). One image per
+   fracture, placed from the edge it is anchored to, so a bar can grow without its cracks drifting. The wide set was drawn
+   for a 1280px bar and the narrow set for a 390px footer: each shows only where its layout holds. Logical insets mirror
+   the positions in the Hebrew UI; the flip mirrors each drawing. (A header's own cracks: the home page's rules, and
+   .kin-gap above for every other page.) */
+.kin{position:absolute;inset:0;overflow:hidden;pointer-events:none;}
+.kin-f{position:absolute;display:none;max-inline-size:none;}
+[dir="rtl"] .kin-f{transform:scaleX(-1);}
+@media (min-width:1280px){.kin-wide{display:block;}}
+@media (max-width:600px){.kin-narrow{display:block;}}
+/* positions: printed by scripts/build-kintsugi.mjs --print */
+.kin-f1{inset-inline-start:calc(50% + 27px);inset-block-start:-13px;}
+.kin-f2{inset-inline-start:calc(50% + 273px);inset-block-start:-6px;}
+.kin-f3{inset-inline-start:calc(50% - 166px);inset-block-end:-6px;}
+.kin-f4{inset-inline-start:calc(50% + 382px);inset-block-end:-6px;}
+.kin-f5{inset-inline-start:-6px;inset-block-end:-11px;}
+.kin-f6{inset-inline-end:-10px;inset-block-start:16px;}
+.kin-f7{inset-inline-end:-10px;inset-block-start:74px;}
+.kin-p1{inset-inline-start:152px;inset-block-start:-6px;}
+.kin-p2{inset-inline-end:-14px;inset-block-start:72px;}
+.kin-p3{inset-inline-start:-6px;inset-block-end:4px;}
+.kin-p4{inset-inline-end:-4px;inset-block-end:-17px;}
+.hf-seam .kin-f{inset-block-start:-6px;}
+.hf-seam-a .kin-f{inset-inline-start:12px;}
+.hf-seam-b .kin-f{inset-inline-start:4px;}
+/* gates: a fracture is hidden wherever one of its strokes would come within 6px of text or a control. Measured, never
+   chosen: node scripts/smoke-kintsugi.mjs holds them */
+@media (max-width:359px){.kin-p1{display:none;}}    /* the phone footer's top fracture meets the social buttons up to 355px */
+.sf-tools .kin-f1,.sf-tools .kin-f2,.sf-tools .kin-f3{display:none;}   /* a tool page's list of links fills the middle of the bar, where these three run */
+.sf-src .kin-f4{display:none;}   /* a page's source credits run along the bottom, under this one, and their wording changes with what the page shows */
+@media (max-width:1319px){.sf-tools .kin-f7{display:none;}}   /* on a tool page the end-edge fracture meets the social buttons up to 1319px */
+@media print{
+  .kin,.hf-seam{display:none;}
+  footer.site-footer,footer.site-footer.sf-home{margin-block-start:24px;}
+  .sf-bar{border-top:1px solid #c8bfa8;background:#fff;color:#1a2744;}
+  .sf-bar a,.hf-head,.hf-credits,.hf-src{color:#1a2744;}
+  .hf-settings,.hf-follow,.hf-tools{display:none;}   /* settings actions, social links and a list of links do nothing on paper */
+  .sf-bar .sefaria-attr .sefaria-light{display:inline-block;}
+  .sf-bar .sefaria-attr .sefaria-dark{display:none;}
+  /* every page but the home page: one compact line of credits, so the footer never takes a sheet of its own (its links go nowhere on paper) */
+  footer.site-footer:not(.sf-home){margin-block-start:12px;}
+  .site-footer:not(.sf-home) .hf-inner{display:flex;gap:4px 16px;padding:8px 0 0;}
+  .site-footer:not(.sf-home) .hf-about{display:none;}
+  .site-footer:not(.sf-home) .hf-brand{display:flex;flex-direction:row;flex:1 1 100%;align-items:center;gap:12px;}
+  .site-footer:not(.sf-home) .hf-brand .brand-lockup{--lockup-h:22px;--lockup-h-sm:22px;}
+  .site-footer:not(.sf-home) .hf-credits{max-inline-size:none;margin:0;font-size:0.7rem;line-height:1.35;}
+  .site-footer:not(.sf-home) .hf-by{display:inline;}
+  .site-footer:not(.sf-home) .hf-by::after{content:" · ";}
+  .site-footer:not(.sf-home) .hf-src{padding-block-start:4px;font-size:0.66rem;line-height:1.35;}
+}
+@media (forced-colors:active){.kin,.hf-seam{display:none;}}
+/* ═══ end header-icons CSS ═══ */
+header{--kin-pt:22px;--kin-pb:22px;--kin-gap:16px;}   /* this header's block padding and column gap, for the shared .kin-gap rules above (scripts/smoke-kintsugi.mjs checks the spacer reaches the bar's edges) */
+</style>
+</head>
+<body><a class="skip-link" href="#mainContent" data-i18n="ses.a11y.skip_to_page">Skip to the extension</a>
+<header>
+  <a class="brand-lockup bl-div" href="/" aria-label="IvritSuite home page" data-i18n-aria-label="shared.header.logo_home"><img class="bl-img bl-screen" src="/brand/ivritsuite-lockup-english-dark.svg" alt="IvritSuite" width="126" height="38"><img class="bl-img bl-print" src="/brand/ivritsuite-lockup-english.svg" alt="" width="126" height="38"></a>
+  <div>
+    <div class="brand-title" data-i18n="ses.name">Sefaria Enhancement Suite</div>
+    <p data-i18n="ses.header.tagline">Text Study Redesigned</p>
+  </div>
+  <span class="kin-gap" aria-hidden="true"><img class="kg-h1" src="/brand/kintsugi/h1.svg" width="52" height="105" alt="" loading="lazy" decoding="async"><img class="kg-h2" src="/brand/kintsugi/h2.svg" width="65" height="105" alt="" loading="lazy" decoding="async"><img class="kg-h3" src="/brand/kintsugi/h3.svg" width="74" height="72" alt="" loading="lazy" decoding="async"><img class="kg-h4" src="/brand/kintsugi/h4.svg" width="44" height="25" alt="" loading="lazy" decoding="async"></span>
+  <div class="hright" data-nosnippet>
+    <a class="hbtn" href="/"><svg class="hi hi-arrow dir-arrow" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></svg><span class="hi-lbl" data-i18n="ses.header.back_link">Back</span></a>
+    <div data-i18n-switcher></div>
+    <button class="dark-btn" id="darkBtn" onclick="toggleDark()" aria-pressed="false" aria-label="Toggle dark mode" data-i18n-aria-label="shared.darkmode.toggle_title" data-i18n-title="shared.darkmode.toggle_title"><svg class="hi hi-moon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 15.5A7 7 0 0 1 8.5 6a7 7 0 1 0 9.5 9.5z"/><path d="M17.5 2.5l.9 2.4 2.4.9-2.4.9-.9 2.4-.9-2.4-2.4-.9 2.4-.9z" fill="currentColor" stroke="none"/></svg><svg class="hi hi-sun" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg><span class="hi-lbl" data-i18n="shared.darkmode.label_dark">Dark</span></button>
+  </div>
+</header>
+
+<main id="mainContent" tabindex="-1">
+  <div class="ses-hero">
+    <div>
+      <h1 class="page-title" data-i18n="ses.name">Sefaria Enhancement Suite</h1>
+      <p class="ses-lead" data-i18n="ses.hero.lead">A free browser extension that adds optional reading tools to Sefaria's texts and source sheets: dark mode, Hebrew fonts, color-coded vowels, transliteration and Torah chant-along.</p>
+      <p data-i18n="ses.hero.off">Each tool is switched on by itself, and with everything off Sefaria is exactly as Sefaria made it.</p>
+      <!-- The store links: SES_STORES in the script below. A link shows once its address is filled in; until one is, the "coming soon" line shows. -->
+      <div class="ses-get-row" id="sesGetRow" hidden>
+        <a class="ses-get" data-store="chrome" target="_blank" rel="noopener" hidden data-i18n="ses.get.chrome">Get it for Chrome</a>
+        <a class="ses-get" data-store="edge" target="_blank" rel="noopener" hidden data-i18n="ses.get.edge">Get it for Edge</a>
+        <a class="ses-get" data-store="firefox" target="_blank" rel="noopener" hidden data-i18n="ses.get.firefox">Get it for Firefox</a>
+      </div>
+      <p class="ses-soon" id="sesSoon" data-i18n="ses.hero.soon">Coming soon for Chrome, Edge and Firefox.</p>
+    </div>
+    <div class="ses-card" role="img" aria-label="An example: Genesis 1:1 with each vowel in its own color, one word lit as it is chanted, and the transliteration underneath." data-i18n-aria-label="ses.demo.aria">
+      <div class="ses-heb" dir="rtl" lang="he"><span><span style="color:#8833bb">בְּ</span><span style="color:#7777aa">רֵ</span>א<span style="color:#228833">שִׁ</span>ית</span> <span class="ses-lit">בָּרָא</span> <span><span style="color:#cc3333">אֱ</span><span style="color:#bb8800">לֹ</span><span style="color:#228833">הִ</span>ים</span> <span><span style="color:#7777aa">אֵ</span>ת</span> <span><span style="color:#0099bb">הַ</span><span style="color:#0099bb">שָּׁ</span><span style="color:#0099bb">מַ</span><span style="color:#228833">יִ</span>ם</span> <span><span style="color:#8833bb">וְ</span><span style="color:#7777aa">אֵ</span>ת</span> <span><span style="color:#0099bb">הָ</span><span style="color:#0099bb">אָ</span><span style="color:#cc3333">רֶ</span>ץ׃</span></div><!-- i18n-ignore: the verse is content, colored by the extension's own default palette -->
+      <div class="ses-tr" dir="ltr" lang="en">bereshit bara elohim et hashamayim veet haarets</div><!-- i18n-ignore: a transliteration, the line the extension itself shows -->
+      <div class="ses-player"><span class="ses-play"><i></i><i></i></span><span class="ses-ref" data-i18n="ses.demo.ref">Genesis 1:1</span><span class="ses-track"><b></b></span></div>
+    </div>
+  </div>
+
+  <h2 data-i18n="ses.tools.heading">What you get</h2>
+  <ul class="ses-tools">
+    <li><h3 data-i18n="ses.tools.dark_name">Dark mode</h3><p data-i18n="ses.tools.dark_desc">A dark page for texts and sheets: on, off, or following your device. It is dark from the first moment a page opens, with no white flash.</p></li>
+    <li><h3 data-i18n="ses.tools.font_name">Hebrew font</h3><p data-i18n="ses.tools.font_desc">Read the Hebrew in one of seventeen fonts: print fonts, Torah-scroll (STaM) fonts and cursive ones. You can also add a font of your own.</p></li>
+    <li><h3 data-i18n="ses.tools.nikud_name">Vowel colors</h3><p data-i18n="ses.tools.nikud_desc">Each letter is colored by the vowel it carries, so a kamatz, a segol or a shva is easy to spot. Two color schemes are included, and every color can be changed.</p></li>
+    <li><h3 data-i18n="ses.tools.translit_name">Transliteration</h3><p data-i18n="ses.tools.translit_desc">A line of Latin letters under each verse that has vowels shows how it is read, in five styles from Modern Israeli to academic.</p></li>
+    <li><h3 data-i18n="ses.tools.chant_name">Chant-along</h3><p data-i18n="ses.tools.chant_desc">On a page of the Torah, press play on a verse and hear it chanted, with each Hebrew word lit as it is sung. The recordings are PocketTorah's.</p></li>
+  </ul>
+  <p class="ses-prose" data-i18n="ses.tools.together">The tools work together, in the main text, in the sidebar and on source sheets, and they follow Sefaria's own settings: switch vowels off in Sefaria and the colors and the transliteration go with them.</p>
+
+  <h2 data-i18n="ses.shots.heading">See it on the page</h2>
+  <div class="ses-shots">
+    <figure><img src="ses/vowel-colors.png?v=1" width="1280" height="736" alt="" loading="lazy" decoding="async"><figcaption data-i18n="ses.shots.nikud">Vowel colors on Genesis 1, in the Ezra SIL font.</figcaption></figure>
+    <figure><img src="ses/dark-mode.png?v=1" width="1280" height="736" alt="" loading="lazy" decoding="async"><figcaption data-i18n="ses.shots.dark">Dark mode, with vowel colors.</figcaption></figure>
+    <figure><img src="ses/transliteration.png?v=1" width="1280" height="736" alt="" loading="lazy" decoding="async"><figcaption data-i18n="ses.shots.translit">Transliteration under each verse.</figcaption></figure>
+    <figure><img src="ses/chant-along.png?v=1" width="1280" height="736" alt="" loading="lazy" decoding="async"><figcaption data-i18n="ses.shots.chant">Chant-along playing a verse, with the word being sung lit.</figcaption></figure>
+    <figure><img src="ses/settings.png?v=1" width="1280" height="736" alt="" loading="lazy" decoding="async"><figcaption data-i18n="ses.shots.settings">The settings list, opened from a small button beside Sefaria's own text settings.</figcaption></figure>
+  </div>
+  <p class="ses-note" data-i18n="ses.shots.note">The pictures show Genesis 1 on Sefaria, with the Revised JPS translation.</p>
+
+  <div class="ses-prose">
+    <h2 data-i18n="ses.class.heading">Made for the classroom</h2>
+    <p data-i18n="ses.class.body">It was built by a teacher, for teaching Hebrew reading and Torah: put a verse on the board in a clear font, color the vowels, and show the transliteration for the students who need it.</p>
+
+    <h2 data-i18n="ses.works.heading">Sefaria keeps working</h2>
+    <p data-i18n="ses.works.body">Clicking a verse still opens Sefaria's sidebar, copying still copies what Sefaria copies, and every keyboard shortcut still works. The extension adds nothing to Sefaria's text itself. It works only on www.sefaria.org, www.sefaria.org.il and voices.sefaria.org.</p>
+
+    <h2 id="privacy" data-i18n="ses.privacy.heading">Privacy</h2>
+    <p data-i18n-html="ses.privacy.lead"><strong>Sefaria Enhancement Suite collects nothing.</strong></p>
+    <ul>
+      <li data-i18n-html="ses.privacy.none"><strong>No analytics, no accounts, no tracking, no remote logging.</strong> The extension has no server.</li>
+      <li data-i18n-html="ses.privacy.request"><strong>One network request, and only when you press play.</strong> Chant-along plays PocketTorah's recordings from PocketTorah's own repository on GitHub (raw.githubusercontent.com). When you press play, and not before, your browser asks GitHub for that aliyah's audio file. GitHub then sees what any site sees when a file is loaded from it: your IP address, your browser's identification, that the request came from Sefaria's site (not which page), and which file was asked for. No cookie is sent, and the extension's author receives nothing. What GitHub does with such a request is described in GitHub's own privacy statement. With Chant-along off, or play never pressed, no request is made.</li>
+      <li data-i18n-html="ses.privacy.package"><strong>Everything else is inside the extension:</strong> the fonts, the transliteration library and the word timings.</li>
+      <li data-i18n-html="ses.privacy.settings"><strong>Your settings</strong> (which tools are on, and their options) are kept in your browser's extension storage. If you have your browser's own sync switched on, the browser copies them between your devices; the extension's author never receives them.</li>
+      <li data-i18n-html="ses.privacy.fonts"><strong>Fonts you upload</strong> stay in this browser on this device. They are not synced and not included when you export your settings.</li>
+      <li data-i18n-html="ses.privacy.sefaria"><strong>Sefaria's own data is left alone.</strong> The extension does not read or write Sefaria's cookies or saved preferences, and does not change what Sefaria records about your reading.</li>
+      <li data-i18n-html="ses.privacy.permissions"><strong>Permissions.</strong> It can run only on www.sefaria.org, www.sefaria.org.il and voices.sefaria.org. It asks for storage (to keep your settings) and scripting (to apply dark mode before a page first paints, so there is no white flash, and to load the transliteration library, which is inside the extension, into a Sefaria page only when transliteration is switched on).</li>
+    </ul>
+    <p id="sesContact">Questions: <a class="eml"></a></p>
+    <p class="ses-note" data-i18n-html="ses.privacy.site_note">This section is about the extension. What this website itself stores is on the <a href="privacy.html">Privacy Policy</a> page.</p>
+
+    <h2 data-i18n="ses.open.heading">Free and open source</h2>
+    <p data-i18n-html="ses.open.body">The extension is free, and open source under the GNU General Public License, version 3. Its code is on <a href="https://github.com/Hbleiberg/Sefaria-Enhancement-Suite" target="_blank" rel="noopener">GitHub</a>.</p>
+    <p data-i18n="ses.open.credits">The chant recordings are PocketTorah's, by Russel Neiss and Rabbi Charlie Schwartz, under CC BY-SA 4.0. Each font that comes with the extension keeps its own license.</p>
+    <p data-i18n-html="ses.open.feedback">Questions or ideas? <a href="contact.html">Send feedback</a>.</p>
+
+    <div class="ses-independent"><p data-i18n="ses.independent">Sefaria Enhancement Suite is an independent project. It is not affiliated with, endorsed by, or produced by Sefaria.</p></div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="sf-bar">
+    <div class="kin" aria-hidden="true"><img class="kin-f kin-wide kin-f1" src="/brand/kintsugi/f1.svg" width="92" height="108" alt="" loading="lazy" decoding="async"><img class="kin-f kin-wide kin-f2" src="/brand/kintsugi/f2.svg" width="91" height="199" alt="" loading="lazy" decoding="async"><img class="kin-f kin-wide kin-f3" src="/brand/kintsugi/f3.svg" width="28" height="77" alt="" loading="lazy" decoding="async"><img class="kin-f kin-wide kin-f4" src="/brand/kintsugi/f4.svg" width="82" height="80" alt="" loading="lazy" decoding="async"><img class="kin-f kin-wide kin-f5" src="/brand/kintsugi/f5.svg" width="38" height="95" alt="" loading="lazy" decoding="async"><img class="kin-f kin-wide kin-f6" src="/brand/kintsugi/f6.svg" width="118" height="46" alt="" loading="lazy" decoding="async"><img class="kin-f kin-wide kin-f7" src="/brand/kintsugi/f7.svg" width="79" height="90" alt="" loading="lazy" decoding="async"><img class="kin-f kin-narrow kin-p1" src="/brand/kintsugi/p1.svg" width="36" height="86" alt="" loading="lazy" decoding="async"><img class="kin-f kin-narrow kin-p2" src="/brand/kintsugi/p2.svg" width="35" height="70" alt="" loading="lazy" decoding="async"><img class="kin-f kin-narrow kin-p3" src="/brand/kintsugi/p3.svg" width="18" height="12" alt="" loading="lazy" decoding="async"><img class="kin-f kin-narrow kin-p4" src="/brand/kintsugi/p4.svg" width="37" height="30" alt="" loading="lazy" decoding="async"></div>
+    <div class="hf-inner">
+      <div class="hf-brand">
+        <div class="brand-lockup" data-nosnippet><img class="bl-img bl-screen" src="/brand/ivritsuite-lockup-english-dark.svg" alt="IvritSuite" width="159" height="48"><img class="bl-img bl-print" src="/brand/ivritsuite-lockup-english.svg" alt="" width="159" height="48"></div>
+        <div class="hf-credits">
+          <!-- pinned-English credit (never translated): dir="ltr" keeps the phrase in English order in the RTL UI, and lang="en" has a screen reader voice it in English -->
+          <p class="hf-credit"><span class="hf-by" dir="ltr" lang="en">Created by <a href="https://harrisonbleiberg.wpcomstaging.com/" target="_blank" rel="noopener">Harrison Bleiberg</a></span><span data-i18n="shared.footer.license_note">Free to use and adapt for non-commercial educational purposes with attribution</span> · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a></p>
+        </div>
+      </div>
+      <!-- each link carries two labels: the long one in the column, the short one on a phone (data-nosnippet keeps the duplicates out of a search snippet) -->
+      <nav class="hf-col hf-about" aria-labelledby="hfAbout">
+        <p class="hf-head" id="hfAbout" data-i18n="shared.footer.about_header">About</p>
+        <a href="contact.html"><span class="lbl-long" data-i18n="contact.page_title">Contact &amp; Support</span><span class="lbl-short" data-nosnippet data-i18n="shared.footer.short.contact">Contact</span></a>
+        <a href="privacy.html"><span class="lbl-long" data-i18n="shared.footer.privacy_link">Privacy Policy</span><span class="lbl-short" data-nosnippet data-i18n="shared.footer.short.privacy">Privacy</span></a>
+        <a href="terms.html"><span class="lbl-long" data-i18n="shared.footer.terms_link">Terms of Use</span><span class="lbl-short" data-nosnippet data-i18n="shared.footer.short.terms">Terms</span></a>
+        <a href="https://github.com/hbleiberg/Hebrew_Blender" target="_blank" rel="noopener">GitHub</a>
+        <a href="resources.html?view=fonts" data-i18n="shared.footer.fonts_link">Hebrew Fonts</a>
+      </nav>
+      <div class="hf-col hf-follow">
+        <p class="hf-head" data-i18n="shared.footer.follow_header">Follow</p>
+        <!-- IvritSuite on social media; the platform names are brand names, never translated (pinned English, as the credits) -->
+        <div class="footer-social" role="group" aria-label="IvritSuite on social media" data-i18n-aria-label="shared.footer.social_label">
+    <a href="https://www.instagram.com/ivritsuite/" target="_blank" rel="noopener"><svg class="hi" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="3.8"/><circle cx="17.1" cy="6.9" r="0.6" fill="currentColor"/></svg><span dir="ltr" lang="en">Instagram</span></a>
+    <a href="https://www.facebook.com/ivritsuite" target="_blank" rel="noopener"><svg class="hi" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.6"/><path d="M15 7.9h-1.2a2.3 2.3 0 0 0-2.3 2.3v10.4M9.2 12.6h5.2"/></svg><span dir="ltr" lang="en">Facebook</span></a>
+    <a href="https://www.threads.com/@ivritsuite" target="_blank" rel="noopener"><svg class="hi" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16.3 11.2c-.3-2.4-1.9-3.8-4.3-3.8-2.6 0-4.2 1.9-4.2 4.6s1.6 4.6 4.1 4.6c2 0 3.3-1.1 3.3-2.7 0-1.5-1.2-2.4-3-2.4"/><path d="M12.2 11.5c4.3 0 6.3 2 6.3 4.6 0 3-2.8 5.4-6.6 5.4-5 0-8.4-3.7-8.4-9.5S6.9 2.5 12 2.5c4 0 6.8 2.1 7.6 5.6"/></svg><span dir="ltr" lang="en">Threads</span></a>
+  </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+function toggleDark() {
+  const dark = document.body.classList.toggle('dark');
+  document.documentElement.classList.remove('dark-early');
+  try { localStorage.setItem('hebrewBlender_darkMode', dark ? '1' : '0'); } catch(e) {}
+  const _db = document.getElementById('darkBtn');
+  (_db.querySelector('.hi-lbl') || _db).textContent = dark ? (window.I18n ? I18n.t('shared.darkmode.label_light') : 'Light') : (window.I18n ? I18n.t('shared.darkmode.label_dark') : 'Dark');
+  _db.setAttribute('aria-pressed', dark ? 'true' : 'false');
+}
+
+/* Where the extension can be installed. Empty until a store has published it: a filled address shows that
+   store's button, and while all three are empty the page says "coming soon" instead. Only https:// addresses. */
+const SES_STORES = { chrome: '', edge: '', firefox: '' };
+(function () {
+  let any = false;
+  document.querySelectorAll('a.ses-get').forEach(function (a) {
+    const url = SES_STORES[a.dataset.store];
+    if (typeof url === 'string' && /^https:\/\//.test(url)) { a.href = url; a.hidden = false; any = true; }
+  });
+  if (any) { document.getElementById('sesGetRow').hidden = false; document.getElementById('sesSoon').hidden = true; }
+})();
+
+// The email is assembled at run time (kept out of the static source to deter scrapers).
+const EMAIL_USER = 'Harrison', EMAIL_DOMAIN = 'IvritSuite.com';
+function emailAddr() { return EMAIL_USER + '@' + EMAIL_DOMAIN; }
+function emailLink() { return '<a href="mailto:' + emailAddr() + '">' + emailAddr() + '</a>'; }
+document.querySelectorAll('a.eml').forEach(function (a) { a.href = 'mailto:' + emailAddr(); if (!a.textContent.trim()) a.textContent = emailAddr(); });
+
+/* ── i18n: fill the static text, re-sync the dark label and the {email} line, on load and on a live language
+   switch. Wired inside DOMContentLoaded because /js/i18n.js is deferred. Read-only. ── */
+function renderSesContact() {
+  const el = document.getElementById('sesContact');
+  if (el && window.I18n) el.innerHTML = I18n.t('ses.privacy.contact', { email: emailLink() });
+}
+function applyI18n() {
+  if (!window.I18n) return;
+  I18n.applyStaticI18n();
+  try { const _db = document.getElementById('darkBtn'); if (_db) (_db.querySelector('.hi-lbl') || _db).textContent = document.body.classList.contains('dark') ? I18n.t('shared.darkmode.label_light') : I18n.t('shared.darkmode.label_dark'); } catch (e) {}
+  renderSesContact();
+}
+document.addEventListener('DOMContentLoaded', () => {
+  try {
+    const s = localStorage.getItem('hebrewBlender_darkMode');
+    if (s === '1' || (s === null && window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches)) {
+      document.body.classList.add('dark');
+      const _db = document.getElementById('darkBtn');
+      (_db.querySelector('.hi-lbl') || _db).textContent = (window.I18n ? I18n.t('shared.darkmode.label_light') : 'Light');
+      _db.setAttribute('aria-pressed', 'true');
+    }
+  } catch(e) {}
+  if (window.I18n) { I18n.ready.then(applyI18n); I18n.onChange(applyI18n); }
+});
+</script>
+</body>
+</html>
