@@ -162,13 +162,29 @@ body.dark .ses-soon,body.dark .ses-independent,html.dark-early .ses-soon,html.da
 .ses-tools li{background:var(--white);border:1px solid var(--border);border-radius:10px;padding:16px 18px;margin:0;}
 .ses-tools li p{margin:0;font-size:0.93rem;line-height:1.55;}
 
-/* The pictures. */
-.ses-shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;}
-.ses-shots figure{margin:0;}
-.ses-shots figure:first-child{grid-column:1 / -1;}   /* the first picture takes the full row, the other four pair up */
-.ses-shots img{display:block;width:100%;height:auto;border:1px solid var(--border);border-radius:10px;background:var(--white);}
-.ses-shots figcaption{font-size:0.88rem;color:var(--muted);margin-top:8px;line-height:1.45;}
+/* The pictures: one at a time, in the browser's own sideways scroller with snap points, so a swipe, a trackpad and
+   the arrow keys move it without any script. The row of controls under it is wired by the script at the end of the
+   page (which also adds .is-js: the scrollbar is hidden only once the buttons work). Nothing moves by itself. */
+.ses-car-view{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;overscroll-behavior-x:contain;border-radius:10px;}
+.ses-car.is-js .ses-car-view{scrollbar-width:none;}
+.ses-car.is-js .ses-car-view::-webkit-scrollbar{display:none;}
+.ses-car-view figure{flex:0 0 100%;min-width:0;margin:0;scroll-snap-align:start;}
+.ses-car-view img{display:block;width:100%;height:auto;border:1px solid var(--border);border-radius:10px;background:var(--white);}
+.ses-car-view figcaption{font-size:0.95rem;color:var(--text);margin-top:10px;line-height:1.45;text-align:center;}
+.ses-car-bar{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:10px;}
+.ses-car-btn{inline-size:40px;block-size:40px;border-radius:50%;border:1px solid var(--border);background:var(--white);color:var(--text);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:0;}
+.ses-car-btn:hover{border-color:var(--text);}
+.ses-car-btn[aria-disabled="true"]{opacity:0.4;cursor:default;}   /* the first or the last picture: nowhere to go */
+.ses-car-btn[aria-disabled="true"]:hover{border-color:var(--border);}
+.ses-car-dots{display:flex;gap:2px;}
+.ses-car-dot{inline-size:24px;block-size:24px;border:0;background:none;padding:0;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;}
+.ses-car-dot::before{content:"";inline-size:10px;block-size:10px;border-radius:50%;border:2px solid var(--muted);}
+.ses-car-dot[aria-current="true"]::before{background:var(--text);border-color:var(--text);}
+.ses-vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;}   /* read out, not shown */
 .ses-note{font-size:0.85rem;color:var(--muted);margin-top:14px;}
+
+/* Two short sections side by side, on the page's full width. */
+.ses-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:40px;}
 
 .ses-independent{margin-top:36px;padding:16px 20px;}
 .ses-independent p{margin:0;}
@@ -176,13 +192,13 @@ body.dark .ses-soon,body.dark .ses-independent,html.dark-early .ses-soon,html.da
 @media (max-width:820px){
   .ses-hero{grid-template-columns:minmax(0,1fr);gap:28px;}
   .ses-card{max-width:440px;}
+  .ses-pair{grid-template-columns:minmax(0,1fr);}
 }
 @media (max-width:640px){
   header{padding:16px 20px;}
   header .brand-title{font-size:1.2rem;letter-spacing:normal;}
   main{padding:28px 18px 48px;}
   main h1.page-title{font-size:1.55rem;}
-  .ses-shots{grid-template-columns:minmax(0,1fr);}
   .ses-heb{font-size:1.75rem;}
 }
 @media (max-width:380px){
@@ -197,6 +213,15 @@ body.dark .ses-soon,body.dark .ses-independent,html.dark-early .ses-soon,html.da
   header .hright{flex-wrap:wrap;max-width:100%;justify-content:flex-end;}
 }
 footer a { display: inline-block; padding-block: 5px; }
+/* Honor reduced-motion: the carousel's slide becomes a jump (the house neutralizer; 0.001ms, never 0). */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
 @media print {
   body, body.dark, html.dark-early body {
     --navy:#1a2744;--gold:#c9922a;--gold-light:#f0d080;--cream:#fff;
@@ -209,7 +234,11 @@ footer a { display: inline-block; padding-block: 5px; }
   .ses-get-row { display:none !important; }
   .ses-card, .ses-soon, .ses-independent { box-shadow:none !important; }
   main h2, main h3 { break-after: avoid; page-break-after: avoid; }
-  .ses-shots figure, .ses-tools li { break-inside: avoid; }
+  .ses-car-view figure, .ses-tools li { break-inside: avoid; }
+  /* On paper the five pictures follow one another, with no controls. */
+  .ses-car-view { display:block; overflow:visible; }
+  .ses-car-view figure { margin-bottom:14px; }
+  .ses-car-bar { display:none !important; }
 }
 /* The header's title row (docs/reference/shared-components.md → Header lockup): up to 780px the title beside the
    buttons is squeezed onto two lines — measured in the real UI fonts (the title is the same in both languages), the
@@ -469,22 +498,36 @@ header{--kin-pt:22px;--kin-pb:22px;--kin-gap:16px;}   /* this header's block pad
   <p class="ses-prose" data-i18n="ses.tools.together">The tools work together, in the main text, in the sidebar and on source sheets, and they follow Sefaria's own settings: switch vowels off in Sefaria and the colors and the transliteration go with them.</p>
 
   <h2 data-i18n="ses.shots.heading">See it on the page</h2>
-  <div class="ses-shots">
-    <figure><img src="ses/vowel-colors.png?v=1" width="1280" height="736" alt="" loading="lazy" decoding="async"><figcaption data-i18n="ses.shots.nikud">Vowel colors on Genesis 1, in the Ezra SIL font.</figcaption></figure>
-    <figure><img src="ses/dark-mode.png?v=1" width="1280" height="736" alt="" loading="lazy" decoding="async"><figcaption data-i18n="ses.shots.dark">Dark mode, with vowel colors.</figcaption></figure>
-    <figure><img src="ses/transliteration.png?v=1" width="1280" height="736" alt="" loading="lazy" decoding="async"><figcaption data-i18n="ses.shots.translit">Transliteration under each verse.</figcaption></figure>
-    <figure><img src="ses/chant-along.png?v=1" width="1280" height="736" alt="" loading="lazy" decoding="async"><figcaption data-i18n="ses.shots.chant">Chant-along playing a verse, with the word being sung lit.</figcaption></figure>
-    <figure><img src="ses/settings.png?v=1" width="1280" height="736" alt="" loading="lazy" decoding="async"><figcaption data-i18n="ses.shots.settings">The settings list, opened from a small button beside Sefaria's own text settings.</figcaption></figure>
+  <!-- The picture carousel: the scroller works by itself; the controls under it are shown and wired by the script at the end of the page. -->
+  <div class="ses-car" id="sesCar">
+    <div class="ses-car-view" id="sesCarView" tabindex="0" role="region" aria-label="Pictures of the extension" data-i18n-aria-label="ses.shots.region">
+      <figure><img src="ses/settings.png?v=1" width="1280" height="736" alt="" loading="lazy" decoding="async"><figcaption data-i18n="ses.shots.settings">The settings list, opened from a small button beside Sefaria's own text settings.</figcaption></figure>
+      <figure><img src="ses/vowel-colors.png?v=1" width="1280" height="736" alt="" loading="lazy" decoding="async"><figcaption data-i18n="ses.shots.nikud">Vowel colors on Genesis 1, in the Ezra SIL font.</figcaption></figure>
+      <figure><img src="ses/dark-mode.png?v=1" width="1280" height="736" alt="" loading="lazy" decoding="async"><figcaption data-i18n="ses.shots.dark">Dark mode, with vowel colors.</figcaption></figure>
+      <figure><img src="ses/transliteration.png?v=1" width="1280" height="736" alt="" loading="lazy" decoding="async"><figcaption data-i18n="ses.shots.translit">Transliteration under each verse.</figcaption></figure>
+      <figure><img src="ses/chant-along.png?v=1" width="1280" height="736" alt="" loading="lazy" decoding="async"><figcaption data-i18n="ses.shots.chant">Chant-along playing a verse, with the word being sung lit.</figcaption></figure>
+    </div>
+    <div class="ses-car-bar" id="sesCarBar" hidden>
+      <button type="button" class="ses-car-btn" id="sesCarPrev" aria-label="Previous picture" data-i18n-aria-label="ses.shots.prev"><svg class="hi hi-arrow" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></svg></button>
+      <div class="ses-car-dots" id="sesCarDots"></div>
+      <button type="button" class="ses-car-btn" id="sesCarNext" aria-label="Next picture" data-i18n-aria-label="ses.shots.next"><svg class="hi hi-arrow" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></button>
+    </div>
+    <p class="ses-vh" id="sesCarLive" aria-live="polite"></p>
   </div>
   <p class="ses-note" data-i18n="ses.shots.note">The pictures show Genesis 1 on Sefaria, with the Revised JPS translation.</p>
 
-  <div class="ses-prose">
+  <div class="ses-pair">
+    <section>
     <h2 data-i18n="ses.class.heading">Made for the classroom</h2>
     <p data-i18n="ses.class.body">It was built by a teacher, for teaching Hebrew reading and Torah: put a verse on the board in a clear font, color the vowels, and show the transliteration for the students who need it.</p>
-
+    </section>
+    <section>
     <h2 data-i18n="ses.works.heading">Sefaria keeps working</h2>
     <p data-i18n="ses.works.body">Clicking a verse still opens Sefaria's sidebar, copying still copies what Sefaria copies, and every keyboard shortcut still works. The extension adds nothing to Sefaria's text itself. It works only on www.sefaria.org, www.sefaria.org.il and voices.sefaria.org.</p>
+    </section>
+  </div>
 
+  <div class="ses-prose">
     <h2 id="privacy" data-i18n="ses.privacy.heading">Privacy</h2>
     <p data-i18n-html="ses.privacy.lead"><strong>Sefaria Enhancement Suite collects nothing.</strong></p>
     <ul>
@@ -563,13 +606,60 @@ const SES_STORES = { chrome: '', edge: '', firefox: '' };
   if (any) { document.getElementById('sesGetRow').hidden = false; document.getElementById('sesSoon').hidden = true; }
 })();
 
+/* ── The picture carousel. The scroller moves by itself (swipe, trackpad, arrow keys); this shows and wires the
+   buttons and the dots under it and keeps them in step with the picture that is showing. No timers: nothing
+   advances by itself. An IntersectionObserver says which picture is showing after any kind of scroll. ── */
+const sesCar = (function () {
+  const root = document.getElementById('sesCar'), view = document.getElementById('sesCarView');
+  const prev = document.getElementById('sesCarPrev'), next = document.getElementById('sesCarNext');
+  const dotsBox = document.getElementById('sesCarDots'), live = document.getElementById('sesCarLive');
+  const slides = Array.prototype.slice.call(view.querySelectorAll('figure'));
+  let cur = 0;
+  const dots = slides.map(function (_, i) {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'ses-car-dot';
+    b.addEventListener('click', function () { go(i); });
+    dotsBox.appendChild(b);
+    return b;
+  });
+  function sync() {
+    dots.forEach(function (b, i) { if (i === cur) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
+    prev.setAttribute('aria-disabled', cur === 0 ? 'true' : 'false');
+    next.setAttribute('aria-disabled', cur === slides.length - 1 ? 'true' : 'false');
+  }
+  function relabel() {
+    dots.forEach(function (b, i) { b.setAttribute('aria-label', window.I18n ? I18n.t('ses.shots.goto', { n: i + 1, total: slides.length }) : (i + 1) + ' / ' + slides.length); });
+  }
+  /* A button or a dot: slide to that picture and say which one it is. The distance is measured on screen, so the
+     same line serves the left-to-right page and the Hebrew one. */
+  function go(i) {
+    i = Math.max(0, Math.min(slides.length - 1, i));
+    if (i === cur) return;
+    view.scrollBy({ left: slides[i].getBoundingClientRect().left - view.getBoundingClientRect().left });
+    cur = i; sync();
+    if (window.I18n) live.textContent = I18n.t('ses.shots.status', { n: i + 1, total: slides.length, caption: slides[i].querySelector('figcaption').textContent });
+  }
+  prev.addEventListener('click', function () { go(cur - 1); });
+  next.addEventListener('click', function () { go(cur + 1); });
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { cur = slides.indexOf(e.target); sync(); } });
+    }, { root: view, threshold: 0.6 });
+    slides.forEach(function (f) { io.observe(f); });
+  }
+  root.classList.add('is-js');
+  document.getElementById('sesCarBar').hidden = false;
+  relabel(); sync();
+  return { relabel: relabel };
+})();
+
 // The email is assembled at run time (kept out of the static source to deter scrapers).
 const EMAIL_USER = 'Harrison', EMAIL_DOMAIN = 'IvritSuite.com';
 function emailAddr() { return EMAIL_USER + '@' + EMAIL_DOMAIN; }
 function emailLink() { return '<a href="mailto:' + emailAddr() + '">' + emailAddr() + '</a>'; }
 document.querySelectorAll('a.eml').forEach(function (a) { a.href = 'mailto:' + emailAddr(); if (!a.textContent.trim()) a.textContent = emailAddr(); });
 
-/* ── i18n: fill the static text, re-sync the dark label and the {email} line, on load and on a live language
+/* ── i18n: fill the static text, re-sync the dark label, the {email} line and the carousel's dot labels, on load and on a live language
    switch. Wired inside DOMContentLoaded because /js/i18n.js is deferred. Read-only. ── */
 function renderSesContact() {
   const el = document.getElementById('sesContact');
@@ -580,6 +670,7 @@ function applyI18n() {
   I18n.applyStaticI18n();
   try { const _db = document.getElementById('darkBtn'); if (_db) (_db.querySelector('.hi-lbl') || _db).textContent = document.body.classList.contains('dark') ? I18n.t('shared.darkmode.label_light') : I18n.t('shared.darkmode.label_dark'); } catch (e) {}
   renderSesContact();
+  sesCar.relabel();
 }
 document.addEventListener('DOMContentLoaded', () => {
   try {

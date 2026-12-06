@@ -25,7 +25,21 @@ Launching it is that section's list, in reverse.
 - **The pictures** are `ses/*.png`, 1280×736: screenshots of the extension on Sefaria's Genesis 1, cropped
   below Sefaria's own site bar, so no Sefaria logo is in them. Each is lazy-loaded with its size stated and
   carries `?v=N`; a replaced picture bumps that number and `sw.js` `VERSION` (static media is cache-first).
-  A caption says what each shows, and one line under them names the text and the translation.
+  They are shown one at a time in a carousel (`.ses-car`), the settings list first, each with its caption
+  under it, and one line under the carousel names the text and the translation.
+- **The carousel** is the browser's own sideways scroller with snap points (`.ses-car-view`, focusable, named
+  by `ses.shots.region`), so a swipe, a trackpad and the arrow keys move it with no script, and in the Hebrew
+  UI it runs right to left by itself. The page's script only shows and wires the row under it: a Previous and
+  a Next button (the shared `hi-arrow`, which the shared block flips in Hebrew) and one dot per picture, built
+  from the figures. An `IntersectionObserver` keeps the dots and the buttons in step with the picture that is
+  showing; a press reads the picture's number and caption out through an `aria-live` line (`ses.shots.status`);
+  at the first and the last picture the button with nowhere to go is `aria-disabled`. Nothing advances by
+  itself (no timer). Until the script has run the controls stay hidden and the scroller keeps its scrollbar
+  (`.is-js` hides it). On paper the five pictures follow one another with no controls. A new picture is one
+  more `<figure>` in the scroller; the dots and the counts follow.
+- **"Made for the classroom" and "Sefaria keeps working"** sit side by side (`.ses-pair`) on the page's full
+  width, and stack up to 820px, the width at which the top of the page becomes one column too. The sections
+  after them stay in the reading column (`.ses-prose`).
 - **The privacy section** (`#privacy`) is the extension's privacy policy, and the address a store listing
   gives for it. Its source is `PRIVACY.md` in the extension's repository: when that file changes, the
   `ses.privacy.*` rows change with it, in English and Hebrew. The line under it sends a reader to
@@ -51,4 +65,6 @@ fonts. Re-measure when the title, the tagline or a header control changes, then 
 
 `node scripts/check-i18n.js`, `node --experimental-vm-modules scripts/check-inline-js.mjs`,
 `node scripts/build-kintsugi.mjs --check`, the kintsugi smoke above, and the Playwright recipe (`ops.md`):
-English and Hebrew, light and dark, a desktop, a tablet and a phone, with no sideways scroll.
+English and Hebrew, light and dark, a desktop, a tablet and a phone, with no sideways scroll. A clipped full-page
+screenshot draws the carousel at the wrong place in Hebrew although its measured position is right: photograph
+it in a viewport tall enough to hold it instead.

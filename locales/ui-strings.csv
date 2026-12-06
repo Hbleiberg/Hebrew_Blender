@@ -8765,6 +8765,11 @@ ses.shots.translit,Transliteration under each verse.,תעתיק מתחת לכל 
 ses.shots.chant,"Chant-along playing a verse, with the word being sung lit.","קריאה בטעמים בזמן השמעת פסוק, כשהמילה המושרת מוארת.",screenshot caption,
 ses.shots.settings,"The settings list, opened from a small button beside Sefaria's own text settings.","רשימת ההגדרות, שנפתחת מכפתור קטן ליד הגדרות הטקסט של Sefaria.",screenshot caption,
 ses.shots.note,"The pictures show Genesis 1 on Sefaria, with the Revised JPS translation.","התמונות מציגות את בראשית א׳ ב־Sefaria, עם התרגום Revised JPS.",note under the screenshots,
+ses.shots.region,Pictures of the extension,תמונות של התוסף,accessible name of the picture carousel's scroller,aria
+ses.shots.prev,Previous picture,התמונה הקודמת,carousel button (icon only),aria
+ses.shots.next,Next picture,התמונה הבאה,carousel button (icon only),aria
+ses.shots.goto,Picture {n} of {total},תמונה {n} מתוך {total},carousel dot (icon only),aria
+ses.shots.status,Picture {n} of {total}: {caption},תמונה {n} מתוך {total}: {caption},read out after a carousel button is pressed; {caption} is that picture's caption,aria-live
 ses.class.heading,Made for the classroom,נבנה בשביל הכיתה,section heading,
 ses.class.body,"It was built by a teacher, for teaching Hebrew reading and Torah: put a verse on the board in a clear font, color the vowels, and show the transliteration for the students who need it.","את התוסף בנה מורה, להוראת קריאה עברית ותורה: להציג פסוק על הלוח בגופן ברור, לצבוע את הניקוד ולהראות תעתיק לתלמידים שצריכים אותו.",section body,
 ses.works.heading,Sefaria keeps working,Sefaria ממשיכה לעבוד,section heading,
