@@ -16,7 +16,14 @@ Launching it is that section's list, in reverse.
   footer with no tool list). The title is the extension's name and the tagline is "Text Study Redesigned".
 - **The store links.** `SES_STORES` in the page's script holds one address per store (`chrome`, `edge`,
   `firefox`), empty until that store has published the extension. A filled `https://` address shows that
-  store's button; while all three are empty the page shows the "coming soon" line instead.
+  store's link; while all three are empty the page shows the "coming soon" bubble instead, and while Chrome's
+  alone is filled a line under the badge says Edge and Firefox are coming (`ses.hero.soon_rest`).
+- **Chrome's link is Google's badge** (`ses/chrome-web-store-badge.png`, Google's own bordered file from its
+  Chrome Web Store branding page, unmodified, shown 60px tall with its proportions kept). Google's rules for
+  it: nothing changed but the size, it links to the extension's own store page, it is not the main element of
+  the page, and it is used only while the extension is in the store. The picture's words are not translated
+  (the badge may not be altered); the link's name is `ses.get.chrome_badge`. Edge's and Firefox's links are
+  plain navy buttons until those stores' own badges are wanted.
 - **The example card** (`.ses-card`) is drawn in HTML, not a picture: Genesis 1:1 in Ezra SIL (`fonts/`), each
   letter in the color of its vowel, one word lit, the transliteration and a small player bar. Its colors are
   fixed (it is a picture of a light page in both themes) and are the extension's own default palette, so a

@@ -8740,10 +8740,11 @@ ses.header.tagline,Text Study Redesigned,"לימוד טקסטים, בעיצוב 
 ses.header.back_link,Back,חזרה,header back button,svg-arrow-in-markup
 ses.hero.lead,"A free browser extension that adds optional reading tools to Sefaria's texts and source sheets: dark mode, Hebrew fonts, color-coded vowels, transliteration and Torah chant-along.","תוסף דפדפן חינמי שמוסיף כלי קריאה לבחירה לטקסטים ולדפי המקורות של Sefaria: מצב כהה, גופנים עבריים, צביעת ניקוד, תעתיק וקריאה בטעמים.",lead paragraph,
 ses.hero.off,"Each tool is switched on by itself, and with everything off Sefaria is exactly as Sefaria made it.","כל כלי מופעל בנפרד, וכשהכול כבוי Sefaria נשארת בדיוק כפי שהיא.",second lead paragraph,
-ses.get.chrome,Get it for Chrome,להתקנה ב־Chrome,store button (shown once the store address is filled in),
+ses.get.chrome_badge,Available in the Chrome Web Store,זמין בחנות האינטרנט של Chrome,accessible name of the Chrome Web Store badge link (the badge is Google's picture; the Hebrew uses Google's own name for the store),aria
 ses.get.edge,Get it for Edge,להתקנה ב־Edge,store button (shown once the store address is filled in),
 ses.get.firefox,Get it for Firefox,להתקנה ב־Firefox,store button (shown once the store address is filled in),
 ses.hero.soon,"Coming soon for Chrome, Edge and Firefox.","בקרוב ב־Chrome, ב־Edge וב־Firefox.",shown while no store address is filled in,
+ses.hero.soon_rest,Coming soon for Edge and Firefox.,בקרוב ב־Edge וב־Firefox.,shown under the Chrome badge while the other two stores' addresses are empty,
 ses.demo.aria,"An example: Genesis 1:1 with each vowel in its own color, one word lit as it is chanted, and the transliteration underneath.","דוגמה: בראשית א׳, א׳ כשכל תנועה בצבע משלה, מילה אחת מוארת בזמן שהיא מושרת, והתעתיק מתחתיה.",aria-label of the example card (role=img),aria
 ses.demo.ref,Genesis 1:1,"בראשית א׳, א׳",the verse's reference in the example card's player,
 ses.tools.heading,What you get,מה מקבלים,section heading,
