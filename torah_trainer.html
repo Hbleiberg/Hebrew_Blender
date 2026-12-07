@@ -2626,6 +2626,40 @@ label:has(.vh-file:focus-visible) { outline:2px solid var(--focus-ring); outline
   input:disabled + .slider { border-color:GrayText; }
   input:disabled + .slider::before { background:GrayText; }
 }
+/* ═══ shared: ses-promo CSS ═══ (byte-identical on torah_trainer and tefillah_trainer; self-contained incl. reduced motion and print)
+   The one-time card about the Sefaria Enhancement Suite browser extension (sesPromoInit), at the bottom of the page's
+   start edge. Non-modal: under the copy dock, the drawer's backdrop and every dialog, and out of the way of the tour,
+   the chant bar, a toast on a narrow window and a projected (fullscreen) board. docs/reference/shared-components.md, The extension card. */
+.sesp{position:fixed;inset-inline-start:20px;bottom:20px;z-index:55;box-sizing:border-box;width:min(350px,calc(100vw - 40px));display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:12px;align-items:start;background:var(--white);color:var(--text);border:2px solid var(--gold);border-radius:14px;box-shadow:0 10px 32px rgba(0,0,0,0.22);padding:16px 18px 14px;font-family:'Source Sans 3',sans-serif;animation:sespUp 0.25s ease-out;}
+.sesp[hidden]{display:none;}
+@keyframes sespUp{from{opacity:0;transform:translateY(12px);}to{opacity:1;transform:none;}}
+.sesp-icon{display:block;width:44px;height:44px;border-radius:10px;}
+.sesp-title{font-family:'Libre Baskerville',serif;font-size:0.98rem;font-weight:700;line-height:1.3;margin:0 0 4px;margin-inline-end:24px;color:var(--text);}
+.sesp-body{font-size:0.85rem;line-height:1.45;color:var(--muted);margin:0 0 12px;}
+.sesp-actions{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;}
+.sesp-go,.sesp-later{font-family:inherit;font-size:0.85rem;font-weight:600;line-height:1.2;border-radius:7px;padding:7px 14px;min-height:32px;box-sizing:border-box;display:inline-flex;align-items:center;cursor:pointer;text-decoration:none;}
+.sesp-go{background:var(--navy);color:var(--gold-light);border:1px solid var(--navy);}
+.sesp-go:hover{background:var(--gold);border-color:var(--gold);color:var(--navy);}
+body.dark .sesp-go{background:var(--gold);border-color:var(--gold);color:var(--navy);}
+body.dark .sesp-go:hover{background:var(--gold-light);border-color:var(--gold-light);}
+.sesp-later{background:none;color:var(--text);border:1px solid var(--border);}
+.sesp-later:hover{background:var(--warm-gray);}
+.sesp-x{position:absolute;top:6px;inset-inline-end:6px;width:32px;height:32px;display:flex;align-items:center;justify-content:center;border:none;border-radius:6px;background:none;color:var(--muted);cursor:pointer;padding:0;}
+.sesp-x:hover{background:var(--warm-gray);color:var(--text);}
+.sesp :focus-visible{outline:2px solid var(--focus-ring);outline-offset:2px;}
+body.fullscreen .sesp{display:none;}
+/* While the card shows it reserves its edge (html.sesp-open, --sesp-h its live height; sesPromoInit): the root's scroll
+   padding keeps a control that takes keyboard focus clear of it, and the body's padding lets the page's last band clear
+   it too. Pattern focus-hidden-under-a-sticky-bar; the home page's What's-new card does the same. */
+html.sesp-open{scroll-padding-block-end:calc(var(--sesp-h, 0px) + 28px);}
+html.sesp-open body:not(.fullscreen){padding-block-end:calc(var(--sesp-h, 0px) + 28px);}
+body:has(.tour-card:not([hidden]), .tt-audio-bar.open, #ttBulkDock:not([hidden])) .sesp{visibility:hidden;}
+/* A toast is centred above the bottom edge: on a window too narrow to hold both, the card waits behind it. */
+@media (max-width:1199px){body:has(.tt-hint-toast.show, #appToast.show) .sesp{visibility:hidden;}}
+@media (max-width:767px){.sesp{display:none;}html.sesp-open{scroll-padding-block-end:0;}html.sesp-open body:not(.fullscreen){padding-block-end:0;}}
+@media (prefers-reduced-motion: reduce){.sesp{animation-duration:0.001ms !important;}}
+@media print{.sesp{display:none !important;}html.sesp-open body{padding-block-end:0 !important;}}
+/* ═══ end shared: ses-promo CSS ═══ */
 </style>
 </head>
 <body>
@@ -2708,6 +2742,20 @@ label:has(.vh-file:focus-visible) { outline:2px solid var(--focus-ring); outline
 </div>
 
 <!-- Guided "Take a tour" coach-mark (non-modal spotlight; see tourStart) -->
+<!-- The extension card: a one-time, non-modal note about the Sefaria Enhancement Suite browser extension (the shared
+     ses-promo block, sesPromoInit). It takes no focus and blocks nothing. -->
+<div class="sesp" id="sesPromo" role="dialog" aria-modal="false" aria-labelledby="sesPromoTitle" aria-describedby="sesPromoBody" data-nosnippet hidden>
+  <img class="sesp-icon" src="ses/icon.svg?v=1" width="44" height="44" alt="" loading="lazy" decoding="async">
+  <div class="sesp-main">
+    <p class="sesp-title" id="sesPromoTitle" data-i18n="shared.ses.name">Sefaria Enhancement Suite</p>
+    <p class="sesp-body" id="sesPromoBody" data-i18n="shared.ses.promo_body">Vowel colors, Hebrew fonts, transliteration and chant-along on Sefaria itself. A free browser extension from IvritSuite.</p>
+    <div class="sesp-actions">
+      <button type="button" class="sesp-later" id="sesPromoLater" data-i18n="shared.ses.later">Not now</button>
+      <a class="sesp-go" id="sesPromoGo" href="sefaria_enhancement_suite.html" data-i18n="shared.ses.cta">See the extension</a>
+    </div>
+  </div>
+  <button type="button" class="sesp-x" id="sesPromoClose" aria-label="Close" data-i18n-aria-label="shared.ses.close_aria"><svg class="hi hi-close" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 7.5l9 9M16.5 7.5l-9 9"/></svg></button>
+</div>
 <div class="tour-spot" id="tourSpot" hidden></div>
 <div class="tour-card" id="tourCard" role="dialog" aria-modal="false" aria-labelledby="tourCardTitle" aria-describedby="tourCardBody" hidden>
   <button class="tour-x" id="tourClose" aria-label="End tour" data-i18n-aria-label="shared.tour.end" onclick="tourEnd(false)"><svg class="hi hi-close" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 7.5l9 9M16.5 7.5l-9 9"/></svg></button>
@@ -3620,6 +3668,16 @@ label:has(.vh-file:focus-visible) { outline:2px solid var(--focus-ring); outline
           </ol>
         </details>
         <p class="tt-set-note" style="margin:0;"><a href="tefillah_trainer.html" style="color:var(--gold-text);" data-i18n="torah.about.tefillah_link">Practice the siddur → Tefillah Trainer</a></p>
+      </div>
+      <div class="tt-set" data-set="ses">
+        <h3 class="tt-set-title" tabindex="-1" data-i18n="shared.ses.more_title">A browser extension for Sefaria</h3>
+        <div style="display:flex;gap:12px;align-items:flex-start;">
+          <img class="sesp-icon" src="ses/icon.svg?v=1" width="44" height="44" alt="" loading="lazy" decoding="async" style="flex:none;">
+          <div style="min-width:0;">
+            <p class="tt-set-note" style="margin:0 0 8px;" data-i18n="shared.ses.more_body">Sefaria Enhancement Suite adds vowel colors, Hebrew fonts, transliteration and chant-along to Sefaria's own pages. Free, from IvritSuite.</p>
+            <p class="tt-set-note" style="margin:0;"><a href="sefaria_enhancement_suite.html" style="color:var(--gold-text);" data-i18n="shared.ses.cta">See the extension</a></p>
+          </div>
+        </div>
       </div>
       <div class="tt-set" data-set="reset">
         <h3 class="tt-set-title" tabindex="-1" data-i18n="torah.settings.panel_reset">Reset</h3>
@@ -9719,7 +9777,7 @@ const TT_SECTION_TAB = {
   schedule: 'calendar', lookup: 'calendar', holiday: 'calendar', special: 'calendar', megillah: 'calendar',
   share: 'share', copy: 'share', handout: 'share', print: 'share',
   teacher: 'teacher',
-  cloud: 'more', about: 'more', reset: 'more'
+  cloud: 'more', about: 'more', ses: 'more', reset: 'more'
 };
 function setSettingsTab(name) {
   if (!Object.prototype.hasOwnProperty.call(TT_TAB_IDS, name)) name = 'favorites';
@@ -14222,6 +14280,44 @@ function createAssignment(e) {
     asgEl('ttAsgDlgCancel').focus();
   }).catch(err => { asgEl('ttAsgDlgCreate').setAttribute('aria-disabled', 'false'); asgSay('ttAsgDlgNote', asgErr(err), true); });
 }
+
+/* ═══ shared: ses-promo ═══ (byte-identical on torah_trainer and tefillah_trainer)
+   The one-time card about the Sefaria Enhancement Suite browser extension (shared UX rule 6: its own flag, shown once,
+   never a modal wall). Host contract: the #sesPromo markup, the ses-promo CSS block, and below the end marker
+   SES_PROMO_CFG = { key, also } (this page's flag and the other trainer's: seeing the card on one counts for both) and
+   one call of sesPromoInit() once the page's strings are in. The flag is set when the card shows, so a tab closed
+   before a click does not bring it back; a visit that cannot show it (a phone, a projected board, a student, an open
+   window or tour) leaves the flag alone, and the card waits for the next one. */
+function sesPromoInit() {
+  const pop = document.getElementById('sesPromo');
+  if (!pop || typeof SES_PROMO_CFG !== 'object') return;
+  try { if (localStorage.getItem(SES_PROMO_CFG.key) || localStorage.getItem(SES_PROMO_CFG.also)) return; } catch (e) { return; }
+  if (!window.matchMedia || !matchMedia('(min-width: 768px)').matches) return;   // a desktop browser's extension; the CSS hides the card below this width too
+  if (document.body.classList.contains('fullscreen')) return;
+  if (window.IvritAccount && IvritAccount.storedRole && IvritAccount.storedRole() === 'student') return;
+  if (document.querySelector('#settingsModal.open, .overlay.open, .ivsav-overlay, .ivacct-modal, .tt-fav-dialog:not([hidden]), .tt-emo-dialog:not([hidden]), .tour-card:not([hidden])')) return;
+  try { localStorage.setItem(SES_PROMO_CFG.key, '1'); } catch (e) { return; }
+  // The card's edge stays reserved while it shows (html.sesp-open + --sesp-h: the CSS block), released on every close.
+  const root = document.documentElement;
+  let ro = null;
+  const reserve = () => root.style.setProperty('--sesp-h', pop.offsetHeight + 'px');
+  const close = () => {
+    const had = pop.contains(document.activeElement);
+    pop.hidden = true;
+    if (ro) { ro.disconnect(); ro = null; }
+    root.classList.remove('sesp-open'); root.style.removeProperty('--sesp-h');
+    if (had) { const back = document.getElementById('ttReading'); if (back) back.focus({ preventScroll: true }); }
+  };
+  pop.addEventListener('keydown', e => { if (e.key === 'Escape') { e.stopPropagation(); close(); } });
+  document.getElementById('sesPromoClose').addEventListener('click', close);
+  document.getElementById('sesPromoLater').addEventListener('click', close);
+  pop.hidden = false;
+  reserve(); root.classList.add('sesp-open');
+  if (window.ResizeObserver) { ro = new ResizeObserver(reserve); ro.observe(pop); }
+}
+/* ═══ end shared: ses-promo ═══ */
+const SES_PROMO_CFG = { key: 'hebrewTorahTrainer_sesPromoSeen', also: 'hebrewTefillahTrainer_sesPromoSeen' };
+document.addEventListener('DOMContentLoaded', () => { if (window.I18n) I18n.ready.then(sesPromoInit); else sesPromoInit(); });
 </script>
 </body>
 </html>

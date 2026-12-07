@@ -650,6 +650,7 @@ Yes. The Fonts view is a gallery of free Hebrew fonts. You can preview any of th
 
 ## Other pages
 
+- [Sefaria Enhancement Suite — Free Browser Extension](https://ivritsuite.com/sefaria_enhancement_suite.html): IvritSuite's free browser extension for Sefaria: dark mode, Hebrew fonts, color-coded vowels, transliteration and Torah chant-along, on Sefaria's own pages.
 - [Privacy Policy](https://ivritsuite.com/privacy.html): IvritSuite privacy policy: what the site stores on your own device, what it never collects, and FERPA compliance information for schools and educators.
 - [Terms of Use](https://ivritsuite.com/terms.html): IvritSuite terms of use: who owns the worksheets and fonts you make, third-party licenses, acceptable classroom use, and the warranty disclaimer.
 - [Contact & Support](https://ivritsuite.com/contact.html): Get in touch with the maker of IvritSuite, and support the project. IvritSuite is free and always will be — donations via PayPal, Venmo, or Zelle.

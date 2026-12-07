@@ -4,11 +4,45 @@
 optional reading tools to Sefaria. The extension is a separate project with its own repository
 (`Hbleiberg/Sefaria-Enhancement-Suite`); this site carries only this page about it.
 
-## Unlisted
+## In search, off the hub's grid
 
-The page is unlisted (`ops.md` → *An unlisted page*): `noindex, follow`, no `<url>` block in `sitemap.xml`, no
-tile or link on `index.html` or in any footer, and not in `sw.js` `CORE_ASSETS`. It is reached by its address.
-Launching it is that section's list, in reverse.
+The page is listed for search: `index, follow`, a `<url>` block in `sitemap.xml` (so `llms.txt` lists it among
+the other pages, from its `<title>` and description), and its own structured data. It deliberately stays off the
+hub's grid: no tile and no `ItemList` entry on `index.html`, no footer link, and not in `sw.js` `CORE_ASSETS` (it
+is a page about an extension, not a tool somebody needs offline).
+
+What search reads, and what has to stay in step:
+
+- **`<title>` and the description** name the extension, say "browser extension" and name IvritSuite (`ops.md` →
+  *Search snippets*). A change to either means `node scripts/update-llms-txt.mjs`.
+- **The structured data** is three blocks: the `BreadcrumbList`, a `SoftwareApplication` (the extension: free,
+  its store address as `installUrl`, its pictures as `screenshot`) and a `FAQPage`. No rating or review is ever
+  written there unless a store shows one.
+- **Questions and answers** (`#faq`, `.ses-faq`, the `ses.faq.*` rows) is the visible twin of the `FAQPage`
+  block: the same questions and answers, word for word, in the same order. The section is open text, not
+  fold-outs: this is a page to read, not a tool.
+- **The stores are named in four places:** `SES_STORES`, the FAQ's third answer (`ses.faq.a3` and its JSON-LD
+  twin), the `SoftwareApplication` block (`operatingSystem`, `installUrl`, `sameAs`) and the social card's
+  "Free for Chrome". When Edge or Firefox publishes the extension, all four change together.
+- **The social card** is `og-ses.png` (1200×630, `?v=N` in the `og:image`, `twitter:image` and
+  `SoftwareApplication.image` addresses): the lockup, the extension's icon and name, a crop of
+  `ses/vowel-colors.png`, the five tools and the independence sentence. It shows no Sefaria logo.
+- **Each picture has its own description** (`alt`, the `ses.shots.alt.*` rows): the English is in the markup
+  for a crawler, and `applyI18n` sets the description in the UI's language from the picture's `data-alt-key`.
+- **One paragraph links out to the two trainers** (`ses.class.also`), under the two side-by-side sections.
+
+## Linked from three places
+
+The site points to it from three places, and from nowhere else:
+
+- **The home page's What's-new card** (`index.html`, `whatsNewInit`; `storage-and-backup.md`): the current
+  announcement is the extension, and the card's "Show me" opens this page.
+- **The trainers' one-time card** (`torah_trainer.html`, `tefillah_trainer.html`): the shared `ses-promo` block
+  (`shared-components.md` → *The extension card*).
+- **The trainers' More tab**: a section of the settings drawer (`data-set="ses"`, after About & FAQ) with the
+  extension's logo (`ses/icon.svg`, sized by the card's `.sesp-icon` rule), one sentence and a link.
+
+The card and the More section share the `shared.ses.*` strings; the product name in them is not translated.
 
 ## What the page holds
 

@@ -33,25 +33,24 @@
     catch (e) { return location.href; }
   })() });
 </script>
-<title>Sefaria Enhancement Suite: Reading Tools for Sefaria | IvritSuite</title>
-<meta name="description" content="Sefaria Enhancement Suite is a free browser extension that adds optional reading tools to Sefaria: dark mode, Hebrew fonts, color-coded vowels, transliteration and Torah chant-along. Its privacy policy is on this page.">
+<title>Sefaria Enhancement Suite — Free Browser Extension | IvritSuite</title>
+<meta name="description" content="IvritSuite's free browser extension for Sefaria: dark mode, Hebrew fonts, color-coded vowels, transliteration and Torah chant-along, on Sefaria's own pages.">
 <link rel="canonical" href="https://ivritsuite.com/sefaria_enhancement_suite.html">
-<!-- Unlisted for now: no link from the home page, not in sitemap.xml or llms.txt, and kept out of search (docs/reference/ops.md, An unlisted page). -->
-<meta name="robots" content="noindex, follow">
+<meta name="robots" content="index, follow">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="IvritSuite">
-<meta property="og:title" content="Sefaria Enhancement Suite: Reading Tools for Sefaria | IvritSuite">
-<meta property="og:description" content="Sefaria Enhancement Suite is a free browser extension that adds optional reading tools to Sefaria: dark mode, Hebrew fonts, color-coded vowels, transliteration and Torah chant-along. Its privacy policy is on this page.">
+<meta property="og:title" content="Sefaria Enhancement Suite — Free Browser Extension | IvritSuite">
+<meta property="og:description" content="IvritSuite's free browser extension for Sefaria: dark mode, Hebrew fonts, color-coded vowels, transliteration and Torah chant-along, on Sefaria's own pages.">
 <meta property="og:url" content="https://ivritsuite.com/sefaria_enhancement_suite.html">
-<meta property="og:image" content="https://ivritsuite.com/og-card.png?v=6">
+<meta property="og:image" content="https://ivritsuite.com/og-ses.png?v=1">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="IvritSuite — free tools for Hebrew teachers and learners: customizable worksheets, flash cards, classroom assets, Torah and trope practice, and a font maker">
+<meta property="og:image:alt" content="Sefaria Enhancement Suite, a free browser extension from IvritSuite: a Sefaria page of Genesis 1 with every Hebrew letter colored by its vowel">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Sefaria Enhancement Suite: Reading Tools for Sefaria | IvritSuite">
-<meta name="twitter:description" content="Sefaria Enhancement Suite is a free browser extension that adds optional reading tools to Sefaria: dark mode, Hebrew fonts, color-coded vowels, transliteration and Torah chant-along. Its privacy policy is on this page.">
-<meta name="twitter:image" content="https://ivritsuite.com/og-card.png?v=6">
+<meta name="twitter:title" content="Sefaria Enhancement Suite — Free Browser Extension | IvritSuite">
+<meta name="twitter:description" content="IvritSuite's free browser extension for Sefaria: dark mode, Hebrew fonts, color-coded vowels, transliteration and Torah chant-along, on Sefaria's own pages.">
+<meta name="twitter:image" content="https://ivritsuite.com/og-ses.png?v=1">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -59,6 +58,44 @@
   "itemListElement": [
     { "@type": "ListItem", "position": 1, "name": "IvritSuite", "item": "https://ivritsuite.com/" },
     { "@type": "ListItem", "position": 2, "name": "Sefaria Enhancement Suite", "item": "https://ivritsuite.com/sefaria_enhancement_suite.html" }
+  ]
+}
+</script>
+<!-- The extension itself, then its questions and answers: the FAQPage is the twin of the visible "Questions and answers" section (ses.faq.*), word for word. operatingSystem, installUrl and answer 3 name the stores the extension is in: keep them in step with SES_STORES. -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Sefaria Enhancement Suite",
+  "url": "https://ivritsuite.com/sefaria_enhancement_suite.html",
+  "description": "A free browser extension that adds optional reading tools to Sefaria's texts and source sheets: dark mode, Hebrew fonts, color-coded vowels, transliteration and Torah chant-along.",
+  "applicationCategory": "BrowserApplication",
+  "applicationSubCategory": "Browser extension",
+  "operatingSystem": "Chrome",
+  "installUrl": "https://chromewebstore.google.com/detail/sefaria-enhancement-suite/adfigbbpgfdaagfknjcponfedmfnnkmm",
+  "featureList": ["Dark mode", "Seventeen Hebrew fonts", "Color-coded vowels", "Transliteration", "Torah chant-along"],
+  "image": "https://ivritsuite.com/og-ses.png?v=1",
+  "screenshot": ["https://ivritsuite.com/ses/settings.png?v=1", "https://ivritsuite.com/ses/vowel-colors.png?v=1", "https://ivritsuite.com/ses/shlomo-stam.png?v=1", "https://ivritsuite.com/ses/dark-mode.png?v=1", "https://ivritsuite.com/ses/transliteration.png?v=1", "https://ivritsuite.com/ses/chant-along.png?v=1"],
+  "isAccessibleForFree": true,
+  "inLanguage": ["en", "he"],
+  "license": "https://www.gnu.org/licenses/gpl-3.0.html",
+  "sameAs": ["https://chromewebstore.google.com/detail/sefaria-enhancement-suite/adfigbbpgfdaagfknjcponfedmfnnkmm", "https://github.com/Hbleiberg/Sefaria-Enhancement-Suite"],
+  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+  "publisher": {"@type": "Organization", "name": "IvritSuite", "url": "https://ivritsuite.com/"}
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "What is Sefaria Enhancement Suite?", "acceptedAnswer": { "@type": "Answer", "text": "A free browser extension that adds optional reading tools to Sefaria's texts and source sheets: dark mode, Hebrew fonts, color-coded vowels, transliteration and Torah chant-along. Every tool is off until you switch it on." } },
+    { "@type": "Question", "name": "Is it made by Sefaria?", "acceptedAnswer": { "@type": "Answer", "text": "No. It is an independent project from IvritSuite, built by a teacher. It is not affiliated with, endorsed by, or produced by Sefaria." } },
+    { "@type": "Question", "name": "Which browsers does it work in?", "acceptedAnswer": { "@type": "Answer", "text": "It is in the Chrome Web Store now, for Chrome on a computer. Versions for Edge and Firefox are coming." } },
+    { "@type": "Question", "name": "How do I get dark mode on Sefaria?", "acceptedAnswer": { "@type": "Answer", "text": "Install the extension, open any text on Sefaria, and press the small button beside Sefaria's own text settings. Switch on Dark mode there: on, off, or following your device." } },
+    { "@type": "Question", "name": "Can I change the Hebrew font or color the vowels on Sefaria?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Choose one of seventeen Hebrew fonts (print, Torah-scroll and cursive) or add your own, and switch on Vowel colors to color each letter by the vowel it carries." } },
+    { "@type": "Question", "name": "Can I hear the Torah chanted on Sefaria?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. On a page of the Torah, switch on Chant-along and press play on a verse: it is chanted, and each Hebrew word is lit as it is sung. The recordings are PocketTorah's." } },
+    { "@type": "Question", "name": "Is it free, and does it collect any data?", "acceptedAnswer": { "@type": "Answer", "text": "It is free, and open source under the GNU General Public License, version 3. It collects nothing: no analytics, no accounts and no tracking. Its only network request is for a recording, when you press play." } }
   ]
 }
 </script>
@@ -191,6 +228,8 @@ body.dark .ses-soon,body.dark .ses-independent,html.dark-early .ses-soon,html.da
 /* Two short sections side by side, on the page's full width. */
 .ses-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:40px;}
 
+.ses-faq h3{margin-top:20px;}
+.ses-faq p{margin-bottom:0;}
 .ses-independent{margin-top:36px;padding:16px 20px;}
 .ses-independent p{margin:0;}
 
@@ -507,12 +546,12 @@ header{--kin-pt:22px;--kin-pb:22px;--kin-gap:16px;}   /* this header's block pad
   <!-- The picture carousel: the scroller works by itself; the controls under it are shown and wired by the script at the end of the page. -->
   <div class="ses-car" id="sesCar">
     <div class="ses-car-view" id="sesCarView" tabindex="0" role="region" aria-label="Pictures of the extension" data-i18n-aria-label="ses.shots.region">
-      <figure><img src="ses/settings.png?v=1" width="1280" height="736" alt="" loading="lazy" decoding="async"><figcaption data-i18n="ses.shots.settings">The settings list, opened from a small button beside Sefaria's own text settings.</figcaption></figure>
-      <figure><img src="ses/vowel-colors.png?v=1" width="1280" height="736" alt="" loading="lazy" decoding="async"><figcaption data-i18n="ses.shots.nikud">Vowel colors on Genesis 1, in the Ezra SIL font.</figcaption></figure>
-      <figure><img src="ses/shlomo-stam.png?v=1" width="1280" height="736" alt="" loading="lazy" decoding="async"><figcaption data-i18n="ses.shots.stam">The Hebrew in Shlomo Stam, a Torah-scroll font.</figcaption></figure>
-      <figure><img src="ses/dark-mode.png?v=1" width="1280" height="736" alt="" loading="lazy" decoding="async"><figcaption data-i18n="ses.shots.dark">Dark mode, with vowel colors.</figcaption></figure>
-      <figure><img src="ses/transliteration.png?v=1" width="1280" height="736" alt="" loading="lazy" decoding="async"><figcaption data-i18n="ses.shots.translit">Transliteration under each verse.</figcaption></figure>
-      <figure><img src="ses/chant-along.png?v=1" width="1280" height="736" alt="" loading="lazy" decoding="async"><figcaption data-i18n="ses.shots.chant">Chant-along playing a verse, with the word being sung lit.</figcaption></figure>
+      <figure><img src="ses/settings.png?v=1" width="1280" height="736" alt="Sefaria Enhancement Suite's settings list open on a Sefaria page of Genesis 1." data-alt-key="ses.shots.alt.settings" loading="lazy" decoding="async"><figcaption data-i18n="ses.shots.settings">The settings list, opened from a small button beside Sefaria's own text settings.</figcaption></figure>
+      <figure><img src="ses/vowel-colors.png?v=1" width="1280" height="736" alt="Genesis 1 on Sefaria with every Hebrew letter colored by its vowel." data-alt-key="ses.shots.alt.nikud" loading="lazy" decoding="async"><figcaption data-i18n="ses.shots.nikud">Vowel colors on Genesis 1, in the Ezra SIL font.</figcaption></figure>
+      <figure><img src="ses/shlomo-stam.png?v=1" width="1280" height="736" alt="Genesis 1 on Sefaria with the Hebrew in a Torah-scroll (STaM) font." data-alt-key="ses.shots.alt.stam" loading="lazy" decoding="async"><figcaption data-i18n="ses.shots.stam">The Hebrew in Shlomo Stam, a Torah-scroll font.</figcaption></figure>
+      <figure><img src="ses/dark-mode.png?v=1" width="1280" height="736" alt="Genesis 1 on Sefaria in dark mode, with colored vowels." data-alt-key="ses.shots.alt.dark" loading="lazy" decoding="async"><figcaption data-i18n="ses.shots.dark">Dark mode, with vowel colors.</figcaption></figure>
+      <figure><img src="ses/transliteration.png?v=1" width="1280" height="736" alt="Genesis 1 on Sefaria with a line of transliteration under each Hebrew verse." data-alt-key="ses.shots.alt.translit" loading="lazy" decoding="async"><figcaption data-i18n="ses.shots.translit">Transliteration under each verse.</figcaption></figure>
+      <figure><img src="ses/chant-along.png?v=1" width="1280" height="736" alt="A verse of Genesis 1 on Sefaria being chanted, with the word being sung lit." data-alt-key="ses.shots.alt.chant" loading="lazy" decoding="async"><figcaption data-i18n="ses.shots.chant">Chant-along playing a verse, with the word being sung lit.</figcaption></figure>
     </div>
     <div class="ses-car-bar" id="sesCarBar" hidden>
       <button type="button" class="ses-car-btn" id="sesCarPrev" aria-label="Previous picture" data-i18n-aria-label="ses.shots.prev"><svg class="hi hi-arrow" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></svg></button>
@@ -533,6 +572,7 @@ header{--kin-pt:22px;--kin-pb:22px;--kin-gap:16px;}   /* this header's block pad
     <p data-i18n="ses.works.body">Clicking a verse still opens Sefaria's sidebar, copying still copies what Sefaria copies, and every keyboard shortcut still works. The extension adds nothing to Sefaria's text itself. It works only on www.sefaria.org, www.sefaria.org.il and voices.sefaria.org.</p>
     </section>
   </div>
+  <p class="ses-prose" data-i18n-html="ses.class.also">Prefer a page made for practice? IvritSuite's own <a href="torah_trainer.html">Torah Trainer</a> reads the weekly parsha with vowel colors, transliteration and chanted audio, and the <a href="tefillah_trainer.html">Tefillah Trainer</a> does the siddur's prayers with vowel colors and transliteration.</p>
 
   <div class="ses-prose">
     <h2 id="privacy" data-i18n="ses.privacy.heading">Privacy</h2>
@@ -553,6 +593,18 @@ header{--kin-pt:22px;--kin-pb:22px;--kin-gap:16px;}   /* this header's block pad
     <p data-i18n-html="ses.open.body">The extension is free, and open source under the GNU General Public License, version 3. Its code is on <a href="https://github.com/Hbleiberg/Sefaria-Enhancement-Suite" target="_blank" rel="noopener">GitHub</a>.</p>
     <p data-i18n="ses.open.credits">The chant recordings are PocketTorah's, by Russel Neiss and Rabbi Charlie Schwartz, under CC BY-SA 4.0. Each font that comes with the extension keeps its own license.</p>
     <p data-i18n-html="ses.open.feedback">Questions or ideas? <a href="contact.html">Send feedback</a>.</p>
+
+    <h2 id="faq" data-i18n="ses.faq.heading">Questions and answers</h2>
+    <!-- The visible twin of the FAQPage JSON-LD in the head: the same questions and answers, word for word. -->
+    <div class="ses-faq">
+      <h3 data-i18n="ses.faq.q1">What is Sefaria Enhancement Suite?</h3><p data-i18n="ses.faq.a1">A free browser extension that adds optional reading tools to Sefaria's texts and source sheets: dark mode, Hebrew fonts, color-coded vowels, transliteration and Torah chant-along. Every tool is off until you switch it on.</p>
+      <h3 data-i18n="ses.faq.q2">Is it made by Sefaria?</h3><p data-i18n="ses.faq.a2">No. It is an independent project from IvritSuite, built by a teacher. It is not affiliated with, endorsed by, or produced by Sefaria.</p>
+      <h3 data-i18n="ses.faq.q3">Which browsers does it work in?</h3><p data-i18n="ses.faq.a3">It is in the Chrome Web Store now, for Chrome on a computer. Versions for Edge and Firefox are coming.</p>
+      <h3 data-i18n="ses.faq.q4">How do I get dark mode on Sefaria?</h3><p data-i18n="ses.faq.a4">Install the extension, open any text on Sefaria, and press the small button beside Sefaria's own text settings. Switch on Dark mode there: on, off, or following your device.</p>
+      <h3 data-i18n="ses.faq.q5">Can I change the Hebrew font or color the vowels on Sefaria?</h3><p data-i18n="ses.faq.a5">Yes. Choose one of seventeen Hebrew fonts (print, Torah-scroll and cursive) or add your own, and switch on Vowel colors to color each letter by the vowel it carries.</p>
+      <h3 data-i18n="ses.faq.q6">Can I hear the Torah chanted on Sefaria?</h3><p data-i18n="ses.faq.a6">Yes. On a page of the Torah, switch on Chant-along and press play on a verse: it is chanted, and each Hebrew word is lit as it is sung. The recordings are PocketTorah's.</p>
+      <h3 data-i18n="ses.faq.q7">Is it free, and does it collect any data?</h3><p data-i18n="ses.faq.a7">It is free, and open source under the GNU General Public License, version 3. It collects nothing: no analytics, no accounts and no tracking. Its only network request is for a recording, when you press play.</p>
+    </div>
 
     <div class="ses-independent"><p data-i18n="ses.independent">Sefaria Enhancement Suite is an independent project. It is not affiliated with, endorsed by, or produced by Sefaria.</p></div>
   </div>
@@ -669,7 +721,7 @@ function emailAddr() { return EMAIL_USER + '@' + EMAIL_DOMAIN; }
 function emailLink() { return '<a href="mailto:' + emailAddr() + '">' + emailAddr() + '</a>'; }
 document.querySelectorAll('a.eml').forEach(function (a) { a.href = 'mailto:' + emailAddr(); if (!a.textContent.trim()) a.textContent = emailAddr(); });
 
-/* ── i18n: fill the static text, re-sync the dark label, the {email} line and the carousel's dot labels, on load and on a live language
+/* ── i18n: fill the static text, re-sync the dark label, the {email} line, the pictures' descriptions and the carousel's dot labels, on load and on a live language
    switch. Wired inside DOMContentLoaded because /js/i18n.js is deferred. Read-only. ── */
 function renderSesContact() {
   const el = document.getElementById('sesContact');
@@ -680,6 +732,7 @@ function applyI18n() {
   I18n.applyStaticI18n();
   try { const _db = document.getElementById('darkBtn'); if (_db) (_db.querySelector('.hi-lbl') || _db).textContent = document.body.classList.contains('dark') ? I18n.t('shared.darkmode.label_light') : I18n.t('shared.darkmode.label_dark'); } catch (e) {}
   renderSesContact();
+  document.querySelectorAll('#sesCarView img[data-alt-key]').forEach(function (img) { img.alt = I18n.t(img.dataset.altKey); });
   sesCar.relabel();
 }
 document.addEventListener('DOMContentLoaded', () => {
