@@ -260,8 +260,9 @@ html[lang="he"] .ch-book-tab{font-size:1.02rem;}
 .ch-name [lang="he"]{font-family:var(--heb-font);font-weight:400;font-size:1.08rem;color:var(--muted);}
 html[lang="he"] .ch-name [lang="he"]{order:-1;color:var(--text);}
 html[lang="he"] .ch-name [lang="en"]{color:var(--muted);font-weight:400;}
-/* This week: the same cards, each under a line saying why it is here. */
-.ch-now{margin-block-start:26px;padding:14px 16px 16px;border:1px solid var(--border);border-inline-start:4px solid var(--gold);border-radius:8px;background:var(--white);}
+/* This week: the same cards, each under a line saying why it is here, the box lifted off the page by a drop shadow. */
+.ch-now{margin-block-start:26px;padding:14px 16px 16px;border:1px solid var(--border);border-radius:8px;background:var(--white);box-shadow:0 4px 14px rgba(26,39,68,0.12);}
+html.dark-early .ch-now,body.dark .ch-now{box-shadow:0 4px 14px rgba(0,0,0,0.5);}
 .ch-now h2{font-family:'Libre Baskerville',serif;font-size:1.15rem;color:var(--navy);}
 body.dark .ch-now h2{color:var(--gold-light);}
 .ch-now ul{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,190px));gap:14px;margin-block-start:10px;}

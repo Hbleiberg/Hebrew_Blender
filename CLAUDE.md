@@ -127,6 +127,7 @@ Cross-page code ships as `/* ═══ … ═══ */`-marked blocks that are 
 9. **Collapsible panels remember state** via the shared panel-collapse block: `PANEL_MEM_CFG`, `panelMemApply()` right after `initPanelCollapse()`, `panelMemSave()` from every writer of `.collapsed`. Panels are keyed by the title's `data-i18n` key.
 10. **Test-phrase chips go only on font pages, only when asked.**
 11. **A new fixed-width sidebar, settings drawer or layout rail ships drag-resize via the shared `sidebar-resize` blocks** (never a hand-rolled resizer); its width key `hebrew<Tool>_<thing>W` is per-device and erase-only.
+12. **No coloured stripe down one edge of a box** (the "side tab": a thick `border-inline-start`/`-end`, `border-left`/`-right` or inset edge shadow in an accent colour on a card, banner, callout, note or panel) — **a box that must stand out gets a drop shadow instead** (`0 4px 14px rgba(26,39,68,0.12)`, `rgba(0,0,0,0.5)` in dark mode, the hairline border kept), because the maintainer rejected the stripe; a page that still carries one loses it when next touched, the detector's `side-tab` is never waived as brand, and only a stripe whose colour is a key (the trope family chips) stays.
 
 ## Kintsugi theme (the navy bars and their gold cracks) — REQUIRED patterns
 Every page's header and footer are navy bars with thin gold cracks. How it works: `docs/reference/home.md` → *Footer*, *Kintsugi cracks*.
