@@ -1112,6 +1112,30 @@ they show **once** and never again; never a modal wall, never an auto-launching 
   no restorable autosave ("autosave wins": the Continue/Start-fresh prompt always runs first, and
   Continue never shows it), so it is intentionally not gated by a seen-flag.
 
+#### The extension card — shared block (`torah_trainer.html`, `tefillah_trainer.html`)
+A one-time, non-modal card about the Sefaria Enhancement Suite browser extension, at the bottom of the page's start
+edge (left in English, right in Hebrew): the extension's icon (`ses/icon.svg`, lazy, so a visit that never shows the
+card never fetches it), its name, one sentence, a link to `sefaria_enhancement_suite.html`, "Not now" and a close
+button.
+- **The two byte-identical blocks:** `ses-promo CSS` (self-contained: its slide-in, reduced motion, print) and
+  `ses-promo` (JS: `sesPromoInit()`). The `#sesPromo` markup is the same on both pages too.
+- **Host contract:** below the JS block's end marker, `SES_PROMO_CFG = { key, also }` (this page's
+  `hebrew<Tool>_sesPromoSeen` and the other trainer's) and one call of `sesPromoInit()` once the strings are in
+  (`I18n.ready`). The block reads the page through what both trainers share: `body.fullscreen`, `.tour-card`,
+  `#settingsModal`, `#ttBulkDock`, `.tt-audio-bar`, the two toasts, `#ttReading` (where focus goes on close).
+- **When it shows:** once per device across the two trainers (the flag is set when the card shows; either flag set
+  keeps it away), from 768px wide only (a desktop browser's extension, and on a phone that edge is the install
+  hint's). A visit that cannot show it leaves the flag alone, so the card waits for the next one: a phone, a
+  projected (fullscreen) board, a stored student session (`IvritAccount.storedRole()`), an open drawer, dialog or
+  tour.
+- **It steps aside, it never covers:** it sits under the copy dock, the drawer's backdrop and every dialog
+  (`z-index` 55), and is hidden while the tour, the copy dock or the chant bar is up, in fullscreen, on paper, and
+  behind a toast on a window under 1200px (a toast is centred above the same edge). While it shows it reserves its
+  edge (`html.sesp-open`, `--sesp-h`) the way the hub's What's-new card does, so a control that takes keyboard focus
+  is never under it.
+- **Keyboard:** it takes no focus by itself; Escape closes it while focus is inside it and does nothing else.
+- The flags are erase-only (`eraseAllSettings`; `storage-and-backup.md`).
+
 ### 7. Keyboard / touch parity
 Documented keyboard shortcuts get visible `<kbd>` hint rows (surfaced on keyboard-capable devices);
 touch-primary tools get gesture equivalents; every new interactive element must be keyboard-operable.

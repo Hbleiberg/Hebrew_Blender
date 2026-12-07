@@ -3717,11 +3717,10 @@ home.card.tefillah.name,Tefillah Trainer,מאמן התפילה,tool card title; 
 home.card.trope.name,Trope Tutor,מאמן הטעמים,tool card title,
 home.contact_link,Contact & Support,יצירת קשר ותמיכה,Home page footer link (the long label; words alone),
 home.whatsnew.close_aria,Close,סגירה,What's-new card close button (aria-label),aria/title
-home.whatsnew.item_holidayguide,"<a href=""holiday_guide.html"">Holiday Guide</a>: the symbols of every Jewish holiday, a countdown to the next one, and coloring sheets to print.","<a href=""holiday_guide.html"">מדריך החגים</a>: הסמלים של כל חג, ספירה לאחור עד החג הבא, ודפי צביעה להדפסה.",What's-new card item (links the Holiday Guide),html
-home.whatsnew.item_nametags,"<a href=""name_tags.html"">Name Tags</a>: printable Hebrew name tags and desk tents from your class list, with transliteration, bubble letters and Avery label sheets.","<a href=""name_tags.html"">תגי שם</a>: תגי שם ושלטי שולחן בעברית להדפסה מרשימת הכיתה, עם תעתיק, אותיות בועה ודפי מדבקות Avery.",What's-new card item (links the Name Tags page),html
-home.whatsnew.lede,Two new tools on the home page:,שני כלים חדשים בדף הבית:,What's-new card intro line (two items: Name Tags and the Holiday Guide),HE REVIEW
+home.whatsnew.item_ses,"<a href=""sefaria_enhancement_suite.html"">Sefaria Enhancement Suite</a>: vowel colors, Hebrew fonts, transliteration and chant-along on Sefaria itself. Free, in the Chrome Web Store.","<a href=""sefaria_enhancement_suite.html"">Sefaria Enhancement Suite</a>: צביעת ניקוד, גופנים עבריים, תעתיק וקריאה בטעמים, בתוך Sefaria עצמה. חינם, בחנות האינטרנט של Chrome.",What's-new card item: the browser extension (the product name is not translated),HE REVIEW
+home.whatsnew.lede,A browser extension for Sefaria:,תוסף דפדפן ל־Sefaria:,What's-new card intro line (one item: the Sefaria Enhancement Suite extension),HE REVIEW
 home.whatsnew.ok,Got it,הבנתי,What's-new card dismiss button,
-home.whatsnew.show,Show me,הראו לי,What's-new card button: scrolls to the Name Tags tile,
+home.whatsnew.show,Show me,הראו לי,What's-new card button: opens the extension's page,
 home.whatsnew.title,New on IvritSuite,חדש ב־IvritSuite,What's-new card title (shown once to a returning visitor),
 notfound.a11y.skip_to_links,Skip to the links,דילוג לקישורים,Skip-link (a11y),aria/skip-link
 notfound.home_button,Back to the Promised Home Page,חזרה לדף הבית המובטח,primary button,the arrow is the shared hi-arrow icon in the markup (mirrors in RTL)
@@ -8735,6 +8734,13 @@ fontmaker.status.kern_unsaved_gap,This gap is not saved yet. Press “{button}�
 fontmaker.undolabel.tick_kerning_pair,tick kerning pair,סימון זוג קרנינג כתקין,undo action name,
 fontmaker.undolabel.untick_kerning_pair,untick kerning pair,הסרת סימון מזוג קרנינג,undo action name,
 ses.a11y.skip_to_page,Skip to the extension,דילוג לתוסף,Skip-link (a11y),aria/skip-link
+shared.ses.name,Sefaria Enhancement Suite,Sefaria Enhancement Suite,"the browser extension's name, as the title of the trainers' one-time card (not translated)",
+shared.ses.promo_body,"Vowel colors, Hebrew fonts, transliteration and chant-along on Sefaria itself. A free browser extension from IvritSuite.","צביעת ניקוד, גופנים עבריים, תעתיק וקריאה בטעמים, בתוך Sefaria עצמה. תוסף דפדפן חינמי מבית IvritSuite.",the trainers' one-time card about the extension: its one sentence,HE REVIEW
+shared.ses.cta,See the extension,לדף התוסף,link to the extension's page (the trainers' card and their More tab),HE REVIEW
+shared.ses.later,Not now,לא עכשיו,the trainers' card: dismiss button,
+shared.ses.close_aria,Close,סגירה,the trainers' card: close button (aria-label),aria
+shared.ses.more_title,A browser extension for Sefaria,תוסף דפדפן ל־Sefaria,"section title in the trainers' settings drawer, More tab",HE REVIEW
+shared.ses.more_body,"Sefaria Enhancement Suite adds vowel colors, Hebrew fonts, transliteration and chant-along to Sefaria's own pages. Free, from IvritSuite.","Sefaria Enhancement Suite מוסיף צביעת ניקוד, גופנים עבריים, תעתיק וקריאה בטעמים לדפים של Sefaria עצמה. חינם, מבית IvritSuite.",the More tab's section about the extension,HE REVIEW
 ses.name,Sefaria Enhancement Suite,Sefaria Enhancement Suite,"The extension's name: header title and the page's h1 (a product name, kept in Latin letters)",
 ses.header.tagline,Text Study Redesigned,"לימוד טקסטים, בעיצוב מחודש",header subtitle,
 ses.header.back_link,Back,חזרה,header back button,svg-arrow-in-markup

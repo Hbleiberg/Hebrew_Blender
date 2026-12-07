@@ -102,7 +102,8 @@ Not every key belongs in the three AllTools functions. Split them:
   means fresh start**, so add them to `eraseAllSettings`. Also in this erase-only set today:
   `hebrewDashboard_purgeDismissed`, `hebrewDashboard_bpeMasterCollapsed` (Bulk preset edit's master row folded on this
   device), `hebrewBlender_pwaDismissed`, `hebrewBlender_whatsNewSeen` (the hub's
-  What's-new card — see below), `hebrewFontMaker_inputMode`, `hebrewNameTags_activeClass` and the older
+  What's-new card — see below), `hebrewTorahTrainer_sesPromoSeen` and `hebrewTefillahTrainer_sesPromoSeen` (the
+  trainers' one-time card about the browser extension; either one set keeps it from both), `hebrewFontMaker_inputMode`, `hebrewNameTags_activeClass` and the older
   `hebrewNameTags_activeList` (which class the Name Tags page last had open on this device — a per-device pointer, like
   the dashboard's omitted `activeRosterId`), `ivritSuite_classesLegacy` (the shared roster's per-device memory), `hebrewFlashCards_profileClass` (the class Flash
   Cards' profile list is narrowed to),
@@ -124,6 +125,7 @@ export/import as a bug to fix, not a pattern to copy.
   visit stores the current id without showing anything, and the card stores it when it shows. It never opens over
   the AllTools window or the account's name step / device-extras card (it waits for the next visit). The next
   announcement changes `WN_ID` and the `home.whatsnew.*` strings, and every device that saw this one sees that one once.
+  Its "Show me" button goes to what the card announces: today the browser extension's page, which has no tile.
 - **Account session keys are not settings.** `sb-hhkmqwpjsyxdeuhvcyis-auth-token` (+ its transient
   `-code-verifier`) is written by the Supabase SDK, `ivritSuite_accountCache` and `ivritSuite_signInRequest` (the
   address a sign-in code was last asked for here, which an emailed link fills in) by `js/ivrit-account.js`,

@@ -460,7 +460,6 @@ html[lang="he"] .tg-heb{display:none;}   /* the heading is already Hebrew there 
 .tool-tile .beta-tag{margin-inline-start:0;}
 .new-tag{display:inline-block;background:var(--gold-light);color:#1a2744;font-size:0.7rem;font-weight:700;letter-spacing:0.08em;padding:2px 6px;border-radius:4px;text-transform:uppercase;}
 html[lang="he"] .new-tag{letter-spacing:normal;text-transform:none;}
-.tool-tile.wn-flash{animation:wnFlash 1.6s ease-out;}
 @media screen{body.dark .tool-group{box-shadow:0 10px 28px -10px rgba(224,168,50,0.45);}}
 /* Phones: one group per row, four tiles across, names only (the sentence and the badge stay for a screen reader) */
 @media (max-width:600px){
@@ -636,7 +635,6 @@ html.wn-open body{padding-block-end:calc(var(--wn-h, 0px) + 28px);}
   html.wn-open{scroll-padding-block-end:0;scroll-padding-block-start:calc(var(--wn-h, 0px) + 20px + env(safe-area-inset-top, 0px));}
   html.wn-open body{padding-block-end:0;padding-block-start:calc(var(--wn-h, 0px) + 20px + env(safe-area-inset-top, 0px));}
 }
-@keyframes wnFlash{0%,40%{box-shadow:0 0 0 4px var(--gold);border-color:var(--gold);}100%{box-shadow:0 0 0 0 transparent;}}
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
@@ -700,10 +698,9 @@ html.wn-open body{padding-block-end:calc(var(--wn-h, 0px) + 28px);}
 <div class="wn-pop" id="wnPop" role="dialog" aria-modal="false" aria-labelledby="wnTitle" data-nosnippet hidden>
   <button type="button" class="wn-x" id="wnClose" aria-label="Close" data-i18n-aria-label="home.whatsnew.close_aria"><svg class="hi hi-close" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 7.5l9 9M16.5 7.5l-9 9"/></svg></button>
   <h2 class="wn-title" id="wnTitle" data-i18n="home.whatsnew.title">New on IvritSuite</h2>
-  <p class="wn-lede" data-i18n="home.whatsnew.lede">Two new tools on the home page:</p>
+  <p class="wn-lede" data-i18n="home.whatsnew.lede">A browser extension for Sefaria:</p>
   <ul class="wn-list">
-    <li data-i18n-html="home.whatsnew.item_nametags"><a href="name_tags.html">Name Tags</a>: printable Hebrew name tags and desk tents from your class list, with transliteration, bubble letters and Avery label sheets.</li>
-    <li data-i18n-html="home.whatsnew.item_holidayguide"><a href="holiday_guide.html">Holiday Guide</a>: the symbols of every Jewish holiday, a countdown to the next one, and coloring sheets to print.</li>
+    <li data-i18n-html="home.whatsnew.item_ses"><a href="sefaria_enhancement_suite.html">Sefaria Enhancement Suite</a>: vowel colors, Hebrew fonts, transliteration and chant-along on Sefaria itself. Free, in the Chrome Web Store.</li>
   </ul>
   <div class="wn-actions">
     <button type="button" class="wn-ok" id="wnOk" data-i18n="home.whatsnew.ok">Got it</button>
@@ -2093,6 +2090,8 @@ async function eraseAllSettings() {
     'hebrewTorahTrainer_tourSeen',
     'hebrewTefillahTrainer_tourSeen',
     'hebrewTorahTrainer_hintSeen',
+    'hebrewTorahTrainer_sesPromoSeen',     // the trainers' one-time card about the Sefaria extension (the ses-promo block)
+    'hebrewTefillahTrainer_sesPromoSeen',
     'hebrewTropeTutor_tourSeen',
     'hebrewLetterLearner_tourSeen',
     'hebrewNameTags_tourSeen',
@@ -2625,7 +2624,7 @@ function applyI18n() {
    who saw this one sees that one once. A first visit (no suite key in this browser before this load — read in <head>,
    before the page's own writes) marks the current id seen and shows nothing: the hub it just met already has the
    tools. The flag is set when the card shows, so a tab closed before a click does not bring it back. ── */
-const WN_ID = '2026-11-name-tags', WN_KEY = 'hebrewBlender_whatsNewSeen';
+const WN_ID = '2026-12-sefaria-extension', WN_KEY = 'hebrewBlender_whatsNewSeen';
 function whatsNewInit() {
   let seen;
   try { seen = localStorage.getItem(WN_KEY); } catch (e) { return; }
@@ -2653,18 +2652,8 @@ function whatsNewInit() {
   document.getElementById('wnClose').addEventListener('click', close);
   document.getElementById('wnOk').addEventListener('click', close);
   pop.querySelectorAll('.wn-list a').forEach(a => a.addEventListener('click', () => { pop.hidden = true; release(); }));
-  document.getElementById('wnShow').addEventListener('click', () => {
-    pop.hidden = true;
-    release();
-    document.removeEventListener('keydown', onKey);
-    const tile = document.querySelector('.tool-tile[href="name_tags.html"]');   // the first item: the Name Tags tile
-    if (!tile) return;
-    const still = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
-    tile.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'center' });
-    tile.classList.remove('wn-flash'); void tile.offsetWidth; tile.classList.add('wn-flash');
-    tile.addEventListener('animationend', () => tile.classList.remove('wn-flash'), { once: true });
-    tile.focus({ preventScroll: true });
-  });
+  // "Show me" opens what the card announces: the extension's own page (it has no tile on the hub).
+  document.getElementById('wnShow').addEventListener('click', () => { location.href = 'sefaria_enhancement_suite.html'; });
   pop.hidden = false;
   reserve(); root.classList.add('wn-open');
   if (window.ResizeObserver) { ro = new ResizeObserver(reserve); ro.observe(pop); }

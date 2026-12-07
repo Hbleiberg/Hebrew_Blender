@@ -4,11 +4,23 @@
 optional reading tools to Sefaria. The extension is a separate project with its own repository
 (`Hbleiberg/Sefaria-Enhancement-Suite`); this site carries only this page about it.
 
-## Unlisted
+## Out of search, linked from three places
 
-The page is unlisted (`ops.md` → *An unlisted page*): `noindex, follow`, no `<url>` block in `sitemap.xml`, no
-tile or link on `index.html` or in any footer, and not in `sw.js` `CORE_ASSETS`. It is reached by its address.
-Launching it is that section's list, in reverse.
+The page is still out of search (`ops.md` → *An unlisted page*): `noindex, follow`, no `<url>` block in
+`sitemap.xml` (so neither generator lists it), no tile or `ItemList` entry on `index.html`, no footer link, and not
+in `sw.js` `CORE_ASSETS`. Launching it for search is that section's list, in reverse, less the tile if the page is to
+stay off the hub's grid.
+
+The site points to it from three places, and from nowhere else:
+
+- **The home page's What's-new card** (`index.html`, `whatsNewInit`; `storage-and-backup.md`): the current
+  announcement is the extension, and the card's "Show me" opens this page.
+- **The trainers' one-time card** (`torah_trainer.html`, `tefillah_trainer.html`): the shared `ses-promo` block
+  (`shared-components.md` → *The extension card*).
+- **The trainers' More tab**: a section of the settings drawer (`data-set="ses"`, after About & FAQ) with one
+  sentence and a link.
+
+The card and the More section share the `shared.ses.*` strings; the product name in them is not translated.
 
 ## What the page holds
 
