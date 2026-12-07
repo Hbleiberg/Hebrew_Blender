@@ -1047,9 +1047,10 @@ body.tt-bulk-mode .tt-verse > .tt-bulk-cb { display:block; }
 /* Link view note — a practice link's display settings are on screen but not saved (LINK VIEW). */
 .tt-linkview {
   display:flex; flex-wrap:wrap; align-items:center; gap:8px 14px; margin:0 0 14px;
-  background:var(--white); border:1px solid var(--border); border-inline-start:4px solid var(--gold);
-  border-radius:8px; padding:8px 12px; font-size:0.84rem; color:var(--text); box-shadow:var(--shadow-sm);
+  background:var(--white); border:1px solid var(--border);
+  border-radius:8px; padding:8px 12px; font-size:0.84rem; color:var(--text); box-shadow:0 4px 14px rgba(26,39,68,0.12);
 }
+html.dark-early .tt-linkview, body.dark .tt-linkview { box-shadow:0 4px 14px rgba(0,0,0,0.5); }
 .tt-linkview[hidden] { display:none; }
 .tt-linkview-btns { display:inline-flex; flex-wrap:wrap; gap:6px; }
 body.fullscreen .tt-linkview { display:none; }   /* the projector shows the reading, not this reader's choice */

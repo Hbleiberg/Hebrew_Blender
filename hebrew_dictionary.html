@@ -758,7 +758,7 @@ body.fullscreen .app{height:100vh;min-height:unset;}
    (CLAUDE.md's inline-validation rule); --gold-text is the WCAG-safe small-gold token in both
    themes. It lives inside .toolbar, which the print stylesheet already hides, so it never
    prints itself. */
-.print-size-note{font-size:0.74rem;line-height:1.35;color:var(--gold-text);border-inline-start:3px solid var(--gold);padding-inline-start:7px;max-width:24em;}/* impeccable-disable-line side-tab -- 3px gold accent bar: the suite's callout convention, ratified as brand S315 */
+.print-size-note{font-size:0.74rem;line-height:1.35;color:var(--gold-text);max-width:24em;}
 .print-size-note:empty{position:absolute;border:0;padding:0;}/* empty, it leaves the toolbar row, never [hidden]: a hidden role=status leaves the accessibility tree, so its first note could go unannounced (pattern live-region-display-none-while-empty) */
 /* min-height, not padding, holds the suite's ratified 30px touch floor (S102) — and it is also
    what puts the select and the three tool buttons on one baseline in this row (S225). */
@@ -780,8 +780,9 @@ body.dark .dict-tool-btn.copied:hover{background:var(--gold);}   /* the dark hov
 .fchip-x:hover{background:var(--gold);color:var(--navy);}
 /* "Load as filter" active-list banner — makes the saved-list view visible (and exitable)
    so it no longer silently vanishes when the next filter change clears wlFilterOverride. */
-#wlActiveBanner{display:flex;align-items:center;gap:10px;margin:8px 20px 0;padding:7px 12px;background:var(--warm-gray);border:1px solid var(--border);border-inline-start:3px solid var(--gold);border-radius:8px;font-size:0.82rem;}/* impeccable-disable-line side-tab -- 3px gold accent bar: the suite's callout convention, ratified as brand S315 */
-#wlActiveBanner:empty{position:absolute;border:0;padding:0;margin:0;}/* empty (no list is the filter), it leaves the flow but stays a live region: display:none took it out of the accessibility tree, so the banner could appear unannounced (pattern live-region-display-none-while-empty) */
+#wlActiveBanner{display:flex;align-items:center;gap:10px;margin:8px 20px 0;padding:7px 12px;background:var(--warm-gray);border:1px solid var(--border);border-radius:8px;font-size:0.82rem;box-shadow:0 4px 14px rgba(26,39,68,0.12);}
+html.dark-early #wlActiveBanner:not(:empty),body.dark #wlActiveBanner:not(:empty){box-shadow:0 4px 14px rgba(0,0,0,0.5);}
+#wlActiveBanner:empty{position:absolute;border:0;padding:0;margin:0;box-shadow:none;}/* empty (no list is the filter), it leaves the flow but stays a live region: display:none took it out of the accessibility tree, so the banner could appear unannounced (pattern live-region-display-none-while-empty) */
 .wl-active-label{color:var(--text);font-weight:600;}
 .wl-active-exit{margin-inline-start:auto;background:var(--white);border:1px solid var(--border);border-radius:6px;color:var(--text);font-family:inherit;font-size:0.74rem;padding:3px 10px;cursor:pointer;white-space:nowrap;flex-shrink:0;transition:border-color 0.15s,background 0.15s;}
 .wl-active-exit:hover{border-color:var(--gold);background:var(--gold);color:var(--navy);}

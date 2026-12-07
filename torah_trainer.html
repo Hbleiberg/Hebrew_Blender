@@ -941,9 +941,10 @@ body.dark .tt-resume-chip { background:var(--navy-deep); }
 /* Link view note — a practice link's display settings are on screen but not saved (LINK VIEW). */
 .tt-linkview {
   display:flex; flex-wrap:wrap; align-items:center; gap:8px 14px; margin:0 0 14px;
-  background:var(--white); border:1px solid var(--border); border-inline-start:4px solid var(--gold);
-  border-radius:8px; padding:8px 12px; font-size:0.84rem; color:var(--text); box-shadow:var(--shadow-sm);
+  background:var(--white); border:1px solid var(--border);
+  border-radius:8px; padding:8px 12px; font-size:0.84rem; color:var(--text); box-shadow:0 4px 14px rgba(26,39,68,0.12);
 }
+html.dark-early .tt-linkview, body.dark .tt-linkview { box-shadow:0 4px 14px rgba(0,0,0,0.5); }
 .tt-linkview[hidden] { display:none; }
 .tt-linkview-btns { display:inline-flex; flex-wrap:wrap; gap:6px; }
 body.fullscreen .tt-linkview { display:none; }   /* the projector shows the reading, not this reader's choice */
@@ -951,7 +952,8 @@ body.fullscreen .tt-linkview { display:none; }   /* the projector shows the read
    Shown only while a student is signed in (asgPanelSync); Hide collapses it to #ttAsgTopBtn in the controls strip;
    body.fullscreen hides it like the note. The recorder's "Recording…" dot pulses (neutralized under reduced motion
    with every other animation). The teacher's side lives in the drawer's Teacher tab. */
-.tt-assign { margin:0 0 14px; background:var(--white); border:1px solid var(--border); border-inline-start:4px solid var(--gold); border-radius:8px; padding:10px 14px; font-size:0.86rem; color:var(--text); box-shadow:var(--shadow-sm); }
+.tt-assign { margin:0 0 14px; background:var(--white); border:1px solid var(--border); border-radius:8px; padding:10px 14px; font-size:0.86rem; color:var(--text); box-shadow:0 4px 14px rgba(26,39,68,0.12); }
+html.dark-early .tt-assign, body.dark .tt-assign { box-shadow:0 4px 14px rgba(0,0,0,0.5); }
 .tt-assign[hidden], .tt-assign [hidden] { display:none; }
 body.fullscreen .tt-assign { display:none; }
 .tt-assign-head { display:flex; align-items:center; justify-content:space-between; gap:8px; margin:0 0 6px; }
@@ -2314,6 +2316,7 @@ body.fullscreen.tt-karaoke-active #ttRecFs { bottom: calc(var(--tt-audio-h, 96px
   .tt-jumpnav, .tt-resume-chip, .tt-linkview, .tt-audio-bar, .tt-verse-buttons, #ttBulkDock { display:none !important; }
   /* Bulk-select tint is a screen-only affordance — never ink. */
   .tt-bulk-selected { background:none !important; box-shadow:none !important; }
+  .tt-assign { box-shadow:none !important; }   /* its lift is a screen cue, the border frames it on paper */
   .tt-bulk-cb { display:none !important; }   /* selection checkbox is a screen-only affordance */
   /* Per-sheet running identifier. Sheets 2..N carry the range label and "sheet / of" in the
      @page margin boxes (Chromium 131+; other engines print no margin boxes and simply get

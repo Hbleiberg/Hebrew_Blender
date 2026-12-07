@@ -79,9 +79,8 @@ reports the control — only then do the copy's zeros count.
 - **Pass N:** phone-width (`--viewport`) reachability/operability findings.
 - **`side-tab` is never a false positive on a box:** the coloured edge stripe on a card, banner, callout or
   panel is rejected (CLAUDE.md → Shared UX rules), so its fix is the drop shadow named there, never a
-  waiver; the older `impeccable-disable-line side-tab` comments that call the gold callout "brand" are
-  out of date and go with their stripes. Only a stripe whose colour is a key (the trope family chips)
-  stays, and the header's gold bottom rule is a bar's edge, not a box's.
+  waiver. Only a stripe whose colour is a key (the trope family chips and labels) stays, and the
+  header's gold bottom rule is a bar's edge, not a box's.
 - **Known false positive:** `cream-palette` fires on `--cream: #fdf8ef`, the suite's deliberate parchment
   ground. A finding that contradicts a documented, chosen identity is a false positive; "fixing" it is
   the actual slop.

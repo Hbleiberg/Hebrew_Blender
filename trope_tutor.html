@@ -560,11 +560,11 @@ body.dark .tu-card { background:#131a29; }
    melody the staffs show and the chart it comes from (one span per melody); it prints with the chart. */
 .tu-melody-note {
   display:flex; align-items:center; flex-wrap:wrap; gap:6px 12px; margin:0 0 14px; padding:8px 12px;
-  border:1px solid var(--border); border-inline-start:4px solid var(--gold); border-radius:8px;
-  background:var(--cream); font-size:0.86rem; line-height:1.45; color:var(--text);
+  border:1px solid var(--border); border-radius:8px;
+  background:var(--cream); font-size:0.86rem; line-height:1.45; color:var(--text); box-shadow:0 4px 14px rgba(26,39,68,0.12);
 }
 .tu-melody-note[hidden] { display:none; }
-body.dark .tu-melody-note { background:#131a29; }
+body.dark .tu-melody-note { background:#131a29; box-shadow:0 4px 14px rgba(0,0,0,0.5); }
 /* The other traditions (docs/trope-traditions.md): a tradition's note names its source, pinned English like a
    credit, and an unverified one (shown only with ?preview=traditions) carries the badge on its note and its
    options. */
@@ -1204,6 +1204,7 @@ footer a:hover { text-decoration:underline; }
      that ring is chart content. Pattern dark-print-shadow-slab (the dashboard already resets
      .dash-col's). */
   .tu-view { box-shadow:none; }
+  .tu-melody-note, body.dark .tu-melody-note { box-shadow:none; }   /* its lift is a screen cue, the border frames it on paper */
   /* The plate's frame is a screen edge, and on paper the plate runs the whole chart: only the first sheet shows its
      top and only the last its bottom, so every sheet between printed its two sides as bare rails down the margins
      (borders print whether background graphics are on or off). The cards and the family headings frame the sheet.
