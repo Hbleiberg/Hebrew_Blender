@@ -4,12 +4,34 @@
 optional reading tools to Sefaria. The extension is a separate project with its own repository
 (`Hbleiberg/Sefaria-Enhancement-Suite`); this site carries only this page about it.
 
-## Out of search, linked from three places
+## In search, off the hub's grid
 
-The page is still out of search (`ops.md` → *An unlisted page*): `noindex, follow`, no `<url>` block in
-`sitemap.xml` (so neither generator lists it), no tile or `ItemList` entry on `index.html`, no footer link, and not
-in `sw.js` `CORE_ASSETS`. Launching it for search is that section's list, in reverse, less the tile if the page is to
-stay off the hub's grid.
+The page is listed for search: `index, follow`, a `<url>` block in `sitemap.xml` (so `llms.txt` lists it among
+the other pages, from its `<title>` and description), and its own structured data. It deliberately stays off the
+hub's grid: no tile and no `ItemList` entry on `index.html`, no footer link, and not in `sw.js` `CORE_ASSETS` (it
+is a page about an extension, not a tool somebody needs offline).
+
+What search reads, and what has to stay in step:
+
+- **`<title>` and the description** name the extension, say "browser extension" and name IvritSuite (`ops.md` →
+  *Search snippets*). A change to either means `node scripts/update-llms-txt.mjs`.
+- **The structured data** is three blocks: the `BreadcrumbList`, a `SoftwareApplication` (the extension: free,
+  its store address as `installUrl`, its pictures as `screenshot`) and a `FAQPage`. No rating or review is ever
+  written there unless a store shows one.
+- **Questions and answers** (`#faq`, `.ses-faq`, the `ses.faq.*` rows) is the visible twin of the `FAQPage`
+  block: the same questions and answers, word for word, in the same order. The section is open text, not
+  fold-outs: this is a page to read, not a tool.
+- **The stores are named in four places:** `SES_STORES`, the FAQ's third answer (`ses.faq.a3` and its JSON-LD
+  twin), the `SoftwareApplication` block (`operatingSystem`, `installUrl`, `sameAs`) and the social card's
+  "Free for Chrome". When Edge or Firefox publishes the extension, all four change together.
+- **The social card** is `og-ses.png` (1200×630, `?v=N` in the `og:image`, `twitter:image` and
+  `SoftwareApplication.image` addresses): the lockup, the extension's icon and name, a crop of
+  `ses/vowel-colors.png`, the five tools and the independence sentence. It shows no Sefaria logo.
+- **Each picture has its own description** (`alt`, the `ses.shots.alt.*` rows): the English is in the markup
+  for a crawler, and `applyI18n` sets the description in the UI's language from the picture's `data-alt-key`.
+- **One paragraph links out to the two trainers** (`ses.class.also`), under the two side-by-side sections.
+
+## Linked from three places
 
 The site points to it from three places, and from nowhere else:
 
