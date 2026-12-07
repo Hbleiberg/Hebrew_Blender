@@ -17,8 +17,8 @@ The site points to it from three places, and from nowhere else:
   announcement is the extension, and the card's "Show me" opens this page.
 - **The trainers' one-time card** (`torah_trainer.html`, `tefillah_trainer.html`): the shared `ses-promo` block
   (`shared-components.md` → *The extension card*).
-- **The trainers' More tab**: a section of the settings drawer (`data-set="ses"`, after About & FAQ) with one
-  sentence and a link.
+- **The trainers' More tab**: a section of the settings drawer (`data-set="ses"`, after About & FAQ) with the
+  extension's logo (`ses/icon.svg`, sized by the card's `.sesp-icon` rule), one sentence and a link.
 
 The card and the More section share the `shared.ses.*` strings; the product name in them is not translated.
 
