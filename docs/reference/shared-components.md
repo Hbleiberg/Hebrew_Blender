@@ -847,6 +847,17 @@ lowercased, apostrophes dropped and spaces turned into hyphens (`chayei-sara`, `
   `applyI18n` (static chrome, the picture's alt, the partner line) and the next Shabbat that reads the parasha
   (`HebCal.nextOccurrence`, on the Trainer's Diaspora/Israel choice, read and never written; V'Zot HaBerachah says
   Simchat Torah). The chrome is `parshapage.*` in the CSV; the names and the catalog's sentences are content.
+- **Sefaria's Linker** (`linker.v3.js`, loaded by `js/parsha-page.js` once the page has loaded) makes the verse
+  citation in the English about text a link to those verses on Sefaria, in a new tab, and reports the page and its
+  citations to Sefaria (it posts the page's readable text and canonical address; `privacy.legal.thirdparty` says so).
+  The page's CSP allows `www.sefaria.org` in `script-src` and `connect-src` and nothing else of Sefaria's. It runs in
+  `link` mode, never `popup-click` (the pop-up swallows Tab, so its Read More link is out of a keyboard's reach), with
+  `whitelistSelector: '.pp-about'` and everything but the English about text in `excludeFromLinking` (in the Hebrew a
+  book's name is often an ordinary word; the reading line's book is a `data-i18n` span `applyI18n` rewrites). Besides
+  each page's citation it links a second verse in the same parentheses and the parasha's own name where the prose
+  uses it (to the whole parasha). It styles its links `all: unset` inline, so the builder's `.pp-about a.sefaria-ref`
+  rules restore the page's link look and focus ring with `!important`. Offline or blocked (every smoke route-aborts
+  foreign origins), the citation stays plain text and nothing throws.
 - **The pictures** (`parsha/img/<slug>-coloring-page.png`, 992 × 1312) are the popup's own default sheet (outline,
   Letter portrait, English text), rendered by the script with Playwright (Google Fonts allowed) and reduced to 64
   colours with PIL when it is installed. `parsha/img/inputs.json` keeps a hash of what each sheet shows; a picture

@@ -7,7 +7,8 @@
    - applyI18n: the static chrome (I18n.applyStaticI18n), the picture's alt text, the "read together with" line and
      the next-reading line in the UI's language;
    - the next Shabbat that reads this parasha (HebCal.nextOccurrence), on the Torah Trainer's own Diaspora/Israel
-     choice when this device has one (hebrewTorahTrainer_settings.schedule, read and never written).
+     choice when this device has one (hebrewTorahTrainer_settings.schedule, read and never written);
+   - Sefaria's Linker, which makes the about block's verse citation a link to the verse on Sefaria (linkCitations).
    The parasha comes from #ppMain's data attributes: data-n (1–54), data-en / data-he (the names, the Hebrew
    unpointed), and data-pair-en / data-pair-he (the parasha it is often read with, when it has one). It stores nothing
    of its own.
@@ -89,6 +90,33 @@
     syncDarkLabel();
   }
 
+  // Sefaria's Linker (https://developers.sefaria.org/docs/linker-v3): the citation in the about block — "(Genesis
+  // 9:12–17)" — becomes a link to those verses on Sefaria, opening in a new tab, and Sefaria may list this page beside
+  // the verses it cites. Its script posts the page's readable text and canonical address to www.sefaria.org (the
+  // origin the page's CSP allows in script-src and connect-src; privacy.legal.thirdparty names it). It loads once the
+  // page has (the picture first) and fails soft: offline or blocked, the citation stays plain text. 'link' mode, never
+  // 'popup-click': the pop-up swallows Tab, so its Read More link cannot be reached from the keyboard. Only the English
+  // about text is linked: the Hebrew is prose in which a book's name is often an ordinary word, the reading line's book
+  // is a data-i18n span applyI18n rewrites, and the rest is chrome. The link's look is the builder's a.sefaria-ref CSS.
+  function linkCitations() {
+    if (!document.querySelector('.pp-about')) return;
+    const s = document.createElement('script');
+    s.src = 'https://www.sefaria.org/linker.v3.js';
+    s.async = true;
+    s.onload = function () {
+      try {
+        if (window.sefaria && typeof window.sefaria.link === 'function') {
+          window.sefaria.link({
+            mode: 'link',
+            whitelistSelector: '.pp-about',
+            excludeFromLinking: 'header, footer, nav, .pp-title, .pp-meta, .pp-actions, .pp-note, .pp-he',
+          });
+        }
+      } catch (e) {}
+    };
+    document.body.appendChild(s);
+  }
+
   function init() {
     try {
       const s = localStorage.getItem('hebrewBlender_darkMode');
@@ -99,6 +127,8 @@
     syncDarkLabel();
     renderNext();   // English before the locale arrives; applyI18n re-says it in the UI's language
     if (window.I18n) { I18n.ready.then(applyI18n); I18n.onChange(applyI18n); }
+    if (document.readyState === 'complete') linkCitations();
+    else window.addEventListener('load', linkCitations, { once: true });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
