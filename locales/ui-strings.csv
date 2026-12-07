@@ -8761,6 +8761,7 @@ ses.tools.chant_desc,"On a page of the Torah, press play on a verse and hear it 
 ses.tools.together,"The tools work together, in the main text, in the sidebar and on source sheets, and they follow Sefaria's own settings: switch vowels off in Sefaria and the colors and the transliteration go with them.","הכלים פועלים יחד, בטקסט הראשי, בחלונית הצד ובדפי מקורות, ומתאימים את עצמם להגדרות של Sefaria: כשמכבים את הניקוד ב־Sefaria, גם הצבעים והתעתיק נעלמים.",paragraph under the tools,
 ses.shots.heading,See it on the page,כך זה נראה בדף,section heading,
 ses.shots.nikud,"Vowel colors on Genesis 1, in the Ezra SIL font.","צביעת ניקוד בבראשית א׳, בגופן Ezra SIL.",screenshot caption,
+ses.shots.stam,"The Hebrew in Shlomo Stam, a Torah-scroll font.","העברית בגופן Shlomo Stam, גופן בכתב סת״ם.",screenshot caption,
 ses.shots.dark,"Dark mode, with vowel colors.","מצב כהה, עם צביעת ניקוד.",screenshot caption,
 ses.shots.translit,Transliteration under each verse.,תעתיק מתחת לכל פסוק.,screenshot caption,
 ses.shots.chant,"Chant-along playing a verse, with the word being sung lit.","קריאה בטעמים בזמן השמעת פסוק, כשהמילה המושרת מוארת.",screenshot caption,

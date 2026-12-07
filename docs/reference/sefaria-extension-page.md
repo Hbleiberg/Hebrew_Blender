@@ -42,7 +42,7 @@ Launching it is that section's list, in reverse.
   showing; a press reads the picture's number and caption out through an `aria-live` line (`ses.shots.status`);
   at the first and the last picture the button with nowhere to go is `aria-disabled`. Nothing advances by
   itself (no timer). Until the script has run the controls stay hidden and the scroller keeps its scrollbar
-  (`.is-js` hides it). On paper the five pictures follow one another with no controls. A new picture is one
+  (`.is-js` hides it). On paper the pictures follow one another with no controls. A new picture is one
   more `<figure>` in the scroller; the dots and the counts follow.
 - **"Made for the classroom" and "Sefaria keeps working"** sit side by side (`.ses-pair`) on the page's full
   width, and stack up to 820px, the width at which the top of the page becomes one column too. The sections
