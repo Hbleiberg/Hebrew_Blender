@@ -43,7 +43,6 @@ const KNOWN = {
   'Hebrew_Font_Maker.html': 'an app with no print design: Ctrl+P prints its screen (S669 P4)',
   'trope_review.html': "the maintainer's own review page (S820 P4)",
   'letter_discrimination.html': 'the unlisted research page has no print remap (S820 P4)',
-  'classroom_dashboard.html': 'the clock prints gold-brown from dark, navy from light (S820 P4)',
   'torah_trainer.html': "the footer credit prints Sefaria's white badge from dark, its blue one from light: both readable (S820 P4)",
 };
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.woff2': 'font/woff2', '.ttf': 'font/ttf', '.otf': 'font/otf', '.webmanifest': 'application/manifest+json', '.ico': 'image/x-icon', '.txt': 'text/plain', '.xml': 'application/xml' };

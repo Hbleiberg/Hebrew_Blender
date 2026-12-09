@@ -2409,6 +2409,13 @@ button:focus-visible, a:focus-visible { outline:2px solid var(--focus-ring); out
        colour and a white shadow that vanishes on paper. The light theme's pair, as a light page prints them. */
     body.dark .fx-glow { --fx-glow: 0 0 0.08em var(--gold), 0 0 0.3em var(--gold-light); }
     body.dark .fx-shadow { --fx-shadow: 0.06em 0.08em 0.12em rgba(0, 0, 0, 0.45); }
+    /* The dark theme accents these in --gold-light, which the remap above turns into the text gold: from a dark
+       page the clock, the temperature, the Omer count and the Now / Next names printed gold-brown, from a light
+       page navy. Paper takes the light theme's ink for each, and the holiday line and a message's link its
+       gold (pattern dark-literal-escapes-the-print-tokens). */
+    body.dark .current-time, body.dark .weather-temp, body.dark .now-next .nn-val { color: var(--navy); }
+    body.dark .omer-block .omer-heb { color: var(--text); }
+    body.dark .heb-holiday-line, body.dark .dash-text-display a { color: #8a6216; }
     /* Colour-coded nikkud (pattern dark-palette-baked-into-paper): colorizeHebrew bakes the screen theme's palette into
        each syllable's inline style, so a board printed from dark mode put its pale cyan / yellow / lavender syllables on
        white at 1.9–2.2:1. Every coloured syllable also carries --nik-paper (the light palette, or the teacher's own
