@@ -1293,6 +1293,10 @@ footer details > summary:hover{text-decoration:underline;}   /* FAQ / How-To row
   .b-len, .ec-tag.cat { background:transparent !important; color:var(--gold-text) !important; border:1px solid var(--gold); }
   .shoresh-patterns-title { background:transparent !important; color:var(--navy) !important; border-bottom:1px solid var(--border); }
   .shoresh-patterns-title::after { color:var(--navy); }
+  /* A filled pattern tile keeps the light theme's 12% gold plate from a dark page too: the dark rule's 5% (set for
+     the dark card) outranked the remapped tokens, so with background graphics on the tiles printed paler
+     (pattern dark-literal-escapes-the-print-tokens). */
+  body.dark .shoresh-pat.filled { background:color-mix(in srgb, var(--gold) 12%, var(--white)); }
   .ec-gender.masc { color:#3a78c0 !important; }
   .ec-gender.fem  { color:#bb3f86 !important; }
   /* Colour-coded nikkud on paper (pattern dark-palette-baked-into-paper): colorizeHebrew bakes the screen
