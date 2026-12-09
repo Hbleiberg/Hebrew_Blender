@@ -2082,9 +2082,7 @@ footer a { color:var(--gold-text); text-decoration:none; font-weight:600; }
 footer a:hover { text-decoration:underline; }
 .sefaria-attr { display:inline-flex; align-items:center; vertical-align:middle; }
 .sefaria-attr img { height:18px; width:auto; vertical-align:middle; }
-.sefaria-attr .sefaria-dark { display:none; }
-body.dark .sefaria-attr .sefaria-light { display:none; }
-body.dark .sefaria-attr .sefaria-dark { display:inline-block; }
+.sefaria-attr .sefaria-dark { display:none; }   /* no dark-theme pair here: the one badge sits in the navy footer, whose own rules pick the file for the screen and for paper (a body.dark pair outranked the footer's print rule, so a dark screen printed the other badge) */
 
 /* ───── Fullscreen (matches classroom_dashboard.html:925-958) ───── */
 body.fullscreen header,
