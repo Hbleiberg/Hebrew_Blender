@@ -212,7 +212,16 @@ html[lang="he"] footer [style*="letter-spacing:0.08em"]{letter-spacing:normal !i
 /* Paper: the list itself, without the chrome (each page's own Print button prints its sheet). */
 @media print{
   header,footer,.skip-link,.ch-crumbs,.ch-jump,.ch-now,.ch-cta,.ch-books,#pwaInstallBanner{display:none !important;}
-  body,body.dark,html.dark-early body{background:#fff !important;}
+  /* Paper takes the light palette whatever the screen theme: printed from dark mode the title, the text and the
+     letters were the dark theme's pale ink on white, and the tiles dark slabs once Background graphics was on
+     (pattern new-page-print-block-without-the-ink-remap). The two headings name --gold-light by a body.dark rule,
+     which a token remap alone leaves pale, so they are named. */
+  body,body.dark,html.dark-early body{
+    --navy:#1a2744;--gold:#c9922a;--focus-ring:#a0701c;--gold-light:#f0d080;--cream:#fdf8ef;--warm-gray:#e8e0d0;
+    --text:#1a2744;--muted:#6b6050;--border:#c8bfa8;--white:#ffffff;--gold-text:#7f5a13;--gold-text-hover:#5c4010;
+    background:#fff !important;
+  }
+  body.dark .ch-sec h2,body.dark .ch-sec h3{color:var(--navy);}
   main{max-width:none;padding:0;}
   .ch-book,.ch-book[hidden]{display:block !important;content-visibility:visible !important;}   /* all five books */
   .ch-book h3{display:block;}
