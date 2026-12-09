@@ -1554,6 +1554,10 @@ header{--kin-pt:10px;--kin-pb:10px;--kin-gap:14px;}   /* this header's block pad
   .drop:has(.drop-browse) { cursor: default; }   /* this zone takes a click only on its word "browse" (the letter's, a custom mark's): the hand stays on the word */
   .drop-browse { padding: 0; border: 0; background: none; font: inherit; color: inherit; text-decoration: underline; cursor: pointer; }   /* the word "browse", a button */
   .drop-browse:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 1px; border-radius: 2px; }
+  @media (pointer: coarse) {   /* under a finger the word is this zone's only way to a file (nothing is dragged on a phone): 18px tall, 22px wide in Hebrew. A 44px hit box around it — nothing visible moves */
+    .drop-browse { position: relative; }
+    .drop-browse::after { content: ''; position: absolute; inset: -13px -12px; }
+  }
   /* ── Paste SVG: the canvas as a drop target, and the dialog ── */
   .stage-wrap.drag { outline: 2px dashed var(--gold); outline-offset: -5px; }
   label.fld textarea { border: 1px solid var(--border); border-radius: 5px; padding: 6px 8px; font: 400 0.78rem/1.4 ui-monospace, Menlo, Consolas, monospace;
