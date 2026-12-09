@@ -68,8 +68,6 @@ printed/exported artifact a student receives, (3) dual-audience (Hebrew + secula
 
 - [ ] P3 (**NEW 2026-09-26**) | torah_trainer.html | **The karaoke highlight likely runs a word off in the 19 TIMING_SLIPS stretches** (Shemini 6 from Leviticus 11:8 on), where a timing file slips while its count still matches. | found 2026-09-26
 
-- [ ] P4 (**NEW S821 G — the dictionary's transliteration arm**) | hebrew_dictionary.html, hebrew_blend_generator.html, flash_cards.html, name_tags.html, torah_trainer.html, tefillah_trainer.html | **Brill Academic writes a stressed hiriq male with two macrons** (`mayī̄m`, `dāwī̄ḏ`: a precomposed ī followed by U+0304) — the upstream `brillAcademic` schema, passed through untouched; on screen and …[full text: IMPROVEMENT_ARCHIVE.md]
-
 - [ ] P4 (**NEW S820 G — the drift arm; both badges read**) | torah_trainer.html, tefillah_trainer.html | **Printed from dark mode the footer credit carries Sefaria's white badge, from light mode the blue one** (black type on white, so it reads; the page's own `body.dark .sefaria-attr` pair outranks the footer's print rule and is unused on screen). | found S820
 
 - [ ] P4 (**S684 G, re-found S813 — not small**) | torah_trainer.html | **A printed reading can end on a sheet holding only the credits strip** (34 verses in Line by line on Letter, 36 on A4; Page view 36–40: the credits add a sheet in 5 of 40 fixture cells; findings S813): flattening `main`, `.tt-page` and `#ttReading` with the footer's `break-before:avoid` saved 4, cost 2 others and widened the …[full text: IMPROVEMENT_ARCHIVE.md]
@@ -81,6 +79,8 @@ printed/exported artifact a student receives, (3) dual-audience (Hebrew + secula
 - [ ] P4 (**NEW S766 H — gate 2, internal links: the footers are curated per page**) | 12 tool pages' `.sf-tools` | **The Trope Atlas is in no footer's Related Hebrew Tools but the Trope Tutor's**: the Torah and Tefillah Trainers' lists, the nearest readers, never link it (the string `shared.nav.link_tropeatlas` exists); adding it changes a footer link on each page (`smoke-kintsugi`). | found S766
 
 - [ ] P4 | flash_cards.html | A profile made from a class (*Make profiles for this class*, `fcStudentName`) takes the student's English name first, so a class typed with "דָּוִד / David" prints "David" on the Hebrew progress report and saves "✓ נשמר אל David"; whether the Hebrew UI (or a Hebrew-first class) should name it in Hebrew is a wording call (gate 2). | found S732
+
+- [ ] P4 (**NEW S821 G — the dictionary's transliteration arm**) | hebrew_dictionary.html, hebrew_blend_generator.html, flash_cards.html, name_tags.html, torah_trainer.html, tefillah_trainer.html | **Brill Academic writes a stressed hiriq male with two macrons** (`mayī̄m`, `dāwī̄ḏ`: a precomposed ī followed by U+0304) — the upstream `brillAcademic` schema, passed through untouched; on screen and …[full text: IMPROVEMENT_ARCHIVE.md]
 
 - [ ] P4 (**NEW S807 — probe or product, not yet known**) | Hebrew_Font_Maker.html, scripts/loop/probes/S806-fontmaker-browse-picks-a-file-by-keyboard.mjs | **Enter on the letter zone's focused "browse" sometimes opens no file chooser** (1 fresh load in 6, both trees: the focus on the button, no rebuild, no dialog open; Space and a click always do), so the S806 probe's step (3) fails in about 1 …[full text: IMPROVEMENT_ARCHIVE.md]
 
