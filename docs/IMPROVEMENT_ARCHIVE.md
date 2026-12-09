@@ -102553,3 +102553,39 @@ _(prior)_ **Next session (S819):** **Branch `claude/beautiful-maxwell-87za5h` (S
 ### from Discovery-pass rotation (run one per session, stalest first)
 
 - G print & export fidelity (one tool): 2026-12-09 (**S820 — `trope_tutor.html` (S761 → S820)**: `g820/chart.mjs` 27 melodies × Learn and Phrases × 4 cells = 212 PDFs, 1,655 sheets, 0 empty, 0 screen-only words, dark = light on 53 / 53 charts, 0 page errors — as S761; the drift arm (the pages changed outside the loop, then every page, printed from both themes with backgrounds on and off): 6 found, 3 FIXED, 3 P4; findings S820. G-next: fontmaker S761, then dictionary S765)
+
+
+<!-- archived by compact-ledger at the S822 boundary, 2026-12-09 -->
+## Compaction (S822, 2026-12-09) — moved verbatim from the live ledger
+
+### from Candidates (prioritized, top = next)
+
+- [ ] P4 (**NEW S821 G — the dictionary's transliteration arm**) | hebrew_dictionary.html, hebrew_blend_generator.html, flash_cards.html, name_tags.html, torah_trainer.html, tefillah_trainer.html | **Brill Academic writes a stressed hiriq male with two macrons** (`mayī̄m`, `dāwī̄ḏ`: a precomposed ī followed by U+0304) — the upstream `brillAcademic` schema, passed through untouched; on screen and on paper alike. | found S821
+
+### from Done
+
+- [x] 2026-12-09 | (S821 close-out) | branch/deploy note | **S821 = G on `Hebrew_Font_Maker.html` (S761 → S821, clean: every export, the project file, the Preview PDF and 10 templates) + `hebrew_dictionary.html` (S765 → S821): 2 found (a Shoresh sheet's tiles paler from dark mode, FIXED; Brill Academic's doubled macron, P4 queued); from the queue, the Dashboard's and the letter study page's dark-mode prints FIXED.** Branch `claude/funny-allen-0bzgm5` (draft PR #446, S820–S821); `sw.js` v1658 → v1660; nothing live touched; no gate asked; `regress.mjs` still absent (skipped).
+
+- [x] 2026-12-09 | 68e4b00f | letter_discrimination.html | **P4 (S820 G) printed from dark mode the letter study page takes the light palette: the dark theme's tokens restated, its two plates named, the outline button kept an outline** (pattern `new-page-print-block-without-the-ink-remap`) | `g821/ld.mjs` setup, a seeded round (`?seed=`) and the results × EN / HE × backgrounds on / off: dark = light on 16 / 16 sheets (the committed page: 16 differ); every visible element's printed colours equal (`lddiff.mjs`, 113 + 152 elements); the detector 0 hits and the page off its `KNOWN` list.
+
+- [x] 2026-12-09 | 1d7597f6 | classroom_dashboard.html | **P4 (S820 G) a board printed from dark mode takes the light theme's ink for the clock, the weather, Now / Next, the Omer line, the holiday line and a text link** (pattern `dark-literal-escapes-the-print-tokens`) | `g821/dash.mjs` six accents under print media × EN / HE: dark = light 14 / 14 (before: 14 differ); the board PDF × Letter / A4 × backgrounds on / off: 16 / 16 equal (before: 16 differ); the dark screen keeps its gold; the detector 0 hits and the page off its `KNOWN` list; `sw.js` v1660.
+
+- [x] 2026-12-09 | f052e542 | hebrew_dictionary.html | **P4 (NEW S821 G) a Shoresh sheet printed from dark mode with Background graphics on keeps the filled pattern tiles' light plate** (pattern `dark-literal-escapes-the-print-tokens`; the dark rule's 5% gold outranked the remapped tokens, so the tiles printed paler) | `g821/shfix.mjs` + `dcmp.py`: the Shoresh sheet × EN / HE × Letter / A4 × backgrounds on / off, dark = light on 24 / 24 page pairs (before: 4 differ); `sw.js` v1659.
+
+- [x] 2026-12-04 | (S816 close-out) | branch/deploy note | **S816 = H on `torah_trainer.html` (S757 → S816): 1 found and FIXED; the queue held no small item, so the session stops at 2 iterations.** Branch `claude/beautiful-maxwell-87za5h` (draft PR #438, S808–S816); `sw.js` v1643 → v1644; no corpus, FM or backend change; deploy `success` is confirmed after the merge. Decisions deferred to …[full text: IMPROVEMENT_ARCHIVE.md]
+
+### from Per-session log (one line per session)
+
+- 2026-12-09 | **S821** | iters: 4 | tools: hebrew_dictionary, classroom_dashboard, letter_discrimination | patterns fixed: dark-literal-escapes-the-print-tokens (2 carriers), new-page-print-block-without-the-ink-remap (1 carrier) | pass run: G (fontmaker clean + dictionary; FOUND 2, FIXED 1, 1 P4 queued) | micro-feature: — | gates: none
+
+- 2026-12-01 | **S801** | iters: 1 | tools: none | patterns fixed: none | pass run: G (chrome + atlas; FOUND 0) | gates: none
+
+### from Tool coverage (last-touched date per tool)
+
+- **Snapshot S821 (2026-12-09):** hebrew_dictionary, classroom_dashboard, letter_discrimination (pass G on fontmaker + dictionary: three dark-mode prints FIXED) · S820: jewish-coloring-pages, trope_atlas, reading_assignments (pass G on trope + the drift arm: three dark-mode prints FIXED) · S819: js/ivrit-account.js, Hebrew_Font_Maker (pass C on trope + dashboard: the account menu's Escape FIXED; full screen's keyboard focus FIXED on the Font Maker) · S818: classroom_dashboard, hebrew_blend_generator (pass M on flash + chrome, 0 found; full screen's keyboard focus FIXED on both) · S817: torah_trainer, tefillah_trainer (pass C on torah: full screen's keyboard focus FIXED on …[full text: IMPROVEMENT_ARCHIVE.md]
+
+### from Discovery-pass rotation (run one per session, stalest first)
+
+- G print & export fidelity (one tool): 2026-12-09 (**S821 — `Hebrew_Font_Maker.html` (S761 → S821) + `hebrew_dictionary.html` (S765 → S821)**: the Font Maker CLEAN — TTF, WOFF2, the zip and UFO by real clicks on two starting fonts (411 / 283 glyphs = cmap, 0 without ink, the tables as S761), the project file out and back (0 diffs), the Preview PDF and 10 templates × EN / HE × light / dark (48 / 48 sheets equal); the dictionary FOUND 2 — 8 cells by the real Print button (all 3,309 rows of a wide search on paper, restored after), dark = light on 92 / 96 page pairs (the Shoresh tiles, FIXED), five transliteration styles and three nikkud colour modes on paper (Brill's doubled macron, P4). G-next: dashboard (S765), then letter_learner / parsha_emojis (S770).)
+
+_(prior)_ **Next session (S821):** **Branch `claude/funny-allen-0bzgm5` (S820, draft PR #446): open → continue; merged → fresh branch off `origin/main`.** `sw.js` **v1658**, FM **6.1**, corpus ?v=**10**, catalog ?v=**9**. ⚑ drift: main=de9181f sw=v1658 fm=6.1 migration=0014_saves_tool_tefillah_trainer.sql live=yes functions=eb3e7ad sdk=2.116.0 config=58edf33 keepalive=aed4e7b (main = the S808–S819 merge and the extension page, sw v1656 there; the branch adds S820, and its `sw.js` is v1658) ⚑ Stalest next (coverage): G fontmaker (S761); N fontmaker (S762); D dictionary + trope (S763); the oldest suite pass is E (S775). ⚑ `sefaria_enhancement_suite.html` landed outside the loop (S820 printed it: clean): its first N by S833 (it offers no accounts, so no P). ⚑ `detect-new-page-print-block-without-the-ink-remap.mjs` runs at every close-out (about 70 s); a carrier fixed leaves its `KNOWN` list. ⚑ Queue: the three S820 P4 prints (the letter study page, the Dashboard's clock, the Trainers' Sefaria badge), the RTL fold-arrow convention (F), the FM Enter flake (S807 P4), the generator's footer-alone page (S779 P4), the Translit first pass (S570 P3), the FM Width dialog's scan (S688 P3). ⚑ Awaiting: S681, S662, S653, S652.
