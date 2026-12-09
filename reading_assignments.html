@@ -177,7 +177,19 @@ html.ivframed body > *:not(#framedOut){display:none !important;}
 html.ivframed #framedOut h2{margin-block-end:12px;}
 html.ivframed #framedOut p{color:var(--muted);margin-block-end:20px;}
 @media print {
-  body, body.dark, html.dark-early body { --cream:#fff;--text:#1a2744;--muted:#6b6050;--border:#c8bfa8;--white:#fff; background:#fff !important; color:#1a2744 !important; }
+  /* Paper takes the light palette whatever the screen theme: every token the dark theme changes is restated (the golds
+     and the status colours were left out, so from dark mode a link printed pale gold on white, 2.1:1, and a status
+     badge in the dark theme's inks), and the three surfaces the dark theme sets by a literal are named
+     (pattern dark-literal-escapes-the-print-tokens). */
+  body, body.dark, html.dark-early body {
+    --navy:#1a2744;--gold:#c9922a;--focus-ring:#a0701c;--gold-light:#f0d080;--cream:#fff;--warm-gray:#e8e0d0;--text:#1a2744;--muted:#6b6050;--border:#c8bfa8;--white:#fff;
+    --gold-text:#7f5a13;--gold-text-hover:#5c4010;--danger-text:#b3261e;--danger-bg:#fdecec;--danger-border:#e5a5a5;
+    --ok-text:#1f6b3a;--ok-bg:#e6f4ea;--warn-text:#7a4a00;--warn-bg:#fff4dc;
+    background:#fff !important; color:#1a2744 !important;
+  }
+  body.dark .btn { background:var(--navy); }
+  body.dark .btn.danger { background:var(--danger-text); }
+  body.dark .sub-row { background:var(--cream); }
   /* Nothing on paper can be clicked: the header's links and toggles go, its identity stays (the chrome pages' rule),
      and signed out, the Sign in button under the note that asks for it. */
   header .hright, #outBtn { display:none !important; }
