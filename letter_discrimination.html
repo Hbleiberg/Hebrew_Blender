@@ -484,7 +484,19 @@ footer a { color:var(--gold-text); }
   .htitle { flex-basis:auto; }
   .hright { flex-wrap:wrap; max-width:100%; justify-content:flex-end; }
 }
-@media print { header, footer, .skip-link, .ld-actions, #a11yStatus { display:none !important; } }
+@media print {
+  header, footer, .skip-link, .ld-actions, #a11yStatus { display:none !important; }
+  /* Paper takes the light palette whatever the screen theme: the tokens the dark theme changes, restated, and the
+     dark theme's two literal plates (pattern new-page-print-block-without-the-ink-remap). */
+  html, html.dark-early, body, body.dark, html.dark-early body {
+    --gold:#c9922a; --focus-ring:#a0701c; --gold-light:#f0d080; --gold-text:#7f5a13;
+    --cream:#fdf8ef; --warm-gray:#e8e0d0; --text:#1a2744; --muted:#6b6050;
+    --border:#c8bfa8; --white:#ffffff; --danger-text:#a93226;
+    --shadow-sm:0 2px 8px rgba(26,39,68,0.05); --shadow-md:0 4px 16px rgba(26,39,68,0.08);
+  }
+  body.dark .ld-chip[aria-pressed="true"], body.dark .ld-btn { background:var(--navy); border-color:var(--navy); }
+  body.dark .ld-btn.ghost { background:transparent; border-color:var(--border); }
+}
 /* Reduced motion: the universal neutralizer (0.001ms rather than 0 so animationend still fires). */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
