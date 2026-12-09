@@ -42,7 +42,7 @@
 <meta property="og:title" content="Sefaria Enhancement Suite — Free Browser Extension | IvritSuite">
 <meta property="og:description" content="IvritSuite's free browser extension for Sefaria: dark mode, Hebrew fonts, color-coded vowels, transliteration and Torah chant-along, on Sefaria's own pages.">
 <meta property="og:url" content="https://ivritsuite.com/sefaria_enhancement_suite.html">
-<meta property="og:image" content="https://ivritsuite.com/og-ses.png?v=1">
+<meta property="og:image" content="https://ivritsuite.com/og-ses.png?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Sefaria Enhancement Suite, a free browser extension from IvritSuite: a Sefaria page of Genesis 1 with every Hebrew letter colored by its vowel">
@@ -50,7 +50,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Sefaria Enhancement Suite — Free Browser Extension | IvritSuite">
 <meta name="twitter:description" content="IvritSuite's free browser extension for Sefaria: dark mode, Hebrew fonts, color-coded vowels, transliteration and Torah chant-along, on Sefaria's own pages.">
-<meta name="twitter:image" content="https://ivritsuite.com/og-ses.png?v=1">
+<meta name="twitter:image" content="https://ivritsuite.com/og-ses.png?v=2">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -71,15 +71,15 @@
   "description": "A free browser extension that adds optional reading tools to Sefaria's texts and source sheets: dark mode, Hebrew fonts, color-coded vowels, transliteration and Torah chant-along.",
   "applicationCategory": "BrowserApplication",
   "applicationSubCategory": "Browser extension",
-  "operatingSystem": "Chrome",
-  "installUrl": "https://chromewebstore.google.com/detail/sefaria-enhancement-suite/adfigbbpgfdaagfknjcponfedmfnnkmm",
+  "operatingSystem": "Chrome, Firefox",
+  "installUrl": ["https://chromewebstore.google.com/detail/sefaria-enhancement-suite/adfigbbpgfdaagfknjcponfedmfnnkmm", "https://addons.mozilla.org/addon/sefaria-enhancement-suite/"],
   "featureList": ["Dark mode", "Seventeen Hebrew fonts", "Color-coded vowels", "Transliteration", "Torah chant-along"],
-  "image": "https://ivritsuite.com/og-ses.png?v=1",
+  "image": "https://ivritsuite.com/og-ses.png?v=2",
   "screenshot": ["https://ivritsuite.com/ses/settings.png?v=1", "https://ivritsuite.com/ses/vowel-colors.png?v=1", "https://ivritsuite.com/ses/shlomo-stam.png?v=1", "https://ivritsuite.com/ses/dark-mode.png?v=1", "https://ivritsuite.com/ses/transliteration.png?v=1", "https://ivritsuite.com/ses/chant-along.png?v=1"],
   "isAccessibleForFree": true,
   "inLanguage": ["en", "he"],
   "license": "https://www.gnu.org/licenses/gpl-3.0.html",
-  "sameAs": ["https://chromewebstore.google.com/detail/sefaria-enhancement-suite/adfigbbpgfdaagfknjcponfedmfnnkmm", "https://github.com/Hbleiberg/Sefaria-Enhancement-Suite"],
+  "sameAs": ["https://chromewebstore.google.com/detail/sefaria-enhancement-suite/adfigbbpgfdaagfknjcponfedmfnnkmm", "https://addons.mozilla.org/addon/sefaria-enhancement-suite/", "https://github.com/Hbleiberg/Sefaria-Enhancement-Suite"],
   "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
   "publisher": {"@type": "Organization", "name": "IvritSuite", "url": "https://ivritsuite.com/"}
 }
@@ -91,7 +91,7 @@
   "mainEntity": [
     { "@type": "Question", "name": "What is Sefaria Enhancement Suite?", "acceptedAnswer": { "@type": "Answer", "text": "A free browser extension that adds optional reading tools to Sefaria's texts and source sheets: dark mode, Hebrew fonts, color-coded vowels, transliteration and Torah chant-along. Every tool is off until you switch it on." } },
     { "@type": "Question", "name": "Is it made by Sefaria?", "acceptedAnswer": { "@type": "Answer", "text": "No. It is an independent project from IvritSuite, built by a teacher. It is not affiliated with, endorsed by, or produced by Sefaria." } },
-    { "@type": "Question", "name": "Which browsers does it work in?", "acceptedAnswer": { "@type": "Answer", "text": "It is in the Chrome Web Store now, for Chrome on a computer. Versions for Edge and Firefox are coming." } },
+    { "@type": "Question", "name": "Which browsers does it work in?", "acceptedAnswer": { "@type": "Answer", "text": "It is in the Chrome Web Store, for Chrome on a computer, and on Firefox Add-ons, for Firefox. A version for Edge is coming." } },
     { "@type": "Question", "name": "How do I get dark mode on Sefaria?", "acceptedAnswer": { "@type": "Answer", "text": "Install the extension, open any text on Sefaria, and press the small button beside Sefaria's own text settings. Switch on Dark mode there: on, off, or following your device." } },
     { "@type": "Question", "name": "Can I change the Hebrew font or color the vowels on Sefaria?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Choose one of seventeen Hebrew fonts (print, Torah-scroll and cursive) or add your own, and switch on Vowel colors to color each letter by the vowel it carries." } },
     { "@type": "Question", "name": "Can I hear the Torah chanted on Sefaria?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. On a page of the Torah, switch on Chant-along and press play on a verse: it is chanted, and each Hebrew word is lit as it is sung. The recordings are PocketTorah's." } },
@@ -524,6 +524,7 @@ header{--kin-pt:22px;--kin-pb:22px;--kin-gap:16px;}   /* this header's block pad
       </div>
       <p class="ses-soon" id="sesSoon" data-i18n="ses.hero.soon">Coming soon for Chrome, Edge and Firefox.</p>
       <p class="ses-soon-rest" id="sesSoonRest" hidden data-i18n="ses.hero.soon_rest">Coming soon for Edge and Firefox.</p>
+      <p class="ses-soon-rest" id="sesSoonEdge" hidden data-i18n="ses.hero.soon_edge">Coming soon for Edge.</p>
     </div>
     <div class="ses-card" role="img" aria-label="An example: Genesis 1:1 with each vowel in its own color, one word lit as it is chanted, and the transliteration underneath." data-i18n-aria-label="ses.demo.aria">
       <div class="ses-heb" dir="rtl" lang="he"><span><span style="color:#8833bb">בְּ</span><span style="color:#7777aa">רֵ</span>א<span style="color:#228833">שִׁ</span>ית</span> <span class="ses-lit">בָּרָא</span> <span><span style="color:#cc3333">אֱ</span><span style="color:#bb8800">לֹ</span><span style="color:#228833">הִ</span>ים</span> <span><span style="color:#7777aa">אֵ</span>ת</span> <span><span style="color:#0099bb">הַ</span><span style="color:#0099bb">שָּׁ</span><span style="color:#0099bb">מַ</span><span style="color:#228833">יִ</span>ם</span> <span><span style="color:#8833bb">וְ</span><span style="color:#7777aa">אֵ</span>ת</span> <span><span style="color:#0099bb">הָ</span><span style="color:#0099bb">אָ</span><span style="color:#cc3333">רֶ</span>ץ׃</span></div><!-- i18n-ignore: the verse is content, colored by the extension's own default palette -->
@@ -599,7 +600,7 @@ header{--kin-pt:22px;--kin-pb:22px;--kin-gap:16px;}   /* this header's block pad
     <div class="ses-faq">
       <h3 data-i18n="ses.faq.q1">What is Sefaria Enhancement Suite?</h3><p data-i18n="ses.faq.a1">A free browser extension that adds optional reading tools to Sefaria's texts and source sheets: dark mode, Hebrew fonts, color-coded vowels, transliteration and Torah chant-along. Every tool is off until you switch it on.</p>
       <h3 data-i18n="ses.faq.q2">Is it made by Sefaria?</h3><p data-i18n="ses.faq.a2">No. It is an independent project from IvritSuite, built by a teacher. It is not affiliated with, endorsed by, or produced by Sefaria.</p>
-      <h3 data-i18n="ses.faq.q3">Which browsers does it work in?</h3><p data-i18n="ses.faq.a3">It is in the Chrome Web Store now, for Chrome on a computer. Versions for Edge and Firefox are coming.</p>
+      <h3 data-i18n="ses.faq.q3">Which browsers does it work in?</h3><p data-i18n="ses.faq.a3">It is in the Chrome Web Store, for Chrome on a computer, and on Firefox Add-ons, for Firefox. A version for Edge is coming.</p>
       <h3 data-i18n="ses.faq.q4">How do I get dark mode on Sefaria?</h3><p data-i18n="ses.faq.a4">Install the extension, open any text on Sefaria, and press the small button beside Sefaria's own text settings. Switch on Dark mode there: on, off, or following your device.</p>
       <h3 data-i18n="ses.faq.q5">Can I change the Hebrew font or color the vowels on Sefaria?</h3><p data-i18n="ses.faq.a5">Yes. Choose one of seventeen Hebrew fonts (print, Torah-scroll and cursive) or add your own, and switch on Vowel colors to color each letter by the vowel it carries.</p>
       <h3 data-i18n="ses.faq.q6">Can I hear the Torah chanted on Sefaria?</h3><p data-i18n="ses.faq.a6">Yes. On a page of the Torah, switch on Chant-along and press play on a verse: it is chanted, and each Hebrew word is lit as it is sung. The recordings are PocketTorah's.</p>
@@ -655,9 +656,9 @@ function toggleDark() {
 
 /* Where the extension can be installed. A store's address stays empty until that store has published it: a filled
    address shows that store's link (Chrome's is Google's badge), and while all three are empty the page says
-   "coming soon" instead. With Chrome's alone filled, a line under the badge says the other two are coming. Only
-   https:// addresses. */
-const SES_STORES = { chrome: 'https://chromewebstore.google.com/detail/sefaria-enhancement-suite/adfigbbpgfdaagfknjcponfedmfnnkmm', edge: '', firefox: '' };
+   "coming soon" instead. Under the links one line names what is still coming: Edge and Firefox while Chrome's alone
+   is filled, Edge once Chrome's and Firefox's are. Only https:// addresses. */
+const SES_STORES = { chrome: 'https://chromewebstore.google.com/detail/sefaria-enhancement-suite/adfigbbpgfdaagfknjcponfedmfnnkmm', edge: '', firefox: 'https://addons.mozilla.org/addon/sefaria-enhancement-suite/' };
 (function () {
   const on = {};
   document.querySelectorAll('#sesGetRow a[data-store]').forEach(function (a) {
@@ -666,6 +667,7 @@ const SES_STORES = { chrome: 'https://chromewebstore.google.com/detail/sefaria-e
   });
   if (on.chrome || on.edge || on.firefox) { document.getElementById('sesGetRow').hidden = false; document.getElementById('sesSoon').hidden = true; }
   document.getElementById('sesSoonRest').hidden = !(on.chrome && !on.edge && !on.firefox);
+  document.getElementById('sesSoonEdge').hidden = !(on.chrome && on.firefox && !on.edge);
 })();
 
 /* ── The picture carousel. The scroller moves by itself (swipe, trackpad, arrow keys); this shows and wires the

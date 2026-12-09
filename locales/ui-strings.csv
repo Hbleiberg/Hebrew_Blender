@@ -3718,7 +3718,7 @@ home.card.tefillah.name,Tefillah Trainer,מאמן התפילה,tool card title; 
 home.card.trope.name,Trope Tutor,מאמן הטעמים,tool card title,
 home.contact_link,Contact & Support,יצירת קשר ותמיכה,Home page footer link (the long label; words alone),
 home.whatsnew.close_aria,Close,סגירה,What's-new card close button (aria-label),aria/title
-home.whatsnew.item_ses,"<a href=""sefaria_enhancement_suite.html"">Sefaria Enhancement Suite</a>: vowel colors, Hebrew fonts, transliteration and chant-along on Sefaria itself. Free, in the Chrome Web Store.","<a href=""sefaria_enhancement_suite.html"">Sefaria Enhancement Suite</a>: צביעת ניקוד, גופנים עבריים, תעתיק וקריאה בטעמים, בתוך Sefaria עצמה. חינם, בחנות האינטרנט של Chrome.",What's-new card item: the browser extension (the product name is not translated),HE REVIEW
+home.whatsnew.item_ses,"<a href=""sefaria_enhancement_suite.html"">Sefaria Enhancement Suite</a>: vowel colors, Hebrew fonts, transliteration and chant-along on Sefaria itself. Free, for Chrome and Firefox.","<a href=""sefaria_enhancement_suite.html"">Sefaria Enhancement Suite</a>: צביעת ניקוד, גופנים עבריים, תעתיק וקריאה בטעמים, בתוך Sefaria עצמה. חינם, ל־Chrome ול־Firefox.",What's-new card item: the browser extension (the product name is not translated),HE REVIEW
 home.whatsnew.lede,A browser extension for Sefaria:,תוסף דפדפן ל־Sefaria:,What's-new card intro line (one item: the Sefaria Enhancement Suite extension),HE REVIEW
 home.whatsnew.ok,Got it,הבנתי,What's-new card dismiss button,
 home.whatsnew.show,Show me,הראו לי,What's-new card button: opens the extension's page,
@@ -8752,6 +8752,7 @@ ses.get.edge,Get it for Edge,להתקנה ב־Edge,store button (shown once the 
 ses.get.firefox,Get it for Firefox,להתקנה ב־Firefox,store button (shown once the store address is filled in),
 ses.hero.soon,"Coming soon for Chrome, Edge and Firefox.","בקרוב ב־Chrome, ב־Edge וב־Firefox.",shown while no store address is filled in,
 ses.hero.soon_rest,Coming soon for Edge and Firefox.,בקרוב ב־Edge וב־Firefox.,shown under the Chrome badge while the other two stores' addresses are empty,
+ses.hero.soon_edge,Coming soon for Edge.,בקרוב ב־Edge.,shown under the store links while Chrome's and Firefox's addresses are filled and Edge's is empty,
 ses.demo.aria,"An example: Genesis 1:1 with each vowel in its own color, one word lit as it is chanted, and the transliteration underneath.","דוגמה: בראשית א׳, א׳ כשכל תנועה בצבע משלה, מילה אחת מוארת בזמן שהיא מושרת, והתעתיק מתחתיה.",aria-label of the example card (role=img),aria
 ses.demo.ref,Genesis 1:1,"בראשית א׳, א׳",the verse's reference in the example card's player,
 ses.tools.heading,What you get,מה מקבלים,section heading,
@@ -8805,7 +8806,7 @@ ses.faq.a1,"A free browser extension that adds optional reading tools to Sefaria
 ses.faq.q2,Is it made by Sefaria?,האם Sefaria יצרה את התוסף?,FAQ question (word for word the JSON-LD's),HE REVIEW
 ses.faq.a2,"No. It is an independent project from IvritSuite, built by a teacher. It is not affiliated with, endorsed by, or produced by Sefaria.","לא. זהו מיזם עצמאי מבית IvritSuite, שבנה מורה. הוא אינו קשור ל־Sefaria, אינו נתמך על ידה ואינו מופק על ידה.",FAQ answer (word for word the JSON-LD's),HE REVIEW
 ses.faq.q3,Which browsers does it work in?,באילו דפדפנים התוסף פועל?,FAQ question (word for word the JSON-LD's),HE REVIEW
-ses.faq.a3,"It is in the Chrome Web Store now, for Chrome on a computer. Versions for Edge and Firefox are coming.","התוסף נמצא כעת בחנות האינטרנט של Chrome, ל־Chrome במחשב. גרסאות ל־Edge ול־Firefox בדרך.",FAQ answer (word for word the JSON-LD's); names the stores the extension is in: keep in step with SES_STORES,HE REVIEW
+ses.faq.a3,"It is in the Chrome Web Store, for Chrome on a computer, and on Firefox Add-ons, for Firefox. A version for Edge is coming.","התוסף נמצא בחנות האינטרנט של Chrome, ל־Chrome במחשב, ובאתר התוספות של Firefox, ל־Firefox. גרסה ל־Edge בדרך.",FAQ answer (word for word the JSON-LD's); names the stores the extension is in: keep in step with SES_STORES,HE REVIEW
 ses.faq.q4,How do I get dark mode on Sefaria?,איך מפעילים מצב כהה ב־Sefaria?,FAQ question (word for word the JSON-LD's),HE REVIEW
 ses.faq.a4,"Install the extension, open any text on Sefaria, and press the small button beside Sefaria's own text settings. Switch on Dark mode there: on, off, or following your device.","מתקינים את התוסף, פותחים טקסט כלשהו ב־Sefaria ולוחצים על הכפתור הקטן שליד הגדרות הטקסט של Sefaria. שם מפעילים את המצב הכהה: פעיל, כבוי, או לפי המכשיר.",FAQ answer (word for word the JSON-LD's),HE REVIEW
 ses.faq.q5,Can I change the Hebrew font or color the vowels on Sefaria?,אפשר להחליף את הגופן העברי או לצבוע את הניקוד ב־Sefaria?,FAQ question (word for word the JSON-LD's),HE REVIEW

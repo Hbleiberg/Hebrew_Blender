@@ -21,12 +21,16 @@ What search reads, and what has to stay in step:
 - **Questions and answers** (`#faq`, `.ses-faq`, the `ses.faq.*` rows) is the visible twin of the `FAQPage`
   block: the same questions and answers, word for word, in the same order. The section is open text, not
   fold-outs: this is a page to read, not a tool.
-- **The stores are named in four places:** `SES_STORES`, the FAQ's third answer (`ses.faq.a3` and its JSON-LD
-  twin), the `SoftwareApplication` block (`operatingSystem`, `installUrl`, `sameAs`) and the social card's
-  "Free for Chrome". When Edge or Firefox publishes the extension, all four change together.
+- **The stores are named in five places:** `SES_STORES`, the FAQ's third answer (`ses.faq.a3` and its JSON-LD
+  twin), the `SoftwareApplication` block (`operatingSystem`, `installUrl`, `sameAs`), the social card's
+  "Free for Chrome and Firefox", and the home page's What's-new line (`home.whatsnew.item_ses`). When another
+  store publishes the extension, all five change together.
 - **The social card** is `og-ses.png` (1200×630, `?v=N` in the `og:image`, `twitter:image` and
   `SoftwareApplication.image` addresses): the lockup, the extension's icon and name, a crop of
   `ses/vowel-colors.png`, the five tools and the independence sentence. It shows no Sefaria logo.
+  The gold pill names the stores (Fira Sans Bold 24px in navy on `#c9922a`, 58px tall, 30px of padding each
+  side, starting 44px from the left edge); a new label is drawn over the old one and nothing else on the card
+  changes.
 - **Each picture has its own description** (`alt`, the `ses.shots.alt.*` rows): the English is in the markup
   for a crawler, and `applyI18n` sets the description in the UI's language from the picture's `data-alt-key`.
 - **One paragraph links out to the two trainers** (`ses.class.also`), under the two side-by-side sections.
@@ -50,8 +54,9 @@ The card and the More section share the `shared.ses.*` strings; the product name
   footer with no tool list). The title is the extension's name and the tagline is "Text Study Redesigned".
 - **The store links.** `SES_STORES` in the page's script holds one address per store (`chrome`, `edge`,
   `firefox`), empty until that store has published the extension. A filled `https://` address shows that
-  store's link; while all three are empty the page shows the "coming soon" bubble instead, and while Chrome's
-  alone is filled a line under the badge says Edge and Firefox are coming (`ses.hero.soon_rest`).
+  store's link; while all three are empty the page shows the "coming soon" bubble instead, and one line under
+  the links names what is still coming: Edge and Firefox while Chrome's alone is filled (`ses.hero.soon_rest`),
+  Edge once Chrome's and Firefox's are (`ses.hero.soon_edge`).
 - **Chrome's link is Google's badge** (`ses/chrome-web-store-badge.png`, Google's own bordered file from its
   Chrome Web Store branding page, unmodified, shown 60px tall with its proportions kept). Google's rules for
   it: nothing changed but the size, it links to the extension's own store page, it is not the main element of
