@@ -14,8 +14,6 @@ printed/exported artifact a student receives, (3) dual-audience (Hebrew + secula
 
 - [ ] P2 (**S567 P; S573 P root-caused — a shared module, not small**) | js/ivrit-saves.js | **A page write made after a hydration planned its uploads, before it ends, is not sent, and the tab's next sync downloads the account's copy over it**: the hook is not armed yet, and step 4's `snapshotNames` takes the post-write hash as the tab's seen view, so `actionFor` reads it as another tab's write. …[full text: IMPROVEMENT_ARCHIVE.md]
 
-- [ ] P3 (**NEW S822 N — the FM at the cap; the fix shape is S822's `#adStage` floor**) | Hebrew_Font_Maker.html | **On a small or landscape phone the Help window's text is squeezed away by its 14-tab strip**: `#helpBody` shows 46 px of 843 on a 320×568 phone and 0 px of 256 in landscape (750×342), so Help cannot be read there (pattern `capped-window-squeezes-its-scroller`; `n822/squeeze.mjs`). | …[full text: IMPROVEMENT_ARCHIVE.md]
-
 - [ ] P3 (**NEW S822 N — the same shape; the FM at the cap**) | Hebrew_Font_Maker.html | **On a small or landscape phone the QA Check's grid is a sliver**: `#qaGrid` shows 119 px on a 320×568 phone and 49 px of 2,448 in landscape (pattern `capped-window-squeezes-its-scroller`; `n822/squeeze.mjs`). | found S822
 
 - [ ] P3 (**NEW S688 N — D-shaped, the FM at the cap**) | Hebrew_Font_Maker.html | **On a phone the whole-font Width / Scale / Slant dialog freezes ~1.9 s after each settle**: `scaleAllScan` walks every glyph as one task 130 ms after the last input (1,917 / 1,951 ms @4× on FreeSans, iPhone 13 / Pixel 7); a second drag waits it out. | found S688
@@ -43,6 +41,8 @@ printed/exported artifact a student receives, (3) dual-audience (Hebrew + secula
 - [ ] P3 (**NEW S436 M — layout, gate 3/4**) | hebrew_blend_generator.html | **The bingo preview is unreadable in a narrow window**: at 800px a 4-up card is ~120px and its blends overrun their cells (print/PDF fine since `141aa8f7`). | found S436
 
 - [ ] P3 (**S410 D; S480 re-measured; `content-visibility` reverted**) | Hebrew_Font_Maker.html | **The Spacing tab rebuilds all kerning rows on each show, pair click, add and delete**: 2,000 pairs 213–251ms @1×, 1.0–1.2s @4× (S565: 302–502 @1×). Next: a pair click rebuilds the editor only (findings S480). | found S410
+
+- [ ] P3 (**NEW S822 N — the FM at the cap; the fix shape is S822's `#adStage` floor**) | Hebrew_Font_Maker.html | **On a small or landscape phone the Help window's text is squeezed away by its 14-tab strip**: `#helpBody` shows 46 px of 843 on a 320×568 phone and 0 px of 256 in landscape (750×342), so Help cannot be read there (pattern `capped-window-squeezes-its-scroller`; `n822/squeeze.mjs`). | …[full text: IMPROVEMENT_ARCHIVE.md]
 
 - [ ] P3 (**NEW S672 P — a shared module, not small**) | js/ivrit-saves.js | **Two tabs that change the same settings field: the tab in use does not win, though the reference says it does**: a page write to a stale kind rewrites the memory to that tab's view (`persistStaleView`), so `actionFor` takes `keepMine`, never `tabMerge`'s focus rule; the other tab's value comes back with the both-changed …[full text: IMPROVEMENT_ARCHIVE.md]
 
