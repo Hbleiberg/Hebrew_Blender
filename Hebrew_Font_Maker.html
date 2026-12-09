@@ -1521,6 +1521,12 @@ header{--kin-pt:10px;--kin-pb:10px;--kin-gap:14px;}   /* this header's block pad
   html.dark-early #adConfirm, body.dark #adConfirm { box-shadow: 0 4px 14px rgba(0,0,0,0.5); }
   #adConfirm[hidden] { display: none; }
   #adStage { overflow: auto; background: var(--cream); border: 1px solid var(--border); border-radius: 8px; padding: 4px; }
+  /* A phone: the sheet is the only part of this window that shrinks, so the toolbar's rows, the re-detect warning
+     and the letter picker each took their height from it (48px of sheet left on a 568px screen, 8px with the
+     picker open, 21px in landscape). A floor: the window scrolls instead (.modal's own overflow-y). */
+  @media (max-width: 560px), (max-height: 480px) {
+    #adStage { min-height: min(160px, 40vh); min-height: min(160px, 40dvh); }
+  }
   /* Detected-box paint (fill/stroke/stroke-width/dash + label fill) is emitted INLINE as SVG
      presentation attributes in renderAdStage so the overlays render in every engine (no CSS var,
      no vector-effect — nothing that can silently fail). `display: inline` is the actual Firefox
