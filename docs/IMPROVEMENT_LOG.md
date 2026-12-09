@@ -14,6 +14,12 @@ printed/exported artifact a student receives, (3) dual-audience (Hebrew + secula
 
 - [ ] P2 (**S567 P; S573 P root-caused — a shared module, not small**) | js/ivrit-saves.js | **A page write made after a hydration planned its uploads, before it ends, is not sent, and the tab's next sync downloads the account's copy over it**: the hook is not armed yet, and step 4's `snapshotNames` takes the post-write hash as the tab's seen view, so `actionFor` reads it as another tab's write. …[full text: IMPROVEMENT_ARCHIVE.md]
 
+- [ ] P3 (**NEW S820 G — the drift arm**) | jewish-coloring-pages.html (scripts/build-coloring-hub.mjs) | **Printed from dark mode the coloring pages hub keeps the dark theme**: pale title, text and letters on white, and dark tiles once Background graphics is on (its print block never restates the light tokens; pattern `new-page-print-block-without-the-ink-remap`). | found S820
+
+- [ ] P3 (**NEW S820 G — the drift arm**) | trope_atlas.html | **Printed from dark mode with Background graphics on, the sign tables, their heads and the stacked cards are dark slabs under dark ink** (`--navy-deep` is missing from the print remap; pattern `dark-literal-escapes-the-print-tokens`). | found S820
+
+- [ ] P3 (**NEW S820 G — the drift arm**) | torah_trainer.html, tefillah_trainer.html | **Printed from dark mode the footer credit's Sefaria logo is the white one, on white paper** ("Hebrew text via" and nothing): the page's own `body.dark .sefaria-attr` rule outranks the footer's print rule. | found S820
+
 - [ ] P3 (**NEW S688 N — D-shaped, the FM at the cap**) | Hebrew_Font_Maker.html | **On a phone the whole-font Width / Scale / Slant dialog freezes ~1.9 s after each settle**: `scaleAllScan` walks every glyph as one task 130 ms after the last input (1,917 / 1,951 ms @4× on FreeSans, iPhone 13 / Pixel 7); a second drag waits it out. | found S688
 
 - [ ] P3 (**NEW S676 G — not small**) | tefillah_trainer.html | **Side by side with a translation leaves a sheet up to 47% blank before a long line**: the print grid keeps a `data-long` row whole (Chrome splits a grid row only past a full sheet; Hallel Sefard on Letter). | found S676
@@ -69,6 +75,12 @@ printed/exported artifact a student receives, (3) dual-audience (Hebrew + secula
 - [ ] P3 (**NEW 2026-09-26**) | trope_tutor.html (trope_index.json) | **8 Learn example clips sit where PocketTorah's taps slip by a word** (`build-trope-phrases.mjs` TIMING_SLIPS), so each likely plays a neighbouring word; the index builder could skip those verses. **S454: not small** (findings S454). | found 2026-09-26
 
 - [ ] P3 (**NEW 2026-09-26**) | torah_trainer.html | **The karaoke highlight likely runs a word off in the 19 TIMING_SLIPS stretches** (Shemini 6 from Leviticus 11:8 on), where a timing file slips while its count still matches. | found 2026-09-26
+
+- [ ] P4 (**NEW S820 G — the drift arm**) | letter_discrimination.html | **Printed from dark mode the page keeps the dark theme** (no print remap; an unlisted research page). | found S820
+
+- [ ] P4 (**NEW S820 G — the drift arm**) | reading_assignments.html | **Printed from dark mode the header rule, the links and a tile's top edge keep the dark theme's light gold** (2.1:1 on paper; `body.dark` literals past the remap). | found S820
+
+- [ ] P4 (**NEW S820 G — the drift arm**) | classroom_dashboard.html | **Printed from dark mode the clock is gold-brown, from light mode navy** (`body.dark .current-time` names `--gold-light`, which paper maps to the gold text ink). | found S820
 
 - [ ] P4 (**S684 G, re-found S813 — not small**) | torah_trainer.html | **A printed reading can end on a sheet holding only the credits strip** (34 verses in Line by line on Letter, 36 on A4; Page view 36–40: the credits add a sheet in 5 of 40 fixture cells; findings S813): flattening `main`, `.tt-page` and `#ttReading` with the footer's `break-before:avoid` saved 4, cost 2 others and widened the …[full text: IMPROVEMENT_ARCHIVE.md]
 
