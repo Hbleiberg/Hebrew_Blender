@@ -102521,3 +102521,35 @@ _(prior)_ **Next session (S819):** **Branch `claude/beautiful-maxwell-87za5h` (S
 ### from Discovery-pass rotation (run one per session, stalest first)
 
 - C accessibility (one tool): 2026-12-04 (**S819 — `trope_tutor.html` (S760 → S819) + `classroom_dashboard.html` (S760 → S819)**: `c819/tut.mjs` × EN light 1280 / HE dark 800 / EN dark 390 / HE light 1280 — Learn, Phrases, Drill, Settings and a drill in progress: 0 nameless, 0 low contrast, Tab walks 71 / 42 stops clean, text spacing (WCAG 1.4.12) 0 new clips in 20 views, every kind of control keeps the focus after its key: CLEAN. `dash.mjs` × 2 cells — the board and the drawer's seven tabs: 0 nameless, text spacing 0 sideways, each layer a key opens returns to its button on Escape — except the account menu opened by the drawer's Sign in: FOUND 1, FIXED `ffc9eb0` (a shared script; the Trainers' drawers too). Receipts: findings S819. C-next: fontmaker + chrome (S764), then letter_learner + parsha_emojis (S774).)
+
+
+<!-- archived by compact-ledger at the S821 boundary, 2026-12-09 -->
+## Compaction (S821, 2026-12-09) — moved verbatim from the live ledger
+
+### from Done
+
+- [x] 2026-12-09 | (S820 close-out) | branch/deploy note | **S820 = G on `trope_tutor.html` (S761 → S820, clean) + a drift arm over the pages that changed outside the loop: 6 found (a page printed from dark mode differs from light), 3 FIXED, 3 P4 queued; the queued staff print race (S813) refuted.** Branch `claude/funny-allen-0bzgm5` (a fresh branch off `main`, which holds S808–S819); `sw.js` v1656 → v1658; no corpus, FM or backend change; deploy `success` is confirmed after the merge. Decisions deferred to maintainer: none; no gate asked.
+
+- [x] 2026-12-09 | b243285d | reading_assignments.html | **P4 (S820 G) printed from dark mode the page takes the light palette: every token restated, the buttons and a submission row named** (pattern `dark-literal-escapes-the-print-tokens`; a link was pale gold at 2.1:1, a badge in the dark inks, a row a dark slab) | `g820/ra.mjs` the signed-in parts × EN / HE: dark ≠ light 16 → 0 (the tree before: 16), PDFs equal; `smoke-assignments` 150 / 150, `test-rls-assignments` 167 / 167
+
+- [x] 2026-12-09 | (refuted) | torah_trainer.html | **P3 (S813 G) the Trope staff layout never loses its staffs on a real print path**: 56 of 56 plain `page.pdf` runs carry them (a pending re-wrap timer included); only a synthetic `beforeprint` 120–180 ms before the snapshot loses them (6 of 24), which no browser does | `g820/staffrace.mjs` arms A–E; findings S820
+
+- [x] 2026-12-09 | 960743aa | trope_atlas.html | **P3 (S820 G) printed from dark mode with Background graphics on, the sign tables, their heads and the cards are white: `--navy-deep` joins the print palette** (pattern `dark-literal-escapes-the-print-tokens`) | `g820/atlas.mjs` Grid / Stacked × EN Letter / HE A4 × backgrounds on / off: dark = light on 8 / 8 PDF pairs (the tree before: 76% of a sheet off); the light prints unchanged; the screen's dark surface back after printing
+
+- [x] 2026-12-09 | 0138d12e | jewish-coloring-pages.html, scripts/build-coloring-hub.mjs | **P3 (S820 G) printed from dark mode the coloring pages hub takes the light palette** (pattern `new-page-print-block-without-the-ink-remap`; the title, text and letters were pale on white, the tiles dark with backgrounds on) | the detector 0 hits (35 kinds of difference before); 4 cells × backgrounds on / off: dark = light on 9 / 9 sheets, the light print unchanged, the HE dark control differs from before
+
+- [x] 2026-12-04 | (S815 close-out) | branch/deploy note | **S815 = M on `tefillah_trainer.html` + `trope_atlas.html` (S756 → S815): 1 found on the Tefillah Trainer and FIXED, the Atlas clean; the queue held no small item, so the session stops at 2 iterations.** Branch `claude/beautiful-maxwell-87za5h` (draft PR #438, S808–S815); `sw.js` v1642 → v1643; no corpus, FM or backend change; deploy …[full text: IMPROVEMENT_ARCHIVE.md]
+
+### from Per-session log (one line per session)
+
+- 2026-12-09 | **S820** | iters: 5 | tools: jewish-coloring-pages (generated), trope_atlas, reading_assignments | patterns fixed: new-page-print-block-without-the-ink-remap (1 carrier; its detector committed), dark-literal-escapes-the-print-tokens (2 carriers) | pass run: G (trope clean + the drift arm; FOUND 6, FIXED 3, 1 queue item refuted) | gates: none
+
+- 2026-12-01 | **S800** | iters: 1 | tools: none | patterns fixed: none | pass run: P (flash + generator; FOUND 0) | gates: none
+
+### from Tool coverage (last-touched date per tool)
+
+- **Snapshot S820 (2026-12-09):** jewish-coloring-pages, trope_atlas, reading_assignments (pass G on trope + the drift arm: three dark-mode prints FIXED) · S819: js/ivrit-account.js, Hebrew_Font_Maker (pass C on trope + dashboard: the account menu's Escape FIXED; full screen's keyboard focus FIXED on the Font Maker) · S818: classroom_dashboard, hebrew_blend_generator (pass M on flash + chrome, 0 found; full screen's keyboard focus FIXED on both) · S817: torah_trainer, tefillah_trainer (pass C on torah: full screen's keyboard focus FIXED on both Trainers) · S816: torah_trainer (pass H on torah: the Hebrew holiday header FIXED) · S815: tefillah_trainer (pass M on …[full text: IMPROVEMENT_ARCHIVE.md]
+
+### from Discovery-pass rotation (run one per session, stalest first)
+
+- G print & export fidelity (one tool): 2026-12-09 (**S820 — `trope_tutor.html` (S761 → S820)**: `g820/chart.mjs` 27 melodies × Learn and Phrases × 4 cells = 212 PDFs, 1,655 sheets, 0 empty, 0 screen-only words, dark = light on 53 / 53 charts, 0 page errors — as S761; the drift arm (the pages changed outside the loop, then every page, printed from both themes with backgrounds on and off): 6 found, 3 FIXED, 3 P4; findings S820. G-next: fontmaker S761, then dictionary S765)

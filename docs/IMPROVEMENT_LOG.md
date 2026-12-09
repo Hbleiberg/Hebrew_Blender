@@ -14,12 +14,6 @@ printed/exported artifact a student receives, (3) dual-audience (Hebrew + secula
 
 - [ ] P2 (**S567 P; S573 P root-caused — a shared module, not small**) | js/ivrit-saves.js | **A page write made after a hydration planned its uploads, before it ends, is not sent, and the tab's next sync downloads the account's copy over it**: the hook is not armed yet, and step 4's `snapshotNames` takes the post-write hash as the tab's seen view, so `actionFor` reads it as another tab's write. …[full text: IMPROVEMENT_ARCHIVE.md]
 
-- [ ] P3 (**NEW S820 G — the drift arm**) | jewish-coloring-pages.html (scripts/build-coloring-hub.mjs) | **Printed from dark mode the coloring pages hub keeps the dark theme**: pale title, text and letters on white, and dark tiles once Background graphics is on (its print block never restates the light tokens; pattern `new-page-print-block-without-the-ink-remap`). | found S820
-
-- [ ] P3 (**NEW S820 G — the drift arm**) | trope_atlas.html | **Printed from dark mode with Background graphics on, the sign tables, their heads and the stacked cards are dark slabs under dark ink** (`--navy-deep` is missing from the print remap; pattern `dark-literal-escapes-the-print-tokens`). | found S820
-
-- [ ] P3 (**NEW S820 G — the drift arm**) | torah_trainer.html, tefillah_trainer.html | **Printed from dark mode the footer credit's Sefaria logo is the white one, on white paper** ("Hebrew text via" and nothing): the page's own `body.dark .sefaria-attr` rule outranks the footer's print rule. | found S820
-
 - [ ] P3 (**NEW S688 N — D-shaped, the FM at the cap**) | Hebrew_Font_Maker.html | **On a phone the whole-font Width / Scale / Slant dialog freezes ~1.9 s after each settle**: `scaleAllScan` walks every glyph as one task 130 ms after the last input (1,917 / 1,951 ms @4× on FreeSans, iPhone 13 / Pixel 7); a second drag waits it out. | found S688
 
 - [ ] P3 (**NEW S676 G — not small**) | tefillah_trainer.html | **Side by side with a translation leaves a sheet up to 47% blank before a long line**: the print grid keeps a `data-long` row whole (Chrome splits a grid row only past a full sheet; Hallel Sefard on Letter). | found S676
@@ -45,8 +39,6 @@ printed/exported artifact a student receives, (3) dual-audience (Hebrew + secula
 - [ ] P3 (**NEW S436 M — layout, gate 3/4**) | hebrew_blend_generator.html | **The bingo preview is unreadable in a narrow window**: at 800px a 4-up card is ~120px and its blends overrun their cells (print/PDF fine since `141aa8f7`). | found S436
 
 - [ ] P3 (**S410 D; S480 re-measured; `content-visibility` reverted**) | Hebrew_Font_Maker.html | **The Spacing tab rebuilds all kerning rows on each show, pair click, add and delete**: 2,000 pairs 213–251ms @1×, 1.0–1.2s @4× (S565: 302–502 @1×). Next: a pair click rebuilds the editor only (findings S480). | found S410
-
-- [ ] P3 (**NEW S813 G — verify on a real print dialog first**) | torah_trainer.html | **In the Trope staff layout a print can lose every staff**: under print emulation the ResizeObserver's 150 ms re-wrap (`staffRelayoutSoon`) lands between beforeprint's paper render and the snapshot and redraws the screen wrap lazily, so the sheets carry the words without their staffs (15 of 40 headless PDFs, …[full text: IMPROVEMENT_ARCHIVE.md]
 
 - [ ] P3 (**NEW S672 P — a shared module, not small**) | js/ivrit-saves.js | **Two tabs that change the same settings field: the tab in use does not win, though the reference says it does**: a page write to a stale kind rewrites the memory to that tab's view (`persistStaleView`), so `actionFor` takes `keepMine`, never `tabMerge`'s focus rule; the other tab's value comes back with the both-changed …[full text: IMPROVEMENT_ARCHIVE.md]
 
@@ -76,9 +68,9 @@ printed/exported artifact a student receives, (3) dual-audience (Hebrew + secula
 
 - [ ] P3 (**NEW 2026-09-26**) | torah_trainer.html | **The karaoke highlight likely runs a word off in the 19 TIMING_SLIPS stretches** (Shemini 6 from Leviticus 11:8 on), where a timing file slips while its count still matches. | found 2026-09-26
 
-- [ ] P4 (**NEW S820 G — the drift arm**) | letter_discrimination.html | **Printed from dark mode the page keeps the dark theme** (no print remap; an unlisted research page). | found S820
+- [ ] P4 (**NEW S820 G — the drift arm; both badges read**) | torah_trainer.html, tefillah_trainer.html | **Printed from dark mode the footer credit carries Sefaria's white badge, from light mode the blue one** (black type on white, so it reads; the page's own `body.dark .sefaria-attr` pair outranks the footer's print rule and is unused on screen). | found S820
 
-- [ ] P4 (**NEW S820 G — the drift arm**) | reading_assignments.html | **Printed from dark mode the header rule, the links and a tile's top edge keep the dark theme's light gold** (2.1:1 on paper; `body.dark` literals past the remap). | found S820
+- [ ] P4 (**NEW S820 G — the drift arm**) | letter_discrimination.html | **Printed from dark mode the page keeps the dark theme** (no print remap; an unlisted research page). | found S820
 
 - [ ] P4 (**NEW S820 G — the drift arm**) | classroom_dashboard.html | **Printed from dark mode the clock is gold-brown, from light mode navy** (`body.dark .current-time` names `--gold-light`, which paper maps to the gold text ink). | found S820
 
@@ -354,6 +346,14 @@ _(none)_
 
 ## Done
 
+- [x] 2026-12-09 | (S820 close-out) | branch/deploy note | **S820 = G on `trope_tutor.html` (S761 → S820, clean) + a drift arm over the pages that changed outside the loop: 6 found (a page printed from dark mode differs from light), 3 FIXED, 3 P4 queued; the queued staff print race (S813) refuted.** Branch `claude/funny-allen-0bzgm5` (a fresh branch off `main`, which holds S808–S819); `sw.js` …[full text: IMPROVEMENT_ARCHIVE.md]
+
+- [x] 2026-12-09 | b243285d | reading_assignments.html | **P4 (S820 G) printed from dark mode the page takes the light palette: every token restated, the buttons and a submission row named** (pattern `dark-literal-escapes-the-print-tokens`; a link was pale gold at 2.1:1, a badge in the dark inks, a row a dark slab) | `g820/ra.mjs` the signed-in parts × EN / HE: dark ≠ light 16 → 0 (the tree …[full text: IMPROVEMENT_ARCHIVE.md]
+
+- [x] 2026-12-09 | 960743aa | trope_atlas.html | **P3 (S820 G) printed from dark mode with Background graphics on, the sign tables, their heads and the cards are white: `--navy-deep` joins the print palette** (pattern `dark-literal-escapes-the-print-tokens`) | `g820/atlas.mjs` Grid / Stacked × EN Letter / HE A4 × backgrounds on / off: dark = light on 8 / 8 PDF pairs (the tree before: 76% of a …[full text: IMPROVEMENT_ARCHIVE.md]
+
+- [x] 2026-12-09 | 0138d12e | jewish-coloring-pages.html, scripts/build-coloring-hub.mjs | **P3 (S820 G) printed from dark mode the coloring pages hub takes the light palette** (pattern `new-page-print-block-without-the-ink-remap`; the title, text and letters were pale on white, the tiles dark with backgrounds on) | the detector 0 hits (35 kinds of difference before); 4 cells × backgrounds on / …[full text: IMPROVEMENT_ARCHIVE.md]
+
 - [x] 2026-12-04 | (S819 close-out) | branch/deploy note | **S819 = C on `trope_tutor.html` (clean) + `classroom_dashboard.html` (S760 → S819): 1 found (Escape from the account menu a drawer's Sign in opened left the focus behind the drawer; a shared script) and FIXED; from the queue, full screen's keyboard focus FIXED on the Font Maker (the pattern's last carrier).** Branch …[full text: IMPROVEMENT_ARCHIVE.md]
 
 - [x] 2026-12-04 | 3b92677 | Hebrew_Font_Maker.html | **P3 (S817 C) full screen entered by keyboard hands the focus to the Exit button, and back to `#fsBtn` on the way out** (pattern `button-focus-lost-to-its-own-rebuild`; only after a key press, so a mouse press leaves Enter and Space to the editor's shortcuts) | probe `S817-fullscreen-entry-hands-focus-to-exit.mjs`, now five pages, 20 / 20; the …[full text: IMPROVEMENT_ARCHIVE.md]
@@ -373,8 +373,6 @@ _(none)_
 - [x] 2026-12-04 | db83de3 | torah_trainer.html | **P3 (S817 C) entering full screen by keyboard left the focus on `<body>` (the header hides `#fsBtn`); it goes to `#fsExitBtn`, as leaving already hands it back** (pattern `button-focus-lost-to-its-own-rebuild`) | probe torah 4 / 4 (EN light 1280 / HE dark 800 × keyboard / mouse; a mouse press shows no ring and Exit still fades), the tree before 0 …[full text: IMPROVEMENT_ARCHIVE.md]
 
 - [x] 2026-12-04 | (S816 close-out) | branch/deploy note | **S816 = H on `torah_trainer.html` (S757 → S816): 1 found and FIXED; the queue held no small item, so the session stops at 2 iterations.** Branch `claude/beautiful-maxwell-87za5h` (draft PR #438, S808–S816); `sw.js` v1643 → v1644; no corpus, FM or backend change; deploy `success` is confirmed after the merge. Decisions deferred to …[full text: IMPROVEMENT_ARCHIVE.md]
-
-- [x] 2026-12-04 | (S815 close-out) | branch/deploy note | **S815 = M on `tefillah_trainer.html` + `trope_atlas.html` (S756 → S815): 1 found on the Tefillah Trainer and FIXED, the Atlas clean; the queue held no small item, so the session stops at 2 iterations.** Branch `claude/beautiful-maxwell-87za5h` (draft PR #438, S808–S815); `sw.js` v1642 → v1643; no corpus, FM or backend change; deploy …[full text: IMPROVEMENT_ARCHIVE.md]
 
 ## Metrics
 
@@ -400,6 +398,8 @@ _(none)_
 
 - 2026-12-04 | **S818** | iters: 3 | tools: classroom_dashboard, hebrew_blend_generator | patterns fixed: button-focus-lost-to-its-own-rebuild (4 of 5 carriers) | pass run: M (flash + chrome; FOUND 0) | gates: none
 
+- 2026-12-09 | **S820** | iters: 5 | tools: jewish-coloring-pages (generated), trope_atlas, reading_assignments | patterns fixed: new-page-print-block-without-the-ink-remap (1 carrier; its detector committed), dark-literal-escapes-the-print-tokens (2 carriers) | pass run: G (trope clean + the drift …[full text: IMPROVEMENT_ARCHIVE.md]
+
 - 2026-12-04 | **S819** | iters: 3 | tools: js/ivrit-account.js (shared script), Hebrew_Font_Maker | patterns fixed: button-focus-lost-to-its-own-rebuild (5 of 5 carriers) | pass run: C (trope + dashboard; FOUND 1, FIXED 1) | gates: none
 
 - 2026-12-03 | **S808** | iters: 3 | tools: tefillah_trainer ×2, torah_trainer, dictionary, flash_cards, generator | patterns fixed: none | pass run: H (tefillah; FOUND 3 + 1 gate) | gates: 2 → shva as e, no doubles (queued P2)
@@ -418,11 +418,9 @@ _(none)_
 
 - 2026-12-01 | **S801** | iters: 1 | tools: none | patterns fixed: none | pass run: G (chrome + atlas; FOUND 0) | gates: none
 
-- 2026-12-01 | **S800** | iters: 1 | tools: none | patterns fixed: none | pass run: P (flash + generator; FOUND 0) | gates: none
-
 ### Tool coverage (last-touched date per tool)
 
-- **Snapshot S819 (2026-12-04):** js/ivrit-account.js, Hebrew_Font_Maker (pass C on trope + dashboard: the account menu's Escape FIXED; full screen's keyboard focus FIXED on the Font Maker) · S818: classroom_dashboard, hebrew_blend_generator (pass M on flash + chrome, 0 found; full screen's keyboard focus FIXED on both) · S817: torah_trainer, tefillah_trainer (pass C on torah: full screen's keyboard focus FIXED on both Trainers) · S816: torah_trainer (pass H on torah: the Hebrew holiday header FIXED) · S815: tefillah_trainer (pass M on …[full text: IMPROVEMENT_ARCHIVE.md]
+- **Snapshot S820 (2026-12-09):** jewish-coloring-pages, trope_atlas, reading_assignments (pass G on trope + the drift arm: three dark-mode prints FIXED) · S819: js/ivrit-account.js, Hebrew_Font_Maker (pass C on trope + dashboard: the account menu's Escape FIXED; full screen's keyboard focus FIXED on the Font Maker) · S818: classroom_dashboard, hebrew_blend_generator (pass M on flash + chrome, 0 found; full screen's keyboard focus FIXED on both) · S817: torah_trainer, tefillah_trainer (pass C on torah: full screen's keyboard focus FIXED on …[full text: IMPROVEMENT_ARCHIVE.md]
 
 ### Pattern health (one status line per pattern — shape, owner, detection and record: docs/reference/loop-patterns.md)
 
@@ -494,7 +492,7 @@ _(none)_
 
 - `infinite-box-shadow-pulse-repaints-every-frame` | ACTIVE | owner D | det: recipe | last S511 | streak 0
 
-- `new-page-print-block-without-the-ink-remap` | ACTIVE | owner G | det: recipe | last S669 | streak 0
+- `new-page-print-block-without-the-ink-remap` | ACTIVE | owner G | det: recipe | last S820 | streak 0 | hits 1
 
 - `header-ink-on-a-plate-print-drops` | ACTIVE | owner G | det: scripts/loop/probes/S669-header-title-prints-in-ink.mjs | last S670 | streak 0 | hits 8
 
@@ -580,7 +578,7 @@ _(none)_
 
 - `button-focus-lost-to-its-own-rebuild` | ACTIVE | owner F | det: recipe | last S819 | streak 0
 
-- `dark-literal-escapes-the-print-tokens` | ACTIVE | owner G | det: recipe | last S669 | streak 0
+- `dark-literal-escapes-the-print-tokens` | ACTIVE | owner G | det: recipe | last S820 | streak 0 | hits 2
 
 - `editor-re-parse-caps-a-merged-list` | ACTIVE | owner P | det: recipe | last S421 | streak 0
 
@@ -820,7 +818,7 @@ _(none)_
 
 - A recurring-pattern sweep: 2026-12-03 (**S806 — 45th A, `b5774d1a..c7680346` (S746 → S805: 94 commits, 52 files, nearly all loop fixes), so the four ACTIVE recipe patterns never swept, suite-wide**: `a806/ax.mjs` the AX census, 25 pages × EN light 1280 / HE dark 800 — `symbol-only accessible name` 0 (the FM's disabled separator option exempt; the static arm's 42 sites named or hidden), …[full text: IMPROVEMENT_ARCHIVE.md]
 
-- G print & export fidelity (one tool): 2026-12-03 (**S813 — `torah_trainer.html` + `tefillah_trainer.html` (S754 → S813)**: `g813/torah.mjs` 4 layouts × translation on / off × Letter / A4 × EN light / HE dark / EN dark / HE light + the handout, a 34-verse stub; `tef.mjs` 3 layouts × Translit on / off × the same 8 cells + the handout: 0 page errors, no blank sheet, no dark ink; the Trainer's …[full text: IMPROVEMENT_ARCHIVE.md]
+- G print & export fidelity (one tool): 2026-12-09 (**S820 — `trope_tutor.html` (S761 → S820)**: `g820/chart.mjs` 27 melodies × Learn and Phrases × 4 cells = 212 PDFs, 1,655 sheets, 0 empty, 0 screen-only words, dark = light on 53 / 53 charts, 0 page errors — as S761; the drift arm (the pages changed outside the loop, then every page, printed from both themes with backgrounds on and off): 6 …[full text: IMPROVEMENT_ARCHIVE.md]
 
 - D performance (one tool): 2026-12-03 (**S814 — `tefillah_trainer.html` (S755 → S814, 8 page commits) + the chrome bundle (index, resources, contact, privacy, terms, 404, account; S755 → S814)**: `d814/perf.mjs` cold × 1× / 4× × EN light 1280 / HE dark 800, every arm by a real click (a 180-line stub prayer + a 60-line one, Sefaria and the transliteration module stubbed): ready 211–277 @1× / …[full text: IMPROVEMENT_ARCHIVE.md]
 
@@ -840,4 +838,4 @@ _(none)_
 
 - F cross-tool consistency: 2026-12-01 (**S783 — 43rd F, share buttons and their links (S717's F-next)**: 6 carriers — the generator `#shareBtn`, the dictionary `#dictShareBtn`, Flash Cards `#copyShareLinkBtn` (+ the results' `#shareDeckBtn`, the same writer), the Torah and Tefillah Trainers' `#ttShareBtn`, `letter_discrimination.html` `#ldLinkBtn`; `f783/share.mjs` by real clicks × clipboard …[full text: IMPROVEMENT_ARCHIVE.md]
 
-**Next session (S820):** **Branch `claude/beautiful-maxwell-87za5h` (S808–S819, draft PR #438): open → continue; merged → fresh branch off `origin/main`.** `sw.js` **v1650**, FM **6.0**, corpus ?v=**10**, catalog ?v=**9**. ⚑ drift: main=af2ad2b sw=v1650 fm=6.0 migration=0014_saves_tool_tefillah_trainer.sql live=yes functions=eb3e7ad sdk=2.116.0 config=58edf33 keepalive=aed4e7b (main = the S803–S807 merge, sw v1642 there; the branch adds S808–S819, and its `sw.js` is v1650) ⚑ Stalest next (coverage): G trope + fontmaker (S761); N fontmaker (S762); D dictionary + trope (S763); the oldest suite pass is E (S775). ⚑ Queue: the staff print race (S813 P3, verify first), the RTL fold-arrow convention (F), the FM Enter flake (S807 P4), the generator's footer-alone page (S779 P4), the Translit first pass (S570 P3), the FM Width dialog's scan (S688 P3). ⚑ Awaiting: S681, S662, S653, S652.
+**Next session (S821):** **Branch `claude/funny-allen-0bzgm5` (S820, a draft PR): open → continue; merged → fresh branch off `origin/main`.** `sw.js` **v1658**, FM **6.1**, corpus ?v=**10**, catalog ?v=**9**. ⚑ drift: main=de9181f sw=v1658 fm=6.1 migration=0014_saves_tool_tefillah_trainer.sql live=yes functions=eb3e7ad sdk=2.116.0 config=58edf33 keepalive=aed4e7b (main = the S808–S819 merge and the extension page, sw v1656 there; the branch adds S820, and its `sw.js` is v1658) ⚑ Stalest next (coverage): G fontmaker (S761); N fontmaker (S762); D dictionary + trope (S763); the oldest suite pass is E (S775). ⚑ `sefaria_enhancement_suite.html` landed outside the loop (S820 printed it: clean): its first N by S833 (it offers no accounts, so no P). ⚑ `detect-new-page-print-block-without-the-ink-remap.mjs` runs at every close-out (about 70 s); a carrier fixed leaves its `KNOWN` list. ⚑ Queue: the three S820 P4 prints (the letter study page, the Dashboard's clock, the Trainers' Sefaria badge), the RTL fold-arrow convention (F), the FM Enter flake (S807 P4), the generator's footer-alone page (S779 P4), the Translit first pass (S570 P3), the FM Width dialog's scan (S688 P3). ⚑ Awaiting: S681, S662, S653, S652.
