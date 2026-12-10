@@ -489,6 +489,9 @@ html.dark-early body .hol-ico, body.dark .hol-ico {
             return parts.join('-');
           }).join('');
         }
+        // Brill Academic already writes a hiriq as ī and a qubuts as ū, and the library then adds its accent macron to
+        // a stressed one: two bars over one letter (mayī̄m). One letter carries one macron, as the scheme writes it.
+        if (styleKey === 'brill' && out) out = out.replace(/([āēīōūĀĒĪŌŪ])\u0304/g, '$1');
         return out;
       } catch (e) { console.warn('[hebrew-translit]', e); return defaultTranslit; }
     },
