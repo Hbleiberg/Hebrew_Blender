@@ -2461,6 +2461,13 @@ button:focus-visible, a:focus-visible { outline:2px solid var(--focus-ring); out
     #pickerCol .col-body { display: block; }
     #pickerCol.collapsed .col-body { display: none; }
     .picker-progress:not(:empty) { margin-block-start: 10px; }
+    /* The picker card's controls are dead on paper: the class switcher prints as the class's name, the round and
+       attendance buttons and the empty card's "Edit classes…" do not print, and a long class is not held to the
+       screen's scrolling box. */
+    #pickerColTitle .picker-class-switch { appearance: none; -webkit-appearance: none; border: 0; background: none;
+      padding: 0; color: var(--navy); max-width: none; width: auto; }
+    #pickerProgress button, #pickerChips .picker-edit { display: none; }
+    .picker-chips { max-height: none; overflow: visible; }
     /* A rail (and the below zone) is a flex column of cards, and a card is itself a flex column that clips (overflow:hidden,
        for its rounded corners). Chrome sizes a flex box nested in a flex box before it breaks the page, so when the rule
        above moved a block to the next sheet its card kept the old height and cut the block off: with a board message of a
