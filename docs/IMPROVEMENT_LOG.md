@@ -70,6 +70,10 @@ printed/exported artifact a student receives, (3) dual-audience (Hebrew + secula
 
 - [ ] P3 (**NEW 2026-09-26**) | torah_trainer.html | **The karaoke highlight likely runs a word off in the 19 TIMING_SLIPS stretches** (Shemini 6 from Leviticus 11:8 on), where a timing file slips while its count still matches. | found 2026-09-26
 
+- [ ] P4 (**NEW S827 N — the dashboard at its cap**) | classroom_dashboard.html | **Under a mouse the week editor's 76px time fields cut the "AM" / "PM" of a 12-hour time ("08:30 A" beside the picker icon), and in dark mode that icon is black on navy** (`body.dark input[type="date"]` carries `color-scheme: dark`, the time fields do not). Under a finger S827 hides the icon and the time shows …[full text: IMPROVEMENT_ARCHIVE.md]
+
+- [ ] P4 (**NEW S827 N — the dashboard at its cap**) | classroom_dashboard.html | **In the Hebrew UI the settings drawer's Class select shows the end of a long Latin class name, its start cut ("orning Hebrew Reading Group (8)")**: the select is right-to-left and the name left-to-right, so the overflow falls on the name's first letters; the picker card's own switch is pinned `dir="ltr"` and shows …[full text: IMPROVEMENT_ARCHIVE.md]
+
 - [ ] P4 (**S684 G, re-found S813 — not small**) | torah_trainer.html | **A printed reading can end on a sheet holding only the credits strip** (34 verses in Line by line on Letter, 36 on A4; Page view 36–40: the credits add a sheet in 5 of 40 fixture cells; findings S813): flattening `main`, `.tt-page` and `#ttReading` with the footer's `break-before:avoid` saved 4, cost 2 others and widened the …[full text: IMPROVEMENT_ARCHIVE.md]
 
 - [ ] P4 (**S563 G, re-found S779 — attempted, reverted**) | hebrew_blend_generator.html | **A long Real Words sheet or key can print its footer alone on a page** (16 of 484 seeded pages, Letter: Reverse, Reading, ID Parts of Speech, Gematria; findings S779): `break-before: avoid` on the footer makes Chrome move the whole `.rw-grid` over, leaving page 1 the header alone — fit the sheet instead. | …[full text: IMPROVEMENT_ARCHIVE.md]
@@ -338,11 +342,21 @@ printed/exported artifact a student receives, (3) dual-audience (Hebrew + secula
 
 - [ ] P4 (**NEW S724 M — gate 3: a look**) | hebrew_dictionary.html | **The header's Home and Tour buttons are gold-filled**, where Name Tags', the Font Maker's and Flash Cards' are outlined on navy: a deliberate page accent or drift — the maintainer's call. | found S724
 
+- [ ] P4 (**NEW S827 N — GATE 4, logged, not asked; `n827/deliver/gate4-week-editor-se320.png`**) | classroom_dashboard.html | **On a 320px phone the week editor's sticky Start / End column takes 160 of the grid's 251px, so one day column (91px) is in view at a time** (157px on an iPhone 13, 177 on a Pixel 7). Proposed: under a phone query stack Start over End in one narrow column, so two day …[full text: IMPROVEMENT_ARCHIVE.md]
+
 ## In progress
 
 _(none)_
 
 ## Done
+
+- [x] 2026-12-10 | (S827 close-out) | branch/deploy note | **S827 = N on `classroom_dashboard.html` (S767 → S827): FOUND 5, FIXED 3 (the Presets tab's Schedule Sync strip was one unbreakable line that slid the settings drawer sideways; the week editor's time fields and the message editors zoomed the page on an iPhone; the shared class editor's fields did the same), 2 P4 queued, 1 gate-4 proposal …[full text: IMPROVEMENT_ARCHIVE.md]
+
+- [x] 2026-12-10 | e19d8bbe | js/ivrit-classes.js, docs/reference/class-roster.md | **P4 (NEW S827 N) on a phone the class editor's fields no longer zoom the page when tapped: under a coarse pointer the dialog's text fields, select and paste box are 16px (15px before, under iOS's zoom floor); a mouse keeps 15px and the Hebrew column its 1.1rem** | `n827/roster.mjs` on all five carriers …[full text: IMPROVEMENT_ARCHIVE.md]
+
+- [x] 2026-12-10 | 620d4d98 | classroom_dashboard.html | **P4 (NEW S827 N) on a phone the week editor's time fields and the message editors no longer zoom the page when tapped: under the page's coarse-pointer rule `.swm-time` is 16px without its picker icon (12.48px before, a 1.28× zoom on iOS) and `.editor` is 16px (15.2px; the Intermission editor keeps its own size)** | `n827/timef.mjs`: 6 …[full text: IMPROVEMENT_ARCHIVE.md]
+
+- [x] 2026-12-10 | 9e68c537 | classroom_dashboard.html, docs/reference/dashboard.md | **P3 (NEW S827 N) the Presets tab's Schedule Sync strip wraps, so the settings drawer no longer slides sideways: both builders join the day's chips with `SCHED_ARROW` (the arrow and a `<wbr>`), and a chip is an inline block that moves whole and wraps inside only when wider than the box** (pattern …[full text: IMPROVEMENT_ARCHIVE.md]
 
 - [x] 2026-12-10 | (S826 close-out) | branch/deploy note | **S826 = H on the chrome bundle (S766 → S826): FOUND 2, FIXED 2 (a backup saved after a font was removed still carried it, and the file's summary line ignored My Fonts; the Erase warning left out class lists), then the two S825 dashboard print P4s FIXED (a card title alone at a sheet's foot; the picker card's controls on paper).** Eight …[full text: IMPROVEMENT_ARCHIVE.md]
 
@@ -372,17 +386,9 @@ _(none)_
 
 - [x] 2026-12-10 | (S823 close-out) | branch/deploy note | **S823 = D on `hebrew_dictionary.html` + `trope_tutor.html` (S763 → S823): the dictionary 2 found and FIXED (Select all matching ran the transliteration library over the whole corpus for copy modes that print none: 4.0 s → 0.16 s; the Bulk Copy box kept the old style after a change of Transliteration Style), 1 P3 + 1 P4 queued; the Trope …[full text: IMPROVEMENT_ARCHIVE.md]
 
-- [x] 2026-12-10 | e1ce0671 | Hebrew_Font_Maker.html | **P3 ×2 (S822 N) on a phone the Help text and the QA Check grid keep their place under the tab strip: a floor on `#helpBody` and `#qaGrid` under the existing phone query, so the window scrolls instead of squeezing them** (pattern `capped-window-squeezes-its-scroller`, its last two carriers) | `n823/squeeze.mjs` by real taps, 7 cells (iPhone …[full text: IMPROVEMENT_ARCHIVE.md]
-
 - [x] 2026-12-10 | 97c0305a | hebrew_dictionary.html, scripts/loop/probes/S823-dictionary-bulk-box-and-the-transliteration-style.mjs | **P2 (NEW S823 D) the Bulk Copy box follows a change of Transliteration Style: the picked lines are rewritten in the two Copy Modes that print a transliteration (they kept the style the words were picked in, so Copy All handed over what the cards no longer …[full text: IMPROVEMENT_ARCHIVE.md]
 
 - [x] 2026-12-10 | 374df425 | hebrew_dictionary.html | **P3 (NEW S823 D) Select all matching no longer runs the transliteration library for copy modes that print none: the copy-text builder derives a transliteration only in Word — Transliteration — Definition and All info** | `d823/fixB.mjs` with the real library (esm.sh from a mirror), a library style stored: Word mode's Select all matching …[full text: IMPROVEMENT_ARCHIVE.md]
-
-- [x] 2026-12-09 | (S822 close-out) | branch/deploy note | **S822 = N on `Hebrew_Font_Maker.html` (S762 → S822): 2 found and FIXED (on a phone the Auto-detect window squeezed its sheet to 8–48 px; the upload zone's "browse" was an 18 px target), 2 more of the first shape queued (Help, QA); from the queue, the Trainers' Sefaria badge on paper FIXED.** Branch `claude/funny-allen-0bzgm5` (draft PR …[full text: IMPROVEMENT_ARCHIVE.md]
-
-- [x] 2026-12-09 | 4bc4f0b1 | Hebrew_Font_Maker.html | **P3 (NEW S822 N) under a finger the upload zone's "browse" (39×18 px, 22×18 in Hebrew; the letter zone's only way to a file on a phone) gets a 44 px hit box by the page's `::after` convention** | taps 10 px above / below and 16 px above: missed before (4 cells), hit after (7 / 7; a far tap still 0); desktop: no `::after`, a click and Enter …[full text: IMPROVEMENT_ARCHIVE.md]
-
-- [x] 2026-12-09 | c419f30f | Hebrew_Font_Maker.html | **P3 (NEW S822 N) on a phone the Auto-detect window keeps its sheet in view: `#adStage` gets a floor under the phone query, so the window scrolls instead of squeezing it** (pattern `capped-window-squeezes-its-scroller`, NEW) | sheet area before → after: 8 → 158 px with the letter picker open on a 320×568 phone, 8 → 135 in landscape, 48 → 158 …[full text: IMPROVEMENT_ARCHIVE.md]
 
 ## Metrics
 
@@ -422,15 +428,15 @@ _(none)_
 
 - 2026-12-10 | **S826** | iters: 5 | tools: index ×2, classroom_dashboard ×2 | patterns fixed: flex-item-clips-what-a-page-break-moved (1 carrier: the picker's body) | pass run: H (chrome; FOUND 2, FIXED 2; + the two S825 dashboard print P4s) | gates: none
 
+- 2026-12-10 | **S827** | iters: 4 | tools: classroom_dashboard ×2, js/ivrit-classes.js (the shared script) | patterns fixed: horizontal-overflow-at-narrow-widths (the unbreakable-run variant) | pass run: N (dashboard; FOUND 5, FIXED 3) | gates: none asked (gate 4 logged)
+
 - 2026-12-04 | **S819** | iters: 3 | tools: js/ivrit-account.js (shared script), Hebrew_Font_Maker | patterns fixed: button-focus-lost-to-its-own-rebuild (5 of 5 carriers) | pass run: C (trope + dashboard; FOUND 1, FIXED 1) | gates: none
 
 - 2026-12-03 | **S808** | iters: 3 | tools: tefillah_trainer ×2, torah_trainer, dictionary, flash_cards, generator | patterns fixed: none | pass run: H (tefillah; FOUND 3 + 1 gate) | gates: 2 → shva as e, no doubles (queued P2)
 
-- 2026-12-03 | **S807** | iters: 5 | tools: dictionary ×2, dashboard, fontmaker, flash_cards | patterns fixed: symbol-only accessible name (a transient carrier), sub-floor touch target (2 twins) | pass run: N (atlas + chrome; FOUND 0) | gates: none
-
 ### Tool coverage (last-touched date per tool)
 
-- **Snapshot S826 (2026-12-10):** index, classroom_dashboard (pass H on chrome: a removed font left the hub's backup FIXED, the Erase warning names class lists FIXED; the dashboard's stranded card title and picker card on paper FIXED) · S825: classroom_dashboard (pass G on dashboard: a card that cut off a block moved to the next sheet FIXED; the week sheet's time column from dark mode FIXED) · S824: Hebrew_Font_Maker, every page (the shared header block), hebrew_dictionary, hebrew_blend_generator, flash_cards, name_tags, torah_trainer, …[full text: IMPROVEMENT_ARCHIVE.md]
+- **Snapshot S827 (2026-12-10):** classroom_dashboard, js/ivrit-classes.js and its five carriers (pass N on dashboard: the Schedule Sync strip that slid the drawer sideways FIXED; time fields, message editors and the class editor zooming on a phone FIXED) · S826: index, classroom_dashboard (pass H on chrome: a removed font left the hub's backup FIXED, the Erase warning names class lists FIXED; the dashboard's stranded card title and picker card on paper FIXED) · S825: classroom_dashboard (pass G) · S824: Hebrew_Font_Maker, every page (the …[full text: IMPROVEMENT_ARCHIVE.md]
 
 ### Pattern health (one status line per pattern — shape, owner, detection and record: docs/reference/loop-patterns.md)
 
@@ -730,7 +736,7 @@ _(none)_
 
 - `i18n cross-column parity (placeholders, plurals, inline markup)` | ACTIVE | owner K | det: recipe | last S623 | streak 3 | hits 0
 
-- `horizontal-overflow-at-narrow-widths` | ACTIVE | owner N | det: recipe | last S673 | streak 2 | hits 7
+- `horizontal-overflow-at-narrow-widths` | ACTIVE | owner N | det: recipe | last S827 | streak 0 | hits 8
 
 - `fixed-columns-crush-a-narrow-sheet` | ACTIVE | owner N | det: scripts/loop/probes/S572-generator-realwords-narrow-cards.mjs | last S572 | streak 0 | hits 1
 
@@ -824,7 +830,7 @@ _(none)_
 
 - O deslop — AI-design-tell sweep (one surface): SKIP since S403 — the sandbox refuses to execute the third-party detector ("Code from External"); runs again once the maintainer commits a `.claude/settings.json` permission rule for it (`docs/reference/deslop-detector.md`). Last run 2026-09-08 (S346, `flash_cards.html`, 6th O; the S399/S403 refusals are in the archive).
 
-- N mobile & touch (one tool): 2026-12-09 (**S822 — `Hebrew_Font_Maker.html` (S762 → S822)**: `n822/` six real descriptors by taps (320 SE EN light / HE dark, iPhone 13 EN dark + landscape HE light, Pixel 7 HE dark / EN light), 71 views each: over 0, unfit 0 (a planted 120vw element fired). **FOUND 2, FIXED 2:** the Auto-detect sheet squeezed to 8–48 px (`c419f30f`, pattern …[full text: IMPROVEMENT_ARCHIVE.md]
+- N mobile & touch (one tool): 2026-12-10 (**S827 — `classroom_dashboard.html` (S767 → S827)**: `n827/` six real descriptors by taps, 61 views each: document over 0, unfit 0 (a planted 120vw block and a 12px field fired). **FOUND 5, FIXED 3:** the Schedule Sync strip slid the drawer sideways (`9e68c537`), time fields and message editors zoomed on iOS (`620d4d98`), the class editor's fields too …[full text: IMPROVEMENT_ARCHIVE.md]
 
 - M aesthetics (one tool): 2026-12-04 (**S818 — `flash_cards.html` (S759 → S818, 9 page commits: the emoji category tree's arrows and rows, the card-sheet menu, Copy link's refusal, plain transliteration) + the chrome bundle (index, resources, contact, privacy, terms, 404, account; S759 → S818)**: `m818/shots.mjs` × EN light 1280 / HE dark 800 / EN dark 1280 / HE light 800 — setup, every panel …[full text: IMPROVEMENT_ARCHIVE.md]
 
@@ -854,4 +860,4 @@ _(none)_
 
 - F cross-tool consistency: 2026-12-01 (**S783 — 43rd F, share buttons and their links (S717's F-next)**: 6 carriers — the generator `#shareBtn`, the dictionary `#dictShareBtn`, Flash Cards `#copyShareLinkBtn` (+ the results' `#shareDeckBtn`, the same writer), the Torah and Tefillah Trainers' `#ttShareBtn`, `letter_discrimination.html` `#ldLinkBtn`; `f783/share.mjs` by real clicks × clipboard …[full text: IMPROVEMENT_ARCHIVE.md]
 
-**Next session (S827):** **Branch `claude/affectionate-ride-8l84cz` (S823–S826, draft PR #447): open → continue; merged → fresh branch off `origin/main`.** `sw.js` **v1678**, FM **6.1**, corpus ?v=**10**, catalog ?v=**9**. ⚑ drift: main=6e0e0f8 sw=v1678 fm=6.1 migration=0014_saves_tool_tefillah_trainer.sql live=yes functions=eb3e7ad sdk=2.116.0 config=58edf33 keepalive=aed4e7b (main = the S820–S822 merge, sw v1665; the branch adds S823–S826) ⚑ Stalest next (coverage): N dashboard + name_tags (S767); M dashboard (S769); G letter_learner + parsha_emojis (S770); D flash + letter_learner (S771); H generator (S772); the oldest suite pass is E (S775). ⚑ `sefaria_enhancement_suite.html` landed outside the loop: its first N by S833. ⚑ `detect-new-page-print-block-without-the-ink-remap.mjs` runs at every close-out (about 70 s). ⚑ `scripts/loop/regress.mjs` does not exist yet: skip it. ⚑ A fresh clone is shallow: `git fetch --unshallow origin` first. ⚑ Print probes: reset `emulateMedia` (`media: null`) before `page.pdf`. ⚑ The contact and suggest forms need an hCaptcha stub to walk a send (`loop-findings.md` → S826). ⚑ Queue: the dictionary's whole-corpus transliteration freeze (S823 P3), the `holiday-icons` block in mismatched forced colours (S666), the RTL fold-arrow convention (F), the FM Enter flake (S807 P4), the generator's footer-alone page (S779 P4). ⚑ Awaiting: S681, S662, S653, S652.
+**Next session (S828):** **Branch `claude/affectionate-ride-8l84cz` (S823–S827, draft PR #447): open → continue; merged → fresh branch off `origin/main`.** `sw.js` **v1681**, FM **6.1**, corpus ?v=**10**, catalog ?v=**9**. ⚑ drift: main=6e0e0f8 sw=v1681 fm=6.1 migration=0014_saves_tool_tefillah_trainer.sql live=yes functions=eb3e7ad sdk=2.116.0 config=58edf33 keepalive=aed4e7b (main = the S820–S822 merge, sw v1665; the branch adds S823–S827) ⚑ Stalest next (coverage): N name_tags (S767); M dashboard (S769); G letter_learner + parsha_emojis (S770); D flash + letter_learner (S771); H generator (S772); the oldest suite pass is E (S775). ⚑ `sefaria_enhancement_suite.html` landed outside the loop: its first N by S833. ⚑ `detect-new-page-print-block-without-the-ink-remap.mjs` runs at every close-out (about 70 s). ⚑ `scripts/loop/regress.mjs` does not exist yet: skip it. ⚑ A fresh clone is shallow: `git fetch --unshallow origin` first. ⚑ Print probes: reset `emulateMedia` (`media: null`) before `page.pdf`. ⚑ Dashboard probes: seed a panel's switch in every preset (`loop-findings.md` → S827). ⚑ Queue: the dictionary's whole-corpus transliteration freeze (S823 P3), the two S827 dashboard P4s, the `holiday-icons` block in mismatched forced colours (S666), the RTL fold-arrow convention (F), the FM Enter flake (S807 P4), the generator's footer-alone page (S779 P4). ⚑ Awaiting: S827 (gate 4), S681, S662, S653, S652.
