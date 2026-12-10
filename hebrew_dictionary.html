@@ -2006,6 +2006,7 @@ function onTranslitStyleChange(val) {
   if (translitStyle === 'default') {
     if (status) status.textContent = '';
     if (typeof rerender === 'function') rerender();
+    translitStyleReachedBulk();
     return;
   }
   if (status) status.textContent = I18n.t('dictionary.translit.loading');
@@ -2013,6 +2014,7 @@ function onTranslitStyleChange(val) {
     if (window.HebrewTransliterator.ready) {
       if (status) status.textContent = '';
       if (typeof rerender === 'function') rerender();
+      translitStyleReachedBulk();
     } else {
       if (status) status.textContent = I18n.t('dictionary.translit.load_failed');
     }
@@ -2022,8 +2024,14 @@ function onTranslitStyleChange(val) {
 window.addEventListener('translitlibloaded', () => {
   if (translitStyle !== 'default') {
     if (typeof rerender === 'function') rerender();
+    translitStyleReachedBulk();
   }
 });
+// The Bulk Copy box follows the style like the cards do: its lines kept the style the words were picked in, so Copy All
+// handed over transliterations the page no longer showed. Only the two Copy Modes that print one are rewritten.
+function translitStyleReachedBulk() {
+  if (copyMode === 'transdef' || copyMode === 'allinfo') refreshBulkTexts();
+}
 
 function onShowGematriaChange() {
   showGematria = document.getElementById('showGematriaCb').checked;
@@ -2095,14 +2103,17 @@ function updateBulkTextarea() {
   updateExportState();
 }
 
+// Each picked word's line is kept as written when it was picked, so whatever changes what a line says rewrites them.
+function refreshBulkTexts() {
+  if (!bulkSelected.size) return;
+  bulkSelected.forEach((entry, key) => {
+    entry.text = entry.e ? emojiBulkText(entry.e) : getWordCopyText(entry.w);
+  });
+  updateBulkTextarea();
+}
 function onCopyModeChange(mode) {
   copyMode = mode;
-  if (bulkSelected.size) {
-    bulkSelected.forEach((entry, key) => {
-      entry.text = entry.e ? emojiBulkText(entry.e) : getWordCopyText(entry.w);
-    });
-    updateBulkTextarea();
-  }
+  refreshBulkTexts();
   dictStateEdited();
 }
 
