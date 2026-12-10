@@ -178,6 +178,9 @@ body.dark .hi-sun{display:inline-block;}
 header{--bl-row:160px;}   /* the lockup, its divider and the header's gap: what a page's title-row rule leaves beside the title */
 @media (max-width:600px){.bl-img{height:var(--lockup-h-sm,32px);}header{--bl-row:140px;}}
 @media print{.bl-screen{display:none !important;}.bl-print{display:block !important;}.bl-div{border-inline-end-color:#c5ccd8;}}
+/* A light contrast theme (forced colours on a light ground) takes the navy bar away, and the lockup's wordmark is drawn
+   cream: there the picture keeps a navy plate of its own. A dark contrast theme needs nothing. */
+@media (forced-colors:active) and (prefers-color-scheme:light){.bl-screen{forced-color-adjust:none;background:#1a2744;box-shadow:0 0 0 6px #1a2744;border-radius:2px;}}
 /* The footer's social links (docs/reference/shared-components.md → Footer social links): each platform's mark beside its
    name, the last row of every footer (inline among the Font Maker's one-row credits, .is-inline); the ink is the
    page's own footer link colour, and the page's 5px link padding keeps each a 24px target. */

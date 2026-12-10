@@ -570,6 +570,12 @@ the standard lockup with a navy wordmark, both precached in `sw.js`.
   background:#fff !important; color:#1a2744; } header p { color:#6b6050; }`, or its own equivalent, naming a title
   that sets its own white, as the Trope Atlas's `header h1` does) and hides `header .hright` — a page that leaves the
   white title prints its own name pale grey on white.
+- **In a light contrast theme the screen lockup keeps a navy plate of its own.** Forced colours replace the navy bar
+  with the system's ground, and on a light one the cream wordmark would vanish, so the block's
+  `(forced-colors:active) and (prefers-color-scheme:light)` rule gives `.bl-screen` a navy background and a 6px navy
+  shadow (`forced-color-adjust:none`; a shadow, so the picture's box and every wrap gate stay as they are). The images
+  are never swapped there: the print copy's `alt` is empty, and the home page's heading is named by the screen copy.
+  A dark contrast theme needs nothing.
 - **The home page's heading is the lockup** (`<h1 class="brand-lockup">`, `alt="IvritSuite"`; the brand name is the
   same in both languages, so the alt has no key) and the 404's is the same heading with a link home inside it. **On
   every other page the lockup is a link home** before the page's own title, `.bl-div` drawing the divider between them,
