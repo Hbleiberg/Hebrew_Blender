@@ -170,7 +170,8 @@ main strong{font-weight:700;}
 .ses-hero .ses-lead{font-size:1.12rem;line-height:1.6;}
 .ses-get-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:18px;}
 /* The Chrome Web Store badge is Google's own file, shown smaller and otherwise untouched (its branding rules:
-   no change but size, proportions kept, a link to the extension's store page). */
+   no change but size, proportions kept, a link to the extension's store page). Firefox's "Get the add-on" badge
+   is Mozilla's own file, at its drawn size, linked to the extension's listing. */
 .ses-badge{display:inline-block;line-height:0;border-radius:6px;}
 .ses-badge img{display:block;block-size:60px;inline-size:auto;}
 .ses-soon-rest{margin-top:10px;font-size:0.9rem;color:var(--muted);}
@@ -516,11 +517,11 @@ header{--kin-pt:22px;--kin-pb:22px;--kin-gap:16px;}   /* this header's block pad
       <h1 class="page-title" data-i18n="ses.name">Sefaria Enhancement Suite</h1>
       <p class="ses-lead" data-i18n="ses.hero.lead">A free browser extension that adds optional reading tools to Sefaria's texts and source sheets: dark mode, Hebrew fonts, color-coded vowels, transliteration and Torah chant-along.</p>
       <p data-i18n="ses.hero.off">Each tool is switched on by itself, and with everything off Sefaria is exactly as Sefaria made it.</p>
-      <!-- The store links: SES_STORES in the script below. A link shows once its address is filled in; until one is, the "coming soon" line shows. Chrome's link is Google's badge. -->
+      <!-- The store links: SES_STORES in the script below. A link shows once its address is filled in; until one is, the "coming soon" line shows. Chrome's link is Google's badge and Firefox's is Mozilla's. -->
       <div class="ses-get-row" id="sesGetRow" hidden>
         <a class="ses-badge" data-store="chrome" target="_blank" rel="noopener" hidden aria-label="Available in the Chrome Web Store" data-i18n-aria-label="ses.get.chrome_badge"><img src="ses/chrome-web-store-badge.png?v=1" width="496" height="150" alt="" decoding="async"></a>
         <a class="ses-get" data-store="edge" target="_blank" rel="noopener" hidden data-i18n="ses.get.edge">Get it for Edge</a>
-        <a class="ses-get" data-store="firefox" target="_blank" rel="noopener" hidden data-i18n="ses.get.firefox">Get it for Firefox</a>
+        <a class="ses-badge" data-store="firefox" target="_blank" rel="noopener" hidden aria-label="Get the add-on for Firefox" data-i18n-aria-label="ses.get.firefox_badge"><img src="ses/firefox-get-the-addon.svg?v=1" width="172" height="60" alt="" decoding="async"></a>
       </div>
       <p class="ses-soon" id="sesSoon" data-i18n="ses.hero.soon">Coming soon for Chrome, Edge and Firefox.</p>
       <p class="ses-soon-rest" id="sesSoonRest" hidden data-i18n="ses.hero.soon_rest">Coming soon for Edge and Firefox.</p>
@@ -655,7 +656,7 @@ function toggleDark() {
 }
 
 /* Where the extension can be installed. A store's address stays empty until that store has published it: a filled
-   address shows that store's link (Chrome's is Google's badge), and while all three are empty the page says
+   address shows that store's link (Chrome's is Google's badge, Firefox's is Mozilla's), and while all three are empty the page says
    "coming soon" instead. Under the links one line names what is still coming: Edge and Firefox while Chrome's alone
    is filled, Edge once Chrome's and Firefox's are. Only https:// addresses. */
 const SES_STORES = { chrome: 'https://chromewebstore.google.com/detail/sefaria-enhancement-suite/adfigbbpgfdaagfknjcponfedmfnnkmm', edge: '', firefox: 'https://addons.mozilla.org/addon/sefaria-enhancement-suite/' };

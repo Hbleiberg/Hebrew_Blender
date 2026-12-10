@@ -61,8 +61,12 @@ The card and the More section share the `shared.ses.*` strings; the product name
   Chrome Web Store branding page, unmodified, shown 60px tall with its proportions kept). Google's rules for
   it: nothing changed but the size, it links to the extension's own store page, it is not the main element of
   the page, and it is used only while the extension is in the store. The picture's words are not translated
-  (the badge may not be altered); the link's name is `ses.get.chrome_badge`. Edge's and Firefox's links are
-  plain navy buttons until those stores' own badges are wanted.
+  (the badge may not be altered); the link's name is `ses.get.chrome_badge`.
+- **Firefox's link is Mozilla's badge** (`ses/firefox-get-the-addon.svg`, the "Get the add-on" button from
+  Mozilla's Extension Workshop page on promoting an extension, unmodified, at its drawn 172×60px, so it stands
+  as tall as Chrome's). Mozilla asks only that it links to the extension's listing on addons.mozilla.org. Its
+  words are not translated either; the link's name is `ses.get.firefox_badge`. Edge's link is a plain navy
+  button until that store's own badge is wanted.
 - **The example card** (`.ses-card`) is drawn in HTML, not a picture: Genesis 1:1 in Ezra SIL (`fonts/`), each
   letter in the color of its vowel, one word lit, the transliteration and a small player bar. Its colors are
   fixed (it is a picture of a light page in both themes) and are the extension's own default palette, so a

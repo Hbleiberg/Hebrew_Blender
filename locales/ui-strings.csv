@@ -8749,7 +8749,7 @@ ses.hero.lead,"A free browser extension that adds optional reading tools to Sefa
 ses.hero.off,"Each tool is switched on by itself, and with everything off Sefaria is exactly as Sefaria made it.","כל כלי מופעל בנפרד, וכשהכול כבוי Sefaria נשארת בדיוק כפי שהיא.",second lead paragraph,
 ses.get.chrome_badge,Available in the Chrome Web Store,זמין בחנות האינטרנט של Chrome,accessible name of the Chrome Web Store badge link (the badge is Google's picture; the Hebrew uses Google's own name for the store),aria
 ses.get.edge,Get it for Edge,להתקנה ב־Edge,store button (shown once the store address is filled in),
-ses.get.firefox,Get it for Firefox,להתקנה ב־Firefox,store button (shown once the store address is filled in),
+ses.get.firefox_badge,Get the add-on for Firefox,להתקנת התוסף ב־Firefox,"accessible name of the Firefox ""Get the add-on"" badge link (the badge is Mozilla's picture, its words are not translated)",aria
 ses.hero.soon,"Coming soon for Chrome, Edge and Firefox.","בקרוב ב־Chrome, ב־Edge וב־Firefox.",shown while no store address is filled in,
 ses.hero.soon_rest,Coming soon for Edge and Firefox.,בקרוב ב־Edge וב־Firefox.,shown under the Chrome badge while the other two stores' addresses are empty,
 ses.hero.soon_edge,Coming soon for Edge.,בקרוב ב־Edge.,shown under the store links while Chrome's and Firefox's addresses are filled and Edge's is empty,
