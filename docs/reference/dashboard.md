@@ -927,7 +927,10 @@ download and a Bulk preset edit Save of the preset on now clear it; `weekChanged
 edit that changes what is on now changes the key by itself). The key carries the preset's name, so `renamePreset()`
 renames it there too (either shape), or the next tick would read the renamed period as new. The board follows an edit at once rather than at
 the next 30-second tick: `closeWeekEditor()` and `toggleScheduleSync()` call `checkSchedule()`; inside the open
-editor a paint drag stays one apply, at close. The drawer's preview draws one chip per run. The legacy
+editor a paint drag stays one apply, at close. The drawer's preview draws one chip per run; the strip wraps only at
+the `<wbr>` both builders put after each arrow (`SCHED_ARROW`), a chip moves to the next line whole (`inline-block`),
+and only a chip wider than the box wraps inside itself — joined without that break the chips are one line and the
+drawer's body scrolls sideways. The legacy
 single-day engine (`currentSchedule`) merges consecutive rows naming the same preset the same way (its rows are
 contiguous, so no break limit), and its `preset|until` key holds across the run. The editor grid, the print
 view and the week summary read the raw grid and still show every period.

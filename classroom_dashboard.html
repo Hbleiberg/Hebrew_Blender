@@ -1516,7 +1516,9 @@ html[lang="he"] .hk-subhead{letter-spacing:normal;text-transform:none;}
   .now-next .nn-morrow { font-weight: 400; }
   .sched-preview { font-size: 0.72rem; color: var(--muted); margin-top: 8px; padding: 7px 9px; background: var(--cream); border: 1px solid var(--border); border-radius: 6px; line-height: 1.9; }
   body.dark .sched-preview { background: var(--navy-deep); }
-  .sched-preview .sched-seg { white-space: nowrap; }
+  /* A chip stays whole and moves to the next line as one piece (the builder's <wbr> after each arrow is where the strip
+     wraps); only a chip wider than the box itself — a long preset name in the drawer on a small phone — wraps inside. */
+  .sched-preview .sched-seg { display: inline-block; max-inline-size: 100%; box-sizing: border-box; line-height: 1.35; overflow-wrap: anywhere; }
   .sched-preview .sched-seg-active { background: rgba(201,146,42,0.18); color: var(--text); border-radius: 4px; padding: 1px 5px; font-weight: 600; }
   .sched-preview .sched-arrow { color: var(--gold); margin: 0 5px; }
   .sched-preview-hint { font-style: italic; }
@@ -11501,6 +11503,10 @@ else ivritInit();
     }
   }
 
+  // What stands between two chips of the day's strip. The <wbr> is the only place the strip can wrap: a chip is
+  // nowrap, and an arrow is no break opportunity, so without it eight periods were one 1,450px line that the
+  // drawer's body scrolled sideways under a finger.
+  const SCHED_ARROW = '<span class="sched-arrow">→</span><wbr>';
   function renderSchedulePreview(st) {
     const el = document.getElementById('schedulePreview');
     if (!el) return;
@@ -11527,7 +11533,7 @@ else ivritInit();
       const active = (i === st.currentIdx);
       return `<span class="sched-seg${active ? ' sched-seg-active' : ''}">${esc(fmtClock(start))}–${esc(fmtClock(e.until))} · <b>${esc(e.preset)}</b></span>`;
     });
-    el.innerHTML = segs.join('<span class="sched-arrow">→</span>');
+    el.innerHTML = segs.join(SCHED_ARROW);
   }
 
   // Weekly preview: TODAY's column, chips colored like the grid cells. A no-school day says so
@@ -11554,7 +11560,7 @@ else ivritInit();
       const cls = 'sched-seg wk-seg' + (r.firstK === st.currentIdx ? ' sched-seg-active' : '') + (r.preset ? '' : ' wk-seg-free');
       return `<span class="${cls}"${style}>${esc(fmtClock(r.start))}–${esc(fmtClock(r.until))} · <b>${label}</b></span>`;
     });
-    el.innerHTML = segs.join('<span class="sched-arrow">→</span>');
+    el.innerHTML = segs.join(SCHED_ARROW);
   }
 
   /* ────────── EDITOR ────────── */
