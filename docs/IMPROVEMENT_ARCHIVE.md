@@ -102827,3 +102827,21 @@ _(prior)_ **Next session (S827):** **Branch `claude/affectionate-ride-8l84cz` (S
 ### from Discovery-pass rotation (run one per session, stalest first)
 
 - N mobile & touch (one tool): 2026-12-10 (**S827 — `classroom_dashboard.html` (S767 → S827)**: `n827/` six real descriptors by taps, 61 views each: document over 0, unfit 0 (a planted 120vw block and a 12px field fired). **FOUND 5, FIXED 3:** the Schedule Sync strip slid the drawer sideways (`9e68c537`), time fields and message editors zoomed on iOS (`620d4d98`), the class editor's fields too (`e19d8bbe`); 2 P4 queued, gate 4 logged. **N-next:** name_tags (S767), then letter_learner + parsha_emojis (S785).)
+
+_(prior)_ **Next session (S828):** **Branch `claude/affectionate-ride-8l84cz` (S823–S827, draft PR #447): open → continue; merged → fresh branch off `origin/main`.** `sw.js` **v1681**, FM **6.1**, corpus ?v=**10**, catalog ?v=**9**. ⚑ drift: main=6e0e0f8 sw=v1681 fm=6.1 migration=0014_saves_tool_tefillah_trainer.sql live=yes functions=eb3e7ad sdk=2.116.0 config=58edf33 keepalive=aed4e7b (main = the S820–S822 merge, sw v1665; the branch adds S823–S827) ⚑ Stalest next (coverage): N name_tags (S767); M dashboard (S769); G letter_learner + parsha_emojis (S770); D flash + letter_learner (S771); H generator (S772); the oldest suite pass is E (S775). ⚑ `sefaria_enhancement_suite.html` landed outside the loop: its first N by S833. ⚑ `detect-new-page-print-block-without-the-ink-remap.mjs` runs at every close-out (about 70 s). ⚑ `scripts/loop/regress.mjs` does not exist yet: skip it. ⚑ A fresh clone is shallow: `git fetch --unshallow origin` first. ⚑ Print probes: reset `emulateMedia` (`media: null`) before `page.pdf`. ⚑ Dashboard probes: seed a panel's switch in every preset (`loop-findings.md` → S827). ⚑ Queue: the dictionary's whole-corpus transliteration freeze (S823 P3), the two S827 dashboard P4s, the `holiday-icons` block in mismatched forced colours (S666), the RTL fold-arrow convention (F), the FM Enter flake (S807 P4), the generator's footer-alone page (S779 P4). ⚑ Awaiting: S827 (gate 4), S681, S662, S653, S652.
+
+
+<!-- archived by compact-ledger at the S829 boundary, 2026-12-10 -->
+## Compaction (S829, 2026-12-10) — moved verbatim from the live ledger
+
+### from Done
+
+- [x] 2026-12-10 | (S823 close-out) | branch/deploy note | **S823 = D on `hebrew_dictionary.html` + `trope_tutor.html` (S763 → S823): the dictionary 2 found and FIXED (Select all matching ran the transliteration library over the whole corpus for copy modes that print none: 4.0 s → 0.16 s; the Bulk Copy box kept the old style after a change of Transliteration Style), 1 P3 + 1 P4 queued; the Trope …[full text: IMPROVEMENT_ARCHIVE.md]
+
+- [x] 2026-12-10 | 97c0305a | hebrew_dictionary.html, scripts/loop/probes/S823-dictionary-bulk-box-and-the-transliteration-style.mjs | **P2 (NEW S823 D) the Bulk Copy box follows a change of Transliteration Style: the picked lines are rewritten in the two Copy Modes that print a transliteration (they kept the style the words were picked in, so Copy All handed over what the cards no longer …[full text: IMPROVEMENT_ARCHIVE.md]
+
+- [x] 2026-12-10 | 374df425 | hebrew_dictionary.html | **P3 (NEW S823 D) Select all matching no longer runs the transliteration library for copy modes that print none: the copy-text builder derives a transliteration only in Word — Transliteration — Definition and All info** | `d823/fixB.mjs` with the real library (esm.sh from a mirror), a library style stored: Word mode's Select all matching …[full text: IMPROVEMENT_ARCHIVE.md]
+
+### from Per-session log (one line per session)
+
+- 2026-12-03 | **S808** | iters: 3 | tools: tefillah_trainer ×2, torah_trainer, dictionary, flash_cards, generator | patterns fixed: none | pass run: H (tefillah; FOUND 3 + 1 gate) | gates: 2 → shva as e, no doubles (queued P2)
