@@ -1223,7 +1223,7 @@ body.dark #appToast { background: #0a0f1c; }
       </div>
       <div class="nt-inline" id="ntRenameRow" hidden>
         <label for="ntRenameInput" data-i18n="nametags.list.name_label">List name</label>
-        <input type="text" class="nt-field" id="ntRenameInput" maxlength="120" autocapitalize="words" autocorrect="off" spellcheck="false" aria-describedby="ntRenameNote">
+        <input type="text" class="nt-field" id="ntRenameInput" maxlength="120" autocapitalize="words" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-describedby="ntRenameNote">
         <button type="button" class="nt-btn" id="ntRenameSave" data-i18n="nametags.list.rename_save">Save</button>
         <button type="button" class="nt-btn ghost" id="ntRenameCancel" data-i18n="nametags.list.rename_cancel">Cancel</button>
         <p class="nt-note warn" id="ntRenameNote" role="status" aria-live="polite"></p>
@@ -1772,6 +1772,7 @@ function ntRowEl(row, i, isNew) {
     inp.spellcheck = false;
     inp.setAttribute('autocorrect', 'off');   // names: a phone keyboard must not "correct" one onto the tag
     if (f !== 'he') inp.setAttribute('autocapitalize', 'words');
+    if (!isNew) inp.setAttribute('enterkeyhint', 'next');   // Enter moves down to the next student: a phone's Return key says so (the blank last row has no next)
     Object.keys(attrs).forEach(k => inp.setAttribute(k, attrs[k]));
     return inp;
   };

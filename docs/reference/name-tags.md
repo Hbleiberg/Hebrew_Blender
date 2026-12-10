@@ -57,6 +57,9 @@ the account chip and sync, `.ivrit` files, the AllTools registration of its keys
   `ntMoveRow` (which also keeps the on-screen keyboard on the same student and drops a remove-Undo from the old
   order), saved as one `moveStudent`. A focused grip moves its row with ↑/↓; Escape, a cancelled pointer or a re-render mid-drag (a sync's
   `onLocalChanged('list')`) puts the order back.
+- **Enter in a name field moves down to the same field of the next student** (nothing in the blank last row), and a
+  phone's Return key says so: every field of a real row carries `enterkeyhint="next"`, the Rename field (where Enter
+  saves the name) `enterkeyhint="done"`.
 - **The table is rebuilt only when its rows change.** A change to how the rows read — the transliteration's mode or
   style, the extra column, the header's Print box — updates each row in place (`ntRefreshTable`, which finds a row by
   its own `data-r`, so a row carried mid-drag keeps its student); a move redraws only the rows from its old place to its
