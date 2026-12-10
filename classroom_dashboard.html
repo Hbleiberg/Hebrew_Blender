@@ -2504,7 +2504,11 @@ button:focus-visible, a:focus-visible { outline:2px solid var(--focus-ring); out
        sheet, and the sticky time column has nothing to stick to. */
     body.swm-printing .swm-gridwrap { overflow: visible; }
     body.swm-printing .swm-grid { min-width: 0; }
-    body.swm-printing .swm-timecell { position: static; }
+    /* It also carries the page's own ground, so cells scrolling under it stay hidden; the dark theme's is the literal
+       --navy-deep, which the remap above does not cover: with background graphics on, a week printed from dark mode had
+       its Start / End column as near-black slabs under navy text (1.1:1). Paper needs no ground there (pattern
+       dark-literal-escapes-the-print-tokens). */
+    body.swm-printing .swm-timecell { position: static; background: none; }
     /* The class colours ARE the information here — a greyscale grid cannot be read at a
        glance, which is the whole point of the sheet. Opt them back in past the dialog's
        drop-backgrounds default (the flash-cards card-sheet precedent, S162). */
