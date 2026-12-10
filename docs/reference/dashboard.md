@@ -439,7 +439,9 @@ body.dark #tipFloat { background: #0a0f1c; }
   classes as they were before — stays in the blob: the shared file reads it (each roster is a class under its own id,
   so the live pointer of every device stayed valid) and this page writes it only to take out what a teacher deleted
   (`scrubOldRosters`, from `IvritClasses.watchScrub('dash', 'Dashboard', …)`).
-- **The drawer** holds the class menu (`#pickerClassSel`, with its count line `#pickerRosterCount`), *Edit classes…*
+- **The drawer** holds the class menu (`#pickerClassSel`, with its count line `#pickerRosterCount`; `renderClassSwitchers`
+  sets its `dir` from the first letter of the live class's name, so a long name of the other direction loses its end,
+  not its first letters — the two compact switches stay pinned `dir="ltr"`), *Edit classes…*
   (`#pickerEditClasses` → `openClassEditor()`, the shared roster editor opened on the live class, with this page's
   shared on-screen Hebrew keyboard handed in as `host.mountKeyboard`), *Open Name Tags ↗* (`#pickerNtLink`, a new tab
   on `name_tags.html?from=dashboard`, which opens the class that is live here) and *Names shown*. Adding, renaming,

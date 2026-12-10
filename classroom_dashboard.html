@@ -7782,6 +7782,14 @@ function mountSidebarResize(cfg) {
       sel.innerHTML = classOptionsHTML(settings.activeRosterId);
       sel.value = settings.activeRosterId;
       sel.disabled = !classesNow().all.length;
+      // The drawer's menu reads the way its class's name does (a Latin name in the Hebrew interface, a Hebrew one in the
+      // English), so a name longer than the box loses its end, never its first letters. The two compact switches are
+      // pinned left-to-right in their markup.
+      if (id === 'pickerClassSel') {
+        const cur = classesNow().byId.get(settings.activeRosterId);
+        const m = cur && /[A-Za-z\u00C0-\u024F\u0590-\u05FF\uFB1D-\uFB4F]/.exec(cur.name);
+        if (m) sel.dir = /[\u0590-\u05FF\uFB1D-\uFB4F]/.test(m[0]) ? 'rtl' : 'ltr'; else sel.removeAttribute('dir');
+      }
     });
   }
   // Repaint the drawer's class row for the active class.
