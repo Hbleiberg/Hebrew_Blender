@@ -1607,6 +1607,12 @@ html[lang="he"] .hk-subhead{letter-spacing:normal;text-transform:none;}
        "ource Sans 3" in Hebrew); 144px still leaves Size beside it on an iPhone SE, and longer names ellipsize as above. */
     .ed-font-select { max-width: 144px; }
     #presetBackupBox { font-size: 16px !important; }
+    /* The fields the list above missed: the week editor's time fields (12.48px, a 1.28× zoom) and the message editors
+       (contenteditable, 15.2px; the Intermission editor sets its own size). A tap anywhere on a time field opens the
+       phone's own picker, so its icon goes and "10:40 AM" keeps the 76px of the sticky Start / End column. */
+    .swm-time { font-size: 16px; padding-inline: 4px; }
+    .swm-time::-webkit-calendar-picker-indicator { display: none; }
+    .editor:not(.im-text) { font-size: 16px; }
   }
   .editor {
     border: 1px solid var(--border);
