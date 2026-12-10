@@ -1159,7 +1159,9 @@ const ICON_DOWNLOAD_SM = '<svg class="hi hi-sm hi-download" viewBox="0 0 24 24" 
 
 /* Font backup: a cache of saved fonts (with bytes, base64) kept ready so the SYNC
    All-Settings export / AllTools .ivrit gather can include them without going async.
-   Refreshed at page load and whenever the gear modal opens. */
+   Refreshed at page load, whenever the gear modal opens and after every change to the store made here (an upload, a
+   removal, a font from the account); the window's "This file will contain:" line counts these fonts, so it is redrawn
+   when a refresh lands (drawn before, it said "no saved items yet" beside a font in the list). */
 let _fontsBackupCache = [];
 function _ivBytesToB64(buf) { const a = new Uint8Array(buf); let s = ''; const C = 0x8000; for (let i = 0; i < a.length; i += C) s += String.fromCharCode.apply(null, a.subarray(i, i + C)); return btoa(s); }
 function _ivB64ToBytes(b64) { const bin = atob(b64); const a = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) a[i] = bin.charCodeAt(i); return a; }
@@ -1169,6 +1171,7 @@ async function refreshFontsBackupCache() {
     for (const m of metas) { const rec = await getUserFont(m.name); if (rec && rec.bytes) out.push({ name: rec.name, family: rec.family, created: rec.created || 0, b64: _ivBytesToB64(rec.bytes) }); }
     _fontsBackupCache = out;
   } catch (e) { _fontsBackupCache = []; }
+  try { if (ieWindowOpen()) renderIvritInventory(); } catch (e) {}
 }
 if (window.indexedDB) refreshFontsBackupCache();
 
@@ -1248,7 +1251,8 @@ function deleteMyFontFile(name) {
   const _rows = Array.from(document.querySelectorAll('#myFontsList > div'));
   const _idx = _rows.findIndex(r => r.contains(document.activeElement));
   // A teacher's own deletion: the account's row goes too (the shared block's cap eviction never does — that is not a deletion).
-  deleteUserFont(name).then(() => { if (window.IvritSaves && window.IvritAccount && IvritAccount.hasStoredSession()) IvritSaves.fontDeleted(name); }).then(renderMyFontsManager).then(() => {
+  // The backup cache drops the font at once (no wait on the store): a file saved right after a removal carried the font, and a restore brought it back.
+  deleteUserFont(name).then(() => { _fontsBackupCache = _fontsBackupCache.filter(f => f.name !== name); try { renderIvritInventory(); } catch (e) {} if (window.IvritSaves && window.IvritAccount && IvritAccount.hasStoredSession()) IvritSaves.fontDeleted(name); }).then(renderMyFontsManager).then(() => {
     if (_idx < 0) return;   // the focus was not in the list (a pointer that never focused the button)
     const rows = document.querySelectorAll('#myFontsList > div');
     const row = rows[Math.min(_idx, rows.length - 1)];

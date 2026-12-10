@@ -49,6 +49,10 @@ label included, moves into the bulk print popup while that is open (`llCsMountOp
 ### Backup (no extra wiring)
 User fonts ride along in the `index.html` AllTools export as `userFonts` (base64 via
 `refreshFontsBackupCache` / `_fontsBackupCache`) and are restored with `saveUserFont(... _ivB64ToBytes ...)`.
+The export is synchronous and the font store is not, so the cache is the file's only view of the fonts: every hub
+writer of the store brings it up to date (an upload and a font from the account refresh it; a removal drops the
+font from it at once, with no wait on the store), and a refresh that lands redraws the window's "This file will
+contain:" line, which counts the cache.
 Because they live in IndexedDB (not `localStorage`), they need **no** per-tool key in the
 export/import/erase functions beyond that already-present `userFonts` handling.
 
