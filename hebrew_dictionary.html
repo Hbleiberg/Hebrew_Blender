@@ -2062,9 +2062,12 @@ const bulkSelected = new Map(); // bare -> {w, text}
 // Pure copy-text builder (mode is a parameter). The detail modal (Section 3) renders
 // one button per mode without ever mutating the global copyMode.
 function computeCopyText(w, mode) {
-  const tr = translitDisplayOf(w);
   if (mode === 'definition') return w.translation ? `${w.word} — ${w.translation}` : w.word;
   if (mode === 'defonly') return w.translation || w.word;
+  // Only the two modes that print a transliteration derive it: with a library style chosen, Select all matching
+  // in Word mode ran the library over all 13,081 words (5–6 s with the page frozen) for text that shows none.
+  if (mode !== 'transdef' && mode !== 'allinfo') return w.word;
+  const tr = translitDisplayOf(w);
   if (mode === 'transdef') {
     const mid = [tr, w.translation].filter(Boolean).join(' — ');
     return mid ? `${w.word} — ${mid}` : w.word;
