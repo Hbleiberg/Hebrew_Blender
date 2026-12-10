@@ -1465,6 +1465,13 @@ header{--kin-pt:10px;--kin-pb:10px;--kin-gap:14px;}   /* this header's block pad
   /* ── QA Check grid (collision review) ── */
   .qa-modal { max-width: 96vw; width: 96vw; max-height: 92vh; max-height: 92dvh; }
   #qaGrid { overflow: auto; }
+  /* A phone: in the Help and QA Check windows the text or the grid is the only part that shrinks, so the tab strip's
+     rows took their height from it (Help's 14 tabs left 32px of text on a 568px screen and 13px in landscape; the QA
+     grid 55px). A floor, as on the Auto-detect sheet: the window scrolls instead (.modal's own overflow-y), and once
+     the tabs are scrolled away the text and Close fill it. The shortcuts list has no strip above it and needs none. */
+  @media (max-width: 560px), (max-height: 480px) {
+    #helpBody, #qaGrid { min-height: min(280px, 60vh); min-height: min(280px, 60dvh); }
+  }
   .qa-filter { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 0.8rem; margin: 0 0 10px; flex: 0 0 auto; }
   .qa-filter label { display: inline-flex; align-items: center; gap: 6px; min-height: 24px; cursor: pointer; font-weight: 700; color: var(--text); }
   .qa-filter input { cursor: pointer; }
