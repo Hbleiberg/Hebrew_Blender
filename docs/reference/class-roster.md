@@ -211,7 +211,8 @@ Tags class panel, Flash Cards' profile manager, the reading-assignments class po
   inline styles), written with logical properties only. It draws in the suite's palette (navy, gold and cream; the
   hub's dark surfaces under `body.dark`; system colours only in forced colours) and the host page's own font, so it
   reads as part of whichever tool opened it; only the icon buttons (↕ ▲ ▼ ×) keep the system face, which draws those
-  glyphs full-size. Its strings are `shared.classes.*`, English and
+  glyphs full-size. Under a coarse pointer its text fields, select and paste box are 16px (iOS zooms into a focused
+  field below that; the dialog's own 15px stays for a mouse). Its strings are `shared.classes.*`, English and
   Hebrew, re-rendered on a language switch.
 - **Untrusted data:** names arrive from other devices and from files. Storage is read with a prototype-safe
   parser and merged without `Object.assign`; nothing reaches `innerHTML`.

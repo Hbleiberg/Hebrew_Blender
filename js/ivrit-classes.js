@@ -1258,6 +1258,9 @@
     '.ivc-field>span,.ivc-lbl{font-size:.82rem;color:var(--ivc-muted);}',
     '.ivc-dialog input[type=text],.ivc-dialog select,.ivc-dialog textarea{font:inherit;color:var(--ivc-ink);background:var(--ivc-field);border:1px solid var(--ivc-line);border-radius:6px;padding:7px 9px;min-block-size:36px;inline-size:100%;}',
     '.ivc-dialog textarea{min-block-size:110px;resize:vertical;}',
+    // iOS Safari zooms into a focused field under 16px and stays zoomed; the dialog's 15px only under a mouse. Before the
+    // Hebrew column's rule on purpose (the same specificity): its 1.1rem already clears 16px and keeps its size.
+    '@media (pointer:coarse){.ivc-dialog input[type=text],.ivc-dialog select,.ivc-dialog textarea{font-size:16px;}}',
     '.ivc-btn{font:inherit;font-weight:500;min-block-size:36px;padding:6px 12px;border:1px solid var(--ivc-line);border-radius:8px;background:var(--ivc-btn);color:var(--ivc-ink);cursor:pointer;}',
     '.ivc-btn:hover{border-color:var(--ivc-accent);}',
     '.ivc-btn.ivc-primary{background:var(--ivc-accent);color:var(--ivc-on-accent);border-color:var(--ivc-accent);font-weight:600;}',
