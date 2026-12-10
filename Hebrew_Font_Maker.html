@@ -2076,8 +2076,8 @@ html[dir="rtl"] svg text[text-anchor="middle"][fill="#9aa0aa"], html[dir="rtl"] 
         <label class="fld"><span data-i18n="fontmaker.panels.author">Author</span>
           <input type="text" id="author" autocapitalize="words" autocorrect="off" spellcheck="false" value="" placeholder="Your name" data-i18n-placeholder="fontmaker.panels.author_ph" oninput="onMetaChange()">
         </label>
-        <label class="fld"><span><span data-i18n="fontmaker.panels.license">License</span> <button type="button" class="fld-help" onclick="openHelp('licenses')" title="About these licenses" data-i18n-title="fontmaker.panels.license_help_title" aria-label="About these licenses" data-i18n-aria-label="fontmaker.panels.license_help_title">?</button></span>
-          <select id="license" onchange="onMetaChange()">
+        <label class="fld" for="license"><span><span id="licenseLbl" data-i18n="fontmaker.panels.license">License</span> <button type="button" class="fld-help" onclick="openHelp('licenses')" title="About these licenses" data-i18n-title="fontmaker.panels.license_help_title" aria-label="About these licenses" data-i18n-aria-label="fontmaker.panels.license_help_title">?</button></span>
+          <select id="license" aria-labelledby="licenseLbl" onchange="onMetaChange()">
             <option value="cc0" data-i18n="fontmaker.panels.license_cc0">Public Domain (CC0) — most open</option>
             <option value="ofl" selected data-i18n="fontmaker.panels.license_ofl">SIL Open Font License 1.1 (recommended)</option>
             <option value="mit" data-i18n="fontmaker.panels.license_mit">MIT License</option>
@@ -2700,8 +2700,8 @@ html[dir="rtl"] svg text[text-anchor="middle"][fill="#9aa0aa"], html[dir="rtl"] 
       <label class="fld"><span data-i18n="fontmaker.panels.author">Author</span>
         <input type="text" id="wizAuthor" autocapitalize="words" autocorrect="off" spellcheck="false" oninput="wizardValidateStep1()" placeholder="Your name" data-i18n-placeholder="fontmaker.panels.author_ph">
       </label>
-      <label class="fld"><span><span data-i18n="fontmaker.panels.license">License</span> <button type="button" class="fld-help" onclick="openHelp('licenses')" title="About these licenses" data-i18n-title="fontmaker.panels.license_help_title" aria-label="About these licenses" data-i18n-aria-label="fontmaker.panels.license_help_title">?</button></span>
-        <select id="wizLicense">
+      <label class="fld" for="wizLicense"><span><span id="wizLicenseLbl" data-i18n="fontmaker.panels.license">License</span> <button type="button" class="fld-help" onclick="openHelp('licenses')" title="About these licenses" data-i18n-title="fontmaker.panels.license_help_title" aria-label="About these licenses" data-i18n-aria-label="fontmaker.panels.license_help_title">?</button></span>
+        <select id="wizLicense" aria-labelledby="wizLicenseLbl">
           <option value="cc0" data-i18n="fontmaker.panels.license_cc0">Public Domain (CC0) — most open</option>
           <option value="ofl" selected data-i18n="fontmaker.panels.license_ofl">SIL Open Font License 1.1 (recommended)</option>
           <option value="mit" data-i18n="fontmaker.panels.license_mit">MIT License</option>
