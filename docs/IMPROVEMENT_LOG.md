@@ -14,8 +14,6 @@ printed/exported artifact a student receives, (3) dual-audience (Hebrew + secula
 
 - [ ] P2 (**S567 P; S573 P root-caused — a shared module, not small**) | js/ivrit-saves.js | **A page write made after a hydration planned its uploads, before it ends, is not sent, and the tab's next sync downloads the account's copy over it**: the hook is not armed yet, and step 4's `snapshotNames` takes the post-write hash as the tab's seen view, so `actionFor` reads it as another tab's write. …[full text: IMPROVEMENT_ARCHIVE.md]
 
-- [ ] P3 (**NEW S823 D — not small: chunk the derivation behind a progress note**) | hebrew_dictionary.html | **With a library Transliteration Style and a Copy Mode that prints the transliteration, a whole-corpus selection runs the library over all 13,081 words in one task**: Select all matching, a change of Copy Mode or of style freeze the page 4–6 s (24–28 s @4×; the library is 0.35–0.48 ms a …[full text: IMPROVEMENT_ARCHIVE.md]
-
 - [ ] P3 (**NEW S688 N — D-shaped, the FM at the cap**) | Hebrew_Font_Maker.html | **On a phone the whole-font Width / Scale / Slant dialog freezes ~1.9 s after each settle**: `scaleAllScan` walks every glyph as one task 130 ms after the last input (1,917 / 1,951 ms @4× on FreeSans, iPhone 13 / Pixel 7); a second drag waits it out. | found S688
 
 - [ ] P3 (**NEW S676 G — not small**) | tefillah_trainer.html | **Side by side with a translation leaves a sheet up to 47% blank before a long line**: the print grid keeps a `data-long` row whole (Chrome splits a grid row only past a full sheet; Hallel Sefard on Letter). | found S676
@@ -41,6 +39,8 @@ printed/exported artifact a student receives, (3) dual-audience (Hebrew + secula
 - [ ] P3 (**NEW S436 M — layout, gate 3/4**) | hebrew_blend_generator.html | **The bingo preview is unreadable in a narrow window**: at 800px a 4-up card is ~120px and its blends overrun their cells (print/PDF fine since `141aa8f7`). | found S436
 
 - [ ] P3 (**S410 D; S480 re-measured; `content-visibility` reverted**) | Hebrew_Font_Maker.html | **The Spacing tab rebuilds all kerning rows on each show, pair click, add and delete**: 2,000 pairs 213–251ms @1×, 1.0–1.2s @4× (S565: 302–502 @1×). Next: a pair click rebuilds the editor only (findings S480). | found S410
+
+- [ ] P3 (**NEW S823 D — not small: chunk the derivation behind a progress note**) | hebrew_dictionary.html | **With a library Transliteration Style and a Copy Mode that prints the transliteration, a whole-corpus selection runs the library over all 13,081 words in one task**: Select all matching, a change of Copy Mode or of style freeze the page 4–6 s (24–28 s @4×; the library is 0.35–0.48 ms a …[full text: IMPROVEMENT_ARCHIVE.md]
 
 - [ ] P3 (**NEW S672 P — a shared module, not small**) | js/ivrit-saves.js | **Two tabs that change the same settings field: the tab in use does not win, though the reference says it does**: a page write to a stale kind rewrites the memory to that tab's view (`persistStaleView`), so `actionFor` takes `keepMine`, never `tabMerge`'s focus rule; the other tab's value comes back with the both-changed …[full text: IMPROVEMENT_ARCHIVE.md]
 
@@ -70,8 +70,6 @@ printed/exported artifact a student receives, (3) dual-audience (Hebrew + secula
 
 - [ ] P3 (**NEW 2026-09-26**) | torah_trainer.html | **The karaoke highlight likely runs a word off in the 19 TIMING_SLIPS stretches** (Shemini 6 from Leviticus 11:8 on), where a timing file slips while its count still matches. | found 2026-09-26
 
-- [ ] P4 (**NEW S823 D — read in the code, not rendered: render it first; a display choice, gate 2 if it is one**) | hebrew_dictionary.html | **Emoji mode's cards, word window and Bulk Copy lines print the corpus's built-in transliteration under every Transliteration Style**, while an emoji's Anki / Quizlet export and saved word list follow the style (`emojiVisibleForms` hands back …[full text: IMPROVEMENT_ARCHIVE.md]
-
 - [ ] P4 (**S684 G, re-found S813 — not small**) | torah_trainer.html | **A printed reading can end on a sheet holding only the credits strip** (34 verses in Line by line on Letter, 36 on A4; Page view 36–40: the credits add a sheet in 5 of 40 fixture cells; findings S813): flattening `main`, `.tt-page` and `#ttReading` with the footer's `break-before:avoid` saved 4, cost 2 others and widened the …[full text: IMPROVEMENT_ARCHIVE.md]
 
 - [ ] P4 (**S563 G, re-found S779 — attempted, reverted**) | hebrew_blend_generator.html | **A long Real Words sheet or key can print its footer alone on a page** (16 of 484 seeded pages, Letter: Reverse, Reading, ID Parts of Speech, Gematria; findings S779): `break-before: avoid` on the footer makes Chrome move the whole `.rw-grid` over, leaving page 1 the header alone — fit the sheet instead. | …[full text: IMPROVEMENT_ARCHIVE.md]
@@ -80,7 +78,7 @@ printed/exported artifact a student receives, (3) dual-audience (Hebrew + secula
 
 - [ ] P4 (**NEW S766 H — gate 2, internal links: the footers are curated per page**) | 12 tool pages' `.sf-tools` | **The Trope Atlas is in no footer's Related Hebrew Tools but the Trope Tutor's**: the Torah and Tefillah Trainers' lists, the nearest readers, never link it (the string `shared.nav.link_tropeatlas` exists); adding it changes a footer link on each page (`smoke-kintsugi`). | found S766
 
-- [ ] P4 (**NEW S821 G — the dictionary's transliteration arm**) | hebrew_dictionary.html, hebrew_blend_generator.html, flash_cards.html, name_tags.html, torah_trainer.html, tefillah_trainer.html | **Brill Academic writes a stressed hiriq male with two macrons** (`mayī̄m`, `dāwī̄ḏ`: a precomposed ī followed by U+0304) — the upstream `brillAcademic` schema, passed through untouched; on screen and …[full text: IMPROVEMENT_ARCHIVE.md]
+- [ ] P4 (**NEW S823 D — read in the code, not rendered: render it first; a display choice, gate 2 if it is one**) | hebrew_dictionary.html | **Emoji mode's cards, word window and Bulk Copy lines print the corpus's built-in transliteration under every Transliteration Style**, while an emoji's Anki / Quizlet export and saved word list follow the style (`emojiVisibleForms` hands back …[full text: IMPROVEMENT_ARCHIVE.md]
 
 - [ ] P4 (**NEW S807 — probe or product, not yet known; re-seen S822, 1 load in 5**) | Hebrew_Font_Maker.html, scripts/loop/probes/S806-fontmaker-browse-picks-a-file-by-keyboard.mjs | **Enter on the letter zone's focused "browse" sometimes opens no file chooser** (1 fresh load in 6, both trees: the focus on the button, no rebuild, no dialog open; Space and a click always do), so the S806 probe's …[full text: IMPROVEMENT_ARCHIVE.md]
 
@@ -344,6 +342,16 @@ _(none)_
 
 ## Done
 
+- [x] 2026-12-10 | (S824 close-out) | branch/deploy note | **S824 = C on the chrome bundle (index, resources, contact, privacy, terms, 404, account; S764 → S824) + `Hebrew_Font_Maker.html` (S764 → S824): the chrome pages FOUND 1, suite-wide (the header lockup's cream wordmark on a white bar in a light contrast theme), FIXED on all 95 carriers; the Font Maker FOUND 2, FIXED 2 (the License …[full text: IMPROVEMENT_ARCHIVE.md]
+
+- [x] 2026-12-10 | 717b550b | hebrew_dictionary.html, hebrew_blend_generator.html, flash_cards.html, name_tags.html, torah_trainer.html, tefillah_trainer.html, scripts/loop/probes/S824-translit-brill-one-macron-a-letter.mjs | **P4 (S821 G) Brill Academic writes one macron on a letter (`mayīm`, not `mayī̄m`): the library's accent macron after the scheme's own ī / ū is dropped in each page's …[full text: IMPROVEMENT_ARCHIVE.md]
+
+- [x] 2026-12-10 | 660938c4 | Hebrew_Font_Maker.html | **P3 (NEW S824 C) the stage's gray captions ("left margin", "letter width", "base 0", the crop and mark-editor hints) are readable on the light paper: `#5f6673` in the light theme by one keyed `fill` rule, the dark theme's `#9aa0aa` kept, the template's ghost letter left out of the rule** | `c824/hints.mjs` × EN light 1280 / HE dark 800 / EN …[full text: IMPROVEMENT_ARCHIVE.md]
+
+- [x] 2026-12-10 | 139bb857 | the header-icons block's 24 root carriers, parsha/ (54), holidays/ (17), docs/reference/shared-components.md, scripts/loop/probes/S824-lockup-keeps-a-navy-plate-in-light-contrast-themes.mjs | **P3 (NEW S824 C) in a light contrast theme the header and footer lockup keeps a navy plate of its own, so the cream "Ivrit" no longer sits on a white bar: one rule in the …[full text: IMPROVEMENT_ARCHIVE.md]
+
+- [x] 2026-12-10 | af7b6f6f | Hebrew_Font_Maker.html, scripts/loop/detect-label-claimed-by-a-button-inside-it.mjs | **P2 (NEW S824 C) the License dropdown has a name, and a click on the word "License" reaches the dropdown instead of opening the help: the label points at its field (`for`) and the field is named by the word alone (`aria-labelledby`), in Font Details and in the new-font window** …[full text: IMPROVEMENT_ARCHIVE.md]
+
 - [x] 2026-12-10 | (S823 close-out) | branch/deploy note | **S823 = D on `hebrew_dictionary.html` + `trope_tutor.html` (S763 → S823): the dictionary 2 found and FIXED (Select all matching ran the transliteration library over the whole corpus for copy modes that print none: 4.0 s → 0.16 s; the Bulk Copy box kept the old style after a change of Transliteration Style), 1 P3 + 1 P4 queued; the Trope …[full text: IMPROVEMENT_ARCHIVE.md]
 
 - [x] 2026-12-10 | e1ce0671 | Hebrew_Font_Maker.html | **P3 ×2 (S822 N) on a phone the Help text and the QA Check grid keep their place under the tab strip: a floor on `#helpBody` and `#qaGrid` under the existing phone query, so the window scrolls instead of squeezing them** (pattern `capped-window-squeezes-its-scroller`, its last two carriers) | `n823/squeeze.mjs` by real taps, 7 cells (iPhone …[full text: IMPROVEMENT_ARCHIVE.md]
@@ -375,10 +383,6 @@ _(none)_
 - [x] 2026-12-09 | 960743aa | trope_atlas.html | **P3 (S820 G) printed from dark mode with Background graphics on, the sign tables, their heads and the cards are white: `--navy-deep` joins the print palette** (pattern `dark-literal-escapes-the-print-tokens`) | `g820/atlas.mjs` Grid / Stacked × EN Letter / HE A4 × backgrounds on / off: dark = light on 8 / 8 PDF pairs (the tree before: 76% of a …[full text: IMPROVEMENT_ARCHIVE.md]
 
 - [x] 2026-12-09 | 0138d12e | jewish-coloring-pages.html, scripts/build-coloring-hub.mjs | **P3 (S820 G) printed from dark mode the coloring pages hub takes the light palette** (pattern `new-page-print-block-without-the-ink-remap`; the title, text and letters were pale on white, the tiles dark with backgrounds on) | the detector 0 hits (35 kinds of difference before); 4 cells × backgrounds on / …[full text: IMPROVEMENT_ARCHIVE.md]
-
-- [x] 2026-12-04 | (S819 close-out) | branch/deploy note | **S819 = C on `trope_tutor.html` (clean) + `classroom_dashboard.html` (S760 → S819): 1 found (Escape from the account menu a drawer's Sign in opened left the focus behind the drawer; a shared script) and FIXED; from the queue, full screen's keyboard focus FIXED on the Font Maker (the pattern's last carrier).** Branch …[full text: IMPROVEMENT_ARCHIVE.md]
-
-- [x] 2026-12-04 | ffc9eb0 | js/ivrit-account.js | **P3 (S819 C) Escape from the account menu that a settings drawer's own Sign in button opened put the focus on the header chip, under the backdrop and outside the drawer's Tab loop; it returns to the button that opened the menu while that button is shown** (the Dashboard and both Trainers) | probe …[full text: IMPROVEMENT_ARCHIVE.md]
 
 ## Metrics
 
@@ -412,6 +416,8 @@ _(none)_
 
 - 2026-12-10 | **S823** | iters: 4 | tools: hebrew_dictionary ×2, Hebrew_Font_Maker | patterns fixed: capped-window-squeezes-its-scroller (its last 2 carriers) | pass run: D (dictionary + trope; FOUND 2 + 0, FIXED 2, 2 queued) | gates: none
 
+- 2026-12-10 | **S824** | iters: 5 | tools: Hebrew_Font_Maker ×2, every page (the shared header block), hebrew_dictionary, hebrew_blend_generator, flash_cards, name_tags, torah_trainer, tefillah_trainer | patterns fixed: label-claimed-by-a-button-inside-it (NEW; 2 carriers), …[full text: IMPROVEMENT_ARCHIVE.md]
+
 - 2026-12-04 | **S819** | iters: 3 | tools: js/ivrit-account.js (shared script), Hebrew_Font_Maker | patterns fixed: button-focus-lost-to-its-own-rebuild (5 of 5 carriers) | pass run: C (trope + dashboard; FOUND 1, FIXED 1) | gates: none
 
 - 2026-12-03 | **S808** | iters: 3 | tools: tefillah_trainer ×2, torah_trainer, dictionary, flash_cards, generator | patterns fixed: none | pass run: H (tefillah; FOUND 3 + 1 gate) | gates: 2 → shva as e, no doubles (queued P2)
@@ -422,13 +428,13 @@ _(none)_
 
 - 2026-12-03 | **S805** | iters: 3 | tools: flash_cards ×2, index, generator, dashboard, tefillah_trainer, torah_trainer | patterns fixed: popup-closed-by-scroll-drops-focus (NEW; 2 of 3 carriers) | pass run: C (atlas + flash; FOUND 0 + 1, FIXED) | gates: none
 
-- 2026-12-02 | **S804** | iters: 2 | tools: trope_atlas | patterns fixed: none | pass run: D (generator + atlas; FOUND 1, FIXED 1) | gates: none
-
 ### Tool coverage (last-touched date per tool)
 
-- **Snapshot S823 (2026-12-10):** hebrew_dictionary, Hebrew_Font_Maker (pass D on dictionary + trope: Select all matching and the Bulk Copy box under a transliteration style FIXED; the Help and QA windows on a phone FIXED) · S822: Hebrew_Font_Maker, torah_trainer, tefillah_trainer (pass N on fontmaker: the Auto-detect sheet and the "browse" target FIXED on a phone; the Trainers' badge on paper FIXED) · S821: hebrew_dictionary, classroom_dashboard, letter_discrimination (pass G on fontmaker + dictionary: three dark-mode prints FIXED) · S820: …[full text: IMPROVEMENT_ARCHIVE.md]
+- **Snapshot S824 (2026-12-10):** Hebrew_Font_Maker, every page (the shared header block), hebrew_dictionary, hebrew_blend_generator, flash_cards, name_tags, torah_trainer, tefillah_trainer (pass C on chrome + fontmaker: the lockup in a light contrast theme FIXED on every page; the License dropdown's name and the stage captions FIXED; Brill Academic's doubled macron FIXED on six pages) · S823: hebrew_dictionary, Hebrew_Font_Maker (pass D on dictionary + trope: Select all matching and the Bulk Copy box under a transliteration style FIXED; the …[full text: IMPROVEMENT_ARCHIVE.md]
 
 ### Pattern health (one status line per pattern — shape, owner, detection and record: docs/reference/loop-patterns.md)
+
+- `label-claimed-by-a-button-inside-it` | ACTIVE | owner C | det: scripts/loop/detect-label-claimed-by-a-button-inside-it.mjs | last S824 | streak 0 | hits 1
 
 - `capped-window-squeezes-its-scroller` | ACTIVE | owner N | det: recipe | last S823 | streak 0 | hits 2
 
@@ -446,7 +452,7 @@ _(none)_
 
 - `viewport-height-fit-without-a-floor` | ACTIVE | owner N | det: recipe | last S667 | streak 0 | hits 1
 
-- `svg-ink-keeps-the-page-theme-in-forced-colors` | ACTIVE | owner C | det: scripts/loop/probes/S666-staff-ink-follows-forced-colours.mjs | last S666 | streak 0
+- `svg-ink-keeps-the-page-theme-in-forced-colors` | ACTIVE | owner C | det: scripts/loop/probes/S666-staff-ink-follows-forced-colours.mjs | last S824 | streak 0
 
 - `skip-target-rings-the-whole-column` | ACTIVE | owner C | det: scripts/loop/detect-skip-target-rings-the-whole-column.mjs | last S666 | streak 0 | hits 18
 
@@ -822,7 +828,7 @@ _(none)_
 
 - K i18n / localization audit: 2026-11-30 (**S776 — 39th K, `0b0632a6..50cfc4cc` (88 commits, 9 CSV lines)**: `check-i18n` A–E clean (A's 17 baselined; the one C warning by design since S623); the 9 new keys referenced, in Hebrew with `{name}` filled; the blind arm over the added lines 0 (the Real Words titles are paper); `k776/live.mjs` 25 pages × cold EN light 1280 / HE dark 800 + a switch the …[full text: IMPROVEMENT_ARCHIVE.md]
 
-- C accessibility (one tool): 2026-12-04 (**S819 — `trope_tutor.html` (S760 → S819) + `classroom_dashboard.html` (S760 → S819)**: `c819/tut.mjs` × EN light 1280 / HE dark 800 / EN dark 390 / HE light 1280 — Learn, Phrases, Drill, Settings and a drill in progress: 0 nameless, 0 low contrast, Tab walks 71 / 42 stops clean, text spacing (WCAG 1.4.12) 0 new clips in 20 views, every kind of control …[full text: IMPROVEMENT_ARCHIVE.md]
+- C accessibility (one tool): 2026-12-10 (**S824 — the chrome bundle (index, resources, contact, privacy, terms, 404, account; S764 → S824) + `Hebrew_Font_Maker.html` (S764 → S824)**: `c824/` × EN light 1280 / HE dark 800 / EN dark 390 / HE light 1280. **Chrome:** 0 nameless, 0 click-only, 0 small targets, 0 low contrast, text spacing clean, Tab walks 18–92 stops clean, the What's-new card and …[full text: IMPROVEMENT_ARCHIVE.md]
 
 - A recurring-pattern sweep: 2026-12-03 (**S806 — 45th A, `b5774d1a..c7680346` (S746 → S805: 94 commits, 52 files, nearly all loop fixes), so the four ACTIVE recipe patterns never swept, suite-wide**: `a806/ax.mjs` the AX census, 25 pages × EN light 1280 / HE dark 800 — `symbol-only accessible name` 0 (the FM's disabled separator option exempt; the static arm's 42 sites named or hidden), …[full text: IMPROVEMENT_ARCHIVE.md]
 
@@ -846,4 +852,4 @@ _(none)_
 
 - F cross-tool consistency: 2026-12-01 (**S783 — 43rd F, share buttons and their links (S717's F-next)**: 6 carriers — the generator `#shareBtn`, the dictionary `#dictShareBtn`, Flash Cards `#copyShareLinkBtn` (+ the results' `#shareDeckBtn`, the same writer), the Torah and Tefillah Trainers' `#ttShareBtn`, `letter_discrimination.html` `#ldLinkBtn`; `f783/share.mjs` by real clicks × clipboard …[full text: IMPROVEMENT_ARCHIVE.md]
 
-**Next session (S824):** **Branch `claude/affectionate-ride-8l84cz` (S823, draft PR #447): open → continue; merged → fresh branch off `origin/main`.** `sw.js` **v1668**, FM **6.1**, corpus ?v=**10**, catalog ?v=**9**. ⚑ drift: main=6e0e0f8 sw=v1668 fm=6.1 migration=0014_saves_tool_tefillah_trainer.sql live=yes functions=eb3e7ad sdk=2.116.0 config=58edf33 keepalive=aed4e7b (main = the S820–S822 merge, sw v1665; the branch adds S823) ⚑ Stalest next (coverage): C fontmaker + chrome (S764); G dashboard (S765); H chrome (S766); N dashboard + name_tags (S767); M dashboard (S769); the oldest suite pass is E (S775). ⚑ `sefaria_enhancement_suite.html` landed outside the loop (S820 printed it: clean): its first N by S833 (it offers no accounts, so no P). ⚑ `detect-new-page-print-block-without-the-ink-remap.mjs` runs at every close-out (about 70 s); its `KNOWN` list is down to the Font Maker and `trope_review.html`. ⚑ `scripts/loop/regress.mjs` (session-start step 4) does not exist yet: skip it. ⚑ A fresh clone is shallow: `git fetch --unshallow origin` first. ⚑ Queue: the dictionary's whole-corpus transliteration freeze (S823 P3, chunk it), Brill Academic's doubled macron (S821 P4, six carriers of the transliteration loader), the RTL fold-arrow convention (F), the FM Enter flake (S807 P4), the generator's footer-alone page (S779 P4), the Translit first pass (S570 P3), the FM Width dialog's scan (S688 P3). ⚑ Awaiting: S681, S662, S653, S652.
+**Next session (S825):** **Branch `claude/affectionate-ride-8l84cz` (S823 + S824, draft PR #447): open → continue; merged → fresh branch off `origin/main`.** `sw.js` **v1672**, FM **6.1**, corpus ?v=**10**, catalog ?v=**9**. ⚑ drift: main=6e0e0f8 sw=v1672 fm=6.1 migration=0014_saves_tool_tefillah_trainer.sql live=yes functions=eb3e7ad sdk=2.116.0 config=58edf33 keepalive=aed4e7b (main = the S820–S822 merge, sw v1665; the branch adds S823 + S824) ⚑ Stalest next (coverage): G dashboard (S765); H chrome (S766); N dashboard + name_tags (S767); M dashboard (S769); D flash + letter_learner (S771); the oldest suite pass is E (S775). ⚑ `sefaria_enhancement_suite.html` landed outside the loop: its first N by S833 (no accounts, so no P). ⚑ `detect-new-page-print-block-without-the-ink-remap.mjs` runs at every close-out (about 70 s). ⚑ `scripts/loop/regress.mjs` does not exist yet: skip it. ⚑ A fresh clone is shallow: `git fetch --unshallow origin` first. ⚑ The Font Maker's Scale-all, Bold-generator, Auto-detect and installed-font windows were not opened by C (S824): the next C or H there opens them by real clicks. ⚑ Queue: the dictionary's whole-corpus transliteration freeze (S823 P3, chunk it), the `holiday-icons` block in mismatched forced colours (S666, open), the RTL fold-arrow convention (F), the FM Enter flake (S807 P4), the generator's footer-alone page (S779 P4), the Translit first pass (S570 P3), the FM Width dialog's scan (S688 P3). ⚑ Awaiting: S681, S662, S653, S652.
