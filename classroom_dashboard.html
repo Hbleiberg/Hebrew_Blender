@@ -2453,6 +2453,14 @@ button:focus-visible, a:focus-visible { outline:2px solid var(--focus-ring); out
     /* Never split a day row or a widget block across sheets (best-effort — a block
        taller than the page still breaks; browser overrides). */
     .day-item, .weather-block, .omer-block, .shabbat-block { break-inside: avoid; page-break-inside: avoid; }
+    /* A card's title never ends a sheet with its body on the next: when the rule above carries a card's first block over,
+       the title goes with it. */
+    .col-title { break-after: avoid; page-break-after: avoid; }
+    /* The picker's body is a flex column on screen, which Chrome breaks before whatever its title asks: on paper it is a
+       plain block too, and the margin stands in for its gap. */
+    #pickerCol .col-body { display: block; }
+    #pickerCol.collapsed .col-body { display: none; }
+    .picker-progress:not(:empty) { margin-block-start: 10px; }
     /* A rail (and the below zone) is a flex column of cards, and a card is itself a flex column that clips (overflow:hidden,
        for its rounded corners). Chrome sizes a flex box nested in a flex box before it breaks the page, so when the rule
        above moved a block to the next sheet its card kept the old height and cut the block off: with a board message of a

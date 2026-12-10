@@ -200,7 +200,9 @@ for its rounded corners. In the print block a rail is a plain block, its cards s
 margin on the rail, so a hidden last card leaves no hole), and in the below zone — whose `display` is an inline style
 `updateDashboardGrid` writes — the card is the block. Keep it that way: Chrome sizes a flex box nested in a flex box
 before it breaks the page, so a block that `break-inside: avoid` moves to the next sheet would be cut off by its card
-(`display: grid` on the rail does not help). The week sheet's time cells drop their ground on paper: on screen it hides
+(`display: grid` on the rail does not help). A card's title carries `break-after: avoid`, so it follows a block that moves
+to the next sheet, and the picker's body — a column flex box on screen, which breaks before whatever its title asks — is a
+plain block on paper for the same reason. The week sheet's time cells drop their ground on paper: on screen it hides
 the cells scrolling under the sticky column, and the dark theme's is a literal the print remap does not cover.
 
 ## Settings drawer (`classroom_dashboard.html`)
