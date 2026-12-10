@@ -1958,6 +1958,11 @@ html[lang="he"] .tp-label{letter-spacing:normal;text-transform:none;}
 /* The stage stays left-to-right (rulers, guides), but its gray centered captions are sentences: in the Hebrew interface they run
    right to left, so a caption's final period or ellipsis ends it instead of starting it. */
 html[dir="rtl"] svg text[text-anchor="middle"][fill="#9aa0aa"], html[dir="rtl"] #cropCaption { direction: rtl; }
+/* Those captions tell a teacher what to do on an empty stage, and their drawn gray reads 2.6:1 on the light paper: the light
+   theme darkens them (5.8:1 on white, 5.4:1 on the mark editor's cream); the dark paper keeps the drawn gray (5.8:1). The
+   template's ghost letter is a picture, not a caption, and keeps its own. */
+svg text[text-anchor="middle"][fill="#9aa0aa"]:not(#tplGlyphText) { fill: #5f6673; }
+body.dark svg text[text-anchor="middle"][fill="#9aa0aa"]:not(#tplGlyphText) { fill: #9aa0aa; }
 </style>
 </head>
 <body><a class="skip-link" href="#mainContent" data-i18n="fontmaker.a11y.skip_to_workspace">Skip to the workspace</a>
