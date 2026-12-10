@@ -5,7 +5,7 @@
 // its card: with a board message of about a dozen lines the Weather card printed its icon and nothing under it, and in
 // landscape during the Omer the count's English line never reached paper. On paper a rail is now plain blocks.
 //
-//   node scripts/loop/probes/S825-dashboard-print-keeps-every-card-whole.mjs     exit 1 when a print loses a block
+//   node scripts/loop/probes/S825-dashboard-print-cards-whole.mjs     exit 1 when a print loses a block
 //   ROOT=<a git archive of the tree> runs it on another copy (the control: the tree before S825 loses blocks).
 //
 // Needs poppler's pdftotext (skips loudly). No network: the weather, the place lookup and Hebcal are answered here

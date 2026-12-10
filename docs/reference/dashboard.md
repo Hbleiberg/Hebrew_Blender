@@ -194,6 +194,15 @@ a press on the drawer's edge handle still can't fall through to the backdrop's c
 Being a `settings` field it rides presets, share codes and `.ivrit` files; `applyI18n` re-calls
 the apply so a language switch can't restore an unlocked tooltip on a locked seam.
 
+### The board on paper
+On screen a rail (`.zone-col`) is a column flex box of cards and each card (`.dash-col`) is a column flex box that clips
+for its rounded corners. In the print block a rail is a plain block, its cards spaced by margins (with the same negative
+margin on the rail, so a hidden last card leaves no hole), and in the below zone — whose `display` is an inline style
+`updateDashboardGrid` writes — the card is the block. Keep it that way: Chrome sizes a flex box nested in a flex box
+before it breaks the page, so a block that `break-inside: avoid` moves to the next sheet would be cut off by its card
+(`display: grid` on the rail does not help). The week sheet's time cells drop their ground on paper: on screen it hides
+the cells scrolling under the sticky column, and the dark theme's is a literal the print remap does not cover.
+
 ## Settings drawer (`classroom_dashboard.html`)
 
 `#settingsModal` is still the overlay it was — `#settingsBackdrop` (a click closes), the `_settingsTrapKey` →
