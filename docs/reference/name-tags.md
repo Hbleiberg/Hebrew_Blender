@@ -60,6 +60,9 @@ the account chip and sync, `.ivrit` files, the AllTools registration of its keys
 - **Enter in a name field moves down to the same field of the next student** (nothing in the blank last row), and a
   phone's Return key says so: every field of a real row carries `enterkeyhint="next"`, the Rename field (where Enter
   saves the name) `enterkeyhint="done"`.
+- **The Class list menu reads the way its class's name does:** `ntRenderListPicker` sets the menu's `dir` from the first
+  letter of the open class's name (Latin or Hebrew; a name with neither keeps the page's direction), so a name wider
+  than a phone's box loses its end, never its first letters — the same rule as the Dashboard drawer's Class menu.
 - **The table is rebuilt only when its rows change.** A change to how the rows read — the transliteration's mode or
   style, the extra column, the header's Print box — updates each row in place (`ntRefreshTable`, which finds a row by
   its own `data-r`, so a row carried mid-drag keeps its student); a move redraws only the rows from its old place to its

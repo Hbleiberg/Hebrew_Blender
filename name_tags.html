@@ -1648,6 +1648,10 @@ function ntRenderListPicker() {
   if (!ntCur.stored) opt('', ntCur.name, ntRows().filter(r => !ntRowEmpty(r)).length);
   all.forEach(c => opt(c.id, c.id === ntCur.id ? ntCur.name : c.name, (c.id === ntCur.id ? ntRows() : c.students).filter(r => !ntRowEmpty(r)).length));
   sel.value = ntCur.stored ? ntCur.id : '';
+  // The menu reads the way its class's name does (a Latin name in the Hebrew interface, a Hebrew one in the English),
+  // so a name wider than a phone's box loses its end, never its first letters.
+  const fl = /[A-Za-zÀ-ɏ֐-׿יִ-ﭏ]/.exec(ntStr(ntCur.name));
+  if (fl) sel.dir = /[֐-׿יִ-ﭏ]/.test(fl[0]) ? 'rtl' : 'ltr'; else sel.removeAttribute('dir');
   const atMax = all.length >= ntMaxLists();
   document.getElementById('ntListNew').disabled = atMax;
   document.getElementById('ntListDup').disabled = atMax || !ntCur.stored;
