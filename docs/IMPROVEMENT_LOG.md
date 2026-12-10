@@ -70,10 +70,6 @@ printed/exported artifact a student receives, (3) dual-audience (Hebrew + secula
 
 - [ ] P3 (**NEW 2026-09-26**) | torah_trainer.html | **The karaoke highlight likely runs a word off in the 19 TIMING_SLIPS stretches** (Shemini 6 from Leviticus 11:8 on), where a timing file slips while its count still matches. | found 2026-09-26
 
-- [ ] P4 (**NEW S825 G — the picker card's print dress**) | classroom_dashboard.html | **The Student Picker card prints its class dropdown and "New round" as form controls** (and an "Edit classes…" button while no class exists): on paper they are dead chrome beside the picked name. | found S825
-
-- [ ] P4 (**NEW S825 G**) | classroom_dashboard.html | **A rail card's title can end a sheet with its body on the next** (the Weather title under a long board message): `break-after: avoid` on the card title, measured over the S825 probe's message lengths. | found S825
-
 - [ ] P4 (**S684 G, re-found S813 — not small**) | torah_trainer.html | **A printed reading can end on a sheet holding only the credits strip** (34 verses in Line by line on Letter, 36 on A4; Page view 36–40: the credits add a sheet in 5 of 40 fixture cells; findings S813): flattening `main`, `.tt-page` and `#ttReading` with the footer's `break-before:avoid` saved 4, cost 2 others and widened the …[full text: IMPROVEMENT_ARCHIVE.md]
 
 - [ ] P4 (**S563 G, re-found S779 — attempted, reverted**) | hebrew_blend_generator.html | **A long Real Words sheet or key can print its footer alone on a page** (16 of 484 seeded pages, Letter: Reverse, Reading, ID Parts of Speech, Gematria; findings S779): `break-before: avoid` on the footer makes Chrome move the whole `.rw-grid` over, leaving page 1 the header alone — fit the sheet instead. | …[full text: IMPROVEMENT_ARCHIVE.md]
@@ -348,6 +344,16 @@ _(none)_
 
 ## Done
 
+- [x] 2026-12-10 | (S826 close-out) | branch/deploy note | **S826 = H on the chrome bundle (S766 → S826): FOUND 2, FIXED 2 (a backup saved after a font was removed still carried it, and the file's summary line ignored My Fonts; the Erase warning left out class lists), then the two S825 dashboard print P4s FIXED (a card title alone at a sheet's foot; the picker card's controls on paper).** Eight …[full text: IMPROVEMENT_ARCHIVE.md]
+
+- [x] 2026-12-10 | 6133b3e9 | classroom_dashboard.html | **P4 (S825 G) the Student Picker card prints the class's name, not its controls: on paper the class switcher is plain text, the round and attendance buttons and the empty card's "Edit classes…" do not print, and a long class is not held to the screen's 220px scrolling box** | `g825/pkdress.mjs` under print media, light and dark source, a …[full text: IMPROVEMENT_ARCHIVE.md]
+
+- [x] 2026-12-10 | f18eb2ed | classroom_dashboard.html, scripts/loop/probes/S826-dashboard-print-title-with-card.mjs | **P4 (S825 G) a card's title stays with its card on paper: `break-after: avoid` on `.col-title`, and the picker's body — a column flex box on screen — is a plain block in print** (pattern `flex-item-clips-what-a-page-break-moved`, the picker's body) | `g825/orphan.mjs` 66 prints …[full text: IMPROVEMENT_ARCHIVE.md]
+
+- [x] 2026-12-10 | b9e669f8 | locales/ui-strings.csv, locales/en.json, locales/he.json | **P4 (NEW S826 H) the hub's Erase warning names class lists (EN + HE), as the backup note beside it does — the erase removes `ivritSuite_classes`, and the warning listed only presets, schedules, settings and fonts** | the question opened by the real button at EN light 1366, HE dark 1024, EN dark 800, HE light …[full text: IMPROVEMENT_ARCHIVE.md]
+
+- [x] 2026-12-10 | cee0f6a9 | index.html, scripts/loop/probes/S826-hub-backup-follows-my-fonts.mjs | **P2 (NEW S826 H) a backup saved on the hub after a font was removed no longer carries that font, and the "This file will contain:" line follows My Fonts: the removal drops the font from the export's cache at once, and a refresh that lands redraws the line** (it read "no saved items yet" beside an …[full text: IMPROVEMENT_ARCHIVE.md]
+
 - [x] 2026-12-10 | (S825 close-out) | branch/deploy note | **S825 = G on `classroom_dashboard.html` (S765 → S825): FOUND 2, FIXED 2 (a rail card cut off the block a page break moved to the next sheet — 28 of 120 prints lost a block, 0 after; a week printed from dark mode with backgrounds on had its Start / End column as near-black slabs), 2 P4 and 1 seed logged; the `.ivrit` round trip, the week …[full text: IMPROVEMENT_ARCHIVE.md]
 
 - [x] 2026-12-10 | 2c1f4982 | classroom_dashboard.html | **P2 (NEW S825 G) a week printed from dark mode with Background graphics on keeps its Start / End column on white: the time cells' ground (the literal `--navy-deep`, there for the sticky column on screen) is dropped on paper** (pattern `dark-literal-escapes-the-print-tokens`) | `g825/week.mjs` by the real Print button, plain / weekend / …[full text: IMPROVEMENT_ARCHIVE.md]
@@ -377,10 +383,6 @@ _(none)_
 - [x] 2026-12-09 | 4bc4f0b1 | Hebrew_Font_Maker.html | **P3 (NEW S822 N) under a finger the upload zone's "browse" (39×18 px, 22×18 in Hebrew; the letter zone's only way to a file on a phone) gets a 44 px hit box by the page's `::after` convention** | taps 10 px above / below and 16 px above: missed before (4 cells), hit after (7 / 7; a far tap still 0); desktop: no `::after`, a click and Enter …[full text: IMPROVEMENT_ARCHIVE.md]
 
 - [x] 2026-12-09 | c419f30f | Hebrew_Font_Maker.html | **P3 (NEW S822 N) on a phone the Auto-detect window keeps its sheet in view: `#adStage` gets a floor under the phone query, so the window scrolls instead of squeezing it** (pattern `capped-window-squeezes-its-scroller`, NEW) | sheet area before → after: 8 → 158 px with the letter picker open on a 320×568 phone, 8 → 135 in landscape, 48 → 158 …[full text: IMPROVEMENT_ARCHIVE.md]
-
-- [x] 2026-12-09 | (S821 close-out) | branch/deploy note | **S821 = G on `Hebrew_Font_Maker.html` (S761 → S821, clean: every export, the project file, the Preview PDF and 10 templates) + `hebrew_dictionary.html` (S765 → S821): 2 found (a Shoresh sheet's tiles paler from dark mode, FIXED; Brill Academic's doubled macron, P4 queued); from the queue, the Dashboard's and the letter study page's …[full text: IMPROVEMENT_ARCHIVE.md]
-
-- [x] 2026-12-09 | f052e542 | hebrew_dictionary.html | **P4 (NEW S821 G) a Shoresh sheet printed from dark mode with Background graphics on keeps the filled pattern tiles' light plate** (pattern `dark-literal-escapes-the-print-tokens`; the dark rule's 5% gold outranked the remapped tokens, so the tiles printed paler) | `g821/shfix.mjs` + `dcmp.py`: the Shoresh sheet × EN / HE × Letter / A4 × …[full text: IMPROVEMENT_ARCHIVE.md]
 
 ## Metrics
 
@@ -418,21 +420,21 @@ _(none)_
 
 - 2026-12-10 | **S825** | iters: 3 | tools: classroom_dashboard ×2 | patterns fixed: flex-item-clips-what-a-page-break-moved (NEW; 1 carrier), dark-literal-escapes-the-print-tokens (1 carrier) | pass run: G (dashboard; FOUND 2, FIXED 2, 2 P4 + 1 seed queued) | gates: none
 
+- 2026-12-10 | **S826** | iters: 5 | tools: index ×2, classroom_dashboard ×2 | patterns fixed: flex-item-clips-what-a-page-break-moved (1 carrier: the picker's body) | pass run: H (chrome; FOUND 2, FIXED 2; + the two S825 dashboard print P4s) | gates: none
+
 - 2026-12-04 | **S819** | iters: 3 | tools: js/ivrit-account.js (shared script), Hebrew_Font_Maker | patterns fixed: button-focus-lost-to-its-own-rebuild (5 of 5 carriers) | pass run: C (trope + dashboard; FOUND 1, FIXED 1) | gates: none
 
 - 2026-12-03 | **S808** | iters: 3 | tools: tefillah_trainer ×2, torah_trainer, dictionary, flash_cards, generator | patterns fixed: none | pass run: H (tefillah; FOUND 3 + 1 gate) | gates: 2 → shva as e, no doubles (queued P2)
 
 - 2026-12-03 | **S807** | iters: 5 | tools: dictionary ×2, dashboard, fontmaker, flash_cards | patterns fixed: symbol-only accessible name (a transient carrier), sub-floor touch target (2 twins) | pass run: N (atlas + chrome; FOUND 0) | gates: none
 
-- 2026-12-03 | **S806** | iters: 5 | tools: flash_cards, fontmaker, torah_trainer, tefillah_trainer, dashboard | patterns fixed: pointer-only-control (NEW; 2 carriers), parse-per-call on a growing store (2 carriers), popup-closed-by-scroll-drops-focus (its third carrier) | pass run: A (45th; 5 …[full text: IMPROVEMENT_ARCHIVE.md]
-
 ### Tool coverage (last-touched date per tool)
 
-- **Snapshot S825 (2026-12-10):** classroom_dashboard (pass G on dashboard: a card that cut off a block moved to the next sheet FIXED; the week sheet's time column from dark mode FIXED) · S824: Hebrew_Font_Maker, every page (the shared header block), hebrew_dictionary, hebrew_blend_generator, flash_cards, name_tags, torah_trainer, tefillah_trainer (pass C on chrome + fontmaker) · S823: hebrew_dictionary, Hebrew_Font_Maker (pass D on dictionary + trope)
+- **Snapshot S826 (2026-12-10):** index, classroom_dashboard (pass H on chrome: a removed font left the hub's backup FIXED, the Erase warning names class lists FIXED; the dashboard's stranded card title and picker card on paper FIXED) · S825: classroom_dashboard (pass G on dashboard: a card that cut off a block moved to the next sheet FIXED; the week sheet's time column from dark mode FIXED) · S824: Hebrew_Font_Maker, every page (the shared header block), hebrew_dictionary, hebrew_blend_generator, flash_cards, name_tags, torah_trainer, …[full text: IMPROVEMENT_ARCHIVE.md]
 
 ### Pattern health (one status line per pattern — shape, owner, detection and record: docs/reference/loop-patterns.md)
 
-- `flex-item-clips-what-a-page-break-moved` | ACTIVE | owner G | det: scripts/loop/probes/S825-dashboard-print-cards-whole.mjs | last S825 | streak 0 | hits 1
+- `flex-item-clips-what-a-page-break-moved` | ACTIVE | owner G | det: scripts/loop/probes/S825-dashboard-print-cards-whole.mjs | last S826 | streak 0 | hits 2
 
 - `label-claimed-by-a-button-inside-it` | ACTIVE | owner C | det: scripts/loop/detect-label-claimed-by-a-button-inside-it.mjs | last S824 | streak 0 | hits 1
 
@@ -846,10 +848,10 @@ _(none)_
 
 - L SEO & discoverability audit: 2026-12-01 (**S799 — 33rd L, S738 → S798 (85 commits; 9 crawler files: 4 pages' scripts, the 404's tool list, the sitemap's lastmods, 3 CSV lines — no title, description, canonical, JSON-LD or fold-out changed)**: `l799/static.py` over 103 files (102 pages + the generated `splash/apple-startup-links.html` fragment) — 91 indexable = the sitemap's 91, every one …[full text: IMPROVEMENT_ARCHIVE.md]
 
-- H teacher walkthrough / paper-cuts (one tool): 2026-12-04 (**S816 — `torah_trainer.html` (S757 → S816)**: `h816/lesson.mjs` a Chanukah lesson × EN light 1366×768 / HE dark 1024×768 — the Calendar tab's holiday list (17), Chanukah day 1 by a click, the Colors tab, a favorite saved (its name prefilled), the practice link copied (`?holiday=chanukah-1&v=7:1`) and opened in a fresh profile, a reload …[full text: IMPROVEMENT_ARCHIVE.md]
+- H teacher walkthrough / paper-cuts (one tool): 2026-12-10 (**S826 — the chrome bundle (index, resources, contact, privacy + terms, 404, account signed out; S766 → S826)**: `h826/` eight lessons × EN light 1366×768 / HE dark 1024×768, 0 page errors — the What's-new card to the extension page and back; a backup saved, restored on a fresh profile by Replace, by the Manual box and by Merge, then …[full text: IMPROVEMENT_ARCHIVE.md]
 
 - E freshness/site-health: 2026-11-30 (**S775 — 44th E, `fc7ff2d7..cd1a51d8` (87 commits, 21 files outside the ledger)**: `e775/arms.py` (52 CORE_ASSETS on disk, every indexable root page and its scripts precached, 18 busted corpora agree, 5,327 same-origin refs resolve, CSP first on 102 / 102, 16 account loaders with both origins and no other page with the project origin, 296 external loads …[full text: IMPROVEMENT_ARCHIVE.md]
 
 - F cross-tool consistency: 2026-12-01 (**S783 — 43rd F, share buttons and their links (S717's F-next)**: 6 carriers — the generator `#shareBtn`, the dictionary `#dictShareBtn`, Flash Cards `#copyShareLinkBtn` (+ the results' `#shareDeckBtn`, the same writer), the Torah and Tefillah Trainers' `#ttShareBtn`, `letter_discrimination.html` `#ldLinkBtn`; `f783/share.mjs` by real clicks × clipboard …[full text: IMPROVEMENT_ARCHIVE.md]
 
-**Next session (S826):** **Branch `claude/affectionate-ride-8l84cz` (S823–S825, draft PR #447): open → continue; merged → fresh branch off `origin/main`.** `sw.js` **v1674**, FM **6.1**, corpus ?v=**10**, catalog ?v=**9**. ⚑ drift: main=6e0e0f8 sw=v1674 fm=6.1 migration=0014_saves_tool_tefillah_trainer.sql live=yes functions=eb3e7ad sdk=2.116.0 config=58edf33 keepalive=aed4e7b (main = the S820–S822 merge, sw v1665; the branch adds S823–S825) ⚑ Stalest next (coverage): H chrome (S766); N dashboard + name_tags (S767); M dashboard (S769); G letter_learner + parsha_emojis (S770); D flash + letter_learner (S771); the oldest suite pass is E (S775). ⚑ `sefaria_enhancement_suite.html` landed outside the loop: its first N by S833. ⚑ `detect-new-page-print-block-without-the-ink-remap.mjs` runs at every close-out (about 70 s). ⚑ `scripts/loop/regress.mjs` does not exist yet: skip it. ⚑ A fresh clone is shallow: `git fetch --unshallow origin` first. ⚑ Print probes: reset `emulateMedia` (`media: null`) before `page.pdf`. ⚑ C (S824) did not open the FM's Scale-all, Bold-generator, Auto-detect and installed-font windows. ⚑ Queue: the dashboard picker card's print dress and a card title alone at a sheet foot (S825 P4), the dictionary's whole-corpus transliteration freeze (S823 P3), the `holiday-icons` block in mismatched forced colours (S666), the RTL fold-arrow convention (F), the FM Enter flake (S807 P4), the generator's footer-alone page (S779 P4). ⚑ Awaiting: S681, S662, S653, S652.
+**Next session (S827):** **Branch `claude/affectionate-ride-8l84cz` (S823–S826, draft PR #447): open → continue; merged → fresh branch off `origin/main`.** `sw.js` **v1678**, FM **6.1**, corpus ?v=**10**, catalog ?v=**9**. ⚑ drift: main=6e0e0f8 sw=v1678 fm=6.1 migration=0014_saves_tool_tefillah_trainer.sql live=yes functions=eb3e7ad sdk=2.116.0 config=58edf33 keepalive=aed4e7b (main = the S820–S822 merge, sw v1665; the branch adds S823–S826) ⚑ Stalest next (coverage): N dashboard + name_tags (S767); M dashboard (S769); G letter_learner + parsha_emojis (S770); D flash + letter_learner (S771); H generator (S772); the oldest suite pass is E (S775). ⚑ `sefaria_enhancement_suite.html` landed outside the loop: its first N by S833. ⚑ `detect-new-page-print-block-without-the-ink-remap.mjs` runs at every close-out (about 70 s). ⚑ `scripts/loop/regress.mjs` does not exist yet: skip it. ⚑ A fresh clone is shallow: `git fetch --unshallow origin` first. ⚑ Print probes: reset `emulateMedia` (`media: null`) before `page.pdf`. ⚑ The contact and suggest forms need an hCaptcha stub to walk a send (`loop-findings.md` → S826). ⚑ Queue: the dictionary's whole-corpus transliteration freeze (S823 P3), the `holiday-icons` block in mismatched forced colours (S666), the RTL fold-arrow convention (F), the FM Enter flake (S807 P4), the generator's footer-alone page (S779 P4). ⚑ Awaiting: S681, S662, S653, S652.
