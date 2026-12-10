@@ -2453,6 +2453,16 @@ button:focus-visible, a:focus-visible { outline:2px solid var(--focus-ring); out
     /* Never split a day row or a widget block across sheets (best-effort — a block
        taller than the page still breaks; browser overrides). */
     .day-item, .weather-block, .omer-block, .shabbat-block { break-inside: avoid; page-break-inside: avoid; }
+    /* A rail (and the below zone) is a flex column of cards, and a card is itself a flex column that clips (overflow:hidden,
+       for its rounded corners). Chrome sizes a flex box nested in a flex box before it breaks the page, so when the rule
+       above moved a block to the next sheet its card kept the old height and cut the block off: with a board message of a
+       dozen lines the Weather card printed its icon and nothing under it, and in landscape during the Omer the count's last
+       line never reached paper. On paper a rail is plain blocks, which grow with what moves — its margins stand in for the
+       flex gap, whichever cards are hidden — and in the below zone, whose display is an inline style, the card is the
+       block (pattern flex-item-clips-what-a-page-break-moved). */
+    .zone-col { display: block; margin-block-end: -16px; }
+    .zone-col > .dash-col { margin-block-end: 16px; }
+    #videoBelowSlot > .dash-col { display: block; }
 
     /* ── Weekly-grid sheet ────────────────────────────────────────────────────────────────
        The reference artifact a teacher wants on the desk is the week itself, and the editor
