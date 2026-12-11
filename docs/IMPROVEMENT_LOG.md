@@ -70,9 +70,15 @@ printed/exported artifact a student receives, (3) dual-audience (Hebrew + secula
 
 - [ ] P3 (**NEW 2026-09-26**) | torah_trainer.html | **The karaoke highlight likely runs a word off in the 19 TIMING_SLIPS stretches** (Shemini 6 from Leviticus 11:8 on), where a timing file slips while its count still matches. | found 2026-09-26
 
+- [ ] P4 (**NEW S829 M — the dashboard at its cap**) | classroom_dashboard.html | **In the Hebrew view the schedule strip's arrows point back toward the earlier class** (`SCHED_ARROW` has no `dir-arrow`; the board and the drawer's preview), and an arrow can begin a wrapped line. | found S829
+
+- [ ] P4 (**NEW S829 M; `row-siblings-with-mismatched-heights`**) | classroom_dashboard.html | **A field stands 33–35px beside a 28–30px button in five rows** (`#timerCustomInput` + Set, `#timerSoundSel` + Test, `#locationInput` + Update, `#presetName` + Save, `#swmSaveName` + Save); and the Volume row's reset button sits 1px above the toggle after it. | found S829
+
+- [ ] P4 (**S769, seen again S829 M — try CSS in the row before a rewording, which is gate 2**) | classroom_dashboard.html | **The Group Maker's mode button "Groups of N" takes two lines in both views** while its two neighbours take one. | found S829
+
 - [ ] P4 (**NEW S828 — the dashboard at its cap**) | classroom_dashboard.html | **Under a finger the old-schedule import offer's time field (`#swmImportStart`) is 12.48px, under iOS's 16px zoom floor**: S827's coarse-pointer rule names `.swm-time` only. Fix: name `.schedule-time-input` there. | found S828
 
-- [ ] P4 (**NEW S828 — read in the code only; measure first**) | flash_cards.html, reading_assignments.html | **The class menus (`#profileClassSel`; `#cvClassFilter`, `#dlgClass`, `#linkClassSel`) take the page's direction, so a long class name written the other way would show its end** (`menu-clips-the-start-of-an-other-direction-name`). | found S828
+- [ ] P4 (**S828; Flash Cards' FIXED S829 `db346de3`; read in the code only — measure first**) | reading_assignments.html | **The class menus (`#cvClassFilter`, `#dlgClass`, `#linkClassSel`) take the page's direction, so a long class name written the other way would show its end** (`menu-clips-the-start-of-an-other-direction-name`). | found S828
 
 - [ ] P4 (**S684 G, re-found S813 — not small**) | torah_trainer.html | **A printed reading can end on a sheet holding only the credits strip** (34 verses in Line by line on Letter, 36 on A4; Page view 36–40: the credits add a sheet in 5 of 40 fixture cells; findings S813): flattening `main`, `.tt-page` and `#ttReading` with the footer's `break-before:avoid` saved 4, cost 2 others and widened the …[full text: IMPROVEMENT_ARCHIVE.md]
 
@@ -350,6 +356,16 @@ _(none)_
 
 ## Done
 
+- [x] 2026-12-11 | (S829 close-out) | branch/deploy note | **S829 = M on `classroom_dashboard.html` (S769 → S829): FOUND 8, FIXED 3; + Flash Cards' class menu.** PR #447 continued. Drift: nothing moved. `sw.js` v1685 → v1689. No backend file, string or origin. Iterations 5 of 5. Gates: none. Screenshots delivered. `closeout.mjs` clean.
+
+- [x] 2026-12-11 | db346de3 | flash_cards.html | **P4 (S828) Flash Cards' class menu shows the start of a long class name written the other way** (`menu-clips-the-start-of-an-other-direction-name`) | `m829/fc.mjs` 54 pass; the tree before fails 15.
+
+- [x] 2026-12-11 | 2d72dc1c | classroom_dashboard.html | **P4 (NEW S829 M) the Shabbat lines' 12-hour time reads "4:11 PM" in the Hebrew view, not "PM 4:11"** | `m829/shab.mjs` 144 pass; the tree before fails 6.
+
+- [x] 2026-12-11 | 57abb489 | classroom_dashboard.html, docs/reference/dashboard.md | **P3 (NEW S829 M) a week-grid cell shows the start of a long class name written the other way** (`dir="auto"`; the same pattern) | `m829/cell.mjs` 96 pass; the tree before fails 33.
+
+- [x] 2026-12-11 | a1e78128 | js/ivrit-classes.js, docs/reference/class-roster.md, scripts/loop/probes/S829-class-editor-keyboard-button-named.mjs | **P2 (NEW S829 M) the class editor's Hebrew keyboard button shows its icon and name from the start** (an empty pill until pressed; `late-mounted-block-has-no-label`, NEW) | the probe 36 …[full text: IMPROVEMENT_ARCHIVE.md]
+
 - [x] 2026-12-10 | (S828 close-out) | branch/deploy note | **S828 = N on `name_tags.html` (S767 → S828) + `parsha_emojis.html` (S785 → S828) and the extension page's first N: FOUND 0; 4 small fixes.** PR #447 continued (S823–S828). Drift: nothing moved. `sw.js` v1681 → v1685. No backend file, string or origin. Iterations 5 of 5. Gates: none. Screenshots delivered. `closeout.mjs` clean.
 
 - [x] 2026-12-10 | 2ddf237e | name_tags.html, docs/reference/name-tags.md | **P4 (NEW S828 N) Name Tags' Class list menu shows the start of a long class name written the other way** (`dir` from the name's first letter) | `n828/ls.mjs` 6 cells pass; the tree before fails 12; pairs viewed.
@@ -383,16 +399,6 @@ _(none)_
 - [x] 2026-12-10 | 2c1f4982 | classroom_dashboard.html | **P2 (NEW S825 G) a week printed from dark mode with Background graphics on keeps its Start / End column on white: the time cells' ground (the literal `--navy-deep`, there for the sticky column on screen) is dropped on paper** (pattern `dark-literal-escapes-the-print-tokens`) | `g825/week.mjs` by the real Print button, plain / weekend / …[full text: IMPROVEMENT_ARCHIVE.md]
 
 - [x] 2026-12-10 | 1d650b13 | classroom_dashboard.html, scripts/loop/probes/S825-dashboard-print-cards-whole.mjs | **P2 (NEW S825 G) a printed board keeps every card whole: on paper a rail is plain blocks (in the below zone the card is), so a block the page break moves to the next sheet is no longer cut off by its card — with a board message of a dozen lines the Weather card printed its icon and …[full text: IMPROVEMENT_ARCHIVE.md]
-
-- [x] 2026-12-10 | (S824 close-out) | branch/deploy note | **S824 = C on the chrome bundle (index, resources, contact, privacy, terms, 404, account; S764 → S824) + `Hebrew_Font_Maker.html` (S764 → S824): the chrome pages FOUND 1, suite-wide (the header lockup's cream wordmark on a white bar in a light contrast theme), FIXED on all 95 carriers; the Font Maker FOUND 2, FIXED 2 (the License …[full text: IMPROVEMENT_ARCHIVE.md]
-
-- [x] 2026-12-10 | 717b550b | hebrew_dictionary.html, hebrew_blend_generator.html, flash_cards.html, name_tags.html, torah_trainer.html, tefillah_trainer.html, scripts/loop/probes/S824-translit-brill-one-macron-a-letter.mjs | **P4 (S821 G) Brill Academic writes one macron on a letter (`mayīm`, not `mayī̄m`): the library's accent macron after the scheme's own ī / ū is dropped in each page's …[full text: IMPROVEMENT_ARCHIVE.md]
-
-- [x] 2026-12-10 | 660938c4 | Hebrew_Font_Maker.html | **P3 (NEW S824 C) the stage's gray captions ("left margin", "letter width", "base 0", the crop and mark-editor hints) are readable on the light paper: `#5f6673` in the light theme by one keyed `fill` rule, the dark theme's `#9aa0aa` kept, the template's ghost letter left out of the rule** | `c824/hints.mjs` × EN light 1280 / HE dark 800 / EN …[full text: IMPROVEMENT_ARCHIVE.md]
-
-- [x] 2026-12-10 | 139bb857 | the header-icons block's 24 root carriers, parsha/ (54), holidays/ (17), docs/reference/shared-components.md, scripts/loop/probes/S824-lockup-keeps-a-navy-plate-in-light-contrast-themes.mjs | **P3 (NEW S824 C) in a light contrast theme the header and footer lockup keeps a navy plate of its own, so the cream "Ivrit" no longer sits on a white bar: one rule in the …[full text: IMPROVEMENT_ARCHIVE.md]
-
-- [x] 2026-12-10 | af7b6f6f | Hebrew_Font_Maker.html, scripts/loop/detect-label-claimed-by-a-button-inside-it.mjs | **P2 (NEW S824 C) the License dropdown has a name, and a click on the word "License" reaches the dropdown instead of opening the help: the label points at its field (`for`) and the field is named by the word alone (`aria-labelledby`), in Font Details and in the new-font window** …[full text: IMPROVEMENT_ARCHIVE.md]
 
 ## Metrics
 
@@ -436,15 +442,17 @@ _(none)_
 
 - 2026-12-10 | **S828** | iters: 5 | tools: name_tags ×2, classroom_dashboard ×2 | patterns fixed: menu-clips-the-start-of-an-other-direction-name (NEW; 2 carriers) | pass run: N (name_tags + parsha_emojis, + the extension page's first N; FOUND 0, 4 small fixes) | gates: none asked
 
-- 2026-12-04 | **S819** | iters: 3 | tools: js/ivrit-account.js (shared script), Hebrew_Font_Maker | patterns fixed: button-focus-lost-to-its-own-rebuild (5 of 5 carriers) | pass run: C (trope + dashboard; FOUND 1, FIXED 1) | gates: none
+- 2026-12-11 | **S829** | iters: 5 | tools: js/ivrit-classes.js (shared script), classroom_dashboard ×2, flash_cards | patterns fixed: late-mounted-block-has-no-label (NEW), menu-clips-the-start-of-an-other-direction-name (2 carriers) | pass run: M (dashboard; FOUND 8, FIXED 3) | gates: none asked
 
 ### Tool coverage (last-touched date per tool)
 
-- **Snapshot S828 (2026-12-10):** name_tags, classroom_dashboard (pass N on name_tags + parsha_emojis + the extension page: clean; 4 small fixes) · S827: classroom_dashboard, js/ivrit-classes.js · S826: index, classroom_dashboard · S825: classroom_dashboard · S824: Hebrew_Font_Maker, every page (the header block), hebrew_dictionary
+- **Snapshot S829 (2026-12-11):** js/ivrit-classes.js, classroom_dashboard, flash_cards (pass M on classroom_dashboard: FOUND 8, FIXED 3) · S828: name_tags, classroom_dashboard · S827: classroom_dashboard, js/ivrit-classes.js · S826: index, classroom_dashboard · S825: classroom_dashboard
 
 ### Pattern health (one status line per pattern — shape, owner, detection and record: docs/reference/loop-patterns.md)
 
-- `menu-clips-the-start-of-an-other-direction-name` | ACTIVE | owner K | det: recipe | last S828 | streak 0 | hits 2
+- `late-mounted-block-has-no-label` | ACTIVE | owner F | det: scripts/loop/probes/S829-class-editor-keyboard-button-named.mjs | last S829 | streak 0 | hits 1
+
+- `menu-clips-the-start-of-an-other-direction-name` | ACTIVE | owner K | det: recipe | last S829 | streak 0 | hits 4
 
 - `flex-item-clips-what-a-page-break-moved` | ACTIVE | owner G | det: scripts/loop/probes/S825-dashboard-print-cards-whole.mjs | last S826 | streak 0 | hits 2
 
@@ -838,7 +846,7 @@ _(none)_
 
 - N mobile & touch (one tool): 2026-12-10 (**S828 — `name_tags.html` (S767 → S828) + `parsha_emojis.html` (S785 → S828)**: `n828/` six real descriptors by taps, 78 and 19 views a cell, plus the extension page's first N. **FOUND 0; 4 small fixes** (`c90a4be5`, `a3b2ea40`, `0070ad03`, `2ddf237e`). Controls fired. **N-next:** letter_learner (S785), then generator + flash (S789).)
 
-- M aesthetics (one tool): 2026-12-04 (**S818 — `flash_cards.html` (S759 → S818, 9 page commits: the emoji category tree's arrows and rows, the card-sheet menu, Copy link's refusal, plain transliteration) + the chrome bundle (index, resources, contact, privacy, terms, 404, account; S759 → S818)**: `m818/shots.mjs` × EN light 1280 / HE dark 800 / EN dark 1280 / HE light 800 — setup, every panel …[full text: IMPROVEMENT_ARCHIVE.md]
+- M aesthetics (one tool): 2026-12-11 (**S829 — `classroom_dashboard.html` (S769 → S829)**: `m829/shots.mjs` × 6 cells, 303 shots; 0 page errors, 0 sideways overflow. **FOUND 8, FIXED 3**; 3 P4 queued. S818: …[full text: IMPROVEMENT_ARCHIVE.md]
 
 - K i18n / localization audit: 2026-11-30 (**S776 — 39th K, `0b0632a6..50cfc4cc` (88 commits, 9 CSV lines)**: `check-i18n` A–E clean (A's 17 baselined; the one C warning by design since S623); the 9 new keys referenced, in Hebrew with `{name}` filled; the blind arm over the added lines 0 (the Real Words titles are paper); `k776/live.mjs` 25 pages × cold EN light 1280 / HE dark 800 + a switch the …[full text: IMPROVEMENT_ARCHIVE.md]
 
@@ -866,4 +874,4 @@ _(none)_
 
 - F cross-tool consistency: 2026-12-01 (**S783 — 43rd F, share buttons and their links (S717's F-next)**: 6 carriers — the generator `#shareBtn`, the dictionary `#dictShareBtn`, Flash Cards `#copyShareLinkBtn` (+ the results' `#shareDeckBtn`, the same writer), the Torah and Tefillah Trainers' `#ttShareBtn`, `letter_discrimination.html` `#ldLinkBtn`; `f783/share.mjs` by real clicks × clipboard …[full text: IMPROVEMENT_ARCHIVE.md]
 
-**Next session (S829):** **Branch `claude/affectionate-ride-8l84cz` (S823–S828, draft PR #447): open → continue; merged → fresh branch off `origin/main`.** `sw.js` **v1685**, FM **6.1**, corpus ?v=**10**, catalog ?v=**9**. ⚑ drift: main=6e0e0f8 sw=v1685 fm=6.1 migration=0014_saves_tool_tefillah_trainer.sql live=yes functions=eb3e7ad sdk=2.116.0 config=58edf33 keepalive=aed4e7b (main = the S820–S822 merge, sw v1665; the branch adds S823–S828) ⚑ Stalest next (coverage): M dashboard (S769); G letter_learner + parsha_emojis (S770); D flash + letter_learner (S771); H generator (S772); the oldest suite pass is E (S775). ⚑ `sefaria_enhancement_suite.html`: its first N is done (S828); its first P is due by S833. ⚑ `detect-new-page-print-block-without-the-ink-remap.mjs` runs at every close-out (about 70 s). ⚑ `scripts/loop/regress.mjs` does not exist yet: skip it. ⚑ A fresh clone is shallow: `git fetch --unshallow origin` first. ⚑ Name Tags probes: mirror `esm.sh` + jsDelivr (`loop-findings.md` → S828). ⚑ Queue: the dictionary's whole-corpus transliteration freeze (S823 P3), the two S828 P4s, the `holiday-icons` block in mismatched forced colours (S666), the RTL fold-arrow convention (F), the FM Enter flake (S807 P4), the generator's footer-alone page (S779 P4). ⚑ Awaiting: S827 (gate 4), S681, S662, S653, S652.
+**Next session (S830):** **Branch `claude/affectionate-ride-8l84cz` (S823–S829, draft PR #447): open → continue; merged → fresh branch off `origin/main`.** `sw.js` **v1689**, FM **6.1**, corpus ?v=**10**, catalog ?v=**9**. ⚑ drift: main=6e0e0f8 sw=v1689 fm=6.1 migration=0014_saves_tool_tefillah_trainer.sql live=yes functions=eb3e7ad sdk=2.116.0 config=58edf33 keepalive=aed4e7b (main = the S820–S822 merge, sw v1665; the branch adds S823–S829) ⚑ Stalest next (coverage): G letter_learner + parsha_emojis (S770); D flash + letter_learner (S771); H generator (S772); M letter_learner + parsha_emojis (S773); the oldest suite pass is E (S775). ⚑ `sefaria_enhancement_suite.html`: its first P is due by S833. ⚑ `detect-new-page-print-block-without-the-ink-remap.mjs` runs at every close-out (about 70 s). ⚑ `scripts/loop/regress.mjs` does not exist yet: skip it. ⚑ A fresh clone is shallow: `git fetch --unshallow origin` first. ⚑ Dashboard probes: seed `hebrewDashboard_setupSeen`; the harness is `m829/` (`loop-findings.md` → S829). ⚑ Queue: the dictionary's whole-corpus transliteration freeze (S823 P3), the three S829 dashboard P4s, the S828 P4s, the `holiday-icons` block in mismatched forced colours (S666), the RTL fold-arrow convention (F), the FM Enter flake (S807 P4), the generator's footer-alone page (S779 P4). ⚑ Awaiting: S827 (gate 4), S681, S662, S653, S652.
