@@ -7282,6 +7282,10 @@ function renderClassBar() {
   sel.appendChild(all);
   classes.forEach(c => { const o = document.createElement('option'); o.value = c.id; o.textContent = c.name; sel.appendChild(o); });
   sel.value = cur;
+  // A closed menu clips at the end of its own direction, so it takes the chosen class's: a long name written the other
+  // way from the page (an English class in the Hebrew UI) keeps its first words. "All classes" follows the page.
+  const curCls = classes.find(c => c.id === cur), strong = curCls && /[A-Za-z\u00C0-\u024F\u0590-\u05FF\uFB1D-\uFB4F]/.exec(curCls.name);
+  if (strong) sel.dir = /[\u0590-\u05FF\uFB1D-\uFB4F]/.test(strong[0]) ? 'rtl' : 'ltr'; else sel.removeAttribute('dir');
   sel.disabled = !classes.length;
   tools.hidden = !cur;
   const n = document.getElementById('fcClassNote');
