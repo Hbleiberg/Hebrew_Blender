@@ -5620,15 +5620,17 @@ function holidayIconFor(title) {
     const candles = items.find(i => i.category === 'candles');
     const havdalah = items.find(i => i.category === 'havdalah');
     const timeOpts = clockOpts();
+    // An LTR isolate (LRI…PDI, invisible), as fmtClock(): unisolated, "4:11 PM" read "PM 4:11" in the Hebrew line.
+    const clock = d => '\u2066' + d.toLocaleTimeString('en-US', timeOpts) + '\u2069';
     const dayMonth = { weekday: 'long', month: 'long', day: 'numeric' };
     let html = '';
     if (candles && candles.date) {
       const d = new Date(candles.date);
-      if (!isNaN(d)) html += `<div class="shabbat-line">${I18n.t('dashboard.days.shabbat_candle', { date: d.toLocaleDateString('en-US', dayMonth), time: d.toLocaleTimeString('en-US', timeOpts) })}</div>`;
+      if (!isNaN(d)) html += `<div class="shabbat-line">${I18n.t('dashboard.days.shabbat_candle', { date: d.toLocaleDateString('en-US', dayMonth), time: clock(d) })}</div>`;
     }
     if (havdalah && havdalah.date) {
       const d = new Date(havdalah.date);
-      if (!isNaN(d)) html += `<div class="shabbat-line">${I18n.t('dashboard.days.shabbat_havdalah', { day: d.toLocaleDateString('en-US', { weekday: 'long' }), time: d.toLocaleTimeString('en-US', timeOpts) })}</div>`;
+      if (!isNaN(d)) html += `<div class="shabbat-line">${I18n.t('dashboard.days.shabbat_havdalah', { day: d.toLocaleDateString('en-US', { weekday: 'long' }), time: clock(d) })}</div>`;
     }
     if (!html) { el.style.display = 'none'; return; }
     el.innerHTML = html;
