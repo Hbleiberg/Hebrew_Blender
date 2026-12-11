@@ -5,6 +5,22 @@
 > by `scripts/compact-ledger.mjs`; they are records, not open work. Full history: `docs/IMPROVEMENT_ARCHIVE.md`.
 
 
+## S830 (2026-12-11) — pass G on `letter_learner.html` (S770 → S830); FOUND 2, FIXED 2 (a portrait coloring sheet without its letter, a cursive final letter's card on two sheets), plus two queued dashboard P4s (the import offer's time field under a finger, the schedule strip's arrows); 1 P4 queued
+
+- [ ] P4 (**NEW S830 Pass G — receipts**) | letter_learner.html, classroom_dashboard.html |
+  - **Harness `g830/` (scratchpad):** on `g825/lib.mjs` (`serve`, `openLL`, `pdf`, `pages`). `cards.mjs` prints every card × every tab × Block / Cursive / Vowels × EN / HE × Letter / A4 × light / dark with backgrounds on (2,144 PDFs; its plant fires for dark ≠ light, a second sheet and a sideways overflow); `sheet.mjs` and `geo.mjs` measure the coloring sheet in cqmin (31 letters × 2 modes × view × orientation × 1 / 2 / 4 a sheet × paper × four slider presets, 7,936 layouts); `print.mjs` presses the Coloring tab's Print and the bulk popup's.
+  - **How the page prints:** with a card open (`body.ll-dlg-open`) the card prints; the Coloring tab prints `#llCsPrintArea` under an `@page` written from `#llPageSize`; the bulk popup prints `#llBpPrintArea`. The page has no `.ivrit` engine of its own: its settings ride the hub's backup.
+  - **The portrait sheet (fixed):** portrait stacks the words above and below the letter, and the middle row was `minmax(0, 1fr)` — what the words left. With all five size sliders at 150% the letter got 0–0.9cqmin (the sheet printed without it, from the tab and 4-up from the popup); with only text or only pictures at 150%, 13–18cqmin. Landscape is not a carrier: there the vocabulary pictures give way. After: the letter keeps 20cqmin (its size at 50%) and grows into what is left; 7,412 of 7,936 layouts unchanged to 0.15cqmin, the 524 that moved are all portrait with a size turned up, and the default sheet is byte-identical.
+  - **The card (fixed):** under print media a cursive Final Mem or Final Nun card stood 990px against the 979px a Letter sheet has at 0.4in margins (960 at 0.5in): two sheets in EN and HE. Tightening the card's print-only spacing brings it to 950 (Block 913, vowels at most 889).
+  - **Refuted — Parsha Emojis is not a carrier of the squeezed middle:** its coloring sheet has a picture floor (`.et-cs-pic` `min-height:18cqmin`) and a text fit (`--k`, `etCsFitAll`).
+  - **Trap — a cursive word's range rectangle overlaps the picture above it by 0.9–1.8%** with no ink overlapping: Playpen Sans Hebrew's line box is tall. Judge by picture.
+  - **Trap — an arrow key on a range input moves the other way in the Hebrew interface:** set a slider with Home and ArrowUp presses.
+  - **Trap — `getComputedStyle(el, '::-webkit-calendar-picker-indicator').display` reads `block` although a rule hides it:** judge a time field's icon by picture or by whether the text fits.
+  - **Trap — A4 in points is 594.96 × 841.92:** round, do not truncate, when comparing a PDF's page size.
+  - **Not a defect:** under reduced motion a vowel story hint's motion lines (`g.ll-anim`) reach 2.1px past the left edge at A4 width; decoration, inside the margin.
+  - **The schedule strip's arrows (fixed):** a word joiner before the arrow does not keep it on its chip's line in Chromium (a break is always allowed beside an `inline-block`); a `white-space: nowrap` pair does, with the chip's `max-inline-size` leaving the arrow its room. A probe that asks "same line" must test the arrow's middle against the chip's top and bottom: a wrapped chip is tall and the arrow sits on its last line.
+  - **Dashboard strip harness:** `g830/arrow.mjs` on `n827/lib.mjs` — week, single-day (legacy `currentSchedule`) and long-name states × six phone descriptors and three desktops.
+
 ## S829 (2026-12-11) — pass M on `classroom_dashboard.html` (S769 → S829); FOUND 8, FIXED 3 (the class editor's unnamed keyboard button, the week grid's clipped class names, the Shabbat lines' time order), plus the Flash Cards carrier of S828's class-menu pattern; 3 P4 queued
 
 - [ ] P4 (**NEW S829 Pass M — receipts**) | classroom_dashboard.html, js/ivrit-classes.js, flash_cards.html |
