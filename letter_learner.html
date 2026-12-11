@@ -930,9 +930,15 @@ html[lang="he"] .ll-vgroup { letter-spacing:normal; text-transform:none; }
   grid-template-areas:"w0 c w1" "w2 c w3";
 }
 .ll-cs-sheet[data-orient="portrait"] .ll-cs-body {
-  grid-template-columns:minmax(0, 1fr) minmax(0, 1fr); grid-template-rows:minmax(0, auto) minmax(0, 1fr) minmax(0, auto);
+  grid-template-columns:minmax(0, 1fr) minmax(0, 1fr); grid-template-rows:minmax(0, auto) minmax(auto, 1fr) minmax(0, auto);
   grid-template-areas:"w0 w1" "c c" "w2 w3";
 }
+/* Portrait stacks the words above and below the middle, so the middle row is what the words leave: with the sizes turned
+   up it got nothing, and the sheet printed without its letter. The letter keeps 20cqmin (the size it has at 50%) and
+   grows into the room that is left, up to the size the slider asks for; the vocabulary pictures give way instead, as
+   they do on a landscape page. */
+.ll-cs-sheet[data-orient="portrait"] .ll-cs-center { min-height:auto; }
+.ll-cs-sheet[data-orient="portrait"] .ll-cs-art { flex:1 1 20cqmin; height:auto; max-height:calc(var(--cs-main-base) * var(--cs-main)); }
 .ll-cs-w0 { grid-area:w0; } .ll-cs-w1 { grid-area:w1; } .ll-cs-w2 { grid-area:w2; } .ll-cs-w3 { grid-area:w3; }
 .ll-cs-word { display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:0; min-width:0; text-align:center; }
 .ll-cs-pic { flex:0 1 auto; min-height:0; max-width:100%; width:calc(var(--cs-pic-base) * var(--cs-pic)); height:calc(var(--cs-pic-base) * var(--cs-pic)); }
