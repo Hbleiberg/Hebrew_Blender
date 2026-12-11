@@ -10150,6 +10150,7 @@ else ivritInit();
         const cell = document.createElement('button');
         cell.type = 'button';
         cell.className = 'swm-cell';
+        cell.dir = 'auto';   // the cell reads the way its class's name does: a name wider than the cell ends in "…", never starts with it (an English name in the Hebrew grid, a Hebrew one in the English)
         cell.dataset.day = d;
         cell.dataset.period = p;
         cell.tabIndex = (d === _swmFocus.day && p === _swmFocus.period) ? 0 : -1;

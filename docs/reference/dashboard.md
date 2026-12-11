@@ -789,6 +789,11 @@ until a control focused by keyboard clears the room the column takes (its `offse
 field inside the column only has to be in the box. A pointer press (`:active`) never moves the box — its click or
 drag-paint would miss the cell.
 
+Each day cell (`.swm-cell`) carries `dir="auto"`: the cell is an ellipsis box, and a clipped box drops the end of its
+own direction, so without it a class name written the other way from the interface (an English name in the Hebrew grid,
+a Hebrew one in the English) lost its first letters instead of its last. A digits-only or empty name falls back to the
+page's direction; the arrow keys still follow the page, not the cell.
+
 ## Hebrew calendar converter (`classroom_dashboard.html`)
 
 The dashboard's Hebrew date and Omer count come from its inline Reingold-Dershowitz block (`gregorianToJDN`,
