@@ -1609,9 +1609,10 @@ html[lang="he"] .hk-subhead{letter-spacing:normal;text-transform:none;}
     #presetBackupBox { font-size: 16px !important; }
     /* The fields the list above missed: the week editor's time fields (12.48px, a 1.28× zoom) and the message editors
        (contenteditable, 15.2px; the Intermission editor sets its own size). A tap anywhere on a time field opens the
-       phone's own picker, so its icon goes and "10:40 AM" keeps the 76px of the sticky Start / End column. */
-    .swm-time { font-size: 16px; padding-inline: 4px; }
-    .swm-time::-webkit-calendar-picker-indicator { display: none; }
+       phone's own picker, so its icon goes and "10:40 AM" keeps the 76px of the sticky Start / End column. Named by
+       the class every schedule time field carries, so the old-schedule import offer's first-start field is one too. */
+    .schedule-time-input { font-size: 16px; padding-inline: 4px; }
+    .schedule-time-input::-webkit-calendar-picker-indicator { display: none; }
     .editor:not(.im-text) { font-size: 16px; }
   }
   .editor {
