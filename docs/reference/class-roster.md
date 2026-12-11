@@ -192,7 +192,9 @@ Tags class panel, Flash Cards' profile manager, the reading-assignments class po
   library, which only that page's CSP allows, so that page hands the editor the function; where a host gives
   none the column shows only what was typed. `host.mountKeyboard(cfg)`: a page that carries the shared
   `hebrew-keyboard` block hands its `mountHebrewKeyboard`, and the editor then shows a keyboard toggle for its
-  Hebrew cells. No page gains a CSP origin.
+  Hebrew cells — the editor calls the controller's `applyI18n()` right after the mount, because the block
+  labels its button only there and in `setOpen()` (a page does that at load; this window is built later, and
+  without the call the button is an empty pill with no name). No page gains a CSP origin.
 - **"Used in" chips** per class, read from this device's storage without any request: *Dashboard* (it is the
   live class here, or a preset names it), *Name Tags* (it is the open class here), *Flash Cards (n
   profiles)*, *Reading assignments (linked / not linked)*.

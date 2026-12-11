@@ -1689,6 +1689,9 @@
       dialog.addEventListener('focusin', function (e) { var x = e.target; if (x && x.classList && x.classList.contains('ivc-cell') && x.getAttribute('data-f') === 'he') kbdTarget = x; });
       var kbdInput = function () { return (kbdTarget && dialog.contains(kbdTarget)) ? kbdTarget : dialog.querySelector('input.ivc-cell[data-f="he"]'); };
       try { kbd = opts.host.mountKeyboard({ container: kbdPanel, toggleBtn: kbdBtn, getInput: kbdInput, onChange: function () { var x = kbdInput(); if (x) x.dispatchEvent(new Event('change', { bubbles: true })); } }); } catch (e) { kbd = null; }
+      // The block labels its button only from applyI18n() and setOpen(): a page calls the first at load, but this one is
+      // mounted when the window opens, so without this call the button is an empty pill with no name until pressed.
+      if (kbd && typeof kbd.applyI18n === 'function') { try { kbd.applyI18n(); } catch (e) {} }
     }
     overlay.appendChild(dialog);
     overlay.addEventListener('mousedown', function (e) { if (e.target === overlay) closeEditor(); });
