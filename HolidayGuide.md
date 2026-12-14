@@ -886,9 +886,7 @@ trees, eat fruits that grow in the Land of Israel, and think about caring for th
 **על החג:** ט״ו בשבט הוא ראש השנה לאילנות. בארץ ישראל השקדייה מתחילה לפרוח, נוטעים עצים, אוכלים מפירות הארץ וחושבים על
 שמירת הטבע.
 
-```html
-<path d="M21 29 V36.5 C21 39.5 19.5 41 17 42 H31 C28.5 41 27 39.5 27 36.5 V29Z" fill="var(--hol-gold)"/><path d="M24 5 C30 5 34 8.5 34.5 13 C39.5 13.5 42.5 17.5 42 22 C41.5 27 37 30 32 29.5 C29.5 31.5 18.5 31.5 16 29.5 C11 30 6.5 27 6 22 C5.5 17.5 8.5 13.5 13.5 13 C14 8.5 18 5 24 5Z" fill="var(--hol-green)"/><circle cx="17" cy="20" r="2.1" fill="var(--hol-red)" stroke-width="1.3"/><circle cx="27.5" cy="13.5" r="2.1" fill="var(--hol-red)" stroke-width="1.3"/><circle cx="33" cy="22" r="2.1" fill="var(--hol-red)" stroke-width="1.3"/><circle cx="23" cy="24.5" r="2.1" fill="var(--hol-red)" stroke-width="1.3"/><path d="M6 42 H42" stroke-width="2.4"/>
-```
+**Symbol:** holiday-icons:tubishvat
 
 #### 1. Tree · עֵץ
 

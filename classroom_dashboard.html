@@ -5358,12 +5358,21 @@ const ICON_RESET_SM = '<svg class="hi hi-sm hi-reset" viewBox="0 0 24 24" width=
   const HOLIDAY_CACHE_KEY = 'hebrewDashboard_holidayCache';
   const HOLIDAY_MAX_AGE = 12 * 60 * 60 * 1000; // 12h
 
-  const holidayFeedUrl = year => 'https://www.hebcal.com/hebcal?v=1&cfg=json&maj=on&min=off&nx=off&year=' + year + '&month=x&ss=off&mf=off&c=off&geo=none&M=on&s=off';
+  const HOLIDAY_CACHE_FEED = 2;   // the feed's shape: a list cached before the minor holidays were asked for holds no Tu BiShvat
+  const holidayFeedUrl = year => 'https://www.hebcal.com/hebcal?v=1&cfg=json&maj=on&min=on&nx=off&year=' + year + '&month=x&ss=off&mf=off&c=off&geo=none&M=on&s=off';
+  // Is this feed item a day the line counts down to? Every major holiday, and of the feed's minor ones only Tu BiShvat:
+  // the feed files it beside Purim Katan, Shushan Purim, Pesach Sheni, Tu B'Av and Leil Selichot, which a class does not
+  // count the days to, so the minor ones are asked for and all but the named one dropped here.
+  const HOLIDAY_MINOR_COUNTED = /^tu bishvat$/i;
+  function holidayCounts(it) {
+    if (it.category && it.category !== 'holiday') return false;
+    return it.subcat !== 'minor' || HOLIDAY_MINOR_COUNTED.test(String(it.title || '').trim());
+  }
   // Does the list hold a holiday today or later? The countdown's own test (renderHolidayCountdown).
   function holidayAhead(items) {
     const n = new Date(), today = new Date(n.getFullYear(), n.getMonth(), n.getDate());
     return (items || []).some(it => {
-      if (it.category && it.category !== 'holiday') return false;
+      if (!holidayCounts(it)) return false;
       const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(it.date || '');
       return !!m && new Date(+m[1], +m[2] - 1, +m[3]) >= today;
     });
@@ -5371,7 +5380,7 @@ const ICON_RESET_SM = '<svg class="hi hi-sm hi-reset" viewBox="0 0 24 24" width=
 
   // The feed's items for the countdown: this calendar year's, plus the next year's once nothing is left ahead. The
   // feed is one calendar year: after its last holiday (the day after Chanukah, in a year when Chanukah ends before
-  // 31 December) nothing later exists, and the line would be gone until 1 January with Purim ahead. The year after
+  // 31 December) nothing later exists, and the line would be gone until 1 January with Tu BiShvat ahead. The year after
   // the feed's own last item, since its "now" is the server's clock. Cached on success only.
   async function loadHolidayItems() {
     const data = await (await fetch(holidayFeedUrl('now'))).json();
@@ -5381,17 +5390,17 @@ const ICON_RESET_SM = '<svg class="hi hi-sm hi-reset" viewBox="0 0 24 24" width=
       const more = await (await fetch(holidayFeedUrl((last ? +last[1] : new Date().getFullYear()) + 1))).json();
       items = items.concat((more && more.items) || []);
     }
-    try { sessionStorage.setItem(HOLIDAY_CACHE_KEY, JSON.stringify({ items, ts: Date.now() })); } catch (e) {}
+    try { sessionStorage.setItem(HOLIDAY_CACHE_KEY, JSON.stringify({ items, ts: Date.now(), feed: HOLIDAY_CACHE_FEED })); } catch (e) {}
     return items;
   }
   let _holidayLoad = null;   // the request in flight: a second caller before it lands (applyI18n's re-render at load) shares it
 
   async function fetchHolidays() {
-    // Reuse cached items if fresh (<12h) and still holding a day ahead (a list cached on the year's last holiday has
-    // none the morning after)
+    // Reuse cached items if fresh (<12h), from today's feed and still holding a day ahead (a list cached on the year's
+    // last holiday has none the morning after)
     try {
       const c = JSON.parse(sessionStorage.getItem(HOLIDAY_CACHE_KEY) || 'null');
-      if (c && c.items && (Date.now() - c.ts) < HOLIDAY_MAX_AGE && holidayAhead(c.items)) { renderHolidayCountdown(c.items); return; }
+      if (c && c.items && c.feed === HOLIDAY_CACHE_FEED && (Date.now() - c.ts) < HOLIDAY_MAX_AGE && holidayAhead(c.items)) { renderHolidayCountdown(c.items); return; }
     } catch (e) {}
     try {
       if (!_holidayLoad) _holidayLoad = loadHolidayItems().finally(() => { _holidayLoad = null; });
@@ -5430,6 +5439,7 @@ const HOLIDAY_ICONS = {
   shminiatzeret: '<path d="M14 29 H34 A7 7 0 0 0 33.5 15 A9.5 9.5 0 0 0 15.5 14.5 A7.5 7.5 0 0 0 14 29Z" fill="var(--hol-paper)"/><path d="M16.5 34 L14.5 39.5 M24 34 L22 39.5 M31.5 34 L29.5 39.5" stroke="var(--hol-blue)" stroke-width="2.6"/>',
   simchattorah: '<rect x="11" y="13" width="26" height="22" fill="var(--hol-paper)"/><rect x="5" y="9" width="7" height="30" rx="2.5" fill="var(--hol-gold-lt)"/><rect x="36" y="9" width="7" height="30" rx="2.5" fill="var(--hol-gold-lt)"/><path d="M8.5 9 V5 M8.5 39 V43 M39.5 9 V5 M39.5 39 V43" stroke-width="2.6"/><path d="M16 19 H32 M16 24 H32 M16 29 H26" stroke-width="1.5"/>',
 chanukah: '<path d="M4 31 H44" stroke-width="2.6"/><path d="M24 31 V37 M15 40 H33" stroke-width="2.6"/> <rect x="4.1" y="23" width="2.8" height="8" rx="0.7" fill="var(--hol-gold-lt)"/><path d="M5.5 22 c-1.65 -1.65 -1.35 -4.05 0 -5.7 c1.35 1.65 1.65 4.05 0 5.7Z" fill="var(--hol-flame)" stroke="var(--hol-line)" stroke-width="1.4"/> <rect x="8.7" y="23" width="2.8" height="8" rx="0.7" fill="var(--hol-gold-lt)"/><path d="M10.1 22 c-1.65 -1.65 -1.35 -4.05 0 -5.7 c1.35 1.65 1.65 4.05 0 5.7Z" fill="var(--hol-flame)" stroke="var(--hol-line)" stroke-width="1.4"/> <rect x="13.3" y="23" width="2.8" height="8" rx="0.7" fill="var(--hol-gold-lt)"/><path d="M14.7 22 c-1.65 -1.65 -1.35 -4.05 0 -5.7 c1.35 1.65 1.65 4.05 0 5.7Z" fill="var(--hol-flame)" stroke="var(--hol-line)" stroke-width="1.4"/> <rect x="17.9" y="23" width="2.8" height="8" rx="0.7" fill="var(--hol-gold-lt)"/><path d="M19.3 22 c-1.65 -1.65 -1.35 -4.05 0 -5.7 c1.35 1.65 1.65 4.05 0 5.7Z" fill="var(--hol-flame)" stroke="var(--hol-line)" stroke-width="1.4"/> <rect x="27.3" y="23" width="2.8" height="8" rx="0.7" fill="var(--hol-gold-lt)"/><path d="M28.7 22 c-1.65 -1.65 -1.35 -4.05 0 -5.7 c1.35 1.65 1.65 4.05 0 5.7Z" fill="var(--hol-flame)" stroke="var(--hol-line)" stroke-width="1.4"/> <rect x="31.9" y="23" width="2.8" height="8" rx="0.7" fill="var(--hol-gold-lt)"/><path d="M33.3 22 c-1.65 -1.65 -1.35 -4.05 0 -5.7 c1.35 1.65 1.65 4.05 0 5.7Z" fill="var(--hol-flame)" stroke="var(--hol-line)" stroke-width="1.4"/> <rect x="36.5" y="23" width="2.8" height="8" rx="0.7" fill="var(--hol-gold-lt)"/><path d="M37.9 22 c-1.65 -1.65 -1.35 -4.05 0 -5.7 c1.35 1.65 1.65 4.05 0 5.7Z" fill="var(--hol-flame)" stroke="var(--hol-line)" stroke-width="1.4"/> <rect x="41.1" y="23" width="2.8" height="8" rx="0.7" fill="var(--hol-gold-lt)"/><path d="M42.5 22 c-1.65 -1.65 -1.35 -4.05 0 -5.7 c1.35 1.65 1.65 4.05 0 5.7Z" fill="var(--hol-flame)" stroke="var(--hol-line)" stroke-width="1.4"/> <rect x="22.5" y="18" width="3" height="13" rx="0.75" fill="var(--hol-gold)"/><path d="M24 17 c-1.87 -1.87 -1.53 -4.59 0 -6.46 c1.53 1.87 1.87 4.59 0 6.46Z" fill="var(--hol-flame)" stroke="var(--hol-line)" stroke-width="1.4"/>',
+  tubishvat: '<path d="M21 29 V36.5 C21 39.5 19.5 41 17 42 H31 C28.5 41 27 39.5 27 36.5 V29Z" fill="var(--hol-gold)"/><path d="M24 5 C30 5 34 8.5 34.5 13 C39.5 13.5 42.5 17.5 42 22 C41.5 27 37 30 32 29.5 C29.5 31.5 18.5 31.5 16 29.5 C11 30 6.5 27 6 22 C5.5 17.5 8.5 13.5 13.5 13 C14 8.5 18 5 24 5Z" fill="var(--hol-green)"/><circle cx="17" cy="20" r="2.1" fill="var(--hol-red)" stroke-width="1.3"/><circle cx="27.5" cy="13.5" r="2.1" fill="var(--hol-red)" stroke-width="1.3"/><circle cx="33" cy="22" r="2.1" fill="var(--hol-red)" stroke-width="1.3"/><circle cx="23" cy="24.5" r="2.1" fill="var(--hol-red)" stroke-width="1.3"/><path d="M6 42 H42" stroke-width="2.4"/>',
   purim: '<path d="M5 20 C5 11.5 13.5 12 24 16.5 C34.5 12 43 11.5 43 20 C43 30 37 34 30.5 32 C27.5 31 25.5 28 24 28 C22.5 28 20.5 31 17.5 32 C11 34 5 30 5 20Z" fill="var(--hol-blue)"/><ellipse cx="15.5" cy="21.5" rx="4.2" ry="3" fill="var(--hol-ground)"/><ellipse cx="32.5" cy="21.5" rx="4.2" ry="3" fill="var(--hol-ground)"/><path d="M9 15.5 L7 11 M39 15.5 L41 11 M24 15 V11" stroke="var(--hol-gold)" stroke-width="2"/><path d="M38.5 30.5 L45 42" stroke-width="2.4"/>',
   pesach: '<rect x="7" y="7" width="34" height="34" rx="2.5" fill="var(--hol-gold-lt)"/><path d="M7 15 H41 M7 23.5 H41 M7 32 H41" stroke-width="1.4" stroke-dasharray="2 2.6"/><circle cx="13" cy="11" r="1" fill="var(--hol-gold)" stroke="none"/><circle cx="24" cy="19.5" r="1" fill="var(--hol-gold)" stroke="none"/><circle cx="35" cy="11" r="1" fill="var(--hol-gold)" stroke="none"/><circle cx="13" cy="28" r="1" fill="var(--hol-gold)" stroke="none"/><circle cx="35" cy="28" r="1" fill="var(--hol-gold)" stroke="none"/><circle cx="24" cy="36.5" r="1" fill="var(--hol-gold)" stroke="none"/>',
   shavuot: '<path d="M5 42 V14 A8.5 8.5 0 0 1 22 14 V42Z" fill="var(--hol-paper)"/><path d="M26 42 V14 A8.5 8.5 0 0 1 43 14 V42Z" fill="var(--hol-paper)"/><path d="M9.5 20 H17.5 M9.5 25 H17.5 M9.5 30 H17.5 M9.5 35 H17.5 M30.5 20 H38.5 M30.5 25 H38.5 M30.5 30 H38.5 M30.5 35 H38.5" stroke-width="1.6"/>',
@@ -5439,7 +5449,7 @@ chanukah: '<path d="M4 31 H44" stroke-width="2.6"/><path d="M24 31 V37 M15 40 H3
 const HOLIDAY_ICON_RULES = [
   [/rosh hashana|rosh hashanah/, 'roshhashana'], [/yom kippur/, 'yomkippur'], [/sukkot|hoshana raba/, 'sukkot'],
   [/sh(e)?mini atzeret/, 'shminiatzeret'], [/simchat torah/, 'simchattorah'], [/chanukah|hanukkah/, 'chanukah'],
-  [/purim/, 'purim'], [/pesach|passover/, 'pesach'], [/shavuot/, 'shavuot'], [/tish.?a b.?av/, 'tishabav'],
+  [/tu b.{0,2}sh.?vat/, 'tubishvat'], [/purim/, 'purim'], [/pesach|passover/, 'pesach'], [/shavuot/, 'shavuot'], [/tish.?a b.?av/, 'tishabav'],
 ];
 function holidayIconFor(title) {
   const t = String(title || '').toLowerCase();
@@ -5488,7 +5498,7 @@ function holidayIconFor(title) {
     };
     let next = null, nextDate = null;
     for (const it of items) {
-      if (it.category && it.category !== 'holiday') continue;
+      if (!holidayCounts(it)) continue;
       const dt = parseDay(it.date);
       if (!dt) continue;
       if (dt >= today) { next = it; nextDate = dt; break; }
