@@ -1439,9 +1439,7 @@ celebrate with flags, songs, dancing, fireworks and picnics.
 **על החג:** יום העצמאות הוא יום הולדתה של מדינת ישראל, שקמה בשנת 1948. חוגגים בדגלים, בשירה ובריקודים, בזיקוקים
 ובמנגל.
 
-```html
-<rect x="9" y="8" width="34" height="23" fill="var(--hol-paper)"/><rect x="9" y="11.5" width="34" height="3.2" fill="var(--hol-blue)" stroke="none"/><rect x="9" y="24.3" width="34" height="3.2" fill="var(--hol-blue)" stroke="none"/><path d="M26 15.9 L29.1 21.3 H22.9Z M26 23.1 L29.1 17.7 H22.9Z" stroke="var(--hol-blue)" stroke-width="1.5"/><path d="M9 4.5 V44" stroke-width="2.8"/>
-```
+**Symbol:** holiday-icons:yomhaatzmaut
 
 #### 1. Flag · דֶּגֶל
 

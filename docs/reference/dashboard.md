@@ -870,14 +870,16 @@ an empty cup in every other branch (`Chanukah: 8th Day` shows all eight); every 
 `holidayIconFor()`. `.hol-ico` is sized in em, so the `--holiday-size` slider and the fullscreen scale rule
 size it with the text, and the dark block of the CSS swaps its palette without a re-render.
 
-**The line counts down to the feed's major holidays, to Tu BiShvat and to Lag BaOmer.** The request asks Hebcal for its major
-and its minor holidays (`maj=on&min=on`), and `holidayCounts(it)` — the one test both `holidayAhead()` and
-`renderHolidayCountdown()` read — keeps every item that is not `subcat: 'minor'` and, of the minor ones, only a
-title `HOLIDAY_MINOR_COUNTED` names (Tu BiShvat, Lag BaOmer): the feed files them beside Purim Katan, Shushan
-Purim, Pesach Sheni, Tu B'Av and Leil Selichot, so asking for the majors alone skipped both and counted from
-Chanukah straight to Purim. Another minor day joins by its title in that pattern (and a family in the holiday-icons block,
-or it shows the calendar page); the modern days (`mod=on`) are not asked for. A cached list carries the feed's
-shape (`feed: HOLIDAY_CACHE_FEED`), so one cached from the older request is not reused.
+**The line counts down to the feed's major holidays, and to Tu BiShvat, Yom HaAtzmaut and Lag BaOmer.** The request
+asks Hebcal for its major, minor and modern holidays (`maj=on&min=on&mod=on`), and `holidayCounts(it)` — the one
+test both `holidayAhead()` and `renderHolidayCountdown()` read — keeps every item that is neither `subcat: 'minor'`
+nor `'modern'` and, of those two groups, only a title `HOLIDAY_ALSO_COUNTED` names: the feed files Tu BiShvat and
+Lag BaOmer beside Purim Katan, Shushan Purim, Pesach Sheni, Tu B'Av and Leil Selichot, and Yom HaAtzmaut (which it
+writes `Yom HaAtzma’ut`, on the observed day) beside Yom HaAliyah, Yom HaShoah, Yom HaZikaron, Yom Yerushalayim and
+Sigd, so asking for the majors alone counted from Chanukah straight to Purim and from Pesach straight to Shavuot.
+Another day joins by its title in that pattern (and a family in the holiday-icons block, or it shows the calendar
+page). A cached list carries the feed's shape (`feed: HOLIDAY_CACHE_FEED`, raised whenever the request changes), so
+one cached from an older request is not reused.
 
 **The feed is one calendar year, so the page asks for the next one once this year's holidays are over.**
 `fetchHolidays()` requests `year=now`; when that list holds no holiday today or later (`holidayAhead()`, the
