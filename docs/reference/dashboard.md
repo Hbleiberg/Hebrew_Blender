@@ -870,12 +870,12 @@ an empty cup in every other branch (`Chanukah: 8th Day` shows all eight); every 
 `holidayIconFor()`. `.hol-ico` is sized in em, so the `--holiday-size` slider and the fullscreen scale rule
 size it with the text, and the dark block of the CSS swaps its palette without a re-render.
 
-**The line counts down to the feed's major holidays and to Tu BiShvat.** The request asks Hebcal for its major
+**The line counts down to the feed's major holidays, to Tu BiShvat and to Lag BaOmer.** The request asks Hebcal for its major
 and its minor holidays (`maj=on&min=on`), and `holidayCounts(it)` — the one test both `holidayAhead()` and
 `renderHolidayCountdown()` read — keeps every item that is not `subcat: 'minor'` and, of the minor ones, only a
-title `HOLIDAY_MINOR_COUNTED` names (Tu BiShvat): the feed files it beside Purim Katan, Shushan Purim, Pesach
-Sheni, Lag BaOmer, Tu B'Av and Leil Selichot, so asking for the majors alone skipped it and counted from Chanukah
-straight to Purim. Another minor day joins by its title in that pattern (and a family in the holiday-icons block,
+title `HOLIDAY_MINOR_COUNTED` names (Tu BiShvat, Lag BaOmer): the feed files them beside Purim Katan, Shushan
+Purim, Pesach Sheni, Tu B'Av and Leil Selichot, so asking for the majors alone skipped both and counted from
+Chanukah straight to Purim. Another minor day joins by its title in that pattern (and a family in the holiday-icons block,
 or it shows the calendar page); the modern days (`mod=on`) are not asked for. A cached list carries the feed's
 shape (`feed: HOLIDAY_CACHE_FEED`), so one cached from the older request is not reused.
 
