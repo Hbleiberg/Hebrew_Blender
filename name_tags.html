@@ -99,7 +99,7 @@
   "mainEntity": [
     { "@type": "Question", "name": "What does the Hebrew name tag maker print?", "acceptedAnswer": { "@type": "Answer", "text": "A name tag for every student on a class list: the Hebrew name, a transliteration and the English name, with an optional extra line such as the class, grade or school." } },
     { "@type": "Question", "name": "Can it transliterate Hebrew names automatically?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. From a name typed with nikkud it writes the transliteration in a Modern or an Ashkenazi style (Dovid, Avrohom). You can also type a student's transliteration yourself, which always wins, or leave it off." } },
-    { "@type": "Question", "name": "Which paper and label sheets does it print on?", "acceptedAnswer": { "@type": "Answer", "text": "Plain Letter or A4 paper with cut lines, 1 to 10 tags a page; Avery label sheets 5165, 5126, 5168, 5164, 5395 and 5163; or desk tent cards folded in half, one or two to a page." } },
+    { "@type": "Question", "name": "Which paper and label sheets does it print on?", "acceptedAnswer": { "@type": "Answer", "text": "Plain Letter or A4 paper with cut lines, 1 to 30 tags a page; Avery label sheets 5165, 5126, 5168, 5164, 5395, 5163 and 5160; or desk tent cards folded in half, one or two to a page." } },
     { "@type": "Question", "name": "Can I bring in my class list?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Open a CSV file or paste rows from a spreadsheet: the columns are found by their English or Hebrew headers. A class made in the Hebrew Classroom Dashboard is already here: the two tools share their class lists." } },
     { "@type": "Question", "name": "Is the Hebrew name tag maker free?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. It is free to use under CC BY-NC-SA 4.0 for non-commercial educational purposes. No account is needed: class lists are saved on your device, and an optional free account keeps them on your other devices too." } }
   ]
@@ -1144,6 +1144,7 @@ body.dark #appToast { background: #0a0f1c; }
             <label><input type="radio" name="ntPer" value="6"><span>6</span><small></small></label>
             <label><input type="radio" name="ntPer" value="8"><span>8</span><small></small></label>
             <label><input type="radio" name="ntPer" value="10"><span>10</span><small></small></label>
+            <label><input type="radio" name="ntPer" value="30"><span>30</span><small></small></label>
           </div>
         </fieldset>
         <fieldset class="nt-set" id="ntPaperSet">
@@ -1296,7 +1297,7 @@ body.dark #appToast { background: #0a0f1c; }
       <div style="padding:4px 0;max-width:640px;margin:0 auto;text-align:start;">
         <details style="margin:4px 0;"><summary style="cursor:pointer;font-weight:600;font-size:0.8rem;color:var(--text);padding:5px 0;" data-i18n="nametags.faq.q1">What does the Hebrew name tag maker print?</summary><p style="margin:4px 0 6px;font-size:0.78rem;line-height:1.5;" data-i18n="nametags.faq.a1">A name tag for every student on a class list: the Hebrew name, a transliteration and the English name, with an optional extra line such as the class, grade or school.</p></details>
         <details style="margin:4px 0;"><summary style="cursor:pointer;font-weight:600;font-size:0.8rem;color:var(--text);padding:5px 0;" data-i18n="nametags.faq.q2">Can it transliterate Hebrew names automatically?</summary><p style="margin:4px 0 6px;font-size:0.78rem;line-height:1.5;" data-i18n="nametags.faq.a2">Yes. From a name typed with nikkud it writes the transliteration in a Modern or an Ashkenazi style (Dovid, Avrohom). You can also type a student's transliteration yourself, which always wins, or leave it off.</p></details>
-        <details style="margin:4px 0;"><summary style="cursor:pointer;font-weight:600;font-size:0.8rem;color:var(--text);padding:5px 0;" data-i18n="nametags.faq.q3">Which paper and label sheets does it print on?</summary><p style="margin:4px 0 6px;font-size:0.78rem;line-height:1.5;" data-i18n="nametags.faq.a3">Plain Letter or A4 paper with cut lines, 1 to 10 tags a page; Avery label sheets 5165, 5126, 5168, 5164, 5395 and 5163; or desk tent cards folded in half, one or two to a page.</p></details>
+        <details style="margin:4px 0;"><summary style="cursor:pointer;font-weight:600;font-size:0.8rem;color:var(--text);padding:5px 0;" data-i18n="nametags.faq.q3">Which paper and label sheets does it print on?</summary><p style="margin:4px 0 6px;font-size:0.78rem;line-height:1.5;" data-i18n="nametags.faq.a3">Plain Letter or A4 paper with cut lines, 1 to 30 tags a page; Avery label sheets 5165, 5126, 5168, 5164, 5395, 5163 and 5160; or desk tent cards folded in half, one or two to a page.</p></details>
         <details style="margin:4px 0;"><summary style="cursor:pointer;font-weight:600;font-size:0.8rem;color:var(--text);padding:5px 0;" data-i18n="nametags.faq.q4">Can I bring in my class list?</summary><p style="margin:4px 0 6px;font-size:0.78rem;line-height:1.5;" data-i18n="nametags.faq.a4">Yes. Open a CSV file or paste rows from a spreadsheet: the columns are found by their English or Hebrew headers. A class made in the Hebrew Classroom Dashboard is already here: the two tools share their class lists.</p></details>
         <details style="margin:4px 0;"><summary style="cursor:pointer;font-weight:600;font-size:0.8rem;color:var(--text);padding:5px 0;" data-i18n="nametags.faq.q5">Is the Hebrew name tag maker free?</summary><p style="margin:4px 0 6px;font-size:0.78rem;line-height:1.5;" data-i18n="nametags.faq.a5">Yes. It is free to use under CC BY-NC-SA 4.0 for non-commercial educational purposes. No account is needed: class lists are saved on your device, and an optional free account keeps them on your other devices too.</p></details>
       </div>
@@ -1433,7 +1434,7 @@ const NT_VOWEL_RE = /[\u05B0-\u05BC\u05C1\u05C2\u05C7]/;
    SETTINGS — one blob. The stored object is edited in place (ntSetRaw), so a field a newer build added rides along;
    ntSet is its normalized view, which every render reads.
    ══════════════════════════════════════════════════════ */
-const NT_PER = [1, 2, 4, 6, 8, 10];
+const NT_PER = [1, 2, 4, 6, 8, 10, 30];
 const NT_BORDERS = ['none', 'thin', 'thick', 'double', 'dashed', 'rounded'];
 const NT_SIZES = { sizeHe: [10, 70], sizeTr: [5, 40], sizeEn: [5, 50], sizeEx: [4, 30] };
 const NT_COLOR_KEYS = ['colorHe', 'colorTr', 'colorEn', 'colorEx', 'borderColor', 'bgColor', 'bubbleColor'];
@@ -2198,19 +2199,20 @@ function ntCsvTemplate() {
 /* ══════════════════════════════════════════════════════
    LAYOUT — every sheet in inches. Plain paper: the printable area inside a 0.35in margin, the tags in a grid with a
    0.3in gutter and a dashed cut line down its middle; the paper turns to suit the count. Avery: the template's own
-   label size, first-label offset and pitch on Letter (checked against the gLabels template database), placed from
-   the paper's edge with no margin.
+   label size, first-label offset and pitch on Letter (checked against the gLabels template database; the 5160's
+   column pitch is Avery's own), placed from the paper's edge with no margin.
    ══════════════════════════════════════════════════════ */
 const NT_MARGIN = 0.35, NT_GUTTER = 0.3;
 const NT_PAPER = { letter: [8.5, 11], a4: [8.27, 11.69] };
-const NT_PLAIN = { 1: [1, 1, 'landscape'], 2: [1, 2, 'portrait'], 4: [2, 2, 'landscape'], 6: [2, 3, 'portrait'], 8: [2, 4, 'portrait'], 10: [2, 5, 'portrait'] };
+const NT_PLAIN = { 1: [1, 1, 'landscape'], 2: [1, 2, 'portrait'], 4: [2, 2, 'landscape'], 6: [2, 3, 'portrait'], 8: [2, 4, 'portrait'], 10: [2, 5, 'portrait'], 30: [3, 10, 'portrait'] };
 const NT_AVERY = {   // i18n-ignore: product numbers. w × h one label; x0, y0 the first label's corner; dx, dy the pitch; r its corner
   1:  { code: '5165', cols: 1, rows: 1, w: 8.5,   h: 11,     x0: 0,       y0: 0,      dx: 0,      dy: 0,      r: 0,      safe: 0.3 },
   2:  { code: '5126', cols: 1, rows: 2, w: 8.5,   h: 5.5,    x0: 0,       y0: 0,      dx: 0,      dy: 5.5,    r: 0,      safe: 0.3 },
   4:  { code: '5168', cols: 2, rows: 2, w: 3.5,   h: 5,      x0: 0.5,     y0: 0.5,    dx: 4,      dy: 5,      r: 0.0625, safe: 0.12, rotate: true },
   6:  { code: '5164', cols: 2, rows: 3, w: 4,     h: 10 / 3, x0: 0.15625, y0: 0.5,    dx: 4.1875, dy: 10 / 3, r: 0.125,  safe: 0.12 },
   8:  { code: '5395', cols: 2, rows: 4, w: 3.375, h: 7 / 3,  x0: 0.6875,  y0: 7 / 12, dx: 3.75,   dy: 2.5,    r: 0.1875, safe: 0.1 },
-  10: { code: '5163', cols: 2, rows: 5, w: 4,     h: 2,      x0: 0.15625, y0: 0.5,    dx: 4.1875, dy: 2,      r: 0.125,  safe: 0.1 }
+  10: { code: '5163', cols: 2, rows: 5, w: 4,     h: 2,      x0: 0.15625, y0: 0.5,    dx: 4.1875, dy: 2,      r: 0.125,  safe: 0.1 },
+  30: { code: '5160', cols: 3, rows: 10, w: 2.625, h: 1,     x0: 0.1875,  y0: 0.5,    dx: 2.75,   dy: 1,      r: 0.0625, safe: 0.07 }   // Avery's own figures: 3/16in at each side, 1/8in between the columns
 };
 function ntTentOn() { return ntSet.tent && ntSet.paperMode === 'plain' && (ntSet.perPage === 1 || ntSet.perPage === 2); }
 function ntLayout() {

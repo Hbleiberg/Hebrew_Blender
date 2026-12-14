@@ -128,13 +128,15 @@ transliterations still print.
   then a stroke and fill of `2 × puff` in the inside colour (white to colour in, or a chosen colour). Puff is in font
   units (`2 + slider × 0.05`); past about 7 the letters' counters fill in. The nikkud is left out in bubble mode.
 - **Plain paper:** Letter or A4 at a 0.35 in `@page` margin, a 0.3 in gutter with a dashed cut line down its middle;
-  1 and 4 a page turn the paper (`NT_PLAIN`). **Desk tent cards** (plain paper, 1 or 2 a page) split each cell at a
+  1 and 4 a page turn the paper (`NT_PLAIN`); 30 a page is three columns of ten small tags. **Desk tent cards** (plain paper, 1 or 2 a page) split each cell at a
   dashed fold line and turn the top face 180°.
 - **Avery labels** (`NT_AVERY`, Letter, `@page` margin 0, labels placed from the paper's edge): 5165 (1), 5126 (2),
   5168 (4 — its labels are taller than wide, so the tag is laid out turned 90°, placed at the label's centre by its own offsets
   in inches: a percent translate on that bordered, turned box made Chrome's print draw a phantom border side down to the
   paper's edge and shift the lower labels), 5164 (6), 5395 (8, name badges),
-  5163 (10). Sizes, first-label offsets and pitches are the gLabels template database's; measured from a printed PDF
+  5163 (10), 5160 (30, the 2⅝ × 1 in address label). Sizes, first-label offsets and pitches are the gLabels template
+  database's — except the 5160's columns, which follow Avery's own template (3⁄16 in at each side, 1⁄8 in between
+  columns; gLabels sets both at 5⁄32 in, moving the outer columns 1⁄32 in); measured from a printed PDF
   the label corners land within the pixel and corner-radius tolerance. *Print the label outlines too* adds the
   label shapes to the print (a test page on plain paper).
 - **Print only the students chosen.** Each row has a Print box (ticked by default; the header's box ticks or clears every row and reads mixed while some are out): an unticked student is left out of the preview and the print (`ntPrintableRows`), and the preview's status line says "Printing n of m". With every student unticked the preview shows the sample with no count beside it, and the note — and a Print press — says no student is ticked (`nametags.preview.print_none`), never an empty list's "type a name" / "Add a student" (those stay the empty list's). A ticked student whose tag would carry no line under *On each tag* (an English name alone with the English name off, an extra line alone with the extra line off) gets no tag, and the same note counts them (`nametags.preview.no_line`); "of m" counts the whole list (`ntPrintWhy`). The choice is held on the row object in memory (`_ntSkip`, a WeakSet) for this session only — it is deliberately not a setting, never saved, synced or carried in a file, so a reload prints everyone again. It follows its student: a row object lives as long as its student does, so a re-read of the class (a change from another tab or the account, a restore, a corrected name) keeps it, and while another class is open it is held by student id (`_ntSkipMem`); a new student prints.
