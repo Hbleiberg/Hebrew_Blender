@@ -49,6 +49,8 @@ button.primary { background:var(--accent); color:var(--card); font-weight:700; }
 .flags { margin:4px 0 6px; padding-inline-start:18px; font-size:0.86rem; color:var(--muted); }
 .flags .check { color:var(--warn); }
 .staff { overflow-x:auto; direction:ltr; padding:4px 0; }
+/* The summary table scrolls inside its box on a phone under 340px, never the page (its four columns need ~308px). */
+.tbl-scroll { overflow-x:auto; }
 .staff svg { display:block; color:var(--text); }
 .staff .tu-pbar { fill:var(--border); }
 .staff .tu-pbar.is-fb { fill:none; stroke:currentColor; stroke-dasharray:2 1.5; }
@@ -73,7 +75,7 @@ button.primary { background:var(--accent); color:var(--card); font-weight:700; }
   <p id="loadStatus" role="status"></p>
   <div class="box">
     <h2 id="sumTitle">All traditions</h2>
-    <table aria-labelledby="sumTitle"><thead><tr><th scope="col">Tradition</th><th scope="col">Reading</th><th scope="col">Rows</th><th scope="col">Status</th></tr></thead><tbody id="sumBody"></tbody></table>
+    <div class="tbl-scroll" tabindex="0" role="group" aria-labelledby="sumTitle"><table aria-labelledby="sumTitle"><thead><tr><th scope="col">Tradition</th><th scope="col">Reading</th><th scope="col">Rows</th><th scope="col">Status</th></tr></thead><tbody id="sumBody"></tbody></table></div>
   </div>
   <div id="systems"></div>
 </main>
