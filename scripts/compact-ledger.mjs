@@ -119,11 +119,10 @@ function compactSection(sec) {
     const sessions = [...new Set(blocks.map(b => sessionOf(b[0])))].sort((a, b) => b - a).slice(0, LIMITS.doneSessions);
     for (const b of blocks) (sessions.includes(sessionOf(b[0])) ? bump(b, TRUNC.done) : toArchive.push(b));
   } else if (h.startsWith('### Per-session log')) {
-    let n = 0;
-    for (const b of blocks) {
-      if (b[0].startsWith('- ') && n < LIMITS.sessionLogRows) { n++; bump(b, TRUNC.sessionLog); }
-      else toArchive.push(b);
-    }
+    // The newest rows stay (the log reads oldest first, so a count from the top kept the oldest and archived each new one).
+    const rows = blocks.filter(b => b[0].startsWith('- '));
+    const newest = new Set([...rows].sort((a, b) => sessionOf(b[0]) - sessionOf(a[0])).slice(0, LIMITS.sessionLogRows));
+    for (const b of blocks) (newest.has(b) ? bump(b, TRUNC.sessionLog) : toArchive.push(b));
   } else if (h.startsWith('### Tool coverage')) {
     let n = 0;
     for (const b of blocks) {
