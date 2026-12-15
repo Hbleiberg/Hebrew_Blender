@@ -70,13 +70,13 @@ printed/exported artifact a student receives, (3) dual-audience (Hebrew + secula
 
 - [ ] P3 (**NEW 2026-09-26**) | torah_trainer.html | **The karaoke highlight likely runs a word off in the 19 TIMING_SLIPS stretches** (Shemini 6 from Leviticus 11:8 on), where a timing file slips while its count still matches. | found 2026-09-26
 
+- [ ] P4 (**NEW S831 G — gate 2: a default size per layout**) | name_tags.html | **At 30 a page the extra line prints at 3–5pt by default** (its 10% share of a 0.6–0.7in tag; plain Letter and Avery 5160 alike), the Hebrew one smallest; the slider fixes it by hand. | found S831
+
+- [ ] P4 (**NEW S831 G — M's: layout**) | name_tags.html | **The seventh Tags-per-page tile (30) sits alone on a third row** under two rows of three, in both modes and every width. | found S831
+
 - [ ] P4 (**NEW S830 G**) | letter_learner.html | **On a portrait coloring sheet the "Main picture" slider does nothing above about 85%** at the default text sizes: the letter already has all the room the words leave (34 of 40cqmin). | found S830
 
-- [ ] P4 (**NEW S829 M; `row-siblings-with-mismatched-heights`**) | classroom_dashboard.html | **A field stands 33–35px beside a 28–30px button in five rows** (`#timerCustomInput` + Set, `#timerSoundSel` + Test, `#locationInput` + Update, `#presetName` + Save, `#swmSaveName` + Save); and the Volume row's reset button sits 1px above the toggle after it. | found S829
-
-- [ ] P4 (**S769, seen again S829 M — try CSS in the row before a rewording, which is gate 2**) | classroom_dashboard.html | **The Group Maker's mode button "Groups of N" takes two lines in both views** while its two neighbours take one. | found S829
-
-- [ ] P4 (**S828; Flash Cards' FIXED S829 `db346de3`; read in the code only — measure first**) | reading_assignments.html | **The class menus (`#cvClassFilter`, `#dlgClass`, `#linkClassSel`) take the page's direction, so a long class name written the other way would show its end** (`menu-clips-the-start-of-an-other-direction-name`). | found S828
+- [ ] P4 (**S829 M; the five field rows FIXED S831 `250b5f6c`**) | classroom_dashboard.html | **The Volume row's reset button sits 1px above the Repeat toggle in the row after it.** | found S829
 
 - [ ] P4 (**S684 G, re-found S813 — not small**) | torah_trainer.html | **A printed reading can end on a sheet holding only the credits strip** (34 verses in Line by line on Letter, 36 on A4; Page view 36–40: the credits add a sheet in 5 of 40 fixture cells; findings S813): flattening `main`, `.tt-page` and `#ttReading` with the footer's `break-before:avoid` saved 4, cost 2 others and widened the …[full text: IMPROVEMENT_ARCHIVE.md]
 
@@ -354,6 +354,14 @@ _(none)_
 
 ## Done
 
+- [x] 2026-12-15 | (S831 close-out) | branch/deploy note | **S831 = G on `parsha_emojis.html` + `name_tags.html` (S770 / S779 → S831): FOUND 0 on both; 2 P4 queued; + four queued fixes.** Fresh branch `claude/stoic-thompson-1lb1jr` off `origin/main` (PR #447 merged). Drift: main 6e0e0f8 → a67875c, sw v1693 → v1695 (outside the loop: Name Tags' Avery 5160, three dashboard countdown holidays — G …[full text: IMPROVEMENT_ARCHIVE.md]
+
+- [x] 2026-12-15 | 2119d626 | reading_assignments.html | **P3 (NEW S831) the Class view's filter no longer pushes a phone page sideways** (a toolbar menu sized to a 70-character name: 478px, the page 509 at 320–390; `max-inline-size: 100%`) | `g831/raw.mjs` EN / HE × 320–1280: before 509 at both phones, after 320 / 390, 800 and 1280 unchanged; smoke-assignments `--sdk` 150 / 150
+
+- [x] 2026-12-15 | 4794663c | reading_assignments.html | **P4 (S828) the three class menus show the start of a name written the other way** (`menuDirFromChoice`; `menu-clips-the-start-of-an-other-direction-name`) | `g831/ra.mjs` × EN / HE × 390 / 800: before 8 failed, after 36 / 0; smoke-assignments `--sdk` 150 / 150; test-rls-assignments 167 / 0
+
+- [x] 2026-12-15 | 250b5f6c | classroom_dashboard.html | **P4 (S829) a field's own button stands as tall as the field in five rows** (`row-siblings-with-mismatched-heights`) | `g831/rows.mjs` EN light 1280 / HE dark 800: before 33–35 vs 28–30px, after equal at the same top, no field moved; pictures both themes
+
 - [x] 2026-12-11 | (S830 close-out) | branch/deploy note | **S830 = G on `letter_learner.html` (S770 → S830): FOUND 2, FIXED 2; + two queued dashboard P4s.** PR #447 continued. Drift: nothing moved. `sw.js` v1689 → v1693. Gates: none. Close-out clean. Maintainer: merge PR #447, confirm the Pages run.
 
 - [x] 2026-12-11 | 29dc408a | classroom_dashboard.html, docs/reference/dashboard.md | **P4 (S829) the schedule strip's arrows point on to the next class in Hebrew and never begin a line** (`schedJoin()`, `.sched-step`; `forward-arrow-points-back-in-rtl-copy`) | `g830/arrow.mjs`, 27 cells: before 37 failed, after 0 of 135
@@ -391,14 +399,6 @@ _(none)_
 - [x] 2026-12-10 | 620d4d98 | classroom_dashboard.html | **P4 (NEW S827 N) on a phone the week editor's time fields and the message editors no longer zoom the page when tapped: under the page's coarse-pointer rule `.swm-time` is 16px without its picker icon (12.48px before, a 1.28× zoom on iOS) and `.editor` is 16px (15.2px; the Intermission editor keeps its own size)** | `n827/timef.mjs`: 6 …[full text: IMPROVEMENT_ARCHIVE.md]
 
 - [x] 2026-12-10 | 9e68c537 | classroom_dashboard.html, docs/reference/dashboard.md | **P3 (NEW S827 N) the Presets tab's Schedule Sync strip wraps, so the settings drawer no longer slides sideways: both builders join the day's chips with `SCHED_ARROW` (the arrow and a `<wbr>`), and a chip is an inline block that moves whole and wraps inside only when wider than the box** (pattern …[full text: IMPROVEMENT_ARCHIVE.md]
-
-- [x] 2026-12-10 | (S826 close-out) | branch/deploy note | **S826 = H on the chrome bundle (S766 → S826): FOUND 2, FIXED 2 (a backup saved after a font was removed still carried it, and the file's summary line ignored My Fonts; the Erase warning left out class lists), then the two S825 dashboard print P4s FIXED (a card title alone at a sheet's foot; the picker card's controls on paper).** Eight …[full text: IMPROVEMENT_ARCHIVE.md]
-
-- [x] 2026-12-10 | f18eb2ed | classroom_dashboard.html, scripts/loop/probes/S826-dashboard-print-title-with-card.mjs | **P4 (S825 G) a card's title stays with its card on paper: `break-after: avoid` on `.col-title`, and the picker's body — a column flex box on screen — is a plain block in print** (pattern `flex-item-clips-what-a-page-break-moved`, the picker's body) | `g825/orphan.mjs` 66 prints …[full text: IMPROVEMENT_ARCHIVE.md]
-
-- [x] 2026-12-10 | b9e669f8 | locales/ui-strings.csv, locales/en.json, locales/he.json | **P4 (NEW S826 H) the hub's Erase warning names class lists (EN + HE), as the backup note beside it does — the erase removes `ivritSuite_classes`, and the warning listed only presets, schedules, settings and fonts** | the question opened by the real button at EN light 1366, HE dark 1024, EN dark 800, HE light …[full text: IMPROVEMENT_ARCHIVE.md]
-
-- [x] 2026-12-10 | cee0f6a9 | index.html, scripts/loop/probes/S826-hub-backup-follows-my-fonts.mjs | **P2 (NEW S826 H) a backup saved on the hub after a font was removed no longer carries that font, and the "This file will contain:" line follows My Fonts: the removal drops the font from the export's cache at once, and a refresh that lands redraws the line** (it read "no saved items yet" beside an …[full text: IMPROVEMENT_ARCHIVE.md]
 
 ## Metrics
 
@@ -446,13 +446,13 @@ _(none)_
 
 ### Tool coverage (last-touched date per tool)
 
-- **Snapshot S830 (2026-12-11):** letter_learner, classroom_dashboard (pass G on letter_learner: FOUND 2, FIXED 2) · S829: js/ivrit-classes.js, classroom_dashboard, flash_cards · S828: name_tags, classroom_dashboard · S827: classroom_dashboard, js/ivrit-classes.js · S826: index, classroom_dashboard
+- **Snapshot S831 (2026-12-15):** classroom_dashboard, reading_assignments (pass G on parsha_emojis + name_tags: FOUND 0) · S830: letter_learner, classroom_dashboard · S829: js/ivrit-classes.js, classroom_dashboard, flash_cards · S828: name_tags, classroom_dashboard · S827: classroom_dashboard, js/ivrit-classes.js
 
 ### Pattern health (one status line per pattern — shape, owner, detection and record: docs/reference/loop-patterns.md)
 
 - `late-mounted-block-has-no-label` | ACTIVE | owner F | det: scripts/loop/probes/S829-class-editor-keyboard-button-named.mjs | last S829 | streak 0 | hits 1
 
-- `menu-clips-the-start-of-an-other-direction-name` | ACTIVE | owner K | det: recipe | last S829 | streak 0 | hits 4
+- `menu-clips-the-start-of-an-other-direction-name` | ACTIVE | owner K | det: recipe | last S831 | streak 0 | hits 7
 
 - `flex-item-clips-what-a-page-break-moved` | ACTIVE | owner G | det: scripts/loop/probes/S825-dashboard-print-cards-whole.mjs | last S826 | streak 0 | hits 2
 
@@ -736,7 +736,7 @@ _(none)_
 
 - `global-keydown-preventDefault-without-target-guard` | DRAFT | owner A | det: none | last S272 | streak 0
 
-- `row-siblings-with-mismatched-heights` | ACTIVE | owner A | det: recipe | last S556 | streak 1
+- `row-siblings-with-mismatched-heights` | ACTIVE | owner A | det: recipe | last S831 | streak 0 | hits 1
 
 - `debounced-persistence-with-no-page-hide-flush` | ACTIVE | owner A | det: recipe | last S258 | streak 0 | hits 1
 
@@ -854,7 +854,7 @@ _(none)_
 
 - A recurring-pattern sweep: 2026-12-03 (**S806 — 45th A, `b5774d1a..c7680346` (S746 → S805: 94 commits, 52 files, nearly all loop fixes), so the four ACTIVE recipe patterns never swept, suite-wide**: `a806/ax.mjs` the AX census, 25 pages × EN light 1280 / HE dark 800 — `symbol-only accessible name` 0 (the FM's disabled separator option exempt; the static arm's 42 sites named or hidden), …[full text: IMPROVEMENT_ARCHIVE.md]
 
-- G print & export fidelity (one tool): 2026-12-11 (**S830 — `letter_learner.html` (S770 → S830)**: FOUND 2, FIXED 2 — a portrait coloring sheet lost its letter with the sizes turned up (`e00b7ecc`); a cursive final letter's card took two sheets of Letter (`423c1084`). Clean: 2,144 card PDFs dark = light, the Coloring tab and the bulk popup by real clicks. 1 P4 queued. G-next: parsha_emojis …[full text: IMPROVEMENT_ARCHIVE.md]
+- G print & export fidelity (one tool): 2026-12-15 (**S831 — `parsha_emojis.html` (S770 → S831) + `name_tags.html` (S779 → S831)**: FOUND 0 on both — 72 coloring-sheet layouts × EN light / HE dark (pages, paper, 0 overflow; control `--k` 1.5 fires 54 / 54), the book heading to paper, dark = light; Name Tags 41 cells × 2 UIs incl. Avery 5160 and plain 30 (pages = preview, 0 lines outside their …[full text: IMPROVEMENT_ARCHIVE.md]
 
 - D performance (one tool): 2026-12-10 (**S823 — `hebrew_dictionary.html` + `trope_tutor.html` (S763 → S823)**: `d823/` (S690's harness rebuilt: an in-process server, the worker blocked, esm.sh / jsDelivr / Google Fonts from a curl mirror, a buffered `longtask` observer, CDP throttling). **Dictionary cold** 1× / 4× × EN light 1280, EN dark 800, HE: 0 tasks over 200 ms (worst 0 / 134–182), ready …[full text: IMPROVEMENT_ARCHIVE.md]
 
@@ -874,4 +874,4 @@ _(none)_
 
 - F cross-tool consistency: 2026-12-01 (**S783 — 43rd F, share buttons and their links (S717's F-next)**: 6 carriers — the generator `#shareBtn`, the dictionary `#dictShareBtn`, Flash Cards `#copyShareLinkBtn` (+ the results' `#shareDeckBtn`, the same writer), the Torah and Tefillah Trainers' `#ttShareBtn`, `letter_discrimination.html` `#ldLinkBtn`; `f783/share.mjs` by real clicks × clipboard …[full text: IMPROVEMENT_ARCHIVE.md]
 
-**Next session (S831):** **Branch `claude/affectionate-ride-8l84cz` (S823–S830, draft PR #447): open → continue; merged → fresh branch off `origin/main`.** `sw.js` **v1693**, FM **6.1**, corpus ?v=**10**, catalog ?v=**9**. ⚑ drift: main=6e0e0f8 sw=v1693 fm=6.1 migration=0014_saves_tool_tefillah_trainer.sql live=yes functions=eb3e7ad sdk=2.116.0 config=58edf33 keepalive=aed4e7b (main = the S820–S822 merge, sw v1665; the branch adds S823–S830) ⚑ Stalest next (coverage): G parsha_emojis (S770); D flash + letter_learner (S771); H generator (S772); M letter_learner + parsha_emojis (S773); C letter_learner + parsha_emojis (S774); the oldest suite pass is E (S775). ⚑ `sefaria_enhancement_suite.html`: its first P is due by S833. ⚑ `detect-new-page-print-block-without-the-ink-remap.mjs` runs at every close-out (about 70 s). ⚑ `scripts/loop/regress.mjs` does not exist yet: skip it. ⚑ A fresh clone is shallow: `git fetch --unshallow origin` first. ⚑ Letter Learner print harness: `g830/` (`loop-findings.md` → S830). ⚑ Queue: the dictionary's whole-corpus transliteration freeze (S823 P3), the two S829 dashboard P4s left, the S828 P4, the S830 P4, the `holiday-icons` block in mismatched forced colours (S666), the RTL fold-arrow convention (F), the FM Enter flake (S807 P4), the generator's footer-alone page (S779 P4). ⚑ Awaiting: S827 (gate 4), S681, S662, S653, S652.
+**Next session (S832):** **Branch `claude/stoic-thompson-1lb1jr` (S831, draft PR): open → continue; merged → fresh branch off `origin/main`.** `sw.js` **v1699**, FM **6.1**, corpus ?v=**10**, catalog ?v=**9**. ⚑ drift: main=a67875c sw=v1695 fm=6.1 migration=0014_saves_tool_tefillah_trainer.sql live=yes functions=eb3e7ad sdk=2.116.0 config=58edf33 keepalive=aed4e7b (the branch adds S831) ⚑ Stalest next (coverage): D flash + letter_learner (S771); H generator (S772); M letter_learner + parsha_emojis (S773); C letter_learner + parsha_emojis (S774); the oldest suite pass is E (S775). ⚑ `sefaria_enhancement_suite.html`: its first P is due by S833. ⚑ The dashboard's three new countdown holidays are unaudited. ⚑ `scripts/loop/regress.mjs` does not exist yet: skip it. ⚑ A fresh clone is shallow: `git fetch --unshallow origin` first. ⚑ Print harness: `g831/` (`loop-findings.md` → S831). ⚑ Queue: the dictionary's whole-corpus transliteration freeze (S823 P3), the S829 Volume-row 1px, the S830 P4, the two S831 Name Tags P4s, the `holiday-icons` block in mismatched forced colours (S666), the RTL fold-arrow convention (F), the FM Enter flake (S807 P4), the generator's footer-alone page (S779 P4). ⚑ Awaiting: S827 (gate 4), S681, S662, S653, S652.
