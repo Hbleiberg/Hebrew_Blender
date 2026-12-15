@@ -102924,3 +102924,51 @@ _(prior)_ **Next session (S831):** **Branch `claude/affectionate-ride-8l84cz` (S
 ### from Discovery-pass rotation (run one per session, stalest first)
 
 - G print & export fidelity (one tool): 2026-12-15 (**S831 — `parsha_emojis.html` (S770 → S831) + `name_tags.html` (S779 → S831)**: FOUND 0 on both — 72 coloring-sheet layouts × EN light / HE dark (pages, paper, 0 overflow; control `--k` 1.5 fires 54 / 54), the book heading to paper, dark = light; Name Tags 41 cells × 2 UIs incl. Avery 5160 and plain 30 (pages = preview, 0 lines outside their tag), `.ivrit` byte-equal. 2 P4 queued (Name Tags). G-next: generator (S779), then flash (S797).)
+
+_(prior)_ **Next session (S832):** **Branch `claude/stoic-thompson-1lb1jr` (S831, draft PR): open → continue; merged → fresh branch off `origin/main`.** `sw.js` **v1699**, FM **6.1**, corpus ?v=**10**, catalog ?v=**9**. ⚑ drift: main=a67875c sw=v1695 fm=6.1 migration=0014_saves_tool_tefillah_trainer.sql live=yes functions=eb3e7ad sdk=2.116.0 config=58edf33 keepalive=aed4e7b (the branch adds S831) ⚑ Stalest next (coverage): D flash + letter_learner (S771); H generator (S772); M letter_learner + parsha_emojis (S773); C letter_learner + parsha_emojis (S774); the oldest suite pass is E (S775). ⚑ `sefaria_enhancement_suite.html`: its first P is due by S833. ⚑ The dashboard's three new countdown holidays are unaudited. ⚑ `scripts/loop/regress.mjs` does not exist yet: skip it. ⚑ A fresh clone is shallow: `git fetch --unshallow origin` first. ⚑ Print harness: `g831/` (`loop-findings.md` → S831). ⚑ Queue: the dictionary's whole-corpus transliteration freeze (S823 P3), the S829 Volume-row 1px, the S830 P4, the two S831 Name Tags P4s, the `holiday-icons` block in mismatched forced colours (S666), the RTL fold-arrow convention (F), the FM Enter flake (S807 P4), the generator's footer-alone page (S779 P4). ⚑ Awaiting: S827 (gate 4), S681, S662, S653, S652.
+
+### from Discovery-pass rotation
+
+- D performance (one tool): 2026-12-10 (**S823 — `hebrew_dictionary.html` + `trope_tutor.html` (S763 → S823)**: `d823/` (S690's harness rebuilt: an in-process server, the worker blocked, esm.sh / jsDelivr / Google Fonts from a curl mirror, a buffered `longtask` observer, CDP throttling). **Dictionary cold** 1× / 4× × EN light 1280, EN dark 800, HE: 0 tasks over 200 ms (worst 0 / 134–182), ready …[full text: IMPROVEMENT_ARCHIVE.md]
+
+### from Awaiting the maintainer (resolved S832)
+
+- [ ] P4 (**NEW S666 A — the maintainer's own review page**) | trope_review.html | **The page scrolls sideways below 340px** (320–339, EN and HE, mouse and touch; `a666/sweep.mjs`). | found S666
+
+
+<!-- archived by compact-ledger at the S833 boundary, 2026-12-15 -->
+## Compaction (S833, 2026-12-15) — moved verbatim from the live ledger
+
+### from Done
+
+- [x] 2026-12-15 | (S832 close-out) | branch/deploy note | **S832 = D on `flash_cards.html` + `letter_learner.html` (S771 → S832), + `parsha_emojis.html` (S780 → S832): FOUND 0 on all three; + two queued fixes and the compactor's per-session window.** Continued on `claude/stoic-thompson-1lb1jr` (draft PR #450 open, unmerged). Drift: sw v1695 → v1699 (the branch's own S831 bumps; nothing outside the loop). Harness `d832/` (scratchpad); receipts in loop-findings S832. sw.js v1699 → v1700 (the dictionary). The S830 and S831 per-session rows, archived by the compactor's bug, are back in the log. Decisions deferred to maintainer: none. Deploy: after the merge, confirm the Pages run.
+
+- [x] 2026-12-15 | 891949b1 | hebrew_dictionary.html | **P4 (S823) an emoji's transliteration follows the chosen style** on its card, its word window and its Bulk Copy line (`emojiTrOf` → `translitDisplayOf`, memoized per form) | `d832/emo.mjs` before / after × EN light 1280 / dark 800, esm.sh mirrored: before SBL cards "girit | atalef | dov", after "gîrît | ʿăṭallēp | dôb" = the library's own; Bulk line transdef SBL → Simple Stressed rewritten ("gi-RIT"); the word window "a-ta-LEF"; 0 page errors; check-inline-js, check-i18n clean
+
+- [x] 2026-12-15 | 1ee743b4 | trope_review.html | **P4 (S666, Awaiting) the summary table scrolls inside its box on a phone under 340px, not the page** (a focusable `.tbl-scroll` around the ~308px table) | `d832/tr.mjs` EN / HE × 320–360, 800: page width 341 → 320 / 330 / 340; `tr2.mjs` before / after: the table box identical at 1280 light / dark and 800 dark; screenshot read
+
+- [x] 2026-12-10 | 0070ad03 | classroom_dashboard.html, docs/reference/dashboard.md | **P4 (S827 N) the dashboard drawer's Class menu shows the start of a long class name written the other way** (pattern `menu-clips-the-start-of-an-other-direction-name`, NEW) | `n828/cs.mjs` 6 cells pass; the tree before fails 6; pairs viewed.
+
+- [x] 2026-12-10 | a3b2ea40 | classroom_dashboard.html | **P4 (S827 N) under a mouse a time field shows its whole time (92px; "08:30 A" at 76px) and its clock icon is visible in dark mode** | `n828/tf.mjs`: 6 desktop cells pass, 3 phone cells unchanged; the tree before fails 7; pairs viewed.
+
+- [x] 2026-12-10 | (S827 close-out) | branch/deploy note | **S827 = N on `classroom_dashboard.html` (S767 → S827): FOUND 5, FIXED 3 (the Presets tab's Schedule Sync strip was one unbreakable line that slid the settings drawer sideways; the week editor's time fields and the message editors zoomed the page on an iPhone; the shared class editor's fields did the same), 2 P4 queued, 1 gate-4 proposal …[full text: IMPROVEMENT_ARCHIVE.md]
+
+- [x] 2026-12-10 | e19d8bbe | js/ivrit-classes.js, docs/reference/class-roster.md | **P4 (NEW S827 N) on a phone the class editor's fields no longer zoom the page when tapped: under a coarse pointer the dialog's text fields, select and paste box are 16px (15px before, under iOS's zoom floor); a mouse keeps 15px and the Hebrew column its 1.1rem** | `n827/roster.mjs` on all five carriers …[full text: IMPROVEMENT_ARCHIVE.md]
+
+- [x] 2026-12-10 | 620d4d98 | classroom_dashboard.html | **P4 (NEW S827 N) on a phone the week editor's time fields and the message editors no longer zoom the page when tapped: under the page's coarse-pointer rule `.swm-time` is 16px without its picker icon (12.48px before, a 1.28× zoom on iOS) and `.editor` is 16px (15.2px; the Intermission editor keeps its own size)** | `n827/timef.mjs`: 6 …[full text: IMPROVEMENT_ARCHIVE.md]
+
+- [x] 2026-12-10 | 9e68c537 | classroom_dashboard.html, docs/reference/dashboard.md | **P3 (NEW S827 N) the Presets tab's Schedule Sync strip wraps, so the settings drawer no longer slides sideways: both builders join the day's chips with `SCHED_ARROW` (the arrow and a `<wbr>`), and a chip is an inline block that moves whole and wraps inside only when wider than the box** (pattern …[full text: IMPROVEMENT_ARCHIVE.md]
+
+### from Per-session log (one line per session)
+
+- 2026-12-03 | **S809** | iters: 3 | tools: dictionary ×2, flash_cards ×2, generator ×2, tefillah_trainer, torah_trainer | patterns fixed: none | pass run: H (atlas + dictionary; FOUND 0 + 1) | gates: none
+
+- 2026-12-03 | **S810** | iters: 2 | tools: torah_trainer | patterns fixed: none | pass run: P (torah + tefillah, then dictionary + trope; FOUND 0 + 0) | gates: none
+
+- 2026-12-03 | **S811** | iters: 2 | tools: hebrew_dictionary | patterns fixed: none | pass run: N (tefillah + trope, then dictionary; FOUND 0 + 0 + 1) | gates: none
+
+- 2026-12-15 | **S831** | iters: 5 | tools: classroom_dashboard ×2, reading_assignments ×2 | patterns fixed: row-siblings-with-mismatched-heights (1), menu-clips-the-start-of-an-other-direction-name (2 carriers + the third's overflow) | pass run: G (parsha_emojis + name_tags; FOUND 0, 2 P4 queued) | gates: none asked | gates: none asked
+
+### from Discovery-pass rotation (run one per session, stalest first)
+
+- D performance (one tool): 2026-12-15 (**S832 — `flash_cards.html` + `letter_learner.html` (S771 → S832) + `parsha_emojis.html` (S780 → S832)**: `d832/` (in-process server, worker blocked, Google Fonts / esm.sh from a curl mirror, buffered `longtask`, CDP throttle). FOUND 0 on all three: cold 1× 0 long tasks, 4× worst ≤ 242 once (Flash) / ≤ 121 / ≤ 98; interactions @4× EN light 1280 + HE dark 800 ×2: Flash 26 steps worst 95, the library styles over every emoji ≤ 91; Letter Learner 25 steps worst 211 (bulk Print; S771 228–399); Parsha Emojis' Select all 209–349 = the tree before `53630b8f` on the same harness (261–435): the harness, not a regression. Receipts: loop-findings S832. D-next: name_tags (S780), then torah + fontmaker (S794).)
