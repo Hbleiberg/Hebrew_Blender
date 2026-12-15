@@ -145,6 +145,9 @@ body.dark .sub-row{background:#161c2a;}
 .toolbar{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-block:6px 10px;}
 .toolbar label{font-size:0.86rem;font-weight:600;}
 .toolbar select{border:1px solid var(--border);border-radius:8px;background:var(--white);color:var(--text);padding:6px 8px;font-family:inherit;font-size:0.9rem;}
+/* A menu sizes to its longest class name: on a phone that pushed the page sideways (a 70-character name, 478px at 390); it
+   keeps to its row and clips the name instead, whose start shows (menuDirFromChoice). */
+.toolbar select{max-inline-size:100%;}
 /* The edit dialog: a sibling of <main>, its own focus trap, Escape closes it (the account page has no dialog; this
    follows the Trainer's favorite popup). */
 .dlg-backdrop{position:fixed;inset:0;background:rgba(13,18,32,0.45);z-index:110;}
