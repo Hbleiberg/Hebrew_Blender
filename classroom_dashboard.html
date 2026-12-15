@@ -1314,6 +1314,9 @@ html[lang="he"] .hk-subhead{letter-spacing:normal;text-transform:none;}
   .btn-xs:not(.btn) { background: var(--white); color: var(--text); border: 1px solid var(--border); }
   .pick-nt-bar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
   .pick-nt-bar a.btn-xs { text-decoration: none; }
+  /* A field's own button stands as tall as the field beside it (the timer's Custom time and Finish sound, Location,
+     Preset name, Schedule name: a 33–35px field beside a 28–30px button; pattern row-siblings-with-mismatched-heights). */
+  :is(#timerCustomInput, #timerSoundSel, #locationInput, #presetName, #swmSaveName) + button { align-self: stretch; }
   /* The eleven size-row ↺ buttons are bare .btn-xs, so they inherited the UA button's black text and
      2px outset black border: in dark mode that measured 1.37:1 (near-invisible) and in light the black
      outset border was the drawer's only non-`--border` control. Converged on the drawer's own idiom
