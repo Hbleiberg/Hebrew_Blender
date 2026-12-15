@@ -690,6 +690,14 @@ function fillClassSelect(sel, withAll, current) {
   const first = el('option', '', withAll ? t('assign.students.filter_all') : t('assign.students.no_class')); first.value = ''; sel.appendChild(first);
   classes.forEach(c => { const o = el('option', '', c.name); o.value = c.id; sel.appendChild(o); });
   sel.value = current || '';
+  menuDirFromChoice(sel);
+}
+// A closed menu clips at the end of its own direction, so a class menu takes the chosen class's: a long name written the
+// other way from the page (an English class in the Hebrew UI) keeps its first words. "All classes", "No class" and "None"
+// follow the page. Set where a menu is filled and on every choice (pattern menu-clips-the-start-of-an-other-direction-name).
+function menuDirFromChoice(sel) {
+  const o = sel.options[sel.selectedIndex], strong = o && o.value && /[A-Za-z\u00C0-\u024F\u0590-\u05FF\uFB1D-\uFB4F]/.exec(o.text);
+  if (strong) sel.dir = /[\u0590-\u05FF\uFB1D-\uFB4F]/.test(strong[0]) ? 'rtl' : 'ltr'; else sel.removeAttribute('dir');
 }
 function fillAllClassSelects() {
   fillClassSelect($('cvClassFilter'), true, $('cvClassFilter').value);
@@ -776,6 +784,7 @@ function renderLink() {
   sharedClasses().forEach(c => { const o = el('option', '', c.name + ' (' + c.students.length + ')'); o.value = c.id; sel.appendChild(o); });
   const cur = linkedShared();
   sel.value = cur ? cur.id : '';
+  menuDirFromChoice(sel);
   const todo = cur ? cur.students.filter(s => !hasLogin(s) && loginName(s)).length : 0;
   setBusy('linkCreateBtn', !todo);
   say('linkStatus', !cur ? null : () => (todo ? tn('assign.link.todo', todo, { name: cur.name }) : t('assign.link.all_have', { name: cur.name })));
@@ -1418,6 +1427,7 @@ document.addEventListener('DOMContentLoaded', () => {
   $('pwDlgForm').addEventListener('submit', pwDlgGo);
   $('pwDlgCancel').addEventListener('click', () => modalClose('pwDlg'));
   $('cvClassFilter').addEventListener('change', renderClassView);
+  ['cvClassFilter', 'dlgClass', 'linkClassSel'].forEach(id => $(id).addEventListener('change', e => menuDirFromChoice(e.currentTarget)));
   $('cvRefresh').addEventListener('click', () => { if (!isDisabled($('cvRefresh'))) loadGrid(); });
   $('asgRefresh').addEventListener('click', () => { if (!isDisabled($('asgRefresh'))) loadAssignments(); });
   $('subsRefresh').addEventListener('click', () => { if (!isDisabled($('subsRefresh'))) loadSubs(); });
