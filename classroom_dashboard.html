@@ -1396,6 +1396,9 @@ html[lang="he"] .hk-subhead{letter-spacing:normal;text-transform:none;}
     position: relative;
   }
   body.dark .radio-group { background: #2a3349; }
+  /* The Group Maker mode's group shrank in its row until "Groups of N" broke onto two lines beside a one-line "N groups"
+     (both UIs, every drawer width); each label keeps its one line, and the row's own label wraps as it already did. */
+  #gm-size + label, #gm-count + label { white-space: nowrap; }
   /* Visually hidden but focusable (the Torah Trainer's and Trope Tutor's rule): display:none took every
      radio out of the tab order and away from screen readers, so these settings answered only a mouse. */
   .radio-group input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; pointer-events: none; }
