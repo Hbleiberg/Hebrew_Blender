@@ -5674,17 +5674,27 @@ function renderEmojiCatTree() {
 }
 
 function emojiKey(e) { return e.emoji + '|' + e.english; }
+// An emoji form's transliteration in the chosen style, as a word card's (translitDisplayOf, memoized per form); the
+// cards, the word window and the Bulk Copy lines all read it, so none prints the stored one under another style.
+const _emojiTrMemo = new Map();
+function emojiTrOf(heb, tr) {
+  if (!tr || !heb || translitStyle === 'default') return tr || '';
+  const k = heb + '\u0000' + tr;
+  let o = _emojiTrMemo.get(k);
+  if (!o) { o = { word: heb, translit: tr }; _emojiTrMemo.set(k, o); }
+  return translitDisplayOf(o);
+}
 
 function emojiVisibleForms(e) {
   const out = [];
   const showMasc = (emojiGender === 'all' || emojiGender === 'masc') && e.hebrew_masculine;
   const showFem  = (emojiGender === 'all' || emojiGender === 'fem')  && e.hebrew_feminine;
-  if (showMasc) out.push({ heb: e.hebrew_masculine, translit: e.translit_masculine });
-  if (showFem)  out.push({ heb: e.hebrew_feminine,  translit: e.translit_feminine });
+  if (showMasc) out.push({ heb: e.hebrew_masculine, translit: emojiTrOf(e.hebrew_masculine, e.translit_masculine) });
+  if (showFem)  out.push({ heb: e.hebrew_feminine,  translit: emojiTrOf(e.hebrew_feminine, e.translit_feminine) });
   if (!out.length) {
     // Fallback to whichever form exists when filter excludes everything
-    if (e.hebrew_masculine) out.push({ heb: e.hebrew_masculine, translit: e.translit_masculine });
-    else if (e.hebrew_feminine) out.push({ heb: e.hebrew_feminine, translit: e.translit_feminine });
+    if (e.hebrew_masculine) out.push({ heb: e.hebrew_masculine, translit: emojiTrOf(e.hebrew_masculine, e.translit_masculine) });
+    else if (e.hebrew_feminine) out.push({ heb: e.hebrew_feminine, translit: emojiTrOf(e.hebrew_feminine, e.translit_feminine) });
   }
   return out;
 }
@@ -5773,6 +5783,7 @@ function renderEmojiResults() {
     // correct value at build time (e.g. first render already in Hebrew).
     const hearT = window.I18n ? I18n.t('dictionary.card.hear_title') : 'Hear pronunciation';
     const addForm = (labelKey, labelFallback, cls, heb, translit) => {
+      translit = emojiTrOf(heb, translit);
       const escHeb = heb.replace(/"/g, '&quot;');
       const label = window.I18n ? I18n.t(labelKey) : labelFallback;
       formsHtml += `<div class="ec-form">
@@ -6739,7 +6750,7 @@ function openEmojiModal(e) {
     const l = document.createElement('span'); l.className = 'wm-form-label'; l.textContent = lbl; row.appendChild(l);
     const h = document.createElement('span'); h.className = 'wm-heb-sm'; h.innerHTML = colorizeHebrew(heb); row.appendChild(h);
     const sp = document.createElement('button'); sp.className = 'wm-mini'; sp.setAttribute('aria-label', I18n.t('dictionary.modal.hear_form_aria', { label: lbl })); sp.textContent = '🔊'; sp.addEventListener('click', () => speakWord(heb)); row.appendChild(sp);
-    if (tr) { const t = document.createElement('span'); t.className = 'wm-form-tr'; t.textContent = tr; row.appendChild(t); }
+    if (tr) { const t = document.createElement('span'); t.className = 'wm-form-tr'; t.textContent = emojiTrOf(heb, tr); row.appendChild(t); }
     forms.appendChild(row);
   });
   b.appendChild(forms);
