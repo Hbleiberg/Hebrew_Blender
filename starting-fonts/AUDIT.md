@@ -48,24 +48,5 @@ _The shipped license text decides (see the intake skill). A disagreement is reco
 
 _A version or date change on a staged font means the partner ships a newer archive — re-run the intake with `--force` after checking its license text._
 
-- **Shmulik CLM**: style: "Serif" → "Scribal / Serif"
-- **Amatica SC**: categories: "failing-diacritic-support" → "partial-diacritic-support"
-- **Makabi YG (based on Qumran Isaiah Scroll, modernized)**: style: "ktav-yad / antiquity" → "Scribal / ktav-yad / antiquity"
-- **Meldo Rashi**: categories: "failing-diacritic-support" → "partial-diacritic-support"; style: "Cursive / Sepharadi / ktav-yad" → "Cursive / Sepharadi"
-- **Solitreo**: categories: "failing-diacritic-support" → "partial-diacritic-support"
-- **Meldo Solitreo**: categories: "failing-diacritic-support" → "partial-diacritic-support"; style: "Cursive / Sepharadi / ktav-yad" → "Cursive / Sepharadi"
-- **Nesher Gadol**: style: "ancient" → "Scribal / ancient"
-- **Nesher Katon**: style: "ancient" → "Scribal / ancient"
-- **Hebrew Square Ben-Kosba (Bar Kokhba letters, 132 CE)**: style: "ktav-yad / antiquity" → "Scribal / ktav-yad / antiquity"
-- **Hebrew Square Habakkuk (Habakkuk commentary, ca. 0 CE)**: style: "ktav-yad / antiquity" → "Scribal / ktav-yad / antiquity"
-- **Hebrew Square Isaiah (Great Isaiah scroll, Qumran, 2nd cen. BCE)**: style: "ktav-yad / antiquity" → "Scribal / ktav-yad / antiquity"
-- **Cryptic A**: style: "sans-sofit / ancient" → "sans-sofit / ktav-yad / antiquity"
-- **4Q416**: style: "sans-sofit / ancient" → "sans-sofit / Scribal / ktav-yad / ancient"
-- **4Q417**: style: "sans-sofit / ancient" → "sans-sofit / Scribal / ktav-yad / ancient"
-- **4Q418**: style: "sans-sofit / ancient" → "sans-sofit / Scribal / ktav-yad / ancient"
-- **4Q503**: style: "ancient" → "Scribal / ktav-yad / ancient"
-- **Hebrew Square Samaritan (Samaritan Pentateuch, 14th cen. CE)**: style: "scribal / antiquity / sans-sofit" → "Scribal / antiquity / sans-sofit"
-- **Hebrew Paleo Qumran (Leviticus Scroll, 2nd cen. BCE)**: style: "sans-sofit / ancient" → "sans-sofit / Scribal / ktav-yad / ancient"
-- **Aramaic Imperial Yeb (Yeb/Elephantine Papyri, 407 BCE)**: style: "sans-sofit / ancient" → "sans-sofit / Scribal / ktav-yad / ancient"
-- **Hebrew Paleo Lakhish (Lakhich ostraca, 587 BCE)**: style: "sans-sofit / ancient" → "sans-sofit / Scribal / ktav-yad / ancient"
+_No change._
 
