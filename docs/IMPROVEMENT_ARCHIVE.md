@@ -102972,3 +102972,37 @@ _(prior)_ **Next session (S832):** **Branch `claude/stoic-thompson-1lb1jr` (S831
 ### from Discovery-pass rotation (run one per session, stalest first)
 
 - D performance (one tool): 2026-12-15 (**S832 — `flash_cards.html` + `letter_learner.html` (S771 → S832) + `parsha_emojis.html` (S780 → S832)**: `d832/` (in-process server, worker blocked, Google Fonts / esm.sh from a curl mirror, buffered `longtask`, CDP throttle). FOUND 0 on all three: cold 1× 0 long tasks, 4× worst ≤ 242 once (Flash) / ≤ 121 / ≤ 98; interactions @4× EN light 1280 + HE dark 800 ×2: Flash 26 steps worst 95, the library styles over every emoji ≤ 91; Letter Learner 25 steps worst 211 (bulk Print; S771 228–399); Parsha Emojis' Select all 209–349 = the tree before `53630b8f` on the same harness (261–435): the harness, not a regression. Receipts: loop-findings S832. D-next: name_tags (S780), then torah + fontmaker (S794).)
+
+_(prior)_ **Next session (S833):** **Branch `claude/stoic-thompson-1lb1jr` (S831–S832, draft PR #450): open → continue; merged → fresh branch off `origin/main`.** `sw.js` **v1700**, FM **6.1**, corpus ?v=**10**, catalog ?v=**9**. ⚑ drift: main=a67875c sw=v1695 fm=6.1 migration=0014_saves_tool_tefillah_trainer.sql live=yes functions=eb3e7ad sdk=2.116.0 config=58edf33 keepalive=aed4e7b (the branch adds S831–S832) ⚑ Stalest next (coverage): H generator (S772); M letter_learner + parsha_emojis (S773); C letter_learner + parsha_emojis (S774); the oldest suite pass is E (S775). ⚑ `sefaria_enhancement_suite.html`: its first P is due by S833 (rotation override 4). ⚑ The dashboard's three new countdown holidays are unaudited. ⚑ `scripts/loop/regress.mjs` does not exist yet: skip it. ⚑ A fresh clone is shallow: `git fetch --unshallow origin` first. ⚑ Harnesses: perf `d832/`, print `g831/` (loop-findings). ⚑ Queue: the dictionary's whole-corpus transliteration freeze (S823 P3), the S829 Volume-row 1px, the S830 P4, the two S831 Name Tags P4s, the `holiday-icons` block in mismatched forced colours (S666), the RTL fold-arrow convention (F), the FM Enter flake (S807 P4), the generator's footer-alone page (S779 P4). ⚑ Awaiting: S827 (gate 4), S681, S662, S653, S652.
+
+
+<!-- archived by compact-ledger at the S834 boundary, 2026-12-16 -->
+## Compaction (S834, 2026-12-16) — moved verbatim from the live ledger
+
+### from Done
+
+- [x] 2026-12-16 | (S833 close-out) | branch/deploy note | **S833 = P on `sefaria_enhancement_suite.html` (its first P, rotation override 4) + `parsha_emojis.html` + `name_tags.html` (S778 → S833): FOUND 0 on all three; + the dashboard's three new countdown holidays audited (0 defects, 1 gate-2 copy P4); 2 fixes.** Fresh branch `claude/zealous-thompson-fzlyrt` off `origin/main` (PR #450 merged). Drift: main a67875c → c9e5177, sw v1695 → v1702 (PR #450 plus outside-loop commits: the te'amim font, the Letter Learner's chataf syllables, sitemap lastmods). `sw.js` v1702 → v1704. No backend file, string or origin. Gates: none asked (the copy P4 queued). Close-out clean. Maintainer: merge the PR, confirm the Pages run.
+
+- [x] 2026-12-16 | 4e03e58d | classroom_dashboard.html, holiday_guide.html, parsha_emojis.html, torah_trainer.html, holidays/*.html, docs/reference/shared-components.md, scripts/loop/probes/S833-holiday-icon-outline-follows-forced-colours.mjs | **P4 (S666) the holiday icons' outline follows the system's text colour in forced colours** (`svg-ink-keeps-the-page-theme-in-forced-colors`; the shared block's last OPEN carrier) | probe 25 / 25 (the tree before 15 / 25: both mismatched cells 1.31–1.42:1 on every carrier); outside forced colours the palette unchanged; block sha-identical on 4 carriers, 17 `holidays/` pages rebuilt; recipe 0 errors
+
+- [x] 2026-12-15 | 4794663c | reading_assignments.html | **P4 (S828) the three class menus show the start of a name written the other way** (`menuDirFromChoice`; `menu-clips-the-start-of-an-other-direction-name`) | `g831/ra.mjs` × EN / HE × 390 / 800: before 8 failed, after 36 / 0; smoke-assignments `--sdk` 150 / 150; test-rls-assignments 167 / 0
+
+- [x] 2026-12-11 | 5272a2d1 | classroom_dashboard.html | **P4 (S828) the old-schedule import offer's time field is 16px under a finger** (`text-field-under-16px-zooms-on-ios-focus`) | `g830/imp.mjs`: before 6 failed (12.48px on six phones), after 38 / 0; a mouse unchanged
+
+- [x] 2026-12-11 | db346de3 | flash_cards.html | **P4 (S828) Flash Cards' class menu shows the start of a long class name written the other way** (`menu-clips-the-start-of-an-other-direction-name`) | `m829/fc.mjs` 54 pass; the tree before fails 15.
+
+- [x] 2026-12-10 | (S828 close-out) | branch/deploy note | **S828 = N on `name_tags.html` (S767 → S828) + `parsha_emojis.html` (S785 → S828) and the extension page's first N: FOUND 0; 4 small fixes.** PR #447 continued (S823–S828). Drift: nothing moved. `sw.js` v1681 → v1685. No backend file, string or origin. Iterations 5 of 5. Gates: none. Screenshots delivered. `closeout.mjs` clean.
+
+- [x] 2026-12-10 | 2ddf237e | name_tags.html, docs/reference/name-tags.md | **P4 (NEW S828 N) Name Tags' Class list menu shows the start of a long class name written the other way** (`dir` from the name's first letter) | `n828/ls.mjs` 6 cells pass; the tree before fails 12; pairs viewed.
+
+- [x] 2026-12-10 | c90a4be5 | name_tags.html, docs/reference/name-tags.md | **P4 (NEW S828 N) a phone's Return key says what Enter does in Name Tags' class list (`enterkeyhint` `next` on a real row, `done` on Rename)** | `n828/ekh.mjs` 4 cells pass; the tree before fails 16.
+
+### from Per-session log (one line per session)
+
+- 2026-12-03 | **S812** | iters: 1 | tools: none | patterns fixed: none | pass run: C (tefillah, then generator; FOUND 0 + 0) | gates: none
+
+- 2026-12-16 | **S833** | iters: 3 | tools: name_tags, classroom_dashboard + holiday_guide + parsha_emojis + torah_trainer (one shared CSS block) | patterns fixed: svg-ink-keeps-the-page-theme-in-forced-colors (holiday-icons, 4 carriers + 17 generated pages) | pass run: P (sefaria_enhancement_suite first P + parsha_emojis + name_tags; FOUND 0) | gates: none asked
+
+### from Discovery-pass rotation (run one per session, stalest first)
+
+- P accounts & cloud (one surface): 2026-12-16 (**S833 — `sefaria_enhancement_suite.html` (first P) + `parsha_emojis.html` + `name_tags.html` (S778 → S833)**: FOUND 0 on all three — the extension page loads no account script, its `page_location` drops the auth keys and `#ivsignin=` (control kept); the tools' smokes `--sdk` 17 / 17 and 19 / 19, smoke-sync 264 / 264, the `_cloud` confirm probe 4 / 4 (plant 2 / 4), live read-only unchanged. **P-next:** fontmaker + letter_learner (S793).)
