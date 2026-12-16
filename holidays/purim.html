@@ -490,6 +490,11 @@ html.dark-early body .hol-ico, body.dark .hol-ico {
     --hol-red: #c0392b; --hol-green: #3a7d44; --hol-blue: #3b6fb6; --hol-flame: #f0a030; --hol-ground: #fdf8ef;
   }
 }
+/* Forced colours never replace a colour an SVG sets for itself: with a stored theme opposite the system's, the outline
+   drew navy on black or cream on white (1.3:1). It follows the system's text colour; the fills stay the drawing's. */
+@media (forced-colors: active) {
+  .hol-ico, html.dark-early body .hol-ico, body.dark .hol-ico { --hol-line: CanvasText; }
+}
 .hol-ico svg { display: block; width: 100%; height: 100%; stroke: var(--hol-line); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; fill: none; }
 /* ═══ end holiday-icons CSS ═══ */
 </style>

@@ -670,7 +670,9 @@ reads twelve of these drawings out of this block** (`HolidayGuide.md` → `**Sym
   the same dark selectors keeps paper ink navy from a dark page (both carriers' print blocks turn the page light, and
   their token remaps cannot reach the palette on `.hol-ico` itself). `.hol-ico svg` sets the 2px round outline
   from `--hol-line`; every fill in the drawings is a `var(--hol-*)`, and `--hol-ground` is the surface colour,
-  used for cut-outs (the mask's eye holes).
+  used for cut-outs (the mask's eye holes). Under `@media (forced-colors: active)` `--hol-line` is `CanvasText` on
+  every selector of the palette (forced colours never repaint an SVG's own colours, so a stored theme opposite the
+  system's left the outline at 1.3:1); the fills keep the drawing's colours.
 - **`/* ═══ holiday-icons JS ═══ */`**: `HOLIDAY_ICONS` (`{ family: '<svg inner markup>' }`),
   `HOLIDAY_ICON_RULES` (regexes over a lowercased English title, first match wins) and
   `holidayIconFor(title)`, which returns `<span class="hol-ico" aria-hidden="true"><svg viewBox="0 0 48 48">…</svg></span>`.
