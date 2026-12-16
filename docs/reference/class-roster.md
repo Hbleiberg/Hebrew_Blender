@@ -4,7 +4,7 @@
 > digests and line numbers.
 
 One class and its students, entered once and used by the Classroom Dashboard, Name Tags, Flash Cards and
-the Torah Trainer's reading assignments, and read by the three coloring-sheet printers (§6.6). Modeled on the suite-wide word lists (`ivritSuite_wordLists`).
+the Torah Trainer's reading assignments, and read by the three coloring-sheet printers and the Blend Generator's Class Set (§6.6, §6.7). Modeled on the suite-wide word lists (`ivritSuite_wordLists`).
 
 ## 1. Design choices
 
@@ -326,6 +326,22 @@ which name (the other one when that is empty; a student with neither is left out
   `class` / `retired` branch of `onLocalChanged` (§4), so a class made on another device is there. The Holiday Guide
   has no account layer and reads this device's copy only.
 
+### 6.7 Names on Class Set versions (the Blend Generator)
+
+Under the generator's Class Set row (`#rowClassNames`, shown wherever `classSetApplies()`), the same **Fill in
+names?** checkbox shows the class menu (`#gnClass`), a Hebrew / English choice (`#gnWhich`; it follows the worksheet
+header's language until the teacher picks) and a note. Choosing a class makes the Class Set count the class size
+(at most 40 — a bigger class's first 40 students, said in the note), disables the count field and rebuilds:
+version *i* is student *i*'s, the name written on its Name line (`wsMetaHTML(nm)`, `.ws-field-named`, `lang`/`dir`
+per name) in place of its "Version A" label, and the answer key's version label is that name (escaped through
+`gnVerHtml`). Both the standard 2/3-Letter sheets and Matching carry it.
+
+- **Never stored**, as §6.6: the checkbox, class and name choice last while the page is open. While names are on,
+  `getSettings().classSetCount` reports the count from before the class was chosen (`_gnPrevCount`), so a preset,
+  the remembered setup, a link or a file never carries a class's size; unticking puts that count back.
+- **Sync** as §6.6's two account pages: `alsoPull: ['Dictionary', 'Classes']`, `merges.class`, the `class` /
+  `retired` branch of `onLocalChanged`; `IvritClasses.onChange` rebuilds the menu and the sheet.
+
 ## 7. Existing data
 
 Three rules carry it: **ids are computed, not minted; old data is read before it is copied; and a copy is
@@ -522,6 +538,7 @@ on another device until dismissed and that a device which changed it since re-ad
 | The hub (`index.html`) | Only as the backup's carrier | Yes — AllTools and the account hooks |
 | Worksheet generator | No. A Class Set is a number of versions; the Name/Date line is blank | No. "Each child's name on their Class Set version" is a logged idea this store would make small |
 | Parsha Emojis, the Letter Learner, Holiday Guide | Only while printing: a chosen class's names go on the sheets' Name lines | Read-only (§6.6) |
+| Blend Generator | Only while a Class Set is built: one version per student, the name on its Name line | Read-only (§6.7) |
 | Trope Tutor | No | No. "Per-child mastery" is a logged idea |
 | Font Maker | Only the author's own name | No |
 | `letter_discrimination.html` | No. The participant code is held in memory and written only to the CSV | No |

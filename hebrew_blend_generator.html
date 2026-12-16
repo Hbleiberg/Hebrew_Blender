@@ -21,6 +21,7 @@
 <script src="/js/supabase-config.js" defer></script>
 <script src="/js/ivrit-account.js" defer></script>
 <script src="/js/ivrit-saves.js" defer></script>
+<script src="/js/ivrit-classes.js" defer></script>
 <!-- iOS standalone + launch (splash) screens — regenerate with splash/gen_splash.py -->
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -791,6 +792,17 @@ header{--kin-pt:14px;--kin-pb:14px;--kin-gap:16px;}   /* this header's block pad
     margin-bottom: 12px;
   }
   .option-row:last-child { margin-bottom: 0; }
+  /* Names from a class list, under Class Set */
+  .gn-names { margin:-4px 0 12px; font-size:0.85rem; color:var(--text); }
+  .gn-opt { display:flex; align-items:center; gap:8px; min-height:30px; flex-wrap:wrap; }
+  .gn-class select { font:inherit; font-size:0.85rem; padding:4px 6px; border:1px solid var(--border); border-radius:5px; background:var(--white); color:var(--text); max-width:100%; min-width:0; }
+  .gn-which { display:flex; flex-wrap:wrap; align-items:center; column-gap:14px; }
+  .gn-which[hidden] { display:none; }   /* shown only while a class is chosen */
+  .gn-note { margin:4px 0 0; font-size:0.8rem; color:var(--muted); }
+  .gn-note:empty { margin:0; }
+  #classSetCount:disabled { opacity:0.55; }   /* a class list sets the count */
+  .ws-field-line.ws-field-named { width:auto; min-width:120px; height:auto; padding-inline:4px; white-space:nowrap; font-size:0.95rem; color:var(--text); }
+  .ws-field-line.ws-field-named:lang(he) { font-family:var(--heb-font); }
   .option-label {
     font-size: 0.88rem;
     font-weight: 600;
@@ -3938,6 +3950,16 @@ html[lang="he"] .beta-tag { letter-spacing: normal; text-transform: none; }   /*
             <span style="font-size:0.78rem;color:var(--muted);" data-i18n="worksheet.layout.versions">versions</span>
           </div>
         </div>
+        <!-- Names from a class list (js/ivrit-classes.js, read-only): one Class Set version per student, the child's
+             name on its Name line and on its answer key. Lasts while the page is open; never stored or shared. -->
+        <div id="rowClassNames" class="gn-names">
+          <label class="gn-opt"><input type="checkbox" id="gnFill" aria-controls="gnBox"><span data-i18n="shared.classnames.fill">Fill in names?</span></label>
+          <div id="gnBox" hidden>
+            <div class="gn-opt gn-class"><label for="gnClass" data-i18n="shared.classnames.label">Names from a class list</label><select id="gnClass" aria-describedby="gnNote"></select></div>
+            <div class="gn-which" id="gnWhich" role="radiogroup" aria-labelledby="gnWhichLbl" hidden><span id="gnWhichLbl" data-i18n="shared.classnames.which">Which name</span><label class="gn-opt"><input type="radio" name="gnWhich" value="he"><span data-i18n="shared.classnames.which_he">Hebrew</span></label><label class="gn-opt"><input type="radio" name="gnWhich" value="en"><span data-i18n="shared.classnames.which_en">English</span></label></div>
+            <p class="gn-note" id="gnNote" role="status" aria-live="polite"></p>
+          </div>
+        </div>
         <div class="option-row">
           <div class="option-label" data-i18n="worksheet.layout.title">Title</div>
           <input type="text" id="wsTitle" aria-label="Worksheet title" data-i18n-aria-label="worksheet.layout.title_aria" value="Hebrew Blends" style="width:160px;padding:5px 8px;border:1px solid var(--border);border-radius:5px;font-family:inherit;font-size:0.85rem;">
@@ -5317,7 +5339,7 @@ function setHeaderLang(lang) {
   document.getElementById('headerLangHe').classList.toggle('active', lang === 'he');
   if (blends.length) renderWorksheet(false);
 }
-function wsMetaHTML() {
+function wsMetaHTML(nm) {   // nm: a Class Set version's student ({ text, he }) from a class list, written on the Name line
   // The Name: ___ Date: ___ line, in the header language. The Layout panel's "Name / Date line"
   // toggle is its one gate, read live like headerLang (the chunked Class Set thunks call this at
   // execution time): off, every renderer's header keeps just its title block. Bingo cards and
@@ -5325,12 +5347,12 @@ function wsMetaHTML() {
   if (!(document.getElementById('nameDateToggle')?.checked ?? true)) return '';
   if (headerLang === 'he') {
     return `<div style="display:grid;grid-template-columns:auto 1fr;column-gap:8px;row-gap:8px;align-items:center;font-size:0.82rem;color:var(--muted);direction:rtl;">
-      <span style="font-family:var(--heb-font);white-space:nowrap;">שֵׁם:</span><div class="ws-field-line"></div>
+      <span style="font-family:var(--heb-font);white-space:nowrap;">שֵׁם:</span>${gnLineHTML(nm)}
       <span style="font-family:var(--heb-font);white-space:nowrap;">תַאֲרִיךְ:</span><div class="ws-field-line" style="width:80px"></div>
     </div>`;
   }
   return `<div class="ws-meta">
-    <div class="ws-field">Name: <div class="ws-field-line"></div></div>
+    <div class="ws-field">Name: ${gnLineHTML(nm)}</div>
     <div class="ws-field">Date: <div class="ws-field-line" style="width:80px"></div></div>
   </div>`;
 }
@@ -5486,7 +5508,7 @@ function getSettings() {
     wsShowWordBank:        document.getElementById('wsShowWordBank')?.checked,
     wsDirections:          [...document.querySelectorAll('.ws-dir:checked')].map(cb => cb.value),
     // Class Set (standard blends multi-version)
-    classSetCount:         document.getElementById('classSetCount')?.value,
+    classSetCount:         (typeof _gnPrevCount !== 'undefined' && _gnPrevCount !== null) ? _gnPrevCount : document.getElementById('classSetCount')?.value,   // a class list's count is the page's, never stored
     // Crossword
     cwWordCount:           document.getElementById('cwWordCountSel')?.value,
     cwGridSize:            document.getElementById('cwGridSize')?.value,
@@ -5797,7 +5819,8 @@ function applySettings(s) {
     document.querySelectorAll('.ws-dir').forEach(cb => { cb.checked = sel.has(cb.value); });
   }
   // Class Set
-  if (applyNumberValue('classSetCount', s.classSetCount)) onClassSetChange();
+  if (_gnPrevCount !== null && s.classSetCount != null) _gnPrevCount = String(s.classSetCount);   // names on: the restored count waits for the untick
+  else if (applyNumberValue('classSetCount', s.classSetCount)) onClassSetChange();
   // Crossword
   applySelectValue('cwWordCountSel', s.cwWordCount);
   applySelectValue('cwGridSize', s.cwGridSize);
@@ -8011,6 +8034,7 @@ function updateModeVisibility() {
                           (!gemSC && !ntlSC && blends && s.drill !== 'fillvowels' && s.drill !== 'gematria' && s.drill !== 'tracing' && !s.bingo && !isNtl),
     // Class Set (multi-version) shows only where it prints versions (classSetApplies).
     rowClassSet:       classSetApplies(s),
+    rowClassNames:     classSetApplies(s),   // the class-list names ride the Class Set
     rowBlendCount:     !testMode && blends && !s.bingo && s.drill !== 'matching',
 
     // Sub-option panels
@@ -11040,7 +11064,7 @@ function renderWorksheet(animate = false) {
   const versions = (classSetSheets && classSetSheets.length > 1) ? classSetSheets : [blends];
   const buildVersion = (arr, vi) => {
     const label = versions.length > 1 ? versionLabelText(vi) : null;
-    appendStandardBlendSheets(ws, arr, { isInverse, fillVowels, showAnswers, title, subtitle }, label);
+    appendStandardBlendSheets(ws, arr, { isInverse, fillVowels, showAnswers, title, subtitle, student: gnVersionName(vi), vi }, label);
   };
   // Small/normal builds stay fully synchronous (the pre-chunking behavior, untouched).
   // ~600 cells ≈ ~66 ms desktop / ~245 ms @4×-throttle worst case just under the gate.
@@ -11110,8 +11134,76 @@ function onQrAnswerKeyToggle() {
   rerenderCurrentSheet();
 }
 
+/* ── Names from a class list (the suite's shared classes, js/ivrit-classes.js, read here and never written): with
+   "Fill in names?" ticked and a class chosen, the Class Set count becomes the class size (40 at most) and version i is
+   student i's — the name on its Name line, and as its label on the answer key. The class and the name choice last
+   while the page is open; nothing about them is stored, put in a preset, a file or a link. ── */
+var _gnClass = '', _gnWhich = '', _gnPrevCount = null;   // var: applySettings may read it before this line runs
+const GN_MAX = 40;
+function gnWhichNow() { return _gnWhich || (headerLang === 'he' ? 'he' : 'en'); }   // the header's language until the teacher picks
+function gnAll() { try { return document.getElementById('gnFill')?.checked && _gnClass && window.IvritClasses ? IvritClasses.sheetNames(_gnClass, gnWhichNow()) : []; } catch (e) { return []; } }
+function gnNames() { return classSetApplies() ? gnAll().slice(0, GN_MAX) : []; }
+function gnVersionName(i) { return gnNames()[i] || null; }
+// The Name line's blank, or the student's name written on it.
+function gnLineHTML(nm) {
+  if (!nm) return '<div class="ws-field-line"></div>';
+  return '<div class="ws-field-line ws-field-named" lang="' + (nm.he ? 'he' : 'en') + '" dir="' + (nm.he ? 'rtl' : 'ltr') + '">' + esc(nm.text) + '</div>';
+}
+// A version label's markup (a student's name is escaped; "Version A" is ours).
+function gnVerHtml(label, i) {
+  if (!label) return '';
+  const nm = gnVersionName(i), he = nm ? nm.he : headerLang === 'he';
+  return '<div class="ws-version-label"' + (he ? ' lang="he"' : '') + '>' + esc(label) + '</div>';
+}
+// The menu, the name choice, the count it sets and its note (the menu rebuilt only when `rebuild`).
+function gnSync(rebuild) {
+  const sel = document.getElementById('gnClass');
+  if (!sel) return;
+  if (rebuild) _gnClass = window.IvritClasses ? IvritClasses.fillClassMenu(sel, _gnClass) : '';
+  const all = gnAll(), on = all.length > 0, has = sel.options.length > 1;
+  document.getElementById('gnWhich').hidden = !on;
+  document.querySelectorAll('input[name="gnWhich"]').forEach(r => { r.checked = r.value === gnWhichNow(); });
+  const cnt = document.getElementById('classSetCount');
+  if (on) {
+    if (_gnPrevCount === null) _gnPrevCount = cnt.value;
+    cnt.value = String(Math.min(GN_MAX, all.length));
+  } else if (_gnPrevCount !== null) { cnt.value = _gnPrevCount; _gnPrevCount = null; }
+  cnt.disabled = on;
+  let text = on ? I18n.t(all.length === 1 ? 'shared.classnames.note.one' : 'shared.classnames.note.other', { count: Math.min(GN_MAX, all.length) }) : has ? '' : I18n.t('shared.classnames.empty');
+  if (all.length > GN_MAX) text += ' ' + I18n.t('worksheet.layout.class_names_capped', { max: GN_MAX });
+  const note = document.getElementById('gnNote');
+  if (note.textContent !== text) note.textContent = text;
+}
+// After a change: the Generate label, and the sheet redrawn — drawn again when the number of versions moved.
+function gnApply() {
+  gnSync();
+  onClassSetChange();
+  if (!blends.length) return;
+  const want = classSetApplies() ? Math.max(1, Math.min(GN_MAX, parseInt(document.getElementById('classSetCount')?.value) || 1)) : 1;
+  const held = (classSetSheets && classSetSheets.length) || 1;
+  if (want !== held) liveGenerate();   // the teacher chose this class: build its versions now (a big set builds in chunks)
+  else rerenderCurrentSheet();
+}
+function gnWire() {
+  const fill = document.getElementById('gnFill');
+  fill.addEventListener('change', () => {
+    document.getElementById('gnBox').hidden = !fill.checked;
+    if (fill.checked) gnSync(true);
+    else { _gnClass = ''; document.getElementById('gnClass').value = ''; }
+    gnApply();
+  });
+  document.getElementById('gnClass').addEventListener('change', e => { _gnClass = e.target.value; gnApply(); });
+  document.querySelectorAll('input[name="gnWhich"]').forEach(r => r.addEventListener('change', () => { if (r.checked) { _gnWhich = r.value; gnSync(); rerenderCurrentSheet(); } }));
+  // A class edited in another tab, or landed from the account: the menu and the sheet follow.
+  if (window.IvritClasses) IvritClasses.onChange(() => { if (!fill.checked) return; const before = JSON.stringify(gnNames()); gnSync(true); if (JSON.stringify(gnNames()) !== before) gnApply(); });
+}
+
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', gnWire); else gnWire();
+
 // "Version A" / "Version B" … or "גרסה א" / "גרסה ב" … under an עברית header.
 function versionLabelText(i) {
+  const nm = gnVersionName(i);
+  if (nm) return nm.text;   // a class list's version carries its student's name (escaped where it is written)
   if (headerLang === 'he') {
     const he = ['א','ב','ג','ד','ה','ו','ז','ח','ט','י','כ','ל','מ','נ','ס','ע','פ','צ','ק','ר','ש','ת'];
     return 'גרסה ' + (he[i] || (i + 1));
@@ -11131,9 +11223,11 @@ function blendGridFit(grid, cols, floor) {
   grid.style.setProperty('--bg-floor', floor + 'px');
 }
 function appendStandardBlendSheets(ws, arr, ctx, versionLabel) {
-  const { isInverse, fillVowels, showAnswers, title, subtitle } = ctx;
+  const { isInverse, fillVowels, showAnswers, title, subtitle, student } = ctx;
   const cols = autoCols(arr.length);
-  const verHtml = versionLabel ? `<div class="ws-version-label"${headerLang === 'he' ? ' lang="he"' : ''}>${versionLabel}</div>` : '';
+  const verHtml = gnVerHtml(versionLabel, ctx.vi || 0);
+  const meta = wsMetaHTML(student);
+  const verStudent = student && meta ? '' : verHtml;   // the name is on the Name line: not twice in one header
 
   const studentSheet = document.createElement('div');
   // Every sheet after the first starts a new printed page (the matching/trace multi-sheet
@@ -11145,11 +11239,11 @@ function appendStandardBlendSheets(ws, arr, ctx, versionLabel) {
   header.className = 'ws-header';
   header.innerHTML = `
     <div>
-      ${verHtml}
+      ${verStudent}
       <div class="ws-title">${title}</div>
       <div class="ws-subtitle">${subtitle || (fillVowels ? 'Add the nikkud to each blend.' : isInverse ? 'Write the Hebrew blend that matches each sound.' : 'Read each Hebrew blend aloud.')}</div>
     </div>
-    ${wsMetaHTML()}
+    ${meta}
   `;
   studentSheet.appendChild(header);
   const grid = document.createElement('div');
@@ -13094,7 +13188,8 @@ function renderMatchingSheets(ws, versionsItems, opts) {
   versionsItems.forEach((items, v) => {
     const perm = derange(items.length);          // target row r shows items[perm[r]]
     const verLabel = multi ? versionLabelText(v) : null;
-    const verHtml = verLabel ? '<div class="ws-version-label"' + (headerLang === 'he' ? ' lang="he"' : '') + '>' + verLabel + '</div>' : '';
+    const verHtml = gnVerHtml(verLabel, v);
+    const student = gnVersionName(v), meta = wsMetaHTML(student);
 
     // ── Student sheet ──
     const sheet = document.createElement('div');
@@ -13102,10 +13197,10 @@ function renderMatchingSheets(ws, versionsItems, opts) {
     const header = document.createElement('div');
     header.className = 'ws-header';
     header.innerHTML =
-      '<div>' + verHtml +
+      '<div>' + (student && meta ? '' : verHtml) +
       '<div class="ws-title">' + title + '</div>' +
       '<div class="ws-subtitle">' + subtitle + '</div>' +
-      '</div>' + wsMetaHTML();
+      '</div>' + meta;
     sheet.appendChild(header);
 
     const wrap = document.createElement('div');
@@ -14930,6 +15025,7 @@ function applyI18n() {
   try { updateCombosCount(); } catch (e) {}
   // MUST run after applyStaticI18n: that sweep refills #generateBtn's label from its data-i18n key, which
   // would drop the "(N versions)" a class-set build is showing. This puts the right label back.
+  try { if (document.getElementById('gnFill')?.checked) { gnSync(true); rerenderCurrentSheet(); } } catch (e) {}   // the class menu's words, and a name choice that follows the header
   try { onClassSetChange(); } catch (e) {}
   try { updateModeVisibility(); } catch (e) {}   // re-localizes the Name-the-Letter disabled reason;
                                                  // pure view-sync from computeModeState(), no state writes
@@ -15017,14 +15113,15 @@ function initCloudSaves() {
     tool: 'Worksheet',
     status: '#cloudSavesPanel',
     flush: rememberSetup,         // the remembered setup is read off the live controls
-    merges: { presetFolders: ftMergeTrees },
-    alsoPull: ['Dictionary'],
+    merges: { presetFolders: ftMergeTrees, class: window.IvritClasses ? IvritClasses.mergeClass : undefined },   // the classes: js/ivrit-classes.js's own pure merge
+    alsoPull: ['Dictionary', 'Classes'],   // the word lists; the shared classes whose names a Class Set can print (read here, never written)
     paused: () => _answerKeyView,   // the answer-key view has no setup of its own to send
     onLocalChanged: function (kind) {
       if (kind === 'wordList') {   // read on demand by the picker; a ?wl= list that was only in the account opens now
         if (_pendingWl && !_answerKeyView && openWlLink(_pendingWl)) _pendingWl = null;
         return;
       }
+      if (kind === 'class' || kind === 'retired') { if (window.IvritClasses) IvritClasses.landed(); return; }   // the shared file tells its readers
       if (kind === 'lastState') { if (_answerKeyView || _urlSetupActive) return; restoreLastSetup(); }   // a link's setup stays; else re-applies the controls under _lastSetupRestoring
       else renderPresets();
     }

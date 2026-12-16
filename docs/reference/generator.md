@@ -236,6 +236,10 @@ path, and only the standard sheets and Matching lay them out — so the `#rowCla
 button's "(N versions)" label and the count itself (the draw, `liveIsHeavyMode`) act only there; Bingo,
 Gematria, Tracing, a self-check, 1-Letter, Vowels Only, Real Words and Number Practice print one version.
 The stored count is kept while the row is hidden. A new drill that lays out `classSetSheets` joins that test.
+**Names from a class list** (`#rowClassNames`, under the Class Set row and shown with it): one version per
+student of a shared class, the name on each version's Name line and as its answer key's label — never stored
+(`docs/reference/class-roster.md` §6.7). A new Class Set layout passes the version's `gnVersionName(i)` to
+`wsMetaHTML` and builds its label through `gnVerHtml`.
 
 **Exclude Repeats** (`#excludeRepeats`): no letter twice in a row inside a blend. `drawBlends` (every 2/3-Letter
 sheet and each Class Set version) keeps the 1st ≠ 2nd and redraws a 3rd that repeats the 2nd (a blend is skipped

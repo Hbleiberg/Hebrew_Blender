@@ -8460,6 +8460,7 @@
   "worksheet.lastsetup.start_fresh": "להתחיל מחדש",
   "worksheet.lastsetup.start_fresh_title": "שכחו את המערך השמור והתחילו מברירת המחדל",
   "worksheet.lastsetup.start_fresh_title_cloud": "לשכוח את המערך השמור ולהתחיל מברירת המחדל — גם בחשבון שלכם",
+  "worksheet.layout.class_names_capped": "ערכת כיתה מכילה {max} גרסאות: {max} התלמידים הראשונים מקבלים אחת.",
   "worksheet.layout.class_set": "סט כיתתי",
   "worksheet.layout.class_set_tooltip": "מפיק כמה גרסאות ייחודיות של דף העבודה מאותן הגדרות — כל אחת עם בחירה וסדר אקראיים שונים של צירופים. הדפיסו אחד לכל תלמיד לתרגולי גיוון או להערכה בסיכון נמוך. כל גרסה מסומנת ׳Version A׳, ׳Version B׳ וכו׳ בכותרת.",
   "worksheet.layout.class_set_versions_aria": "גרסאות סט כיתתי",
