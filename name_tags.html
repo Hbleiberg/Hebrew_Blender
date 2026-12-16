@@ -689,6 +689,7 @@ html[lang="he"] fieldset.nt-set legend, html[lang="he"] .nt-head { letter-spacin
 .nt-per input { position:absolute; opacity:0; width:1px; height:1px; }
 .nt-per small { font-size:0.68rem; font-weight:600; color:var(--muted); }
 .nt-per small:empty { display:none; }
+.nt-per label:last-child:nth-child(3n+1) { grid-column:1 / -1; }   /* a tile left alone on the last row spans it, so 30 is not stranded under two rows of three */
 .nt-size { display:grid; grid-template-columns:minmax(0, 1fr) 30px; align-items:center; gap:2px 8px; font-size:0.86rem; }
 .nt-size label { grid-column:1 / -1; display:flex; justify-content:space-between; gap:8px; }
 .nt-size input[type="range"] { width:100%; height:24px; /* the slider floor (the Letter Learner's rule) — native default is ~16px */ accent-color:var(--gold); margin:0; }
