@@ -346,7 +346,11 @@ html[lang="he"] .hg-set legend{letter-spacing:normal;text-transform:none;}
 .hg-chip-name[lang="he"]{font-family:var(--heb-font);font-size:0.88rem;}
 .hg-chip-soon{font-size:0.66rem;color:var(--muted);line-height:1.2;}
 .hg-note{margin:0 0 10px;font-size:0.9rem;color:var(--text);}
-.hg-note:empty{margin:0;}   /* empty, it collapses by margin, not display:none: a hidden role=status leaves the accessibility tree */
+.hg-note:empty{margin:0;}
+.hg-class{flex-wrap:wrap;}
+.hg-class select{font:inherit;font-size:0.9rem;padding:4px 6px;border:1.5px solid var(--border);border-radius:6px;background:var(--white);color:var(--text);max-width:100%;min-width:0;}
+.hg-which{display:flex;flex-wrap:wrap;align-items:center;column-gap:14px;font-size:0.9rem;}
+.hg-which[hidden]{display:none;}   /* shown only while a class is chosen */   /* empty, it collapses by margin, not display:none: a hidden role=status leaves the accessibility tree */
 .hg-pages{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:18px 16px;align-items:start;}
 /* One page: as wide as shows the whole sheet in the popup's height (its head, footer and padding come to about 190px). */
 .hg-pages[data-count="1"]{grid-template-columns:minmax(0,min(560px,max(300px,calc((100dvh - 190px) * 0.7557))));justify-content:center;}
@@ -374,6 +378,8 @@ html[lang="he"] .hg-set legend{letter-spacing:normal;text-transform:none;}
 .hg-nameline{flex:none;display:flex;align-items:flex-end;gap:1.2cqmin;font-family:'Libre Baskerville',serif;font-size:3.2cqmin;}
 .hg-nameline[lang="he"]{font-family:var(--heb-font);}
 .hg-blank{display:inline-block;width:45cqmin;border-block-end:0.3cqmin solid #000;}
+.hg-blank.hg-named{width:auto;min-width:45cqmin;padding-inline:1.5cqmin;white-space:nowrap;font-family:'Libre Baskerville',serif;}   /* a student's name from a class list, written on the line */
+.hg-blank.hg-named:lang(he){font-family:var(--heb-font);}
 /* The title in letters to colour in: white inside a black outline (the stroke is painted first, so the fill keeps the
    letter's shape and the nikkud stay hollow dots). English at the left and Hebrew at the right, as in a Chumash. */
 .hg-headline{flex:none;display:flex;justify-content:space-evenly;align-items:center;gap:4cqmin;white-space:nowrap;overflow:hidden;min-height:13cqmin;}
@@ -475,6 +481,7 @@ footer a { display: inline-block; padding-block: 5px; }
 }
 @media (pointer:coarse){
   .hg-opt{min-height:44px;}
+  .hg-class select{font-size:16px;min-height:40px;}
   .hg-btn{min-height:40px;}
   .hg-chip{min-height:56px;}
 }
@@ -950,6 +957,14 @@ html.dark-early body .hol-ico, body.dark .hol-ico {
           <label class="hg-opt"><input type="checkbox" id="hgOptCut"><span data-i18n="holidayguide.builder.cut">Dashed dividing line between the rows</span></label>
           <label class="hg-opt" id="hgOptMeaningsRow"><input type="checkbox" id="hgOptMeanings"><span data-i18n="holidayguide.builder.meanings">What each symbol stands for</span></label>
           <label class="hg-opt"><input type="checkbox" id="hgOptName"><span data-i18n="holidayguide.builder.name_line">A line for the child's name</span></label>
+          <!-- Names from a class list on this device (js/ivrit-classes.js, read-only; this page has no account layer): the
+               pages print once per student, the name on the Name line. Lasts while the sheet maker is open; never stored. -->
+          <label class="hg-opt"><input type="checkbox" id="hgFillNames" aria-controls="hgClassBox"><span data-i18n="shared.classnames.fill">Fill in names?</span></label>
+          <div id="hgClassBox" hidden>
+          <div class="hg-opt hg-class"><label for="hgClass" data-i18n="shared.classnames.label">Names from a class list</label><select id="hgClass" aria-describedby="hgClassNote"></select></div>
+          <div class="hg-which" id="hgWhich" role="radiogroup" aria-labelledby="hgWhichLbl" hidden><span id="hgWhichLbl" data-i18n="shared.classnames.which">Which name</span><label class="hg-opt"><input type="radio" name="hgWhich" value="he"><span data-i18n="shared.classnames.which_he">Hebrew</span></label><label class="hg-opt"><input type="radio" name="hgWhich" value="en"><span data-i18n="shared.classnames.which_en">English</span></label></div>
+          <p class="hg-note" id="hgClassNote" role="status" aria-live="polite"></p>
+          </div>
         </fieldset>
         <fieldset class="hg-set">
           <legend data-i18n="holidayguide.builder.sizes">Sizes</legend>
@@ -992,6 +1007,7 @@ html.dark-early body .hol-ico, body.dark .hol-ico {
 <script src="/js/hebrew-calendar.js"></script>
 <script src="/js/holiday-guide-data.js"></script>
 <script src="/js/coloring-art.js"></script>
+<script src="/js/ivrit-classes.js"></script>
 <script>
 /* ───── The Holiday Guide: every Jewish holiday's symbol, when it falls, what it is and the symbols that go with it,
    with a builder for a printable coloring sheet of those symbols. The catalog is js/holiday-guide-data.js
@@ -1227,6 +1243,7 @@ function hgSyncControls() {
   document.getElementById('hgOptTitle').checked = hg.title;
   document.getElementById('hgOptCut').checked = hg.cut;
   document.getElementById('hgOptName').checked = hg.name;
+  hgClassMenu(true);
   document.getElementById('hgOptMeanings').checked = hg.meanings;
   // "What each symbol stands for" is offered only where the holiday has it (Sukkot's four species).
   document.getElementById('hgOptMeaningsRow').hidden = !(h && h.symbols.some(s => s.meaning));
@@ -1283,7 +1300,7 @@ function hgBuildSheet(h, items, per) {
   // is a Hebrew sheet (its title, its name line, its reading direction); one with no Hebrew line has an English title.
   const showHe = hg.lblHe, showTr = hg.lblTr, showEn = hg.lblEn, heOnly = showHe && !showTr && !showEn, noHe = !showHe && (showTr || showEn);
   const pg = add(sheet, 'div', 'hg-page');
-  if (hg.name) {
+  if (hg.name || hgNamesOn()) {   // names from a class list print on the Name line, so it is there for them
     const row = add(pg, 'div', 'hg-nameline', null, heOnly ? 'he' : 'en');
     add(row, 'span', null, HG_PRINTED[heOnly ? 'he' : 'en'].name);
     add(row, 'span', 'hg-blank');
@@ -1370,6 +1387,35 @@ function hgKeepOptions(top) {
   if (Math.abs(d) > 0.5) document.querySelector('.hg-panes').scrollTop += d;
 }
 // The pages the choices make: the ticked symbols in the catalog's order, hg.per to a page.
+/* ── Names from a class list (the suite's shared classes on this device, js/ivrit-classes.js, read here and never
+   written): the pages print once per student, the child's name on each Name line, in class order. The class and the
+   Hebrew / English choice last while the sheet maker is open — never stored, never in a link. ── */
+let _hgClass = '', _hgWhich = '';
+function hgHeOnly() { return hg.lblHe && !hg.lblTr && !hg.lblEn; }
+function hgWhichNow() { return _hgWhich || (hgHeOnly() ? 'he' : 'en'); }   // the Name line's own language until the teacher picks
+function hgNames() { try { return _hgClass && hgIsOpen() && window.IvritClasses ? IvritClasses.sheetNames(_hgClass, hgWhichNow()) : []; } catch (e) { return []; } }
+function hgNamesOn() { return hgNames().length > 0; }
+// The class menu (rebuilt from the classes now on this device only when `rebuild`: never under a teacher's open menu),
+// its Hebrew / English choice and its note.
+function hgClassMenu(rebuild) {
+  const sel = document.getElementById('hgClass');
+  if (!sel) return;
+  if (rebuild) _hgClass = window.IvritClasses ? IvritClasses.fillClassMenu(sel, _hgClass) : '';
+  const names = hgNames(), on = names.length > 0, has = sel.options.length > 1;
+  document.getElementById('hgWhich').hidden = !on;
+  document.querySelectorAll('input[name="hgWhich"]').forEach(r => { r.checked = r.value === hgWhichNow(); });
+  const note = document.getElementById('hgClassNote');
+  const text = on ? I18n.t(names.length === 1 ? 'shared.classnames.note.one' : 'shared.classnames.note.other', { count: names.length }) : has ? '' : I18n.t('shared.classnames.empty');
+  if (note.textContent !== text) note.textContent = text;
+}
+// Write a student's name on a sheet's Name line (null: the line blank again).
+function hgPutName(sheet, nm) {
+  const b = sheet && sheet.querySelector('.hg-blank');
+  if (!b) return;
+  b.textContent = nm ? nm.text : '';
+  b.classList.toggle('hg-named', !!nm);
+  if (nm) { b.lang = nm.he ? 'he' : 'en'; b.dir = nm.he ? 'rtl' : 'ltr'; } else { b.removeAttribute('lang'); b.removeAttribute('dir'); }
+}
 function hgBuild() {
   const list = document.getElementById('hgPages'), note = document.getElementById('hgNote'), count = document.getElementById('hgCount'), print = document.getElementById('hgPrint');
   const h = HG.get(hgHoliday), optTop = hgIsOpen() ? hgOptionsTop() : null;
@@ -1382,16 +1428,21 @@ function hgBuild() {
   const per = items.length === 1 ? 1 : hg.per;   // one picture alone fills its page, whatever the grid
   const pages = [];
   for (let i = 0; i < items.length; i += per) pages.push(items.slice(i, i + per));
+  const kids = hgNames();
   pages.forEach((p, i) => {
     const li = document.createElement('li');
     li.className = 'hg-thumb';
     li.setAttribute('aria-label', I18n.t('holidayguide.builder.page_n', { n: i + 1, total: pages.length }));
-    li.appendChild(hgBuildSheet(h, p, per));
+    const sheet = hgBuildSheet(h, p, per);
+    hgPutName(sheet, kids[0] || null);   // the preview shows the first child's name; each student's copy prints with their own
+    li.appendChild(sheet);
     list.appendChild(li);
   });
+  hgClassMenu();
   list.dataset.count = String(pages.length);
   note.textContent = pages.length ? '' : I18n.t('holidayguide.builder.none_chosen');
-  count.textContent = pages.length ? I18n.t(pages.length === 1 ? 'holidayguide.builder.count.one' : 'holidayguide.builder.count.other', { count: pages.length, name: hgName(h) }) : '';
+  const printed = pages.length * (kids.length || 1);
+  count.textContent = pages.length ? I18n.t(printed === 1 ? 'holidayguide.builder.count.one' : 'holidayguide.builder.count.other', { count: printed, name: hgName(h) }) : '';
   print.setAttribute('aria-disabled', pages.length ? 'false' : 'true');
   hgFitAll();
   hgKeepOptions(optTop);
@@ -1403,12 +1454,16 @@ let _hgBuildNo = 0;
 function hgFillPrint() {
   const area = document.getElementById('hgPrintArea');
   area.textContent = '';
-  document.querySelectorAll('#hgPages .hg-sheet').forEach(s => {
+  // With a class list, each student's set in turn: every page once, with that child's name.
+  const kids = hgNames(), sheets = [...document.querySelectorAll('#hgPages .hg-sheet')];
+  (kids.length ? kids : [null]).forEach(nm => sheets.forEach(s => {
     const paper = document.createElement('div');
     paper.className = 'hg-paper';
-    paper.appendChild(s.cloneNode(true));
+    const c = s.cloneNode(true);
+    if (nm) hgPutName(c, nm);
+    paper.appendChild(c);
     area.appendChild(paper);
-  });
+  }));
 }
 function hgPrint() {
   if (document.getElementById('hgPrint').getAttribute('aria-disabled') === 'true') return;   // the note above the pages says why
@@ -1428,6 +1483,9 @@ function hgOpen(key, opener) {
     // What to return to, by where it sits and which holiday it names: a language switch redraws the buttons.
     const el = opener || null, box = el && el.closest ? el.closest('#hgHero, #hgCards') : null;
     _hgOpener = { el, box: box ? box.id : '', key: h.key };
+    _hgClass = ''; _hgWhich = '';   // each opening starts with blank Name lines
+    document.getElementById('hgFillNames').checked = false;
+    document.getElementById('hgClassBox').hidden = true;
   }
   document.getElementById('hgOverlay').hidden = false;
   document.body.classList.add('hg-open');   // print keys on it: paper gets the sheets alone
@@ -1475,6 +1533,16 @@ function hgWire() {
   [['hgOptNikkud', 'nikkud'], ['hgOptTitle', 'title'], ['hgOptCut', 'cut'], ['hgOptName', 'name'], ['hgOptMeanings', 'meanings']]
     .forEach(([id, k]) => document.getElementById(id).addEventListener('change', e => { hg[k] = e.target.checked; onOpt(); }));
   document.getElementById('hgPrint').addEventListener('click', hgPrint);
+  // "Fill in names?" shows the class menu; unticked, the menu goes and the Name lines are blank again.
+  document.getElementById('hgFillNames').addEventListener('change', e => {
+    document.getElementById('hgClassBox').hidden = !e.target.checked;
+    if (!e.target.checked) { _hgClass = ''; document.getElementById('hgClass').value = ''; }
+    hgBuild();
+  });
+  document.getElementById('hgClass').addEventListener('change', e => { _hgClass = e.target.value; hgBuild(); });
+  document.querySelectorAll('input[name="hgWhich"]').forEach(r => r.addEventListener('change', () => { if (r.checked) { _hgWhich = r.value; hgBuild(); } }));
+  // A class edited in another tab while the sheet maker is open: the menu and the pages follow.
+  if (window.IvritClasses) IvritClasses.onChange(() => { if (hgIsOpen()) { hgClassMenu(true); hgBuild(); } });
   document.getElementById('mainContent').addEventListener('click', e => {
     const b = e.target.closest('[data-make]');
     if (b) hgOpen(b.dataset.make, b);

@@ -779,7 +779,8 @@ header-icons and holiday-icons CSS blocks.
   bulk print: parasha chips under the five book headings, each heading a checkbox that ticks or clears its book's
   parashot and shows partly ticked (`indeterminate`) while only some are (opened with the current view's parshiyot ticked, through
   `etVisibleIdx()`, which `etRender` shares; the selection is never stored), copies 1–40 with collated sets or
-  grouped by parasha, *Colored in* (off), portrait / landscape, Letter / A4, pages per sheet (1 / 2 / 4, each radio
+  grouped by parasha — or *Names from a class list*, one copy per student with the name on its Name line
+  (`docs/reference/class-roster.md` §6.6), *Colored in* (off), portrait / landscape, Letter / A4, pages per sheet (1 / 2 / 4, each radio
   drawn as its paper), the printed text's language (English /
   Hebrew / Both; until chosen it follows the site), six Include switches (Hebrew title, English title, verse numbers,
   synopsis, picture explanation, name line) and seven 50–150% size sliders (a slider is disabled while its part is

@@ -4,7 +4,7 @@
 > digests and line numbers.
 
 One class and its students, entered once and used by the Classroom Dashboard, Name Tags, Flash Cards and
-the Torah Trainer's reading assignments. Modeled on the suite-wide word lists (`ivritSuite_wordLists`).
+the Torah Trainer's reading assignments, and read by the three coloring-sheet printers (§6.6). Modeled on the suite-wide word lists (`ivritSuite_wordLists`).
 
 ## 1. Design choices
 
@@ -116,8 +116,8 @@ resolve it with no page code; an empty record is never sent (`skipUpload`), and 
 - **The tool value is in `saves.tool`'s CHECK** through `db/migrations/0013_saves_tool_classes.sql`
   (accounts rule 7). A project without it answers every class upload with `23514`; the class then stays whole
   on the device and goes up by itself at the first load after the tool is accepted.
-- **Every page that shows classes** — the Dashboard, Name Tags, Flash Cards, the reading-assignments page and
-  the hub — passes `alsoPull: ['Classes']`, `merges: { class: IvritClasses.mergeClass }` and an
+- **Every page that shows classes** — the Dashboard, Name Tags, Flash Cards, the reading-assignments page,
+  the hub, Parsha Emojis and the Letter Learner — passes `alsoPull: ['Classes']`, `merges: { class: IvritClasses.mergeClass }` and an
   `onLocalChanged` branch for `class` / `retired` that calls `IvritClasses.landed()`. The Dashboard also keeps
   its old `roster` merge and re-reads its settings blob when an old roster lands (the live view reads it).
 - **`js/ivrit-saves.js` carries only** the `TOOLS` entry, the `TOOL_NAMES` entry and the two rows. No hook
@@ -303,6 +303,28 @@ Everything below is keyed by `classId` / `studentId`, never by name.
 - A pointer to "the class open on this device" never enters a synced settings row (it would overwrite
   another device's choice — accounts rule 7).
 - No `?s=` link carries a class, a student id or a name; `smoke-tools` asserts it on the Flash Cards link.
+
+### 6.6 Names on coloring sheets (Parsha Emojis, the Letter Learner, the Holiday Guide)
+
+Each page's print popup — Parsha Emojis' *Print coloring sheets*, the Letter Learner's bulk *Print coloring sheets*
+and the Holiday Guide's sheet maker — has a **Fill in names?** checkbox; ticked, it shows a **Names from a class
+list** menu (unticked again, the menu goes and the Name lines are blank). Choosing a class prints every page once
+per student, the child's name written on the sheet's Name line, in class order; a **Hebrew / English** choice picks
+which name (the other one when that is empty; a student with neither is left out).
+
+- **Read-only.** The pages read through `IvritClasses.fillClassMenu(select, keep)` (the menu: *No names*, then each
+  class with its count of named students, an empty one disabled) and `IvritClasses.sheetNames(class, 'he' | 'en')`
+  (`[{ text, he }]`, one per student). Neither writes; none of the three opens the editor — the menu's empty note
+  points to the Dashboard and Name Tags.
+- **Never stored.** The checkbox, the chosen class and the name choice last while the popup is open on that visit; each opening
+  starts blank. No settings row, `.ivrit` file, preset or link carries them (§6.5).
+- **The copies follow the class.** On Parsha Emojis and the Letter Learner the Copies field shows the student count
+  and is disabled; *Collated sets* gives each child one pile, *Grouped* runs each page's pile in class order. The
+  Holiday Guide, which has no copies, prints each student's set in turn. The preview shows the first child's name.
+- **The Name line prints whenever names do**, whether or not its own checkbox is ticked.
+- **Sync.** Parsha Emojis and the Letter Learner pass `alsoPull: ['Classes']`, `merges.class` and the
+  `class` / `retired` branch of `onLocalChanged` (§4), so a class made on another device is there. The Holiday Guide
+  has no account layer and reads this device's copy only.
 
 ## 7. Existing data
 
@@ -499,7 +521,7 @@ on another device until dismissed and that a device which changed it since re-ad
 | `reading_assignments.html` | The link and the import menu; the accounts are in the database | Yes. The Torah Trainer's Teacher tab only reads account classes and is unchanged |
 | The hub (`index.html`) | Only as the backup's carrier | Yes — AllTools and the account hooks |
 | Worksheet generator | No. A Class Set is a number of versions; the Name/Date line is blank | No. "Each child's name on their Class Set version" is a logged idea this store would make small |
-| Parsha Emojis, Holiday Guide | No. The name line is a blank line | No — same note |
+| Parsha Emojis, the Letter Learner, Holiday Guide | Only while printing: a chosen class's names go on the sheets' Name lines | Read-only (§6.6) |
 | Trope Tutor | No | No. "Per-child mastery" is a logged idea |
 | Font Maker | Only the author's own name | No |
 | `letter_discrimination.html` | No. The participant code is held in memory and written only to the CSV | No |

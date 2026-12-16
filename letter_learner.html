@@ -23,6 +23,7 @@
 <script src="/js/supabase-config.js" defer></script>
 <script src="/js/ivrit-account.js" defer></script>
 <script src="/js/ivrit-saves.js" defer></script>
+<script src="/js/ivrit-classes.js" defer></script>
 <!-- iOS standalone + launch (splash) screens — regenerate with splash/gen_splash.py -->
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -924,6 +925,8 @@ html[lang="he"] .ll-vgroup { letter-spacing:normal; text-transform:none; }
 .ll-cs-sheet[data-orient="portrait"] { --cs-h:64vh; --cs-main-base:40cqmin; --cs-pic-base:17cqmin; }
 .ll-cs-name { font-family:'Libre Baskerville', serif; font-size:3.4cqmin; display:flex; align-items:flex-end; gap:1.2cqmin; margin:0 0 1.5cqmin; }
 .ll-cs-blank { display:inline-block; width:45cqmin; border-bottom:0.3cqmin solid #000; }
+.ll-cs-blank.ll-cs-named { width:auto; min-width:45cqmin; padding-inline:1.5cqmin; white-space:nowrap; }   /* a student's name from a class list, written on the line */
+.ll-cs-blank.ll-cs-named:lang(he) { font-family:var(--heb-font); }
 .ll-cs-body {
   flex:1; min-height:0; display:grid; gap:2cqmin 3cqmin;
   grid-template-columns:auto minmax(0, 1fr) auto; grid-template-rows:minmax(0, 1fr) minmax(0, 1fr);
@@ -1003,6 +1006,10 @@ body.dark .ll-bp-main { background:var(--cream); }   /* dark --warm-gray is the 
 .ll-bp-letters[data-style="cursive"] .ll-bp-chip-glyph { font-family:var(--heb-cursive-font); font-size:1.45rem; }
 .ll-bp-chip-name { font-size:0.7rem; line-height:1.15; text-align:center; }
 .ll-bp-copies input[type="number"] { width:4.5em; font:inherit; font-size:0.9rem; padding:4px 6px; border:1.5px solid var(--border); border-radius:6px; background:var(--white); color:var(--text); }
+.ll-bp-copies input[type="number"]:disabled { opacity:0.55; }   /* a class list sets the copies */
+.ll-bp-class select { font:inherit; font-size:0.9rem; padding:4px 6px; border:1.5px solid var(--border); border-radius:6px; background:var(--white); color:var(--text); max-width:100%; min-width:0; }
+.ll-bp-which { display:flex; flex-wrap:wrap; align-items:center; column-gap:14px; font-size:0.9rem; }
+.ll-bp-which[hidden]{display:none;}   /* shown only while a class is chosen */
 .ll-bp-copies .ll-opt:has(input[type="radio"]:disabled) { opacity:0.5; }   /* the order radios, at one copy */
 .ll-bp-note { margin:0 0 10px; }
 .ll-bp-note:empty { margin:0; }   /* the Coloring note's rule, for the same reason */
@@ -1174,7 +1181,7 @@ body.dark #appToast { background: #0a0f1c; }
   .ll-tabs [role="tab"] { min-height:44px; }
   .ll-mode-btn { min-height:44px; }
   .ll-tips summary { min-height:44px; display:flex; align-items:center; }
-  .ll-bp-copies input[type="number"] { font-size:16px; min-height:40px; }
+  .ll-bp-copies input[type="number"], .ll-bp-class select { font-size:16px; min-height:40px; }
   .ll-bp-letter-btns .ll-btn { min-height:40px; }
 }
 /* The header's wrap gate: the row of controls drops under the title only below this page's MEASURED overflow
@@ -1550,6 +1557,14 @@ body.dark #appToast { background: #0a0f1c; }
         </fieldset>
         <fieldset class="ll-cs-set ll-bp-copies">
           <legend data-i18n="letterlearner.bulk.copies_legend">Copies</legend>
+          <!-- Names from a class list (js/ivrit-classes.js, read-only): one copy per student, the name on its Name line.
+               The choice lasts while the popup is open on this visit and is never stored. -->
+          <label class="ll-opt"><input type="checkbox" id="llBpFillNames" aria-controls="llBpClassBox"><span data-i18n="shared.classnames.fill">Fill in names?</span></label>
+          <div id="llBpClassBox" hidden>
+          <div class="ll-opt ll-bp-class"><label for="llBpClass" data-i18n="shared.classnames.label">Names from a class list</label><select id="llBpClass" aria-describedby="llBpClassNote"></select></div>
+          <div class="ll-bp-which" id="llBpWhich" role="radiogroup" aria-labelledby="llBpWhichLbl" hidden><span id="llBpWhichLbl" data-i18n="shared.classnames.which">Which name</span><label class="ll-opt"><input type="radio" name="llBpWhich" value="he"><span data-i18n="shared.classnames.which_he">Hebrew</span></label><label class="ll-opt"><input type="radio" name="llBpWhich" value="en"><span data-i18n="shared.classnames.which_en">English</span></label></div>
+          <p class="ll-note ll-bp-copies-note" id="llBpClassNote" role="status" aria-live="polite"></p>
+          </div>
           <div class="ll-opt"><label for="llBpCopies" data-i18n="letterlearner.bulk.copies_label">Copies of each sheet</label><input type="number" id="llBpCopies" min="1" max="40" step="1" inputmode="numeric" aria-describedby="llBpCopiesNote"></div>
           <p class="ll-note ll-bp-copies-note" id="llBpCopiesNote" role="status" aria-live="polite"></p>
           <label class="ll-opt"><input type="radio" name="llBpCollate" value="sets"><span data-i18n="letterlearner.bulk.collate_sets">Collated sets (1 2 3, 1 2 3)</span></label>
@@ -3657,12 +3672,12 @@ function llCsShape(sheet) {
 }
 // One sheet of paper: copies of `sheets` in the layout's grid, and a dashed cut line in each gutter. The pages run in
 // alef-bet order, right to left, as the preview list does — on paper and in the preview alike, whatever the UI's direction.
-function llCsPaper(sheets, L) {
+function llCsPaper(sheets, L, kids) {   // kids: the bulk run's student names, one per sheet (none: the Name lines stay blank)
   const paper = el('div', 'll-cs-paper');
   paper.dir = 'rtl';
   paper.style.gridTemplateColumns = 'repeat(' + L.cols + ', minmax(0, 1fr))';
   paper.style.gridTemplateRows = 'repeat(' + L.rows + ', minmax(0, 1fr))';
-  sheets.forEach(sh => paper.appendChild(sh.cloneNode(true)));
+  sheets.forEach((sh, j) => { const c = sh.cloneNode(true); if (kids) llBpPutName(c, kids[j] || null); paper.appendChild(c); });
   [['v', L.cols], ['h', L.rows]].forEach(([d, n]) => { if (n > 1) paper.appendChild(el('div', 'll-cs-cut ll-cs-cut-' + d)); });
   return paper;
 }
@@ -3941,7 +3956,7 @@ function llCsBuildSheet(host, card, alive) {
   llCsApplySizes(sheet);
   const page = el('div', 'll-cs-page');
   sheet.appendChild(page);
-  if (settings.colorName) {
+  if (settings.colorName || llBpNamesOn()) {   // names from a class list print on the Name line, so it is there for them
     const nm = el('div', 'll-cs-name');
     nm.appendChild(el('span', null, 'Name:'));   // i18n-ignore: printed learner content (English, like the captions)
     nm.appendChild(el('span', 'll-cs-blank'));
@@ -4197,7 +4212,39 @@ function llBpKind() { return _llBpStyle === 'cursive' ? 'cursive' : 'letter'; }
 // What a sheet's build depends on (the sizes are CSS factors and never need one).
 function llBpSigNow() {
   return JSON.stringify([_llBpStyle, settings.colorOrient, settings.colorPaper, settings.colorPerSheet, settings.colorView, settings.colorFilled, settings.colorTranslit, settings.colorGloss,
-    settings.colorName, settings.colorHint, settings.colorFont, allFonts().some(f => f.name === settings.colorFont)]);
+    settings.colorName, settings.colorHint, settings.colorFont, allFonts().some(f => f.name === settings.colorFont), llBpNamesOn()]);
+}
+/* ── Names from a class list (the suite's shared classes, js/ivrit-classes.js, read here and never written): one copy of
+   each sheet per student, the child's name on its Name line, in class order. The class and the Hebrew / English choice
+   last while the popup is open on this visit — never stored, never in a file or a link (a class pointer is per device). ── */
+let _llBpClass = '', _llBpWhich = '';
+function llBpWhichNow() { return _llBpWhich || 'en'; }   // the sheets are English printed content: the English name until the teacher picks
+function llBpNames() { try { return _llBpClass && llBpIsOpen() && window.IvritClasses ? IvritClasses.sheetNames(_llBpClass, llBpWhichNow()) : []; } catch (e) { return []; } }
+function llBpNamesOn() { return llBpNames().length > 0; }
+// The class menu (rebuilt from the classes now on this device only when `rebuild`: never under a teacher's open menu),
+// its Hebrew / English choice, the Copies field it stands in for, and its note.
+function llBpClassMenu(rebuild) {
+  const sel = document.getElementById('llBpClass');
+  if (!sel) return;
+  if (rebuild) _llBpClass = window.IvritClasses ? IvritClasses.fillClassMenu(sel, _llBpClass) : '';
+  const names = llBpNames(), on = names.length > 0, has = sel.options.length > 1;
+  document.getElementById('llBpWhich').hidden = !on;
+  document.querySelectorAll('input[name="llBpWhich"]').forEach(r => { r.checked = r.value === llBpWhichNow(); });
+  const copies = document.getElementById('llBpCopies');
+  copies.disabled = on;
+  copies.value = String(on ? names.length : settings.bulkCopies);
+  const note = document.getElementById('llBpClassNote');
+  const text = on ? _fbT(names.length === 1 ? 'shared.classnames.note.one' : 'shared.classnames.note.other', names.length === 1 ? "Prints once, with the student's name on the Name line." : 'Prints once for each of the {count} students, each with their own name on the Name line.', { count: names.length })
+    : has ? '' : _fbT('shared.classnames.empty', 'No class lists on this device yet: add one in the Classroom Dashboard or Name Tags.');
+  if (note.textContent !== text) note.textContent = text;
+}
+// Write a student's name on a sheet's Name line (null: the line blank again).
+function llBpPutName(sheet, nm) {
+  const b = sheet && sheet.querySelector('.ll-cs-blank');
+  if (!b) return;
+  b.textContent = nm ? nm.text : '';
+  b.classList.toggle('ll-cs-named', !!nm);
+  if (nm) { b.lang = nm.he ? 'he' : 'en'; b.dir = nm.he ? 'rtl' : 'ltr'; } else { b.removeAttribute('lang'); b.removeAttribute('dir'); }
 }
 function llBpOpen(onlyId) {
   if (llBpIsOpen()) return;
@@ -4205,6 +4252,9 @@ function llBpOpen(onlyId) {
   if (_tourActive) tourEnd(false);   // its capture-phase keys would swallow the arrows the popup's controls use
   _llBpOpener = opener;
   _llBpStyle = _llMode === 'cursive' ? 'cursive' : 'letters';
+  _llBpClass = ''; _llBpWhich = '';   // each opening starts with blank Name lines
+  document.getElementById('llBpFillNames').checked = false;
+  document.getElementById('llBpClassBox').hidden = true;
   // From a card the run starts with that letter alone (Clear, then its chip): added to the remembered choice, last
   // week's letter printed again with this week's. Copies, order and the sheet options stay; the button above the grid
   // opens the remembered choice as it is.
@@ -4228,6 +4278,7 @@ function llBpClose() {
   _llBpQueue = [];
   document.getElementById('llBpOverlay').hidden = true;
   document.body.classList.remove('ll-bp-open');
+  _llBpClass = '';
   llCsMountOpts(document.getElementById('llCsOptsHome'));
   document.getElementById('llBpPages').textContent = '';
   document.getElementById('llBpHold').textContent = '';
@@ -4254,6 +4305,7 @@ function llBpSyncControls() {
   document.querySelectorAll('input[name="llBpStyle"]').forEach(r => { r.checked = r.value === _llBpStyle; });
   document.querySelectorAll('input[name="llBpCollate"]').forEach(r => { r.checked = r.value === settings.bulkCollate; });
   document.getElementById('llBpCopies').value = String(settings.bulkCopies);
+  llBpClassMenu(true);
   llBpRenderChips();
 }
 function llBpRenderChips() {
@@ -4364,21 +4416,22 @@ function llBpFlush() {
 // The count, the notes and Print — read-only over the current state (applyI18n calls it too).
 function llBpUpdateChrome() {
   if (!llBpIsOpen()) return;
-  const ids = llBpChosen(), copies = settings.bulkCopies, pages = ids.length * copies, per = settings.colorPerSheet, papers = Math.ceil(pages / per);
+  const ids = llBpChosen(), kids = llBpNames(), copies = kids.length || settings.bulkCopies, pages = ids.length * copies, per = settings.colorPerSheet, papers = Math.ceil(pages / per);
   document.getElementById('llBpCount').textContent = !ids.length ? ''
     : (per > 1 && pages > 1) ? _fbT(papers === 1 ? 'letterlearner.bulk.count_paper.one' : 'letterlearner.bulk.count_paper.other', papers === 1 ? '{pages} pages on 1 sheet of paper' : '{pages} pages on {count} sheets of paper', { pages, count: papers })
     : _fbT(pages === 1 ? 'letterlearner.bulk.count.one' : 'letterlearner.bulk.count.other', pages === 1 ? '{count} page' : '{count} pages', { count: pages });
   document.getElementById('llBpEmpty').hidden = ids.length > 0;
-  const copiesOk = llBpCopiesOk(), cNote = document.getElementById('llBpCopiesNote'), cText = copiesOk ? '' : _fbT('letterlearner.bulk.copies_range', 'Type a number of copies from 1 to {max}.', { max: LL_BP_MAX_COPIES });
+  const copiesOk = kids.length > 0 || llBpCopiesOk(), cNote = document.getElementById('llBpCopiesNote'), cText = copiesOk ? '' : _fbT('letterlearner.bulk.copies_range', 'Type a number of copies from 1 to {max}.', { max: LL_BP_MAX_COPIES });
   if (cNote.textContent !== cText) cNote.textContent = cText;
   document.getElementById('llBpCopies').toggleAttribute('aria-invalid', !copiesOk);
+  llBpClassMenu();
   const btn = document.getElementById('llBpPrint');
   if (ids.length && copiesOk) { btn.removeAttribute('aria-disabled'); btn.removeAttribute('aria-describedby'); }
   else { btn.setAttribute('aria-disabled', 'true'); btn.setAttribute('aria-describedby', ids.length ? 'llBpCopiesNote' : 'llBpEmpty'); }
   document.querySelectorAll('input[name="llBpCollate"]').forEach(r => { r.disabled = copies < 2; });
   const badge = copies > 1 ? _fbT('letterlearner.bulk.copies_badge', '× {count}', { count: copies }) : '';
   const dir = document.documentElement.dir === 'rtl' ? 'rtl' : 'ltr';   // the pages run in alef-bet order (rtl); a caption reads like the UI
-  _llBpSheets.forEach(entry => { entry.li.querySelector('.ll-bp-badge').textContent = badge; entry.li.querySelector('.ll-bp-cap').dir = dir; });
+  _llBpSheets.forEach(entry => { entry.li.querySelector('.ll-bp-badge').textContent = badge; entry.li.querySelector('.ll-bp-cap').dir = dir; if (entry.built) llBpPutName(entry.built.sheet, kids[0] || null); });   // one page a letter: it shows the first child's name
   // Letters whose sheet shows the letter although "Letter hint" is chosen (no picture yet), and a missing words' font.
   const notes = [];
   if (settings.colorView === 'hint') {
@@ -4397,20 +4450,22 @@ function llBpUpdateChrome() {
   const note = document.getElementById('llBpNote'), text = notes.join(' ');
   if (note.textContent !== text) note.textContent = text;
 }
-// The run: every copy's letter in the chosen order — collated sets (1 2 3, 1 2 3) or grouped by letter (1 1, 2 2, 3 3).
+// The run: every copy's letter in the chosen order — collated sets (1 2 3, 1 2 3) or grouped by letter (1 1, 2 2, 3 3) —
+// as { id, kid }: with a class list, copy c is student c's (collated, each child's pile is one set).
 function llBpOrder() {
-  const ids = llBpChosen(), n = settings.bulkCopies, order = [];
-  if (settings.bulkCollate === 'grouped') ids.forEach(id => { for (let c = 0; c < n; c++) order.push(id); });
-  else for (let c = 0; c < n; c++) ids.forEach(id => order.push(id));
+  const ids = llBpChosen(), kids = llBpNames(), n = kids.length || settings.bulkCopies, order = [];
+  const one = (id, c) => order.push({ id, kid: kids.length ? kids[c] : null });
+  if (settings.bulkCollate === 'grouped') ids.forEach(id => { for (let c = 0; c < n; c++) one(id, c); });
+  else for (let c = 0; c < n; c++) ids.forEach(id => one(id, c));
   return order;
 }
 // The run on paper, for printing.
 function llBpFill() {
   const area = document.getElementById('llBpPrintArea');
   area.textContent = '';
-  const order = llBpOrder().map(id => _llBpSheets.get(id)).filter(e => e && e.built).map(e => e.built.sheet);
+  const order = llBpOrder().map(x => ({ e: _llBpSheets.get(x.id), kid: x.kid })).filter(x => x.e && x.e.built);
   const L = llCsLayout(), frag = document.createDocumentFragment();
-  for (let i = 0; i < order.length; i += L.per) frag.appendChild(llCsPaper(order.slice(i, i + L.per), L));
+  for (let i = 0; i < order.length; i += L.per) { const sl = order.slice(i, i + L.per); frag.appendChild(llCsPaper(sl.map(x => x.e.built.sheet), L, sl.map(x => x.kid))); }
   area.appendChild(frag);
 }
 // Two or four to a sheet: the preview is the run's sheets of paper, as they print (copies and order included), up to
@@ -4424,12 +4479,12 @@ function llBpRenderPapers() {
   const order = llBpOrder(), frag = document.createDocumentFragment();
   for (let k = 0; k * L.per < order.length && k < LL_BP_PREVIEW_PAPERS; k++) {
     const slice = order.slice(k * L.per, (k + 1) * L.per);
-    const paper = llCsPaper(slice.map(id => { const e = _llBpSheets.get(id); if (e && e.built) return e.built.sheet; const ph = el('div', 'll-cs-sheet'); llCsShape(ph); return ph; }), L);
-    paper.querySelectorAll(':scope > .ll-cs-sheet').forEach((n, j) => { n.dataset.slot = slice[j]; });
+    const paper = llCsPaper(slice.map(x => { const e = _llBpSheets.get(x.id); if (e && e.built) return e.built.sheet; const ph = el('div', 'll-cs-sheet'); llCsShape(ph); return ph; }), L, slice.map(x => x.kid));
+    paper.querySelectorAll(':scope > .ll-cs-sheet').forEach((n, j) => { n.dataset.slot = slice[j].id; n._llKid = slice[j].kid; });
     const li = el('li', 'll-bp-thumb ll-bp-sheetthumb');
     const cap = el('div', 'll-bp-cap');
     cap.dir = document.documentElement.dir === 'rtl' ? 'rtl' : 'ltr';
-    const nm = el('span', null, slice.map(id => LETTERS[id].name).join(' · ')); nm.lang = 'en'; nm.dir = 'ltr';   // i18n-ignore: learner content (the English letter names)
+    const nm = el('span', null, slice.map(x => LETTERS[x.id].name + (x.kid ? ' (' + x.kid.text + ')' : '')).join(' · ')); nm.lang = 'en'; nm.dir = 'ltr';   // i18n-ignore: learner content (the English letter names)
     cap.appendChild(nm);
     li.append(llCsPaperBox(paper, L), cap);
     frag.appendChild(li);
@@ -4439,7 +4494,7 @@ function llBpRenderPapers() {
 function llBpFillSlots(id) {
   const e = _llBpSheets.get(id);
   if (!e || !e.built) return;
-  document.querySelectorAll('#llBpPages .ll-cs-sheet[data-slot="' + id + '"]').forEach(n => { const c = e.built.sheet.cloneNode(true); c.dataset.slot = id; n.replaceWith(c); });
+  document.querySelectorAll('#llBpPages .ll-cs-sheet[data-slot="' + id + '"]').forEach(n => { const c = e.built.sheet.cloneNode(true); c.dataset.slot = id; c._llKid = n._llKid; llBpPutName(c, n._llKid || null); n.replaceWith(c); });
 }
 async function llBpPrint() {
   if (_llBpPrinting) return;
@@ -4451,7 +4506,7 @@ async function llBpPrint() {
     announce(_fbT('letterlearner.bulk.empty', 'Choose the letters to print.'));
     return;
   }
-  if (!llBpCopiesOk()) { document.getElementById('llBpCopies').focus(); announce(_fbT('letterlearner.bulk.copies_range', 'Type a number of copies from 1 to {max}.', { max: LL_BP_MAX_COPIES })); return; }
+  if (!llBpNamesOn() && !llBpCopiesOk()) { document.getElementById('llBpCopies').focus(); announce(_fbT('letterlearner.bulk.copies_range', 'Type a number of copies from 1 to {max}.', { max: LL_BP_MAX_COPIES })); return; }
   _llBpPrinting = true;
   try {
     llBpFlush();
@@ -4521,6 +4576,16 @@ function llBpWire() {
     llBpUpdateChrome();
   });
   document.querySelectorAll('input[name="llBpCollate"]').forEach(r => r.addEventListener('change', () => { if (r.checked) { llSetSetting('bulkCollate', r.value); llBpRenderPapers(); } }));
+  // "Fill in names?" shows the class menu; unticked, the menu goes and the Name lines are blank again.
+  document.getElementById('llBpFillNames').addEventListener('change', e => {
+    document.getElementById('llBpClassBox').hidden = !e.target.checked;
+    if (!e.target.checked) { _llBpClass = ''; document.getElementById('llBpClass').value = ''; }
+    llBpRefresh();
+  });
+  document.getElementById('llBpClass').addEventListener('change', e => { _llBpClass = e.target.value; llBpRefresh(); });
+  document.querySelectorAll('input[name="llBpWhich"]').forEach(r => r.addEventListener('change', () => { if (r.checked) { _llBpWhich = r.value; llBpRefresh(); } }));
+  // A class edited in another tab, or landed from the account, while the popup is open: the menu and the run follow.
+  if (window.IvritClasses) IvritClasses.onChange(() => { if (llBpIsOpen()) { llBpClassMenu(true); llBpRefresh(); } });
 }
 // A download, a storage event or a reset changed the stored options while the popup is open: its own controls follow, and
 // the preview rebuilds only what the change touched.
@@ -5180,8 +5245,11 @@ function initCloudSaves() {
   IvritSaves.attach({
     tool: 'LetterLearner',
     status: '#cloudSavesPanel',
+    alsoPull: ['Classes'],   // the shared classes, whose names the coloring sheets can print (read here, never written)
+    merges: { class: window.IvritClasses ? IvritClasses.mergeClass : undefined },   // js/ivrit-classes.js's own pure merge
     flush: llSaveSettingsIfChanged,   // writes only what this tab changed, before the module reads the key
     onLocalChanged: function (kind) {
+      if (kind === 'class' || kind === 'retired') { if (window.IvritClasses) IvritClasses.landed(); return; }   // the shared file tells its readers
       if (kind !== 'settings') return;
       llAdoptStore();      // re-read the key onto a defaults clone and re-render
       llSaveSettings();    // push the page's normalized form back up (never hidden behind "Same")
@@ -5207,6 +5275,7 @@ function applyI18n() {
     document.getElementById('llPanel-font').dataset.for = '';   // the tiles carry translated labels
     llFillDialog(_llId, true);
   }
+  if (llBpIsOpen()) llBpClassMenu(true);   // the class menu's own words (each class's student count)
   llBpUpdateChrome();   // the bulk popup's count and notes (its sheets are English printed content: no rebuild)
 }
 function _wireLlI18n() { if (window.I18n) { I18n.ready.then(applyI18n); I18n.onChange(applyI18n); } }

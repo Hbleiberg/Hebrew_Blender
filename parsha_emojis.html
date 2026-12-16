@@ -24,6 +24,7 @@
 <script src="/js/supabase-config.js" defer></script>
 <script src="/js/ivrit-account.js" defer></script>
 <script src="/js/ivrit-saves.js" defer></script>
+<script src="/js/ivrit-classes.js" defer></script>
 <!-- iOS standalone + launch (splash) screens — regenerate with splash/gen_splash.py -->
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -476,6 +477,11 @@ html[lang="he"] .et-cs-set legend,html[lang="he"] .et-cs-legend{letter-spacing:n
 .et-cs-size input[type="range"]:disabled{opacity:0.4;}
 .et-cs-size output{font-variant-numeric:tabular-nums;color:var(--muted);font-size:0.82rem;}
 .et-cs-note{margin:0 0 10px;font-size:0.85rem;color:var(--text);}
+.et-cs-note:empty{margin:0;}
+.et-cs-class select{font:inherit;font-size:0.9rem;padding:4px 6px;border:1.5px solid var(--border);border-radius:6px;background:var(--white);color:var(--text);max-width:100%;min-width:0;}
+.et-cs-which{display:flex;flex-wrap:wrap;align-items:center;column-gap:14px;font-size:0.9rem;}
+.et-cs-which[hidden]{display:none;}   /* shown only while a class is chosen */
+.et-cs-copies input:disabled{opacity:0.55;}
 .et-cs-note:empty{margin:0;}   /* empty, it collapses by margin, not display:none: a hidden role=status leaves the accessibility tree, so its first message could go unheard */
 .et-cs-empty{color:var(--muted);font-size:0.95rem;text-align:center;padding:40px 12px;}
 .et-cs-empty[hidden]{display:none;}
@@ -527,6 +533,8 @@ html[lang="he"] .et-cs-set legend,html[lang="he"] .et-cs-legend{letter-spacing:n
 .et-cs-name{flex:none;display:flex;align-items:flex-end;gap:1.2cqmin;font-family:'Libre Baskerville',serif;font-size:calc(3.2cqmin * var(--s-name) * var(--k));}
 .et-cs-name[lang="he"]{font-family:var(--heb-font);}
 .et-cs-blank{display:inline-block;width:45cqmin;border-block-end:0.3cqmin solid #000;}
+.et-cs-blank.et-cs-named{width:auto;min-width:45cqmin;padding-inline:1.5cqmin;white-space:nowrap;font-family:'Libre Baskerville',serif;}   /* a student's name from a class list, written on the line */
+.et-cs-blank.et-cs-named:lang(he){font-family:var(--heb-font);}
 .et-cs-heads{flex:none;text-align:center;display:flex;flex-direction:column;align-items:center;gap:0.4cqmin;}
 .et-cs-en{font-family:'Libre Baskerville',serif;font-weight:700;font-size:calc(6.4cqmin * var(--s-en) * var(--k));line-height:1.2;}
 .et-cs-he{font-family:var(--heb-font);font-size:calc(7.6cqmin * var(--s-he) * var(--k));line-height:1.4;}
@@ -558,7 +566,7 @@ html[lang="he"] .et-cs-set legend,html[lang="he"] .et-cs-legend{letter-spacing:n
   .et-cs-opt{min-height:44px;}
   .et-cs-btn{min-height:40px;}
   .et-cs-x{width:44px;height:44px;}
-  .et-cs-copies input{font-size:16px;min-height:40px;}
+  .et-cs-copies input,.et-cs-class select{font-size:16px;min-height:40px;}
   .et-cs-chip{min-height:52px;}
   .et-cs-book{min-height:40px;}
 }
@@ -1090,6 +1098,14 @@ html.dark-early body .hol-ico, body.dark .hol-ico {
         </fieldset>
         <fieldset class="et-cs-set et-cs-copies">
           <legend data-i18n="emojitorah.coloring.copies_legend">Copies</legend>
+          <!-- Names from a class list (js/ivrit-classes.js, read-only): one copy per student, the name on its Name line.
+               The choice lasts while the popup is open on this visit and is never stored. -->
+          <label class="et-cs-opt"><input type="checkbox" id="etCsFillNames" aria-controls="etCsClassBox"><span data-i18n="shared.classnames.fill">Fill in names?</span></label>
+          <div id="etCsClassBox" hidden>
+          <div class="et-cs-opt et-cs-class"><label for="etCsClass" data-i18n="shared.classnames.label">Names from a class list</label><select id="etCsClass" aria-describedby="etCsClassNote"></select></div>
+          <div class="et-cs-which" id="etCsWhich" role="radiogroup" aria-labelledby="etCsWhichLbl" hidden><span id="etCsWhichLbl" data-i18n="shared.classnames.which">Which name</span><label class="et-cs-opt"><input type="radio" name="etCsWhich" value="he"><span data-i18n="shared.classnames.which_he">Hebrew</span></label><label class="et-cs-opt"><input type="radio" name="etCsWhich" value="en"><span data-i18n="shared.classnames.which_en">English</span></label></div>
+          <p class="et-cs-note" id="etCsClassNote" role="status" aria-live="polite"></p>
+          </div>
           <div class="et-cs-opt"><label for="etCsCopies" data-i18n="emojitorah.coloring.copies_label">Copies of each sheet</label><input type="number" id="etCsCopies" min="1" max="40" step="1" inputmode="numeric" aria-describedby="etCsCopiesNote"></div>
           <p class="et-cs-note" id="etCsCopiesNote" role="status" aria-live="polite"></p>
           <label class="et-cs-opt"><input type="radio" name="etCsCollate" value="sets"><span data-i18n="emojitorah.coloring.collate_sets">Collated sets (1 2 3, 1 2 3)</span></label>
@@ -1530,7 +1546,7 @@ function etCsBuildSheet(p) {
   };
   const pl = lang === 'he' ? 'he' : 'en';
   const pg = add(sheet, 'div', 'et-cs-page');
-  if (etCs.showName) {
+  if (etCs.showName || etCsNamesOn()) {   // names from a class list print on the Name line, so it is there for them
     const row = add(pg, 'div', 'et-cs-name', null, pl);
     add(row, 'span', null, ET_CS_PRINTED[pl].name);
     add(row, 'span', 'et-cs-blank');
@@ -1615,17 +1631,53 @@ function etCsChosenList() { return (etData || []).filter(p => _etCsChosen.has(p.
 // The copies field holds a whole number from 1 to 40 (otherwise its note says so and Print waits; it is never changed for the teacher).
 function etCsCopiesOk() { const n = Number(document.getElementById('etCsCopies').value); return Number.isInteger(n) && n >= 1 && n <= ET_CS_MAX_COPIES; }
 // What a sheet's build depends on (the sizes are CSS factors and never need one).
-function etCsSigNow() { return JSON.stringify([etCsLangNow(), etCs.colored, etCs.paper, etCs.orient, etCs.perSheet, ET_CS_BOOL.map(k => etCs[k])]); }
+function etCsSigNow() { return JSON.stringify([etCsLangNow(), etCs.colored, etCs.paper, etCs.orient, etCs.perSheet, ET_CS_BOOL.map(k => etCs[k]), etCsNamesOn()]); }
 function etCsPageStyle() {
   const st = document.getElementById('etPageSize');
   if (st) st.textContent = etCsIsOpen() ? '@page { size: ' + (etCs.paper === 'a4' ? 'A4' : 'letter') + ' ' + etCsLayout().paperOrient + '; margin: 0.35in; }' : '';   // i18n-ignore: CSS, not text
 }
 // `only` (a list of parasha indexes) opens on those alone: one parasha's sheet from the list under the cards or a
 // ?parsha= link. The bar's button passes its click event, so it opens on the current view's parshiyot.
+/* ── Names from a class list (the suite's shared classes, js/ivrit-classes.js, read here and never written): one copy of
+   each sheet per student, the child's name on its Name line, in class order. The class and the Hebrew / English choice
+   last while the popup is open on this visit — never stored, never in a file or a link (a class pointer is per device). ── */
+let _etCsClass = '', _etCsWhich = '';
+function etCsWhichNow() { return _etCsWhich || (etCsLangNow() === 'en' ? 'en' : 'he'); }   // the sheet's own language until the teacher picks
+function etCsNames() { try { return _etCsClass && window.IvritClasses ? IvritClasses.sheetNames(_etCsClass, etCsWhichNow()) : []; } catch (e) { return []; } }
+function etCsNamesOn() { return etCsNames().length > 0; }
+// How many of each sheet print: one per named student while a class is chosen, the Copies field otherwise.
+function etCsCount() { const n = etCsNames().length; return n || etCs.copies; }
+// The class menu (rebuilt from the classes now on this device only when `rebuild`: never under a teacher's open menu),
+// its Hebrew / English choice, the Copies field it stands in for, and its note.
+function etCsClassMenu(rebuild) {
+  const sel = document.getElementById('etCsClass');
+  if (!sel) return;
+  if (rebuild) _etCsClass = window.IvritClasses ? IvritClasses.fillClassMenu(sel, _etCsClass) : '';
+  const names = etCsNames(), on = names.length > 0, has = sel.options.length > 1;
+  document.getElementById('etCsWhich').hidden = !on;
+  document.querySelectorAll('input[name="etCsWhich"]').forEach(r => { r.checked = r.value === etCsWhichNow(); });
+  const copies = document.getElementById('etCsCopies');
+  copies.disabled = on;
+  copies.value = String(on ? names.length : etCs.copies);
+  const note = document.getElementById('etCsClassNote');
+  const text = on ? I18n.t(names.length === 1 ? 'shared.classnames.note.one' : 'shared.classnames.note.other', { count: names.length }) : has ? '' : I18n.t('shared.classnames.empty');
+  if (note.textContent !== text) note.textContent = text;
+}
+// Write a student's name on a sheet's Name line (null: the line blank again).
+function etCsPutName(sheet, nm) {
+  const b = sheet && sheet.querySelector('.et-cs-blank');
+  if (!b) return;
+  b.textContent = nm ? nm.text : '';
+  b.classList.toggle('et-cs-named', !!nm);
+  if (nm) { b.lang = nm.he ? 'he' : 'en'; b.dir = nm.he ? 'rtl' : 'ltr'; } else { b.removeAttribute('lang'); b.removeAttribute('dir'); }
+}
 function etCsOpen(only) {
   if (etCsIsOpen() || !etData) return;
   _etCsOpener = document.activeElement;
   _etCsChosen = new Set(Array.isArray(only) ? only : etVisibleIdx());
+  _etCsClass = ''; _etCsWhich = '';   // each opening starts with blank Name lines
+  document.getElementById('etCsFillNames').checked = false;
+  document.getElementById('etCsClassBox').hidden = true;
   document.getElementById('etCsOverlay').hidden = false;
   document.body.classList.add('et-cs-open');   // print keys on it: paper gets the run alone
   etCsSyncControls();
@@ -1665,6 +1717,7 @@ function etCsSyncControls() {
   document.querySelectorAll('input[name="etCsCollate"]').forEach(r => { r.checked = r.value === etCs.collate; });
   document.querySelectorAll('#etCsOverlay input[data-field]').forEach(cb => { cb.checked = !!etCs[cb.dataset.field]; });
   document.getElementById('etCsCopies').value = String(etCs.copies);
+  etCsClassMenu(true);
   ET_CS_SIZES.forEach(k => {
     const r = document.querySelector('.et-cs-size input[data-size="' + k + '"]');
     r.value = String(etCs[k]);
@@ -1822,22 +1875,23 @@ function etCsOverflows(c) {
 // The count, the notes and Print — read-only over the current state (applyI18n calls it too).
 function etCsUpdateChrome() {
   if (!etCsIsOpen()) return;
-  const list = etCsChosenList(), copies = etCs.copies, pages = list.length * copies, he = etLang() === 'he';
+  const list = etCsChosenList(), kids = etCsNames(), copies = etCsCount(), pages = list.length * copies, he = etLang() === 'he';
   const per = etCs.perSheet, papers = Math.ceil(pages / per);
   document.getElementById('etCsCount').textContent = !list.length ? ''
     : (per > 1 && pages > 1) ? I18n.t(papers === 1 ? 'emojitorah.coloring.count_paper.one' : 'emojitorah.coloring.count_paper.other', { pages, count: papers })
     : I18n.t(pages === 1 ? 'emojitorah.coloring.count.one' : 'emojitorah.coloring.count.other', { count: pages });
   document.getElementById('etCsEmpty').hidden = list.length > 0;
-  const copiesOk = etCsCopiesOk(), cNote = document.getElementById('etCsCopiesNote'), cText = copiesOk ? '' : I18n.t('emojitorah.coloring.copies_range', { max: ET_CS_MAX_COPIES });
+  const copiesOk = kids.length > 0 || etCsCopiesOk(), cNote = document.getElementById('etCsCopiesNote'), cText = copiesOk ? '' : I18n.t('emojitorah.coloring.copies_range', { max: ET_CS_MAX_COPIES });
   if (cNote.textContent !== cText) cNote.textContent = cText;
   document.getElementById('etCsCopies').toggleAttribute('aria-invalid', !copiesOk);
+  etCsClassMenu();
   const btn = document.getElementById('etCsPrint');
   if (list.length && copiesOk) { btn.removeAttribute('aria-disabled'); btn.removeAttribute('aria-describedby'); }
   else { btn.setAttribute('aria-disabled', 'true'); btn.setAttribute('aria-describedby', list.length ? 'etCsCopiesNote' : 'etCsEmpty'); }
   document.querySelectorAll('input[name="etCsCollate"]').forEach(r => { r.disabled = copies < 2; });
   const badge = copies > 1 ? I18n.t('emojitorah.coloring.copies_badge', { count: copies }) : '';
   const dir = he ? 'rtl' : 'ltr';   // the pages run in Torah order; a caption reads like the UI
-  _etCsSheets.forEach(entry => { entry.li.querySelector('.et-cs-badge').textContent = badge; entry.li.querySelector('.et-cs-cap').dir = dir; });
+  _etCsSheets.forEach(entry => { entry.li.querySelector('.et-cs-badge').textContent = badge; entry.li.querySelector('.et-cs-cap').dir = dir; etCsPutName(entry.sheet, kids[0] || null); });   // one page a parasha: it shows the first child's name
   const name = i => { const p = etData.find(x => x.n === i + 1); return p ? (he ? p.he : p.en) : ''; };
   const shrunk = [], over = [];
   list.forEach(p => { const entry = _etCsSheets.get(p.n - 1); if (!entry) return; if (entry.over) over.push(name(p.n - 1)); else if (entry.k < 1) shrunk.push(name(p.n - 1)); });
@@ -1854,29 +1908,32 @@ function etCsUpdateChrome() {
 }
 // The run: every copy in the chosen order — collated sets (1 2 3, 1 2 3) or grouped by parasha (1 1, 2 2, 3 3) — as
 // { p, sheet } (the parasha and its preview sheet).
+// With a class list, copy c is student c's: collated, each child's pile is one set; grouped, a parasha's pile runs in class order.
 function etCsOrder() {
   const items = etCsChosenList().map(p => ({ p, sheet: (_etCsSheets.get(p.n - 1) || {}).sheet })).filter(x => x.sheet);
-  const n = etCs.copies, order = [];
-  if (etCs.collate === 'grouped') items.forEach(x => { for (let c = 0; c < n; c++) order.push(x); });
-  else for (let c = 0; c < n; c++) items.forEach(x => order.push(x));
+  const names = etCsNames(), n = names.length || etCs.copies, order = [];
+  const one = (x, c) => order.push(names.length ? Object.assign({ name: names[c] }, x) : x);
+  if (etCs.collate === 'grouped') items.forEach(x => { for (let c = 0; c < n; c++) one(x, c); });
+  else for (let c = 0; c < n; c++) items.forEach(x => one(x, c));
   return order;
 }
 // The run on paper, for printing.
 function etCsFill() {
   const area = document.getElementById('etCsPrintArea');
   area.textContent = '';
-  const order = etCsOrder().map(x => x.sheet);
+  const order = etCsOrder();
   const L = etCsLayout(), frag = document.createDocumentFragment();
   for (let i = 0; i < order.length; i += L.per) frag.appendChild(etCsPaper(order.slice(i, i + L.per), L));
   area.appendChild(frag);
 }
-// One sheet of paper: its pages (copies of the preview sheets) in the layout's grid, and a cut line in each gutter.
-function etCsPaper(sheets, L) {
+// One sheet of paper: its pages (copies of the preview sheets, each with its student's name when a class is chosen) in
+// the layout's grid, and a cut line in each gutter. `items`: the run's { sheet, name } entries.
+function etCsPaper(items, L) {
   const paper = document.createElement('div');
   paper.className = 'et-cs-paper';
   paper.style.gridTemplateColumns = 'repeat(' + L.cols + ', minmax(0, 1fr))';
   paper.style.gridTemplateRows = 'repeat(' + L.rows + ', minmax(0, 1fr))';
-  sheets.forEach(sh => paper.appendChild(sh.cloneNode(true)));
+  items.forEach(x => { const c = x.sheet.cloneNode(true); etCsPutName(c, x.name || null); paper.appendChild(c); });
   [['v', L.cols], ['h', L.rows]].forEach(([d, n]) => { if (n > 1) { const c = document.createElement('div'); c.className = 'et-cs-cut et-cs-cut-' + d; paper.appendChild(c); } });
   return paper;
 }
@@ -1891,7 +1948,7 @@ function etCsRenderPapers() {
   const order = etCsOrder(), PW = L.W + 0.7, PH = L.H + 0.7, frag = document.createDocumentFragment();   // the paper, margins included
   for (let k = 0; k * L.per < order.length && k < ET_CS_PREVIEW_PAPERS; k++) {
     const slice = order.slice(k * L.per, (k + 1) * L.per);
-    const paper = etCsPaper(slice.map(x => x.sheet), L);
+    const paper = etCsPaper(slice, L);
     paper.style.padding = (0.35 / PW * 100).toFixed(3) + 'cqw';
     paper.style.gap = (ET_CS_GUTTER / PW * 100).toFixed(3) + 'cqw';
     const box = document.createElement('div');
@@ -1904,7 +1961,7 @@ function etCsRenderPapers() {
     cap.className = 'et-cs-cap';
     cap.dir = he ? 'rtl' : 'ltr';
     const nm = document.createElement('span');
-    nm.textContent = slice.map(x => he ? x.p.he : x.p.en).join(' · ');
+    nm.textContent = slice.map(x => (he ? x.p.he : x.p.en) + (x.name ? ' (' + x.name.text + ')' : '')).join(' · ');
     if (he) nm.lang = 'he';
     cap.appendChild(nm);
     li.append(box, cap);
@@ -1921,7 +1978,7 @@ async function etCsPrint() {
     announce(I18n.t('emojitorah.coloring.empty'));
     return;
   }
-  if (!etCsCopiesOk()) { document.getElementById('etCsCopies').focus(); announce(I18n.t('emojitorah.coloring.copies_range', { max: ET_CS_MAX_COPIES })); return; }
+  if (!etCsNamesOn() && !etCsCopiesOk()) { document.getElementById('etCsCopies').focus(); announce(I18n.t('emojitorah.coloring.copies_range', { max: ET_CS_MAX_COPIES })); return; }
   _etCsPrinting = true;
   try {
     etCsPageStyle();
@@ -2002,6 +2059,16 @@ function etCsWire() {
     etCsRenderPapers();
     etCsUpdateChrome();
   });
+  // "Fill in names?" shows the class menu; unticked, the menu goes and the Name lines are blank again.
+  document.getElementById('etCsFillNames').addEventListener('change', e => {
+    document.getElementById('etCsClassBox').hidden = !e.target.checked;
+    if (!e.target.checked) { _etCsClass = ''; document.getElementById('etCsClass').value = ''; }
+    etCsRefresh();
+  });
+  document.getElementById('etCsClass').addEventListener('change', e => { _etCsClass = e.target.value; etCsRefresh(); });
+  document.querySelectorAll('input[name="etCsWhich"]').forEach(r => r.addEventListener('change', () => { if (r.checked) { _etCsWhich = r.value; etCsRefresh(); } }));
+  // A class edited in another tab, or landed from the account, while the popup is open: the menu and the run follow.
+  if (window.IvritClasses) IvritClasses.onChange(() => { if (etCsIsOpen()) { etCsClassMenu(true); etCsRefresh(); } });
   // A size drag resizes the sheets live (CSS factors, no rebuild); the value is saved once, when the drag ends.
   document.querySelectorAll('.et-cs-size input[type="range"]').forEach(r => {
     const key = r.dataset.size;
@@ -2043,8 +2110,11 @@ function initCloudSaves() {
   IvritSaves.attach({
     tool: 'EmojiTorah',
     status: '#cloudSavesPanel',
+    alsoPull: ['Classes'],   // the shared classes, whose names the coloring sheets can print (read here, never written)
+    merges: { class: window.IvritClasses ? IvritClasses.mergeClass : undefined },   // js/ivrit-classes.js's own pure merge
     flush: etCsFlush,   // every change is written at once; the flush only takes a newer store
     onLocalChanged: function (kind) {
+      if (kind === 'class' || kind === 'retired') { if (window.IvritClasses) IvritClasses.landed(); return; }   // the shared file tells its readers
       if (kind !== 'settings') return;
       etCsAdopt();   // re-read the key and re-render
       etCsWrite();   // push the page's form back up (never hidden behind "Same")

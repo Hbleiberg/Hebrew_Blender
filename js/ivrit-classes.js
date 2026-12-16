@@ -1,7 +1,8 @@
 /* IvritSuite — the shared class roster (window.IvritClasses).
  *
  * One class and its students, entered once and used by every roster-using tool (the Classroom Dashboard, Name
- * Tags, Flash Cards, reading assignments). How it works and why: docs/reference/class-roster.md.
+ * Tags, Flash Cards, reading assignments) and read by the coloring-sheet printers (Parsha Emojis, the Letter
+ * Learner, the Holiday Guide: sheetNames / fillClassMenu). How it works and why: docs/reference/class-roster.md.
  *
  * ONLY THIS FILE WRITES localStorage['ivritSuite_classes']. A page reads through list() / get() and changes a
  * class through the operations below; each operation re-reads the store, applies one stamped change and writes,
@@ -1744,6 +1745,44 @@
     root.addEventListener('storage', function (e) { if (e && (e.key === DASH_KEY || e.key === NT_KEY)) reconcileLocal(); });
   }
 
+  /* ══════════════════════════════════════════════════════
+     NAMES ON COLORING SHEETS — Parsha Emojis, the Letter Learner and the Holiday Guide print one copy per student
+     with the child's name on the Name line. Read-only: nothing here writes the store.
+     ══════════════════════════════════════════════════════ */
+  var HEB_RE = /[\u0590-\u05FF\uFB1D-\uFB4F]/;
+  // One name per student, in class order: the Hebrew or the English name as asked (`prefer` 'he' | 'en'), else the
+  // other one; a student with neither is left out. [{ text, he }] — `he`: the name is in Hebrew letters.
+  function sheetNames(cls, prefer) {
+    var c = typeof cls === 'string' ? get(cls) : cls;
+    if (!isObj(c) || !Array.isArray(c.students)) return [];
+    var out = [];
+    c.students.forEach(function (s) {
+      var he = str(s.he).trim(), en = str(s.en).trim(), text = prefer === 'en' ? (en || he) : (he || en);
+      if (text) out.push({ text: text, he: HEB_RE.test(text) });
+    });
+    return out;
+  }
+  // A page's class menu: "No names (a blank line)", then every class with its count of named students (a class with
+  // none is offered disabled). `keep` stays chosen while it is still a class with names. Returns the chosen id ('' for none).
+  function fillClassMenu(select, keep) {
+    var doc = select.ownerDocument, classes = list(), chosen = '';
+    select.textContent = '';
+    var none = doc.createElement('option');
+    none.value = '';
+    none.textContent = t('shared.classnames.none', 'No names (a blank line)');
+    select.appendChild(none);
+    classes.forEach(function (c) {
+      var n = sheetNames(c, 'he').length, o = doc.createElement('option');
+      o.value = c.id;
+      o.textContent = t(n === 1 ? 'shared.classnames.option.one' : 'shared.classnames.option.other', n === 1 ? '{name} (1 student)' : '{name} ({count} students)', { name: c.name || '—', count: n });
+      if (!n) o.disabled = true;
+      else if (c.id === keep) chosen = c.id;
+      select.appendChild(o);
+    });
+    select.value = chosen;
+    return chosen;
+  }
+
   var api = {
     KEY: KEY, LEDGER_KEY: LEDGER_KEY, MAX_CLASSES: MAX_CLASSES, MAX_STUDENTS: MAX_STUDENTS, MAX_FIELD: MAX_FIELD,
     list: list, get: get, onChange: onChange, landed: landed, idForList: idForList, idForLine: idForLine, scrub: scrub, watchScrub: watchScrub, nearMatches: nearMatches, dismissNearMatch: dismissNearMatch,
@@ -1753,6 +1792,7 @@
     setStudentField: setStudentField, removeStudent: removeStudent, restoreStudent: restoreStudent, moveStudent: moveStudent,
     setLink: setLink, setStudentUsername: setStudentUsername,
     addStudent: addStudent, openEditor: openEditor, closeEditor: closeEditor, isEditorOpen: function () { return !!ed; }, nameNode: nameNode,
+    sheetNames: sheetNames, fillClassMenu: fillClassMenu,
     csv: { parseDelimited: parseDelimited, importRows: importRows, splitName: splitName, splitRosterLine: splitRosterLine, matchKey: matchKey,
            mergeRows: mergeRows, pairRows: pairRows, decode: decodeCsv, cell: csvCell, text: csvText, HEAD: CSV_HEAD },
     t: t, hasStoredSession: hasStoredSession,

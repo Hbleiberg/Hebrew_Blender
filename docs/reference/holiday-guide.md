@@ -108,7 +108,9 @@ every row), `node scripts/build-holiday-pages.mjs`, `node scripts/smoke-holiday-
   size in `cqmin` (the sheet is a size container) so the preview and the printed page scale alike; its proportions
   are the printed box's (`HG_BOX`, the paper less the 0.35in `@page` margins — `parsha_emojis.html`'s `ET_CS_BOX`).
   A sheet whose only label line is Hebrew is a Hebrew sheet (its grid is `dir="rtl"`, its title and name line
-  Hebrew); one with no Hebrew line has an English title; with no lines at all the title is in both. The title is
+  Hebrew); one with no Hebrew line has an English title; with no lines at all the title is in both. The options' *Names from
+  a class list* prints the pages once per student with the name on the Name line (`docs/reference/class-roster.md`
+  §6.6). The title is
   real text, hollow: white fill inside a black
   `-webkit-text-stroke` with `paint-order: stroke fill`, so the nikkud stay hollow dots (Name Tags' two-layer bubble
   swallows them, which is why it strips them).

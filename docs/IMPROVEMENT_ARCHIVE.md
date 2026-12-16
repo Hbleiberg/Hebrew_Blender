@@ -103006,3 +103006,11 @@ _(prior)_ **Next session (S833):** **Branch `claude/stoic-thompson-1lb1jr` (S831
 ### from Discovery-pass rotation (run one per session, stalest first)
 
 - P accounts & cloud (one surface): 2026-12-16 (**S833 — `sefaria_enhancement_suite.html` (first P) + `parsha_emojis.html` + `name_tags.html` (S778 → S833)**: FOUND 0 on all three — the extension page loads no account script, its `page_location` drops the auth keys and `#ivsignin=` (control kept); the tools' smokes `--sdk` 17 / 17 and 19 / 19, smoke-sync 264 / 264, the `_cloud` confirm probe 4 / 4 (plant 2 / 4), live read-only unchanged. **P-next:** fontmaker + letter_learner (S793).)
+
+
+<!-- archived by compact-ledger at the S834 boundary, 2026-12-16 -->
+## Compaction (S834, 2026-12-16) — moved verbatim from the live ledger
+
+### from Done
+
+- [x] 2026-12-16 | (S833, maintainer-asked feature) | parsha_emojis.html, letter_learner.html, holiday_guide.html, js/ivrit-classes.js | **Names from a class list on the coloring sheets** (seed S629 H, widened by the maintainer to the Letter Learner and the Holiday Guide): one copy per student, the name on its Name line, Hebrew / English choice, never stored; read-only `sheetNames` / `fillClassMenu`; sw v1706 | Playwright 3 pages × EN light 1280 / HE dark 800 (menu, note, copies, printed names in class order, 2-up papers, reset on reopen), 0 errors; smoke-tools --sdk parsha 17/17 + letter 47/47, smoke-classes 17/17, check-i18n clean
