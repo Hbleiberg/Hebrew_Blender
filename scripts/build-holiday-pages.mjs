@@ -105,7 +105,7 @@ if (hubLinks.join(',') !== pages.map((h) => h.slug).join(',')) {
 }
 
 const CSS = `@font-face{font-family:'Frank Ruhl Libre';src:url('/fonts/FrankRuhlLibre-Regular.ttf') format('truetype');font-weight:400;font-display:swap;}
-@font-face{font-family:'IvritSuite Taamim';src:url('/fonts/NotoSerifHebrew-Taamim.ttf') format('truetype');font-weight:400;font-display:swap;}
+@font-face{font-family:'IvritSuite Taamim';src:url('/fonts/IvritSuiteTaamim.woff2') format('woff2');font-weight:400;font-display:swap;}
 ${ROOT_VARS}
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
 body{font-family:'Source Sans 3',sans-serif;background:var(--cream);color:var(--text);min-height:100vh;display:flex;flex-direction:column;line-height:1.5;}

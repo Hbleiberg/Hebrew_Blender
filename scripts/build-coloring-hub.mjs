@@ -109,7 +109,7 @@ const SF_BAR = cut(/  <div class="sf-bar">[\s\S]*?\n  <\/div>\n(?=<\/footer>)/, 
 const CSP = "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' https://www.googletagmanager.com https://*.google-analytics.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'";
 
 const CSS = `@font-face{font-family:'Frank Ruhl Libre';src:url('/fonts/FrankRuhlLibre-Regular.ttf') format('truetype');font-weight:400;font-display:swap;}
-@font-face{font-family:'IvritSuite Taamim';src:url('/fonts/NotoSerifHebrew-Taamim.ttf') format('truetype');font-weight:400;font-display:swap;}
+@font-face{font-family:'IvritSuite Taamim';src:url('/fonts/IvritSuiteTaamim.woff2') format('woff2');font-weight:400;font-display:swap;}
 ${ROOT_VARS}
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
 [hidden]:not([hidden="until-found"]){display:none !important;}   /* until-found: a book the browser's find-in-page can still open */

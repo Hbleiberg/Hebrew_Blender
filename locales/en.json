@@ -6616,6 +6616,8 @@
   "shared.trad.spiro_hhd": "Spiro (Conservative)",
   "shared.trad.unverified": "Unverified transcription",
   "shared.trad.unverified_m": "{name} (unverified transcription)",
+  "shared.trope.big_letters": "Larger letters with trope marks",
+  "shared.trope.big_letters_tip": "A letter that carries a trope mark is drawn a little larger than the letters beside it, so it stands out. Turn off to keep every letter the same size. Applies to fonts with no trope marks of their own, such as Frank Ruhl Libre.",
   "tefillah.a11y.skip_to_reading": "Skip to the prayer",
   "tefillah.about.faq_a1": "A free page for practicing reading the siddur. Pick a prayer and a nusach — Ashkenaz, Sefard or Edot HaMizrach — and read it with optional transliteration, translation, per-vowel color coding, larger type and three layouts. When you are done, copy the lines out as formatted text or print them as a classroom sheet.",
   "tefillah.about.faq_a2": "A starting list of prayers, from the morning blessings to the bedtime Shema, each in the nusachim whose text Sefaria holds under an open license. A nusach that lacks a prayer is simply not offered for it; nothing is filled in from another nusach.",
