@@ -2191,10 +2191,14 @@ const VOWELS = [
   { id: 'kubutz',        mark: 'ֻ',       tr: 'oo', en: 'Kubutz' },
   { id: 'shuruk',        mark: 'וּ', tr: 'oo', en: 'Shuruk' },
   { id: 'sheva',         mark: 'ְ',       tr: "'",  en: 'Sheva' },
-  { id: 'chataf_patach', mark: 'ֲ',       tr: 'ah', en: 'Chataf Patach' },
-  { id: 'chataf_segol',  mark: 'ֱ',       tr: 'eh', en: 'Chataf Segol' },
-  { id: 'chataf_kamatz', mark: 'ֳ',       tr: 'ah', en: 'Chataf Kamatz' }
+  { id: 'chataf_patach', mark: 'ֲ',       tr: 'ah', en: 'Chataf Patach', say: '\u05B7' },
+  { id: 'chataf_segol',  mark: 'ֱ',       tr: 'eh', en: 'Chataf Segol',  say: '\u05B6' },
+  { id: 'chataf_kamatz', mark: 'ֳ',       tr: 'ah', en: 'Chataf Kamatz', say: '\u05B7' }
 ];
+// `say` is what a speaker button reads in the mark's place. A browser's Hebrew voice does not read a chataf standing
+// alone on one letter as its sound (it has no word around it to read it in), so the voice is given the full vowel of the
+// sound the row shows: patach for the two "ah" chatafs, segol for the "eh" one. The form on screen keeps the chataf.
+function llSpokenForm(L, V) { return L.glyph + (V.say || V.mark); }
 // The Vowels tab groups the signs by the sound they make, as the classroom does (all the "ah"s together, then the
 // "eh"s…), each group in its teaching order: the full vowel first, its chataf partner last. The Options list keeps
 // the table's own order above. Chataf kamatz reads "ah" here, the label the suite's other pages give it ("short AH" on
@@ -3182,7 +3186,7 @@ function llRenderVowelsTab(L) {
       const t = el('span', 'll-tr');
       t.appendChild(el('span', null, '/' + tr + '/')).lang = 'en';   // the sound is English; the vowel's name below is translated
       t.appendChild(el('span', 'll-vname', _fbT('letterlearner.glyphname.vowel_' + v.id, v.en)));
-      li.append(f, t, llSpeakButton(form, 'letterlearner.vowels.hear_aria', 'Hear {syllable}', { syllable: tr }));
+      li.append(f, t, llSpeakButton(llSpokenForm(L, v), 'letterlearner.vowels.hear_aria', 'Hear {syllable}', { syllable: tr }));
       ul.appendChild(li);
     });
     panel.appendChild(ul);
@@ -3265,7 +3269,7 @@ function llRenderStoryTab(card) {
     const t = el('span', 'll-tr'); t.lang = 'en';   // the sound and the letter's English name
     t.appendChild(document.createTextNode('/' + tr + '/'));
     t.appendChild(el('span', 'll-vname', L.name));   // i18n-ignore: learner content (the English letter name)
-    li.append(f, t, llSpeakButton(form, 'letterlearner.vowels.hear_aria', 'Hear {syllable}', { syllable: tr }));
+    li.append(f, t, llSpeakButton(llSpokenForm(L, V), 'letterlearner.vowels.hear_aria', 'Hear {syllable}', { syllable: tr }));
     ul.appendChild(li);
   });
   panel.appendChild(ul);
