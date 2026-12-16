@@ -724,7 +724,7 @@
   "dashboard.days.emoji_set_time": "זמן",
   "dashboard.days.emoji_size": "גודל אמוג'י",
   "dashboard.days.hide_panel": "הסתר פאנל יום בשבוע",
-  "dashboard.days.holiday_countdown.one": "עוד {count} יום עד {title}",
+  "dashboard.days.holiday_countdown.one": "עוד יום אחד עד {title}",
   "dashboard.days.holiday_countdown.other": "עוד {count} ימים עד {title}",
   "dashboard.days.holiday_today": "היום {title}!",
   "dashboard.days.holiday_today_solemn": "היום {title}",
