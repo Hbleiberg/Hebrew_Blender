@@ -70,6 +70,8 @@ printed/exported artifact a student receives, (3) dual-audience (Hebrew + secula
 
 - [ ] P3 (**NEW 2026-09-26**) | torah_trainer.html | **The karaoke highlight likely runs a word off in the 19 TIMING_SLIPS stretches** (Shemini 6 from Leviticus 11:8 on), where a timing file slips while its count still matches. | found 2026-09-26
 
+- [ ] P4 (**NEW S833 review — gate 2 for the sentence**) | hebrew_blend_generator.html | **Class Set names with "Name / Date line" off: the note still says "on the Name line" (the name then stands as the version label), and an English name there, as on an answer key, is drawn in capitals** (`.ws-version-label`). | found S833
+
 - [ ] P4 (**NEW S831 G — gate 2: a default size per layout**) | name_tags.html | **At 30 a page the extra line prints at 3–5pt by default** (its 10% share of a 0.6–0.7in tag; plain Letter and Avery 5160 alike), the Hebrew one smallest; the slider fixes it by hand. | found S831
 
 - [ ] P4 (**NEW S830 G**) | letter_learner.html | **On a portrait coloring sheet the "Main picture" slider does nothing above about 85%** at the default text sizes: the letter already has all the room the words leave (34 of 40cqmin). | found S830
@@ -260,6 +262,8 @@ printed/exported artifact a student receives, (3) dual-audience (Hebrew + secula
 
 ## Awaiting the maintainer (an action or an answer only the maintainer can give; a session that resolves one moves it to Done)
 
+- [ ] P3 (**NEW S833 review — GATE 2 asked in the review's report**) | hebrew_dictionary.html | **An everyday spelling that also occurs inside other entries never reaches its word** (אישה, אימא, מיטה, גינה, ציפור, דיבר; the homographs מילה, פינה: 8 of 45 classroom words). Proposed: list the ו / י match first when nothing found is the typed word itself (6 of the 8). …[full text: IMPROVEMENT_ARCHIVE.md]
+
 - [ ] P2 (**NEW S681 H — GATE 2, a corpus content call; logged, not asked**) | data/hebrew_words.json, source-data/hebrew_dictionary_4_19_2026.csv | **3,818 of the corpus's 13,081 words have several senses in the source CSV, whose rows run in alphabetical order of their gloss, and the corpus kept each word's first row**: שָׁלוֹם reads "goodbye", בַּיִת "byte", עֵץ "heads (a coin's side)", סוּס "a …[full text: IMPROVEMENT_ARCHIVE.md]
 
 - [ ] P3 (**NEW S653 M — GATE 2 asked, unanswered; deferred**) | torah_trainer.html | **With Chanting set to Total Torah, the audio bar's own ▶ plays PocketTorah's Reform recording** (the bar is pre-loaded with it; Chant all and the verse chips play Cantor Brown). Proposed: the bar's ▶ starts the Total Torah chant, or the bar stays closed until a chant starts (not small). | found S653
@@ -342,15 +346,27 @@ _(none)_
 
 - [x] 2026-12-16 | (S833, gate 2 answered) | locales/ui-strings.csv | `dashboard.days.holiday_countdown.one` Hebrew now "עוד יום אחד עד {title}" (maintainer chose it); sw v1705 | Playwright clock on 2027-01-22 HE: "עוד יום אחד עד …", EN and 2-day plural unchanged, 0 errors; check-i18n clean
 
-- [x] 2026-12-16 | (S833, maintainer-asked feature) | parsha_emojis.html, letter_learner.html, holiday_guide.html, js/ivrit-classes.js | **Names from a class list on the coloring sheets** (seed S629 H, widened by the maintainer to the Letter Learner and the Holiday Guide): a "Fill in names?" checkbox shows the class menu; one copy per student, the name on its Name line, Hebrew / English choice, …[full text: IMPROVEMENT_ARCHIVE.md]
+- [x] 2026-12-16 | (S833, maintainer-asked feature) | parsha_emojis.html, letter_learner.html, holiday_guide.html, js/ivrit-classes.js | **Names from a class list on the coloring sheets** (seed S629 H, widened to the Letter Learner and the Holiday Guide): "Fill in names?" shows the class menu; one copy per student …[full text: IMPROVEMENT_ARCHIVE.md]
 
-- [x] 2026-12-16 | (S833, maintainer-asked feature) | hebrew_blend_generator.html | **Names from a class list on Class Set versions** (seed M, the generator's twin of the coloring-sheet names): "Fill in names?" under Class Set; one version per student (max 40), the name on its Name line and as its answer key's label, standard sheets and Matching; never stored (getSettings keeps the earlier …[full text: IMPROVEMENT_ARCHIVE.md]
+- [x] 2026-12-16 | (S833, maintainer-asked feature) | hebrew_blend_generator.html | **Names from a class list on Class Set versions** (seed M): one version per student (max 40), the name on its Name line and its answer key; never stored …[full text: IMPROVEMENT_ARCHIVE.md]
 
-- [x] 2026-12-17 | (S833, maintainer-picked seed) | hebrew_dictionary.html | **"Letters taught so far"** (seed 2026-10-03 M): a third tile grid under the letter filters, an allowed set (every letter of a word must be picked; ת matches a dagesh-tav pick, ש either shin), its chip "Only: …", the word-list suggested name, `taughtLetters` in the share/last state, dagesh-tav sync | Playwright EN light …[full text: IMPROVEMENT_ARCHIVE.md]
+- [x] 2026-12-17 | (S833, maintainer-picked seed) | hebrew_dictionary.html | **"Letters taught so far"** (seed 2026-10-03 M): a third tile grid, an allowed set of letters, its chip, `taughtLetters` in the share / last state …[full text: IMPROVEMENT_ARCHIVE.md]
 
-- [x] 2026-12-17 | (S833, maintainer-picked seed) | hebrew_dictionary.html | **"Every word must have: [vowel]"** (seed 2026-10-03 S–M): a menu under the vowel grid; every listed word contains that vowel (`w.vowelSet.has`), its chip "Must have: …", the word-list suggested name, `mustVowel` in the share/last state (an unknown code reads as off), menu relabelled on a language switch | Playwright EN …[full text: IMPROVEMENT_ARCHIVE.md]
+- [x] 2026-12-17 | (S833, maintainer-picked seed) | hebrew_dictionary.html | **"Every word must have: [vowel]"** (seed 2026-10-03 S–M): a menu under the vowel grid, its chip, `mustVowel` in the share / last state …[full text: IMPROVEMENT_ARCHIVE.md]
 
-- [x] 2026-12-17 | (S833, maintainer-picked seed) | hebrew_dictionary.html | **Everyday-spelling search** (seed 2026-10-03 S–M dual): a Hebrew search that finds nothing as typed and holds a ו / י matches word skeletons without ו / י (`dictSkel` / `wordSkel`, lazy) among the words that passed every other filter; a word the query spells with only ו / י added sorts first; a note line `#everydayNote` …[full text: IMPROVEMENT_ARCHIVE.md]
+- [x] 2026-12-17 | (S833, maintainer-picked seed) | hebrew_dictionary.html | **Everyday-spelling search** (seed 2026-10-03 S–M dual): a Hebrew search that finds nothing as typed matches word skeletons without ו / י; a note line `#everydayNote` …[full text: IMPROVEMENT_ARCHIVE.md]
+
+- [x] 2026-12-17 | (S833, the maintainer-asked review) | review note | **Adversarial review of everything S833 put on the branch: 2 P2, 5 P3 and 13 P4 confirmed and fixed in five commits; smoke-sync had been left failing 1 check.** Gate 2 asked: the everyday-spelling recall hole (Awaiting). …[full text: IMPROVEMENT_ARCHIVE.md]
+
+- [x] 2026-12-17 | df627041 (S833 review) | js/ivrit-classes.js, scripts/smoke-classes.mjs | **P2 the roster's name splitter tests letters again** (a second `HEB_RE` had replaced it); P3 a sheet name's direction; P4 the class menu's direction and isolates …[full text: IMPROVEMENT_ARCHIVE.md]
+
+- [x] 2026-12-17 | 82bb378b (S833 review) | parsha_emojis.html, letter_learner.html, holiday_guide.html | **P2 the Copies box stays as typed while names are off**; P4 the card's own sheet; P4 a name beside its label …[full text: IMPROVEMENT_ARCHIVE.md]
+
+- [x] 2026-12-17 | 07ddd00a (S833 review) | hebrew_blend_generator.html, scripts/smoke-sync.mjs, the class-names probe | **P3 named sheets follow a class changed in another tab; P3 the browser's Back restores nothing; P4 a restored count is never kept raw** …[full text: IMPROVEMENT_ARCHIVE.md]
+
+- [x] 2026-12-17 | f2f6007d (S833 review) | hebrew_dictionary.html, the dictionary probe | **P3 dagesh-tav off keeps Tav among the taught letters; P3 the everyday-spelling line hides in Shoresh mode; P4 ×6** (print, speech, Latin, two letters, a chosen tile in dark and forced colours, 16px) …[full text: IMPROVEMENT_ARCHIVE.md]
+
+- [x] 2026-12-17 | 23fedc84 (S833 review) | locales/ui-strings.csv, docs/reference/class-roster.md, sw.js | **P4 two new Hebrew strings use the page's own words**; the class-roster reference; `sw.js` v1711 | check-i18n clean
 
 - [x] 2026-12-16 | 4e03e58d | classroom_dashboard.html, holiday_guide.html, parsha_emojis.html, torah_trainer.html, holidays/*.html, docs/reference/shared-components.md, scripts/loop/probes/S833-holiday-icon-outline-follows-forced-colours.mjs | **P4 (S666) the holiday icons' outline follows the system's text colour in forced colours** (`svg-ink-keeps-the-page-theme-in-forced-colors`; the shared …[full text: IMPROVEMENT_ARCHIVE.md]
 
@@ -434,7 +450,7 @@ _(none)_
 
 - `late-mounted-block-has-no-label` | ACTIVE | owner F | det: scripts/loop/probes/S829-class-editor-keyboard-button-named.mjs | last S829 | streak 0 | hits 1
 
-- `menu-clips-the-start-of-an-other-direction-name` | ACTIVE | owner K | det: recipe | last S831 | streak 0 | hits 7
+- `menu-clips-the-start-of-an-other-direction-name` | ACTIVE | owner K | det: recipe | last S833 | streak 0 | hits 11
 
 - `flex-item-clips-what-a-page-break-moved` | ACTIVE | owner G | det: scripts/loop/probes/S825-dashboard-print-cards-whole.mjs | last S826 | streak 0 | hits 2
 
@@ -486,7 +502,7 @@ _(none)_
 
 - `defaults-filed-as-the-device's-own-at-first-sign-in` | ACTIVE | owner P | det: recipe | last S546 | streak 0 | hits 6
 
-- `selected-state-lost-in-forced-colors` | ACTIVE | owner C | det: recipe | last S692 | streak 0
+- `selected-state-lost-in-forced-colors` | ACTIVE | owner C | det: recipe | last S833 | streak 0
 
 - `live-region-shown-with-its-text` | ACTIVE | owner G | det: recipe | last S553 | streak 0
 
@@ -578,7 +594,7 @@ _(none)_
 
 - `cdn-library-parser-blocking-for-one-action` | ACTIVE | owner D | det: recipe | last S590 | streak 0
 
-- `dark-navy-fill-matches-its-ground` | ACTIVE | owner M | det: recipe | last S702 | streak 0 | hits 3
+- `dark-navy-fill-matches-its-ground` | ACTIVE | owner M | det: recipe | last S833 | streak 0 | hits 4
 
 - `ring-below-3-on-light` | ACTIVE | owner F | det: recipe | last S443 | streak 0
 
@@ -626,7 +642,7 @@ _(none)_
 
 - `aria-disabled-lock-no-handler-checks` | ACTIVE | owner P | det: recipe | last S407 | streak 0
 
-- `text-field-under-16px-zooms-on-ios-focus` | ACTIVE | owner N | det: recipe | last S830 | streak 0 | hits 5
+- `text-field-under-16px-zooms-on-ios-focus` | ACTIVE | owner N | det: recipe | last S833 | streak 0 | hits 6
 
 - `textContent-rewrite-erases-a-control-icon` | ACTIVE | owner K | det: recipe | last S623 | streak 1
 
@@ -662,7 +678,7 @@ _(none)_
 
 - `stale-validation-note-after-its-input-changes` | DRAFT | owner A | det: none | last S371 | streak 0 | hits 0
 
-- `apply-settings-trusts-collection-members` | ACTIVE | owner L | det: recipe | last S387 | streak 0
+- `apply-settings-trusts-collection-members` | ACTIVE | owner L | det: recipe | last S833 | streak 0
 
 - `save-over-an-existing-name-without-confirm` | ACTIVE | owner A | det: recipe | last S371 | streak 0
 
@@ -772,7 +788,7 @@ _(none)_
 
 - `invalid-SVG-geometry-from-an-unclamped-difference` | DRAFT | owner A | det: none | last S187 | streak 0
 
-- `RTL-inheritance-on-a-Latin-script-container` | ACTIVE | owner A | det: recipe | last S664 | streak 0 | hits 7
+- `RTL-inheritance-on-a-Latin-script-container` | ACTIVE | owner A | det: recipe | last S833 | streak 0 | hits 8
 
 - `silent-external-media-failure` | ACTIVE | owner A | det: recipe | last S806 | streak 1
 
@@ -856,4 +872,4 @@ _(none)_
 
 - F cross-tool consistency: 2026-12-01 (**S783 — 43rd F, share buttons and their links (S717's F-next)**: 6 carriers — the generator `#shareBtn`, the dictionary `#dictShareBtn`, Flash Cards `#copyShareLinkBtn` (+ the results' `#shareDeckBtn`, the same writer), the Torah and Tefillah Trainers' `#ttShareBtn`, `letter_discrimination.html` `#ldLinkBtn`; `f783/share.mjs` by real clicks × clipboard …[full text: IMPROVEMENT_ARCHIVE.md]
 
-**Next session (S834):** **Branch `claude/zealous-thompson-fzlyrt` (S833, draft PR): open → continue; merged → fresh branch off `origin/main`.** `sw.js` **v1710**, FM **6.1**, corpus ?v=**10**, catalog ?v=**9**. ⚑ drift: main=c9e5177 sw=v1702 fm=6.1 migration=0014_saves_tool_tefillah_trainer.sql live=yes functions=eb3e7ad sdk=2.116.0 config=58edf33 keepalive=aed4e7b (the branch adds S833) ⚑ Stalest next (coverage): H generator (S772); M letter_learner + parsha_emojis (S773); C letter_learner + parsha_emojis (S774); the oldest suite pass is E (S775). ⚑ `scripts/loop/regress.mjs` does not exist yet: skip it. ⚑ A fresh clone is shallow: `git fetch --unshallow origin` first. ⚑ Harnesses: accounts `p833/`, perf `d832/`, print `g831/` (loop-findings). ⚑ Queue: the dictionary's whole-corpus transliteration freeze (S823 P3), the S829 Volume-row 1px (not reproduced S833 outside the real drawer — measure it with the drawer open), the S830 P4, the S831 Name Tags extra-line size (gate 2), the RTL fold-arrow convention (F), the FM Enter flake (S807 P4), the generator's footer-alone page (S779 P4). ⚑ Awaiting: S827 (gate 4), S681, S662, S653, S652.
+**Next session (S834):** **Branch `claude/zealous-thompson-fzlyrt` (S833, draft PR): open → continue; merged → fresh branch off `origin/main`.** `sw.js` **v1711**, FM **6.1**, corpus ?v=**10**, catalog ?v=**9**. ⚑ drift: main=c9e5177 sw=v1702 fm=6.1 migration=0014_saves_tool_tefillah_trainer.sql live=yes functions=eb3e7ad sdk=2.116.0 config=58edf33 keepalive=aed4e7b (the branch adds S833) ⚑ Stalest next (coverage): H generator (S772); M letter_learner + parsha_emojis (S773); C letter_learner + parsha_emojis (S774); the oldest suite pass is E (S775). ⚑ `scripts/loop/regress.mjs` does not exist yet: skip it. ⚑ A fresh clone is shallow: `git fetch --unshallow origin` first. ⚑ Harnesses: accounts `p833/`, perf `d832/`, print `g831/`, the S833 review `rv/` (loop-findings). ⚑ The S833 review's probes: `scripts/loop/probes/S833-class-names-*.mjs` (50 cells), `S833-dictionary-*.mjs` (14). ⚑ Queue: the dictionary's whole-corpus transliteration freeze (S823 P3), the S829 Volume-row 1px (not reproduced S833 outside the real drawer — measure it with the drawer open), the S830 P4, the S831 Name Tags extra-line size (gate 2), the RTL fold-arrow convention (F), the FM Enter flake (S807 P4), the generator's footer-alone page (S779 P4). ⚑ Awaiting: S833 (gate 2, the dictionary's everyday-spelling recall), S827 (gate 4), S681, S662, S653, S652.
