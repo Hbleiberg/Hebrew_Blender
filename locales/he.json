@@ -1567,6 +1567,8 @@
   "dictionary.results.count_related.other": "{count} מילים קשורות",
   "dictionary.results.count_words.one": "מילה אחת",
   "dictionary.results.count_words.other": "{count} מילים",
+  "dictionary.results.first_everyday.one": "„{query}” לא נכתב כך במילון: המילה הראשונה מתאימה בלי הו׳ / הי׳ הנוספות",
+  "dictionary.results.first_everyday.other": "„{query}” לא נכתב כך במילון: {count} המילים הראשונות מתאימות בלי הו׳ / הי׳ הנוספות",
   "dictionary.results.load_more": "הצגת עוד",
   "dictionary.results.no_emojis_found": "לא נמצאו אימוג׳ים",
   "dictionary.results.no_related": "אין מילים קשורות",

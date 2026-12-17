@@ -2901,12 +2901,46 @@ let _dictPreQuery = [];
 // two can never drift apart (they were hand-copied, and had).
 // Everyday spelling: Hebrew written without nikud adds ו and י as vowel letters (כיתה, סוכה, שולחן), while the corpus
 // keeps the pointed word's own spelling (כִּתָּה → bare כתה). A word's skeleton is its bare letters without ו and י, so the
-// two meet; it is used only when a Hebrew search finds nothing as typed (onFilter), never to widen a search that hits.
+// two meet. onFilter uses it twice: when a Hebrew search finds nothing as typed, and when what it finds only holds the typed
+// letters (אישה found בַּחוּרָה through its definition, גינה found נְגִינָה) — never for a search that finds the typed word itself.
 function dictSkel(s) { return String(s || '').replace(/[֑-ׇ]/g, '').replace(/[^א-ת ]/g, '').replace(/[וי]/g, '').replace(/\s+/g, ' ').trim(); }
 function wordSkel(w) { if (w._skel === undefined) w._skel = dictSkel(w.bareWords || w.bare); return w._skel; }
 // `from` is `to` with only ו / י added (סוכה → סכה; not יסכה, which has a י the query lacks).
 function dictDropsTo(from, to) { let j = 0; for (const ch of from) { if (j < to.length && ch === to[j]) j++; else if (ch !== 'ו' && ch !== 'י') return false; } return j === to.length; }
+// `x` is the query `q` in the dictionary's spelling: q with ו / י taken out from inside it only. A vowel letter that everyday
+// spelling adds is never a word's first or last, so יושב is not שב and ספרי is not ספר.
+function dictPleneOf(q, x) { return x.length >= 2 && x.length < q.length && x[0] === q[0] && x[x.length - 1] === q[q.length - 1] && dictDropsTo(q, x); }
+// Whether the pointing of `p` (a pointed word, or a phrase: its gaps are passed over) accounts for every ו / י that `q` adds to
+// its letters, by everyday spelling's own habits. A י: after a hiriq; after a tsere in an open syllable that is not a
+// segolate's (שֵׂעָר → שיער, לֵדָה → לידה; never עֵר, סֵפֶר or מֵצַח, nor יוֹדֵעַ, which would make it "יודיע"); doubling a
+// consonant י (חַיָּל → חייל — not a vowel letter's, סִיר, nor the diphthong's, בַּיִת, חַיִל, מַיִם, but the dual ending's,
+// שָׁמַיִם → שמיים); and before a last ו after a kamatz (עַכְשָׁו → עכשיו). A ו: after a holam, a kubutz, a short kamatz or a
+// hataf kamatz; and doubling a consonant ו (תִּקְוָה → תקווה, עָוֹן → עוון — not a vowel letter's, עוֹר, כּוּן). A word's first
+// letter is never doubled (יָד is not "ייד").
+// It is what tells חֹדֶשׁ from חָדָשׁ for "חודש" and מִטָּה from מַטֶּה for "מיטה": the same letters, one of them the word typed.
+function dictPleneFit(q, p) {
+  const L = [], M = [];   // the letters of p, and each one's marks
+  for (const ch of p) { if (ch >= 'א' && ch <= 'ת') { L.push(ch); M.push(''); } else if (L.length && ch >= '\u0591' && ch <= '\u05C7') M[L.length - 1] += ch; }
+  const vowelOrShva = /[\u05B0-\u05BB\u05C7]/;
+  let j = 0;
+  for (const ch of q) {
+    if (j < L.length && ch === L[j]) { j++; continue; }
+    if (!j || j >= L.length) return false;   // an added letter stands inside the word
+    const m = M[j - 1], twin = L[j - 1] === ch;   // the marks of the letter before, and whether it is the same letter
+    if (ch === 'י') {
+      if (twin && m.includes('\u05B4') && !m.includes('\u05BC') && j > 1 && M[j - 2].includes('\u05B7') && !(L[j] === 'ם' && j === L.length - 1 && L.length > 3)) return false;   // בַּיִת, not שָׁמַיִם
+      // a patah that does not open the tsere's syllable: a last guttural's, said before it (יָרֵחַ, יוֹדֵעַ), and a segolate's (מֵצַח)
+      const shut = M[j].includes('\u05B7') && ((j === L.length - 1 && /[חעה]/.test(L[j])) || (j === L.length - 2 && /[חע]/.test(L[j + 1]) && !vowelOrShva.test(M[j + 1])));
+      if (!(m.includes('\u05B4') || (twin && j > 1 && /[\u05B0-\u05BC\u05C7]/.test(m)) || (m.includes('\u05B8') && L[j] === 'ו' && j === L.length - 1) ||
+            (m.includes('\u05B5') && !shut && (/[\u05B1-\u05B5\u05B7-\u05BB\u05C7]/.test(M[j]) || (!/[\u05B0\u05B6]/.test(M[j]) && L[j + 1] === 'ו'))))) return false;
+    } else if (ch === 'ו') {
+      if (twin ? !(j > 1 && (/[\u05B0-\u05B8\u05BB\u05C7]/.test(m) || vowelOrShva.test(M[j - 2]))) : !/[\u05B3\u05B9\u05BB\u05C7]/.test(m)) return false;
+    } else return false;
+  }
+  return j === L.length;
+}
 let _dictSkelQuery = '';   // the skeleton the current results were found by ('' = found as typed)
+let _dictEverydayFirst = 0;   // how many of the current results were put first as the typed word in the dictionary's spelling
 function dictTextMatch(w, s) {
   return w.word.includes(s) || (w.bareWords || w.bare).includes(s) ||
          w.translitLower.includes(s) || w.translationLower.includes(s);
@@ -3734,33 +3768,36 @@ function onFilter() {
   }
 
   // Nothing found as typed, and the query is Hebrew: try it in everyday spelling (its added ו / י set aside) against the
-  // words that passed every other filter. Two letters at least remain, or the match says nothing. Hebrew only: a Latin
-  // word typed beside it ("kita כיתה") would be set aside with the ו / י, and the note would claim a match for all of it.
-  _dictSkelQuery = '';
+  // words that passed every other filter. Hebrew only: a Latin word typed beside it ("kita כיתה") would be set aside
+  // with the ו / י, and the note would claim a match for all of it.
+  _dictSkelQuery = ''; _dictEverydayFirst = 0;
   if (!filtered.length && q && /[א-ת]/.test(q) && !/[a-z0-9]/.test(q) && _dictPreQuery.length) {
     const qs = dictSkel(q), qLetters = q.replace(/[^א-ת]/g, ''), skelLen = qs.replace(/ /g, '').length;
-    if (skelLen >= 2 && /[וי]/.test(qLetters)) {   // the query held a ו or י to set aside
-      // Three letters or more: every word that holds the skeleton (its plurals and phrases come along). Two say too
+    if (skelLen >= 1 && /[וי]/.test(qLetters)) {   // the query held a ו or י to set aside
+      // Three letters or more: every word that holds the skeleton (its plurals and phrases come along). Fewer say too
       // little for that — חייל held 185 words with ח־ל in them — so only a word the query spells with ו / י added
-      // (חַיָּל, חַיִל), alone or as a word of a phrase.
+      // (חַיָּל, חַיִל; וגם → גַּם), alone or as a word of a phrase; and when a single letter remains (וידוי → וִדּוּי), only
+      // with them added inside it, or its very letters — "וד", "יד" and "די" are not the word typed.
       const hits = skelLen >= 3 ? _dictPreQuery.filter(w => wordSkel(w).includes(qs))
-        : _dictPreQuery.filter(w => (w.bareWords || w.bare).split(' ').some(x => { const y = x.replace(/[^א-ת]/g, ''); return y.length >= 2 && dictDropsTo(qLetters, y); }));
+        : _dictPreQuery.filter(w => (w.bareWords || w.bare).split(' ').some(x => { const y = x.replace(/[^א-ת]/g, ''); return y.length >= 2 && (skelLen === 2 ? dictDropsTo(qLetters, y) : y === qLetters || dictPleneOf(qLetters, y)); }));
       if (hits.length) { filtered = hits; _dictSkelQuery = qs; }
     }
   }
 
   const sort = document.getElementById('sortSel').value;
   const qn = q.replace(/\s+/g, ' '), qKey = glossKey(qn);
-  const tier = new Map();   // only the exact meanings (0 and 1); every other word is 2
+  const tier = new Map();   // only the words that go first (the exact meanings, the typed word); every other word is REST
+  const REST = 9;
   // A Hebrew search gets the same treatment: the word itself first, then a phrase holding it as a whole word, then the
   // rest. Sorted A→Z alone, "ספר" put סֵפֶר below the 12th of 41 (after אַטְמוֹסְפֶרָה), "ילד" put יֶלֶד 5th. w.bare has no
   // spaces, so a phrase's words come from the pointed form, marks dropped.
   const qb = qn.replace(/[^א-ת]/g, '');
-  if (_dictSkelQuery) {   // everyday spelling: first a word the query spells with only ו / י added (סוכה → סכה, not
-    // יסכה), then any word of the same skeleton, then the rest
+  if (_dictSkelQuery) {   // everyday spelling: first the word whose pointing accounts for the added ו / י (חודש → חֹדֶשׁ,
+    // which stood fourth among the five words of ח־ד־ש), then a word the query spells with only ו / י added (סוכה → סכה,
+    // not יסכה), then any word of the same skeleton, then the rest
     for (const w of filtered) {
       if (wordSkel(w) !== _dictSkelQuery) continue;
-      tier.set(w, dictDropsTo(qb, (w.bareWords || w.bare).replace(/ /g, '')) ? 0 : 1);
+      tier.set(w, dictPleneFit(qb, w.word) ? 0 : dictDropsTo(qb, (w.bareWords || w.bare).replace(/ /g, '')) ? 1 : 2);
     }
   } else if (qb) {
     const one = !/\s/.test(qn);
@@ -3768,11 +3805,29 @@ function onFilter() {
       if (w.bare === qb) tier.set(w, 0);
       else if (one && w.word.replace(/[֑-ׇ]/g, '').split(/[^א-ת]+/).includes(qb)) tier.set(w, 1);
     }
+    // Found, but nothing found is the typed word itself: one typed word (letters only) that the dictionary spells without
+    // some ו / י goes first — the word whose pointing accounts for them (אישה → אִשָּׁה, גינה → גִּנָּה), then the phrases that
+    // hold that word. Only that word: the other words of the same letters (מַטֶּה for מיטה, שָׂרַי for שירי) are not what was
+    // typed. They are looked for among the words that passed every other filter — one may already be listed, found
+    // through its definition — and what was found as typed follows them.
+    if (!tier.size && qn === qb && /[וי]/.test(qb.slice(1, -1))) {   // dictPleneOf needs a ו / י inside the query: any other search stops here
+      const qs = dictSkel(qb), have = new Set(filtered);
+      for (const w of _dictPreQuery) {
+        if (!wordSkel(w).includes(qs)) continue;   // the skeleton first: one cached string test a word
+        const whole = !w.bareWords;
+        for (const pt of whole ? [w.word] : w.word.split(/[^א-ת\u0591-\u05C7]+/)) {   // a phrase's words, as bareWords cuts them
+          if (!dictPleneOf(qb, pt.replace(/[^א-ת]/g, '')) || !dictPleneFit(qb, pt)) continue;
+          tier.set(w, whole ? 0 : 1); if (!have.has(w)) filtered.push(w);
+          break;
+        }
+      }
+      _dictEverydayFirst = tier.size;
+    }
   } else if (qn && qn.indexOf('|') < 0) {   // '|' is the cache's own separator
     const needle = '|' + qn + '|', keyNeedle = '|' + qKey + '|';
     for (const w of filtered) { const t = glossTier(w, needle, keyNeedle); if (t < 2) tier.set(w, t); }
   }
-  const tierOf = w => tier.has(w) ? tier.get(w) : 2;
+  const tierOf = w => tier.has(w) ? tier.get(w) : REST;
   filtered.sort((a,b) => {
     if (tier.size) { const d = tierOf(a) - tierOf(b); if (d) return d; }   // exact meanings first, each group in the chosen order
     if (sort === 'alpha')    return a.rank - b.rank;   // precomputed collator order (finishLoad)
@@ -3797,10 +3852,12 @@ function onFilter() {
   document.getElementById('sidebarWordCount').textContent = countText;
   const evNote = document.getElementById('everydayNote');
   if (evNote) {
-    const evText = _dictSkelQuery ? I18n.t(n === 1 ? 'dictionary.results.count_everyday.one' : 'dictionary.results.count_everyday.other', { count: n.toLocaleString(), query: '\u2068' + q + '\u2069' }) : '';   // the query isolated: a Hebrew word must not turn an English line
+    const evQuery = '\u2068' + q + '\u2069';   // the query isolated: a Hebrew word must not turn an English line
+    const evText = _dictSkelQuery ? I18n.t(n === 1 ? 'dictionary.results.count_everyday.one' : 'dictionary.results.count_everyday.other', { count: n.toLocaleString(), query: evQuery })
+      : _dictEverydayFirst ? I18n.t(_dictEverydayFirst === 1 ? 'dictionary.results.first_everyday.one' : 'dictionary.results.first_everyday.other', { count: _dictEverydayFirst.toLocaleString(), query: evQuery }) : '';
     if (evText && evNote.textContent !== evText) announce(evText);   // said once when it applies: the count alone ("2 words") would not say they are other spellings
     evNote.textContent = evText;
-    evNote.hidden = !_dictSkelQuery;
+    evNote.hidden = !evText;
   }
   updateLenAll();
   if (n === 0 && _wordsReady) renderDictEmptyState(false);

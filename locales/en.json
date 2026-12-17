@@ -1567,6 +1567,8 @@
   "dictionary.results.count_related.other": "{count} related words",
   "dictionary.results.count_words.one": "{count} word",
   "dictionary.results.count_words.other": "{count} words",
+  "dictionary.results.first_everyday.one": "“{query}” is not spelled that way here: the first word matches without the extra vav or yod",
+  "dictionary.results.first_everyday.other": "“{query}” is not spelled that way here: the first {count} words match without the extra vav or yod",
   "dictionary.results.load_more": "Show more",
   "dictionary.results.no_emojis_found": "No emojis found",
   "dictionary.results.no_related": "No related words",

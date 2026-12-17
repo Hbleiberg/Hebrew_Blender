@@ -9,6 +9,26 @@
 //   paper   — in print the line sits under the print header, not above the sheet's own title.
 //   spoken  — the line is said once through the page's live region when it applies (the count alone, "2 words",
 //             does not say the words are other spellings), and not again while the same search stands.
+//   first   — a search that finds only words holding the typed letters lists the typed word first, in the dictionary's
+//             spelling (אישה → אִשָּׁה, which found only בַּחוּרָה through its definition; גינה → גִּנָּה, which found נְגִינָה), then
+//             the phrases holding it, then everything found as typed, with a line that says how many were put first.
+//   strict  — only the word whose pointing accounts for the added ו / י goes first (מיטה: מִטָּה, not מַטֶּה or מַטָּה), and a
+//             search with no such word is left as it was (שירי is not שָׂרַי, פורי is not פְּרִי, הולך is not הָלַךְ).
+//   same    — a search that finds the typed word itself is left alone (מילה, בוקר, יום: no line, nothing added).
+//   order   — when nothing is found as typed, the word whose pointing accounts for the added letters leads (חודש → חֹדֶשׁ,
+//             which stood fourth of the five words of ח־ד־ש; סוכה → סֻכָּה, which stood behind סִכָּה, a hairpin).
+//   one     — a query whose skeleton is one letter finds its word (וידוי → וִדּוּי, ציווי → צִוּוּי: they found nothing).
+//   kept    — a two-letter skeleton keeps what it listed: a ו / י set aside at the word's edge still counts there (וגם → גַּם,
+//             וילד → יֶלֶד); only the one-letter skeleton asks for the added letters to stand inside the word.
+//   initial — a word's first letter is never doubled: "ייד" is not יָד and "יים" is not יָם, so nothing is put first.
+//   pass    — the words put first passed every other filter (גִּנָּה's length box unticked: it is not brought back).
+//   sorted  — under another sort order the words put first still lead.
+//   typing  — on the way to a longer word nothing is put first for letters that are no word's everyday spelling
+//             (שול is not שֶׁל, כית is not כַּת).
+//   fit     — the pointing rule itself, on real spellings: what everyday spelling adds (a י after hiriq or an open tsere, a ו
+//             after holam, kubutz or a short kamatz, a doubled consonant, the dual ending) and what it never does (a
+//             doubled first letter; a י before a last guttural's patah — "יודיע" is not יוֹדֵעַ — or in a segolate, מֵצַח).
+//   hebrew  — the line in the Hebrew interface, one word and several.
 //   phone   — the "Every word must have:" menu is 16px under a coarse pointer, like the page's other fields (at 12px an
 //             iPhone zooms the page when it is tapped), and still 12px with a mouse.
 //   tile    — a chosen letter tile reads as chosen: a real click on a "Letters taught so far" tile changes its picture in
@@ -77,6 +97,74 @@ await p.emulateMedia({ media: 'print' });
 const paper = await p.evaluate(() => ({ note: document.getElementById('everydayNote').getBoundingClientRect().top, head: document.getElementById('printHead').getBoundingClientRect().bottom }));
 await p.emulateMedia({ media: 'screen' });
 check('paper: the line prints under the print header', paper.note >= paper.head - 0.5, paper);
+await p.evaluate(() => { document.getElementById('printHead').hidden = true; });
+{ // the typed word first
+  const find = async (q) => { await p.fill('#searchInput', q); await p.evaluate(() => onFilter()); await p.waitForTimeout(120);
+    return p.evaluate((q) => { const ev = document.getElementById('everydayNote'), first = typeof _dictEverydayFirst === 'undefined' ? 0 : _dictEverydayFirst;
+      return { q, first, skel: _dictSkelQuery, list: filtered.map((w) => w.word), typed: _dictPreQuery.filter((w) => dictTextMatch(w, q)).map((w) => w.word), line: (ev.hidden || getComputedStyle(ev).display === 'none') ? '' : ev.textContent }; }, q); };
+  const firstOk = (r, word) => { const at = r.list.indexOf(word); return r.first > 0 && at >= 0 && at <= 1 && at < r.first && !r.skel && r.typed.length > 0 && r.typed.every((w) => r.list.includes(w)) && r.list.slice(r.first).every((w) => r.typed.includes(w)) && /first/.test(r.line) && r.line.includes(r.q); };
+  const brief = (r) => ({ q: r.q, first: r.first, top: r.list.slice(0, 4), typed: r.typed.slice(0, 3), line: r.line });
+  for (const [label, pairs] of [['the six words of the report', [['אישה', 'אִשָּׁה'], ['אימא', 'אִמָּא'], ['מיטה', 'מִטָּה'], ['גינה', 'גִּנָּה'], ['ציפור', 'צִפּוֹר'], ['דיבר', 'דִּבֵּר']]],
+    ['colours, a two-letter word, a doubled ו, an open tsere', [['כחול', 'כָּחֹל'], ['ירוק', 'יָרֹק'], ['חוק', 'חֹק'], ['תוף', 'תֹּף'], ['תקווה', 'תִּקְוָה'], ['לידה', 'לֵדָה'], ['יופי', 'יֹפִי']]]]) {
+    const bad = []; for (const [q, word] of pairs) { const r = await find(q); if (!firstOk(r, word)) bad.push(brief(r)); }
+    check(`first: the typed word leads, what was found as typed follows — ${label}`, bad.length === 0, bad);
+  }
+  const mita = await find('מיטה'), dibber = await find('דיבר'), tsipor = await find('ציפור');
+  const loose = [];
+  for (const [r, words] of [[mita, ['מַטֶּה', 'מַטָּה']], [dibber, ['דָּבָר', 'דֶּבֶר']], [tsipor, ['צָפַר']]]) for (const w of words) if (r.list.includes(w)) loose.push(r.q + ' lists ' + w);
+  for (const q of ['שירי', 'פורי', 'הולך']) { const r = await find(q); if (r.first || r.line || r.list.length !== r.typed.length) loose.push(brief(r)); }
+  check('strict: only the word whose pointing accounts for the added letters goes first', mita.first > 0 && loose.length === 0, loose);
+  const same = [];
+  for (const [q, top, absent] of [['מילה', 'מִילָה', 'מִלָּה'], ['בוקר', 'בּוֹקֵר', 'בֹּקֶר'], ['יום', 'יוֹם', 'יָם']]) { const r = await find(q); if (r.first || r.skel || r.line || !r.list.slice(0, 2).includes(top) || r.list.includes(absent) || r.list.length !== r.typed.length) same.push(brief(r)); }
+  check('same: a search that finds the typed word itself is left alone', same.length === 0, same);
+  const order = [];
+  for (const [q, word] of [['חודש', 'חֹדֶשׁ'], ['סוכה', 'סֻכָּה'], ['חורף', 'חֹרֶף'], ['מצווה', 'מִצְוָה'], ['אונייה', 'אֳנִיָּה'], ['אוזן', 'אֹזֶן']]) { const r = await find(q); if (!r.skel || r.first || r.list[0] !== word || !r.line) order.push(brief(r)); }
+  check('order: nothing found as typed — the word whose pointing accounts for the added letters leads', order.length === 0, order);
+  const one = [];
+  for (const [q, word] of [['וידוי', 'וִדּוּי'], ['ציווי', 'צִוּוּי']]) { const r = await find(q); if (!r.skel || r.list[0] !== word || r.list.length > 6 || !r.line) one.push(brief(r)); }
+  check('one: a skeleton of one letter finds its word', one.length === 0, one);
+  const kept = [];
+  for (const [q, word] of [['וגם', 'גַּם'], ['וילד', 'יֶלֶד']]) { const r = await find(q); if (!r.skel || r.first || !r.list.includes(word) || !r.line) kept.push(brief(r)); }
+  check('kept: a two-letter skeleton still lists the word under a ו / י at its edge', kept.length === 0, kept);
+  const initial = [];
+  for (const q of ['ייד', 'יים']) { const r = await find(q); if (r.first || r.line || r.list.length !== r.typed.length) initial.push(brief(r)); }
+  check('initial: a doubled first letter puts nothing first', initial.length === 0, initial);
+  const pass = await p.evaluate(() => { const w = ALL_WORDS.find((x) => x.word === 'גִּנָּה'), box = document.querySelector('.lcb[value="' + w.lenKey + '"]'), inp = document.getElementById('searchInput');
+    inp.value = 'גינה'; onFilter(); const on = filtered.includes(w); box.checked = false; onFilter(); const off = filtered.includes(w), first = typeof _dictEverydayFirst === 'undefined' ? 0 : _dictEverydayFirst, n = filtered.length; box.checked = true; onFilter(); return { on, off, first, n, back: filtered.includes(w) }; });
+  check('pass: a word put first passed the other filters', pass.on && !pass.off && pass.first === 0 && pass.back, pass);
+  const sorted = await p.evaluate(() => { const sel = document.getElementById('sortSel'), inp = document.getElementById('searchInput'), out = {};
+    for (const v of ['transl', 'len-desc', 'gem-desc']) { sel.value = v; inp.value = 'דיבר'; onFilter(); out[v] = filtered[0] && filtered[0].word; } sel.value = 'alpha'; onFilter(); return out; });
+  check('sorted: under another sort order the word put first still leads', Object.values(sorted).every((w) => w === 'דִּבֵּר'), sorted);
+  const typing = [];
+  for (const q of ['שול', 'כית', 'סיפ', 'דיב']) { const r = await find(q); if (r.first || r.line) typing.push(brief(r)); }
+  check('typing: letters that are no word\'s everyday spelling put nothing first', typing.length === 0, typing);
+  const before = said.length; const isha = await find('אישה'); await find('אישה'); await p.waitForTimeout(150);
+  check('spoken: the line of the words put first is said once', said.length === before + 1 && said[said.length - 1] === isha.line && /first 3 words/.test(isha.line), { said: said.slice(before), line: isha.line });
+  const fit = await p.evaluate(() => { if (typeof dictPleneFit !== 'function') return { missing: true };
+    const yes = [['אישה', 'אִשָּׁה'], ['מיטה', 'מִטָּה'], ['ציפור', 'צִפּוֹר'], ['דיבר', 'דִּבֵּר'], ['שולחן', 'שֻׁלְחָן'], ['סוכה', 'סֻכָּה'], ['בוקר', 'בֹּקֶר'], ['חודש', 'חֹדֶשׁ'], ['אדום', 'אָדֹם'], ['כוח', 'כֹּחַ'], ['חוכמה', 'חׇכְמָה'], ['צהריים', 'צׇהֳרַיִם'], ['אונייה', 'אֳנִיָּה'],
+      ['שיער', 'שֵׂעָר'], ['לידה', 'לֵדָה'], ['תיאבון', 'תֵּאָבוֹן'], ['פירוש', 'פֵּרוּשׁ'], ['בירך', 'בֵּרֵךְ'], ['חייל', 'חַיָּל'], ['צייר', 'צִיֵּר'], ['תקווה', 'תִּקְוָה'], ['מצווה', 'מִצְוָה'], ['עיוור', 'עִוֵּר'], ['עוון', 'עָוֹן'], ['מוות', 'מָוֶת'], ['אוויר', 'אֲוִיר'],
+      ['עכשיו', 'עַכְשָׁו'], ['סתיו', 'סְתָו'], ['שמיים', 'שָׁמַיִם'], ['אופניים', 'אוֹפַנַּיִם'], ['יישוב', 'יִשּׁוּב'], ['יופי', 'יֹפִי'], ['ארוחתבוקר', 'אֲרוּחַת בֹּקֶר'], ['מילה', 'מִילָה'],
+      ['ייעוץ', 'יֵעוּץ'], ['ייתן', 'יִתֵּן'], ['טייח', 'טִיֵּחַ'], ['ויו', 'וָו'], ['שירות', 'שֵׁרוּת'], ['בריכה', 'בְּרֵכָה'], ['ניצח', 'נִצֵּחַ'], ['דיעה', 'דֵּעָה']];
+    const no = [['מיטה', 'מַטֶּה'], ['מיטה', 'מַטָּה'], ['דיבר', 'דָּבָר'], ['ציפור', 'צָפַר'], ['חודש', 'חָדָשׁ'], ['בוקר', 'בָּקָר'], ['יום', 'יָם'], ['שיר', 'שַׂר'], ['עיר', 'עֵר'], ['סיפר', 'סֵפֶר'], ['ביית', 'בַּיִת'], ['חייל', 'חַיִל'], ['מיים', 'מַיִם'], ['עיין', 'עַיִן'],
+      ['סייר', 'סִיר'], ['עוור', 'עוֹר'], ['כוון', 'כּוּן'], ['כותב', 'כ־ת־ב'], ['לומד', 'לָמַד'], ['שול', 'שֶׁל'], ['פורי', 'פְּרִי'], ['שירי', 'שָׂרַי'], ['יושב', 'שָׁב'], ['ספרי', 'סֵפֶר'], ['כותבת', 'כָּתַב'],
+      ['ייד', 'יָד'], ['יים', 'יָם'], ['ייש', 'יֵשׁ'], ['ווילון', 'וִילוֹן'], ['יודיע', 'יוֹדֵעַ'], ['יריח', 'יָרֵחַ'], ['הכריח', 'הֶכְרֵחַ'], ['הושיע', 'הוֹשֵׁעַ'], ['משמיע', 'מִשְׁמֵעַ'], ['מטביע', 'מַטְבֵּעַ'], ['ניצח', 'נֵצַח'], ['ניתח', 'נֵתַח'], ['מיצח', 'מֵצַח']];
+    return { yes: yes.filter(([q, w]) => !dictPleneFit(q, w)).map((x) => x.join('←')), no: no.filter(([q, w]) => dictPleneFit(q, w)).map((x) => x.join('←')), counts: [yes.length, no.length] }; });
+  check('fit: the pointing accounts for what everyday spelling adds, and for nothing else', !fit.missing && fit.yes.length === 0 && fit.no.length === 0, fit);
+  const paperFirst = await (async () => { await find('אישה'); await p.evaluate(() => { fillPrintHead(); document.getElementById('printHead').hidden = false; }); await p.emulateMedia({ media: 'print' });
+    const r = await p.evaluate(() => { const ev = document.getElementById('everydayNote'); return { note: ev.getBoundingClientRect().top, head: document.getElementById('printHead').getBoundingClientRect().bottom, shown: !ev.hidden && getComputedStyle(ev).display !== 'none', first: filtered[0] && filtered[0].word }; });
+    await p.emulateMedia({ media: 'screen' }); await p.evaluate(() => { document.getElementById('printHead').hidden = true; }); return r; })();
+  check('paper: the line of the words put first prints under the print header, the words in that order', paperFirst.shown && paperFirst.note >= paperFirst.head - 0.5 && paperFirst.first === 'אִשֶּׁה', paperFirst);
+  { const c4 = await browser.newContext({ serviceWorkers: 'block', viewport: { width: 1280, height: 900 } });
+    await c4.addInitScript(() => { try { localStorage.setItem('hebrewBlender_lang', 'he'); } catch (e) {} });
+    const p4 = await c4.newPage(); const e4 = []; p4.on('pageerror', (e) => e4.push(String(e)));
+    await p4.route('**/*', (r) => (r.request().url().startsWith(BASE) || /^(data|blob):/.test(r.request().url())) ? r.continue() : r.abort());
+    await p4.goto(`${BASE}/hebrew_dictionary.html`, { waitUntil: 'load' });
+    await p4.waitForFunction(() => typeof ALL_WORDS !== 'undefined' && ALL_WORDS.length > 10000 && _wordsReady && document.documentElement.lang === 'he', null, { timeout: 30000 });
+    const line = async (q) => { await p4.fill('#searchInput', q); await p4.evaluate(() => onFilter()); await p4.waitForTimeout(120); return p4.evaluate(() => { const ev = document.getElementById('everydayNote'); return ev.hidden ? '' : ev.textContent; }); };
+    const several = await line('אישה'), single = await line('גינה');
+    check('hebrew: the line in the Hebrew interface, several words and one', /3 המילים הראשונות מתאימות/.test(several) && several.includes('אישה') && /המילה הראשונה מתאימה/.test(single) && !/\{|dictionary\./.test(several + single) && e4.length === 0, { several, single, errs: e4 });
+    await c4.close(); }
+}
 check('0 page errors', errs.length === 0, errs);
 { // the must-have vowel menu on a phone
   const desk = await p.evaluate(() => getComputedStyle(document.getElementById('mustVowelSel')).fontSize);

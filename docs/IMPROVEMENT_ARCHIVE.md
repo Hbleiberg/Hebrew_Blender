@@ -103076,3 +103076,15 @@ _(prior)_ **Next session (S833):** **Branch `claude/stoic-thompson-1lb1jr` (S831
 ### from Done
 
 - [x] 2026-12-17 | (S833, the maintainer's report) | classroom_dashboard.html, CLAUDE.md, docs/reference/dashboard.md, the editors probe | **The message editors — 3 reported bugs + 1 found beside them: Center moves every selected line; a hidden spoiler stays hidden (in forced colours too); the colour box paints at the click; a joined or pasted line keeps its size on the board** (`setAlign` by lines, one hiding rule, `penSync`, `tidyEditorStyles`); `sw.js` v1712 | probe 54 / 54 (34 fail on the page before); align 95 / 95 on five editors (42 fail before), spoilers by pixels 176 / 176 (58), forced colours 4 / 4 (0), tidy 49 / 49, the census of browser-written styles empty, the real colour popup in a headed Chromium on five editors light + dark, the report's flow replayed EN light 1280 + HE dark 800, the recipe EN / HE × light / dark × 1280 / 800 with every editor opened and every button pressed, 0 page errors; smoke-tools (dashboard) 16 / 16 and smoke-sync 264 / 264 with the SDK fixture; check-i18n and check-inline-js clean. Not tested: Firefox, Safari. Receipts: loop-findings.md, S833 editors.
+
+
+<!-- archived by compact-ledger at the S834 boundary, 2026-12-17 -->
+## Compaction (S834, 2026-12-17) — moved verbatim from the live ledger
+
+### from Awaiting the maintainer (an action or an answer only the maintainer can give; a session that resolves one moves it to Done)
+
+- [ ] P3 (**NEW S833 — GATE 2 asked in the report**) | hebrew_dictionary.html | **An everyday spelling that is itself another entry never reaches its word** (אדום finds only Edom, not אָדֹם; אפור, שחור, סגול, בוקר, אורז, מילה, פינה: 117 of 1,779 generated spellings). Proposed: list the word whose pointing fits there too, after the typed word (142 of 5,693 corpus-word searches gain a word). | found S833
+
+### from Done
+
+- [x] 2026-12-17 | (S833, gate 2 answered: build it) | hebrew_dictionary.html, locales/ui-strings.csv, the dictionary probe | **The typed word first when a search finds only look-alikes** (אישה → אִשָּׁה, which found only בַּחוּרָה; גינה, מיטה, אימא, ציפור, דיבר): the word whose pointing accounts for the added ו / י, its phrases, then what was found as typed, under a line that counts them; a search that finds the typed word is untouched. Nothing-found searches now lead with the same word (חודש → חֹדֶשׁ) and find one-letter skeletons (וידוי). `sw.js` v1713 | 1,779 generated spellings: word first 1,121 → 1,594, listed 1,539 → 1,662; 10,502 other searches identical on both pages; 45,892 prefix / suffix forms: fewer on 0; probe 29 / 29 (18 on the page before); recipe 44 / 44 EN + HE, light + dark, 1280 + 800; smoke-tools 22 / 22
