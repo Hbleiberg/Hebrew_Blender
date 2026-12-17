@@ -801,7 +801,7 @@ header{--kin-pt:14px;--kin-pb:14px;--kin-gap:16px;}   /* this header's block pad
   .gn-note { margin:4px 0 0; font-size:0.8rem; color:var(--muted); }
   .gn-note:empty { margin:0; }
   #classSetCount:disabled { opacity:0.55; }   /* a class list sets the count */
-  .ws-field-line.ws-field-named { width:auto; min-width:120px; height:auto; padding-inline:4px; white-space:nowrap; font-size:0.95rem; color:var(--text); }
+  .ws-field-line.ws-field-named { width:auto; min-width:120px; height:auto; padding-inline:4px; white-space:nowrap; font-size:0.95rem; color:var(--text); text-align:-webkit-match-parent; text-align:match-parent; }   /* beside its label whatever the name's own direction */
   .ws-field-line.ws-field-named:lang(he) { font-family:var(--heb-font); }
   .option-label {
     font-size: 0.88rem;
@@ -3946,14 +3946,14 @@ html[lang="he"] .beta-tag { letter-spacing: normal; text-transform: none; }   /*
         <div class="option-row" id="rowClassSet">
           <div class="option-label"><span data-i18n="worksheet.layout.class_set">Class Set</span> <span class="tooltip-wrap" style="font-size:0.65rem;">?<span class="tooltip-box" data-i18n="worksheet.layout.class_set_tooltip">Generates multiple unique worksheet versions from the same settings — each with a different random selection and order of blends. Print one per student for variety drills or low-stakes assessment. Each version is labeled 'Version A', 'Version B', etc. in the header.</span></span></div>
           <div style="display:flex;align-items:center;gap:5px;">
-            <input type="number" id="classSetCount" aria-label="Class set versions" data-i18n-aria-label="worksheet.layout.class_set_versions_aria" value="1" min="1" max="40" oninput="onClassSetChange()" style="width:56px;padding:5px 6px;border:1px solid var(--border);border-radius:5px;font-family:inherit;font-size:0.85rem;background:var(--white);color:var(--text);">
+            <input type="number" id="classSetCount" autocomplete="off" aria-label="Class set versions" data-i18n-aria-label="worksheet.layout.class_set_versions_aria" value="1" min="1" max="40" oninput="onClassSetChange()" style="width:56px;padding:5px 6px;border:1px solid var(--border);border-radius:5px;font-family:inherit;font-size:0.85rem;background:var(--white);color:var(--text);">
             <span style="font-size:0.78rem;color:var(--muted);" data-i18n="worksheet.layout.versions">versions</span>
           </div>
         </div>
         <!-- Names from a class list (js/ivrit-classes.js, read-only): one Class Set version per student, the child's
              name on its Name line and on its answer key. Lasts while the page is open; never stored or shared. -->
         <div id="rowClassNames" class="gn-names">
-          <label class="gn-opt"><input type="checkbox" id="gnFill" aria-controls="gnBox"><span data-i18n="shared.classnames.fill">Fill in names?</span></label>
+          <label class="gn-opt"><input type="checkbox" id="gnFill" autocomplete="off" aria-controls="gnBox"><span data-i18n="shared.classnames.fill">Fill in names?</span></label>
           <div id="gnBox" hidden>
             <div class="gn-opt gn-class"><label for="gnClass" data-i18n="shared.classnames.label">Names from a class list</label><select id="gnClass" aria-describedby="gnNote"></select></div>
             <div class="gn-which" id="gnWhich" role="radiogroup" aria-labelledby="gnWhichLbl" hidden><span id="gnWhichLbl" data-i18n="shared.classnames.which">Which name</span><label class="gn-opt"><input type="radio" name="gnWhich" value="he"><span data-i18n="shared.classnames.which_he">Hebrew</span></label><label class="gn-opt"><input type="radio" name="gnWhich" value="en"><span data-i18n="shared.classnames.which_en">English</span></label></div>
@@ -5819,8 +5819,15 @@ function applySettings(s) {
     document.querySelectorAll('.ws-dir').forEach(cb => { cb.checked = sel.has(cb.value); });
   }
   // Class Set
-  if (_gnPrevCount !== null && s.classSetCount != null) _gnPrevCount = String(s.classSetCount);   // names on: the restored count waits for the untick
-  else if (applyNumberValue('classSetCount', s.classSetCount)) onClassSetChange();
+  {
+    // Names on: the restored count waits for the untick (a class list holds the field) — only a number, by
+    // applyNumberValue's own test, so that anything else still goes through it and is noted as unapplied instead of
+    // being kept raw and saved back. (!= null: before its `var` line has run _gnPrevCount is undefined, and the count
+    // must still be applied.)
+    const cs = s.classSetCount, csNum = cs != null && cs !== '' && typeof cs !== 'boolean' && typeof cs !== 'object' && Number.isFinite(Number(cs));
+    if (_gnPrevCount != null && csNum) { _gnPrevCount = String(Number(cs)); delete _unapplied.classSetCount; }
+    else if (applyNumberValue('classSetCount', cs)) onClassSetChange();
+  }
   // Crossword
   applySelectValue('cwWordCountSel', s.cwWordCount);
   applySelectValue('cwGridSize', s.cwGridSize);
@@ -11139,6 +11146,7 @@ function onQrAnswerKeyToggle() {
    student i's — the name on its Name line, and as its label on the answer key. The class and the name choice last
    while the page is open; nothing about them is stored, put in a preset, a file or a link. ── */
 var _gnClass = '', _gnWhich = '', _gnPrevCount = null;   // var: applySettings may read it before this line runs
+var _gnSig = '[]';   // the names the controls last stood for (gnSync): what a class changed elsewhere is compared with
 const GN_MAX = 40;
 function gnWhichNow() { return _gnWhich || (headerLang === 'he' ? 'he' : 'en'); }   // the header's language until the teacher picks
 function gnAll() { try { return document.getElementById('gnFill')?.checked && _gnClass && window.IvritClasses ? IvritClasses.sheetNames(_gnClass, gnWhichNow()) : []; } catch (e) { return []; } }
@@ -11173,6 +11181,7 @@ function gnSync(rebuild) {
   if (all.length > GN_MAX) text += ' ' + I18n.t('worksheet.layout.class_names_capped', { max: GN_MAX });
   const note = document.getElementById('gnNote');
   if (note.textContent !== text) note.textContent = text;
+  _gnSig = JSON.stringify(gnNames());
 }
 // After a change: the Generate label, and the sheet redrawn — drawn again when the number of versions moved.
 function gnApply() {
@@ -11195,7 +11204,8 @@ function gnWire() {
   document.getElementById('gnClass').addEventListener('change', e => { _gnClass = e.target.value; gnApply(); });
   document.querySelectorAll('input[name="gnWhich"]').forEach(r => r.addEventListener('change', () => { if (r.checked) { _gnWhich = r.value; gnSync(); rerenderCurrentSheet(); } }));
   // A class edited in another tab, or landed from the account: the menu and the sheet follow.
-  if (window.IvritClasses) IvritClasses.onChange(() => { if (!fill.checked) return; const before = JSON.stringify(gnNames()); gnSync(true); if (JSON.stringify(gnNames()) !== before) gnApply(); });
+  // (Compared with the names last synced, not read again first: by now the store already holds the change.)
+  if (window.IvritClasses) IvritClasses.onChange(() => { if (!fill.checked) return; const before = _gnSig; gnSync(true); if (_gnSig !== before) gnApply(); });
 }
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', gnWire); else gnWire();
