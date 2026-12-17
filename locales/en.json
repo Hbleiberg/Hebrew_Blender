@@ -1561,6 +1561,8 @@
   "dictionary.print.filters_label": "Filters:",
   "dictionary.results.count_emojis.one": "{count} emoji",
   "dictionary.results.count_emojis.other": "{count} emojis",
+  "dictionary.results.count_everyday.one": "“{query}” is not spelled that way here: {count} word matches without the extra vav or yod",
+  "dictionary.results.count_everyday.other": "“{query}” is not spelled that way here: {count} words match without the extra vav or yod",
   "dictionary.results.count_related.one": "{count} related word",
   "dictionary.results.count_related.other": "{count} related words",
   "dictionary.results.count_words.one": "{count} word",

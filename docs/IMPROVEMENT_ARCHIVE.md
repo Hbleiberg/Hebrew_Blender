@@ -103040,3 +103040,11 @@ _(prior)_ **Next session (S833):** **Branch `claude/stoic-thompson-1lb1jr` (S831
 ### from Done
 
 - [x] 2026-12-17 | (S833, maintainer-picked seed) | hebrew_dictionary.html | **"Every word must have: [vowel]"** (seed 2026-10-03 S–M): a menu under the vowel grid; every listed word contains that vowel (`w.vowelSet.has`), its chip "Must have: …", the word-list suggested name, `mustVowel` in the share/last state (an unknown code reads as off), menu relabelled on a language switch | Playwright EN light 1280 + HE dark 800: segol 1,966 words all containing it; with a 15-letter taught set 273; chip ✕ clears; 0 pageerrors; smoke-tools --sdk 22/22
+
+
+<!-- archived by compact-ledger at the S834 boundary, 2026-12-17 -->
+## Compaction (S834, 2026-12-17) — moved verbatim from the live ledger
+
+### from Done
+
+- [x] 2026-12-17 | (S833, maintainer-picked seed) | hebrew_dictionary.html | **Everyday-spelling search** (seed 2026-10-03 S–M dual): a Hebrew search that finds nothing as typed and holds a ו / י matches word skeletons without ו / י (`dictSkel` / `wordSkel`, lazy) among the words that passed every other filter; a word the query spells with only ו / י added sorts first; a note line `#everydayNote` under the chips says so (query FSI-isolated); a search that hits as typed is never widened | Playwright EN light 1280 + HE dark 800: כיתה → כִּתָּה, סוכה → סִכָּה, סֻכָּה first, שולחן → שֻׁלְחָן; ילד / כלב / דוג unchanged; note hidden in Emojis; 0 pageerrors; smoke-tools --sdk 22/22

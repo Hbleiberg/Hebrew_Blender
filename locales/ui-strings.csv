@@ -1037,6 +1037,8 @@ dictionary.results.count_related.one,{count} related word,מילה קשורה א
 dictionary.results.count_related.other,{count} related words,{count} מילים קשורות,shoresh result count,plural
 dictionary.results.count_words.one,{count} word,מילה אחת,result count,plural
 dictionary.results.count_words.other,{count} words,{count} מילים,result count,plural
+dictionary.results.count_everyday.one,"“{query}” is not spelled that way here: {count} word matches without the extra vav or yod","„{query}” לא נכתב כך במילון: מילה אחת מתאימה בלי הו׳ / הי׳ הנוספות",result count when a Hebrew search found nothing as typed and matched without its added vav/yod,plural; mixed UI+content — do not translate {…}
+dictionary.results.count_everyday.other,"“{query}” is not spelled that way here: {count} words match without the extra vav or yod","„{query}” לא נכתב כך במילון: {count} מילים מתאימות בלי הו׳ / הי׳ הנוספות",result count when a Hebrew search found nothing as typed and matched without its added vav/yod,plural; mixed UI+content — do not translate {…}
 dictionary.results.load_more,Show more,הצגת עוד,load-more button,
 dictionary.results.no_emojis_found,No emojis found,לא נמצאו אימוג׳ים,result count empty (emoji mode),
 dictionary.results.no_related,No related words,אין מילים קשורות,shoresh result count empty,

@@ -1561,6 +1561,8 @@
   "dictionary.print.filters_label": "מסננים:",
   "dictionary.results.count_emojis.one": "אימוג׳י אחד",
   "dictionary.results.count_emojis.other": "{count} אימוג׳ים",
+  "dictionary.results.count_everyday.one": "„{query}” לא נכתב כך במילון: מילה אחת מתאימה בלי הו׳ / הי׳ הנוספות",
+  "dictionary.results.count_everyday.other": "„{query}” לא נכתב כך במילון: {count} מילים מתאימות בלי הו׳ / הי׳ הנוספות",
   "dictionary.results.count_related.one": "מילה קשורה אחת",
   "dictionary.results.count_related.other": "{count} מילים קשורות",
   "dictionary.results.count_words.one": "מילה אחת",
