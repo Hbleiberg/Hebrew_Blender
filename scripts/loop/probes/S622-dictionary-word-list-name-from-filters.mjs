@@ -29,7 +29,7 @@ for (const cell of (process.env.ONE ? [{ lang: 'en', dark: false, w: 1280 }] : [
   await page.route('**/*', r => { const u = r.request().url(); (u.startsWith(base) || u.startsWith('data:') || u.startsWith('blob:')) ? r.continue() : r.abort(); });
   await page.addInitScript(([lang, dark]) => { localStorage.setItem('hebrewBlender_lang', lang); localStorage.setItem('hebrewBlender_darkMode', dark ? '1' : '0'); localStorage.setItem('hebrewDictionary_tourSeen', '1'); }, [cell.lang, cell.dark]);
   await page.goto(base + '/hebrew_dictionary.html', { waitUntil: 'domcontentloaded' });
-  await page.waitForFunction(() => window.I18n && typeof ALL_WORDS !== 'undefined' && ALL_WORDS.length > 13000, null, { timeout: 60000 });
+  await page.waitForFunction(() => window.I18n && typeof ALL_WORDS !== 'undefined' && ALL_WORDS.length > 12000, null, { timeout: 60000 });
   await page.evaluate(() => window.I18n.ready); await page.waitForTimeout(400);
   await page.evaluate(() => document.querySelectorAll('.overlay.open').forEach(o => o.classList.remove('open')));
   // open a collapsed panel or section before clicking inside it

@@ -39,7 +39,7 @@ for (const cell of (process.env.ONE ? CELLS.slice(0, 1) : CELLS)) {
   await page.route('**/*', r => { const u = r.request().url(); (u.startsWith(base) || u.startsWith('data:') || u.startsWith('blob:')) ? r.continue() : r.abort(); });
   const load = async (q = '') => {
     await page.goto(base + '/hebrew_dictionary.html' + q, { waitUntil: 'domcontentloaded' });
-    await page.waitForFunction(() => document.querySelectorAll('#resultsGrid .word-card').length > 0 && typeof ALL_WORDS !== 'undefined' && ALL_WORDS.length > 13000, null, { timeout: 60000 });
+    await page.waitForFunction(() => document.querySelectorAll('#resultsGrid .word-card').length > 0 && typeof ALL_WORDS !== 'undefined' && ALL_WORDS.length > 12000, null, { timeout: 60000 });
     await page.evaluate(() => window.I18n.ready); await page.waitForTimeout(300);
   };
   const cdp = await ctx.newCDPSession(page);

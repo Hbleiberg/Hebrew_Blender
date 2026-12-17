@@ -764,6 +764,9 @@ dashboard.weather.wmo_snow_showers,Snow Showers,ממטרי שלג,weather descri
 dashboard.weather.wmo_thunderstorm,Thunderstorm,סופת רעמים,weather description,
 dictionary.a11y.skip_results,Skip past results,דלג על התוצאות,keyboard bypass link before the results grid,
 dictionary.a11y.skip_to_dictionary,Skip to the dictionary,דילוג למילון,Skip-link (a11y),aria/skip-link
+dictionary.adult.hide,Hide adult words,הסתרת מילים למבוגרים,"checkbox, the last row of the Advanced panel; ticked at every page load",
+dictionary.adult.hint,"Leaves out rude, sexual and drug-related words. Ticked again each time this page opens.",משמיט מילים גסות ומילים בענייני מין וסמים. מסומן מחדש בכל פתיחה של הדף.,"hint under the Hide adult words checkbox; true whether the box is ticked or not",
+dictionary.adult.load_failed,Couldn't load the adult words. Check your internet connection and try again.,לא ניתן לטעון את המילים למבוגרים. בדקו את חיבור האינטרנט ונסו שוב.,"status note under the Hide adult words checkbox, when its file cannot be fetched",
 dictionary.advanced.color_enable,Enable color coding,הפעלת צביעה,color coding checkbox,
 dictionary.advanced.color_head,Color Code Nikkud,צביעת ניקוד,advanced section title,
 dictionary.advanced.color_mode_highlight,Highlight,הדגשה,color mode button,
@@ -809,6 +812,7 @@ dictionary.chips.remove_aria,Remove {label} filter,הסרת המסנן {label},f
 dictionary.chips.reset_all,Reset all,איפוס הכול,reset-all chip,svg-icon-in-markup
 dictionary.chips.reset_all_aria,Reset all filters,איפוס כל המסננים,reset-all chip aria-label,aria-label only
 dictionary.chips.search,"Search: ""{query}""","חיפוש: ""{query}""",active filter chip,mixed UI+content — do not translate {…}
+dictionary.chips.showing_adult,Showing adult words,מוצגות מילים למבוגרים,active filter chip while Hide adult words is unticked,
 dictionary.chips.vowels,Vowels: {count}/{total},תנועות: {count}/{total},active filter chip,
 dictionary.copy.allinfo_tip,"Copies: Hebrew word — transliteration — translation — part of speech — era. Gematria value is appended if ""Show Gematria Value"" is enabled.","מעתיק: מילה בעברית — תעתיק — תרגום — חלק דיבר — תקופה. ערך הגימטרייה מצורף אם ""הצגת ערך גימטרייה"" מופעלת.",all-info tooltip,
 dictionary.copy.allinfo_worksheet_tip,Select this option when using Bulk Copy to generate a manual input list for the Worksheet Generator.,בחרו באפשרות זו כשמשתמשים בהעתקה מרובה כדי ליצור רשימת קלט ידני עבור מחולל דפי העבודה.,all-info gold tooltip,
@@ -5451,7 +5455,7 @@ worksheet.modes.practice.three,3-Letter,שלוש אותיות,practice-type butt
 worksheet.modes.practice.two,2-Letter,שתי אותיות,practice-type button,
 worksheet.modes.practice_type_label,Practice Type,סוג תרגול,section label,
 worksheet.modes.realwords.label,Real Words Mode,מצב מילים אמיתיות,toggle-row label,
-worksheet.modes.realwords.tooltip,"Includes several drill types using real Hebrew words from a dictionary of over 13,000 words.","כולל כמה סוגי תרגול המשתמשים במילים עבריות אמיתיות ממילון של יותר מ-13,000 מילים.",tooltip,
+worksheet.modes.realwords.tooltip,"Includes several drill types using real Hebrew words from a dictionary of about 13,000 words.","כולל כמה סוגי תרגול המשתמשים במילים עבריות אמיתיות ממילון של כ-13,000 מילים.",tooltip,
 worksheet.modes.three.first_letter,1st letter,אות ראשונה,3-letter checkbox,
 worksheet.modes.three.second_letter,2nd letter,אות שנייה,3-letter checkbox,
 worksheet.modes.three.vowel_on,Vowel on,תנועה על,3-letter sub-option label,

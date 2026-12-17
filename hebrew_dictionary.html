@@ -671,6 +671,9 @@ body.dark .panel-title:hover{background:#345090;}
 .adv-section.collapsed .adv-section-title::after{transform:rotate(-90deg);}
 .adv-section-body{padding:10px;}
 .adv-section.collapsed .adv-section-body{display:none !important;}
+/* "Hide adult words": the Advanced panel's last row, boxed like the sections above it (it has nothing to fold away). */
+.adult-row{border:1px solid var(--border);border-radius:6px;padding:8px 10px;}
+.adult-row .filter-note{margin-top:4px;}
 .must-vowel{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-top:6px;font-size:0.75rem;}
 .must-vowel select{font:inherit;padding:3px 6px;border:1px solid var(--border);border-radius:5px;background:var(--white);color:var(--text);min-width:0;max-width:100%;}
 .cb-label{display:flex;align-items:center;gap:4px;font-size:0.75rem;cursor:pointer;line-height:1.6;min-height:24px;}
@@ -1690,6 +1693,14 @@ html[lang="he"] .beta-tag { letter-spacing: normal; text-transform: none; }   /*
           </div>
         </div>
 
+        <!-- Adult words. Ticked at every page load and no part of the dictionary's state (see "Adult words" in the
+             script): unticking fetches the entries the word list leaves out and shows them until the page is left. -->
+        <div class="adult-row">
+          <label class="cb-label"><input type="checkbox" id="hideAdultCb" checked aria-describedby="hideAdultHint" onchange="setHideAdult(this.checked)"> <span data-i18n="dictionary.adult.hide">Hide adult words</span></label>
+          <div class="filter-note" id="hideAdultHint" data-i18n="dictionary.adult.hint">Leaves out rude, sexual and drug-related words. Ticked again each time this page opens.</div>
+          <div class="filter-note" id="adultNote" hidden></div>
+        </div>
+
       </div>
     </div>
 
@@ -2003,6 +2014,7 @@ function buildMustVowelSel() {
 }
 
 let ALL_WORDS = [];
+let BASE_WORDS = [];   // the word list every tool reads; ALL_WORDS is this list, plus the adult entries while they are shown
 let _themePosCounts = {};   // {theme: {pos: count}} — drives POS-aware theme-panel visibility (built at load)
 let copyMode = 'word';
 let showGematria = false;
@@ -3066,8 +3078,194 @@ function updateDictLoadProgress(pct, received) {
   }
 }
 
+// One word of the list as the page keeps it. Precomputed immutable search fields so onFilter doesn't redo this work on
+// every 13k-word pass. Derived ONLY from the raw translit/translation/word — never from translitDisplay, which mutates
+// with the transliteration style.
+function dictWordEntry(w, len) {
+  const vowelSet = new Set();
+  for (const vd of VOWEL_DEFS) if (w.word.includes(vd.u)) vowelSet.add(vd.u);
+  // A phrase's bare letters with its word gaps kept ("כלב ים"): a Hebrew search then matches inside one word of
+  // it, or a run of its words, never across a gap (bare has none, so "כלב" found "…כֵּל בַּ…"). Single words keep bare.
+  const heWords = String(w.word || '').replace(/[\u0591-\u05C7]/g, '').split(/[^א-ת]+/).filter(Boolean);
+  return {
+    word: w.word,
+    bare: w.bare || '',
+    bareWords: heWords.length > 1 ? heWords.join(' ') : '',
+    gem: calcGematria(w.bare || ''),
+    cons: Array.isArray(w.letters) ? w.letters : [],
+    translit: w.translit || '',
+    translitDisplay: w.translit || '',
+    pos: w.pos || '',
+    translation: w.translation || '',
+    era: w.era || 'Both',
+    themes: Array.isArray(w.themes) ? w.themes : [],
+    len,
+    lenKey: len >= 8 ? '8plus' : String(len),
+    translitLower: (w.translit || '').toLowerCase(),
+    translationLower: (w.translation || '').toLowerCase(),
+    vowelSet,
+    hasVowel: vowelSet.size > 0,
+    rank: 0   // alphabetical position, filled in dictReindex (S378 Pass D)
+  };
+}
+
+// Everything computed once over ALL_WORDS: at the load, and again whenever the adult entries join or leave it.
+function dictReindex() {
+  // Alphabetical rank, computed ONCE with the collator so every later sort in onFilter is a
+  // numeric compare: the collator sort of a ~13k-word result was the single largest slice of
+  // each filter change (measured 130 ms of a 430-650 ms block at 4x CPU, S378 Pass D). A stable
+  // sort here keeps equal-`bare` words in corpus order, exactly as the old in-place sort did.
+  ALL_WORDS.slice().sort((a, b) => HEB_COLLATOR.compare(a.bare, b.bare)).forEach((w, i) => { w.rank = i; });
+  // Theme filter: precompute a {theme: {pos: count}} breakdown, then let
+  // updateThemeVisibility() show only the theme categories reachable from the currently
+  // selected parts of speech (and hide the whole panel when none are — e.g. a stale
+  // cached corpus predating the themes field, or Noun+Adjective both unchecked).
+  _themePosCounts = {};
+  for (const w of ALL_WORDS) {
+    if (!w.themes || !w.themes.length) continue;
+    for (const t of w.themes) {
+      (_themePosCounts[t] || (_themePosCounts[t] = {}));
+      _themePosCounts[t][w.pos] = (_themePosCounts[t][w.pos] || 0) + 1;
+    }
+  }
+  updateThemeVisibility();
+  ROOT_INDEX = null; SHORESH_ROOTS = null;   // the Shoresh mode's two indexes of the root entries: rebuilt on their next use
+}
+
+/* ── Adult words ────────────────────────────────────────────────────────────────────────────────────────────────────
+   data/hebrew_words.json — the list this page, the generator's Real Words and the Flash Cards read — holds no entry
+   whose meaning is vulgar, about sex or about illegal drugs, and data/hebrew_emojis.json no such picture. Those live in
+   data/hebrew_words_adult.json, which this page alone fetches, and only once "Hide adult words" is unticked
+   (scripts/build-adult-words.mjs keeps the files apart, from source-data/adult-words.json; docs/reference/dictionary.md).
+   The switch is ON at every page load and is deliberately no part of the dictionary's state: no share link, remembered
+   search, save file or account row carries it, so a device somebody unticked it on is hiding them again at its next
+   visit. Unticked, the page shows the hidden entries, and each ordinary word whose everyday meaning the main list
+   carries shows the meaning the list held before as well (`plain` in the file). */
+const ADULT_WORDS_URL = 'data/hebrew_words_adult.json?v=1';
+let hideAdult = true;      // what the page shows now
+let _adultWant = true;     // what the checkbox last asked for (the file may still be on its way)
+let ADULT_DATA = null;     // the parsed file, once fetched
+let _adultLoadP = null;
+let _adultFor = null;      // the BASE_WORDS array the two lists below were built against
+let _adultEntries = [];    // the file's entries as word objects (adult: true)
+let _adultPlain = [];      // [{ w, plain, shown }]: the ordinary words of BASE_WORDS that have a second meaning to show
+let _adultEmojis = null;   // [{ at, e }]: the file's pictures (adult: true), each with its place in the full emoji list
+let EMOJI_BASE = null;     // the emoji list as fetched; EMOJI_DATA.emojis is this, plus the adult pictures while shown
+
+function loadAdultWords() {
+  if (ADULT_DATA) return Promise.resolve(ADULT_DATA);
+  if (_adultLoadP) return _adultLoadP;
+  return (_adultLoadP = fetch(ADULT_WORDS_URL)
+    .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+    .then(d => {
+      if (!d || typeof d !== 'object' || !d.words || typeof d.words !== 'object') throw new Error('not the adult word file');
+      ADULT_DATA = d;
+      return d;
+    })
+    .catch(e => { _adultLoadP = null; throw e; }));   // a later untick tries again
+}
+
+// ALL_WORDS and the ordinary words' meanings, as `hideAdult` asks. It swaps one array and a few strings, so it is safe
+// to call again; never before the word list has finished loading (the load fills ALL_WORDS in batches).
+function dictSyncAdultWords() {
+  const show = !hideAdult && !!ADULT_DATA;
+  if (ADULT_DATA && _adultFor !== BASE_WORDS) {   // first use, or the word list was loaded again
+    _adultFor = BASE_WORDS;
+    _adultEntries = [];
+    for (const [cnt, words] of Object.entries(ADULT_DATA.words)) {
+      const len = parseInt(cnt);
+      if (!Array.isArray(words) || !(len > 0)) continue;
+      for (const w of words) if (w && typeof w.word === 'string') { const e = dictWordEntry(w, len); e.adult = true; _adultEntries.push(e); }
+    }
+    const plain = (ADULT_DATA.plain && typeof ADULT_DATA.plain === 'object') ? ADULT_DATA.plain : {};
+    _adultPlain = [];
+    for (const w of BASE_WORDS) {
+      const p = Object.prototype.hasOwnProperty.call(plain, w.word) ? plain[w.word] : null;
+      if (p && typeof p.shown === 'string' && p.shown) _adultPlain.push({ w, plain: w.translation, shown: p.shown });
+    }
+  }
+  ALL_WORDS = show ? BASE_WORDS.concat(_adultEntries) : BASE_WORDS;
+  for (const p of _adultPlain) {
+    const t = show ? p.shown : p.plain;
+    if (p.w.translation !== t) { p.w.translation = t; p.w.translationLower = t.toLowerCase(); p.w._senses = undefined; }
+  }
+}
+// The emoji list, the same way (it is fetched on its own, the first time the Emojis view is opened).
+function dictSyncAdultEmojis() {
+  if (!EMOJI_DATA || !EMOJI_BASE) return;
+  const show = !hideAdult && !!ADULT_DATA;
+  if (ADULT_DATA && !_adultEmojis) {
+    _adultEmojis = (Array.isArray(ADULT_DATA.emojis) ? ADULT_DATA.emojis : []).filter(x => x && typeof x.emoji === 'string')
+      .map(x => { const e = Object.assign({}, x, { adult: true }); delete e.at; return { at: Number.isInteger(x.at) && x.at >= 0 ? x.at : Infinity, e }; })
+      .sort((a, b) => a.at - b.at);
+  }
+  let list = EMOJI_BASE;
+  if (show && _adultEmojis && _adultEmojis.length) {
+    list = EMOJI_BASE.slice();
+    _adultEmojis.forEach(x => list.splice(Math.min(x.at, list.length), 0, x.e));   // ascending, so each lands where it was
+  }
+  EMOJI_DATA.emojis = list;
+}
+
+// Show or hide them. `quiet`: the caller renders (Reset all, which re-applies the whole state right after).
+function dictShowAdult(show, quiet) {
+  if (hideAdult === !show) return;
+  hideAdult = !show;
+  dictSyncAdultEmojis();
+  if (!_wordsReady) return;   // the word list is still loading: its finishLoad syncs and renders
+  dictSyncAdultWords();
+  dictReindex();
+  // The Bulk Copy picks: an entry that is hidden again leaves them, and a word whose meaning changed is written again.
+  if (bulkSelected.size) {
+    const changed = new Set(_adultPlain.map(p => p.w));
+    bulkSelected.forEach((en, key) => {
+      if (hideAdult && ((en.w && en.w.adult) || (en.e && en.e.adult))) bulkSelected.delete(key);
+      else if (en.w && changed.has(en.w)) en.text = wordBulkText(en.w);
+    });
+    updateBulkTextarea();
+  }
+  if (quiet) return;
+  if (EMOJI_DATA) renderEmojiCatTree();   // its per-category counts
+  if (shoreshMode) { buildRootIndex(); renderRootChips(document.getElementById('shoreshInput').value); }
+  onFilter();
+}
+
+// The note under the checkbox: a locale key, or '' to clear it. It carries the key as data-i18n so a language switch
+// re-words it (applyStaticI18n). `say`: spoken too, through the page's live region — the note itself is shown only when
+// it has something to say, and a region that was not there a moment ago is not reliably read.
+function dictAdultNote(key, say) {
+  const el = document.getElementById('adultNote');
+  if (!el) return;
+  if (!key) { el.removeAttribute('data-i18n'); el.textContent = ''; el.hidden = true; return; }
+  el.setAttribute('data-i18n', key);
+  el.textContent = I18n.t(key);
+  el.hidden = false;
+  if (say) announce(I18n.t(key));
+}
+
+// The checkbox. Ticking hides at once; unticking shows once the file is here, and a file that cannot be fetched
+// (offline, never opened before) ticks the box again and says so — the page never claims to show what it could not load.
+function setHideAdult(on, quiet) {
+  const cb = document.getElementById('hideAdultCb');
+  _adultWant = !!on;
+  if (cb) cb.checked = _adultWant;
+  if (_adultWant) { dictAdultNote(''); dictShowAdult(false, quiet); return; }
+  dictAdultNote('dictionary.toolbar.loading');
+  announce('');   // a second failure is then a change the region speaks again
+  loadAdultWords().then(() => {
+    if (_adultWant) return;   // ticked again while the file was on its way
+    dictAdultNote('');
+    dictShowAdult(true);
+  }, () => {
+    if (_adultWant) return;
+    _adultWant = true;
+    if (cb) cb.checked = true;
+    dictAdultNote('dictionary.adult.load_failed', true);
+  });
+}
+
 function loadWordCorpus() {   // callable (not a bare top-level chain) so the failure card's ↻ Try again can re-run it
-  return fetchJsonWithProgress('data/hebrew_words.json?v=10', updateDictLoadProgress)
+  return fetchJsonWithProgress('data/hebrew_words.json?v=11', updateDictLoadProgress)
   .then(data => {
     // Flatten in batches so slow devices don't block the main thread for the whole
     // ~13k-word pass (per-word calcGematria is the main cost). The loading UI stays up
@@ -3085,58 +3283,16 @@ function loadWordCorpus() {   // callable (not a bare top-level chain) so the fa
       const end = Math.min(i + BATCH, queue.length);
       for (; i < end; i++) {
         const w = queue[i][0], len = queue[i][1];
-        // Precomputed immutable search fields so onFilter doesn't redo this work on
-        // every 13k-word pass. Derived ONLY from the raw translit/translation/word —
-        // never from translitDisplay, which mutates with the transliteration style.
-        const vowelSet = new Set();
-        for (const vd of VOWEL_DEFS) if (w.word.includes(vd.u)) vowelSet.add(vd.u);
-        // A phrase's bare letters with its word gaps kept ("כלב ים"): a Hebrew search then matches inside one word of
-        // it, or a run of its words, never across a gap (bare has none, so "כלב" found "…כֵּל בַּ…"). Single words keep bare.
-        const heWords = String(w.word || '').replace(/[\u0591-\u05C7]/g, '').split(/[^א-ת]+/).filter(Boolean);
-        ALL_WORDS.push({
-          word: w.word,
-          bare: w.bare || '',
-          bareWords: heWords.length > 1 ? heWords.join(' ') : '',
-          gem: calcGematria(w.bare || ''),
-          cons: Array.isArray(w.letters) ? w.letters : [],
-          translit: w.translit || '',
-          translitDisplay: w.translit || '',
-          pos: w.pos || '',
-          translation: w.translation || '',
-          era: w.era || 'Both',
-          themes: Array.isArray(w.themes) ? w.themes : [],
-          len,
-          lenKey: len >= 8 ? '8plus' : String(len),
-          translitLower: (w.translit || '').toLowerCase(),
-          translationLower: (w.translation || '').toLowerCase(),
-          vowelSet,
-          hasVowel: vowelSet.size > 0,
-          rank: 0   // alphabetical position, filled once in finishLoad (S378 Pass D)
-        });
+        ALL_WORDS.push(dictWordEntry(w, len));
       }
       if (i < queue.length) { setTimeout(flattenBatch, 0); return; }
       queue = null;
       setTimeout(finishLoad, 0);   // first render gets its own task, separate from the last batch
     })();
     function finishLoad() {
-      // Alphabetical rank, computed ONCE with the collator so every later sort in onFilter is a
-      // numeric compare: the collator sort of a ~13k-word result was the single largest slice of
-      // each filter change (measured 130 ms of a 430-650 ms block at 4x CPU, S378 Pass D). A stable
-      // sort here keeps equal-`bare` words in corpus order, exactly as the old in-place sort did.
-      ALL_WORDS.slice().sort((a, b) => HEB_COLLATOR.compare(a.bare, b.bare)).forEach((w, i) => { w.rank = i; });
-      // Theme filter: precompute a {theme: {pos: count}} breakdown, then let
-      // updateThemeVisibility() show only the theme categories reachable from the currently
-      // selected parts of speech (and hide the whole panel when none are — e.g. a stale
-      // cached corpus predating the themes field, or Noun+Adjective both unchecked).
-      _themePosCounts = {};
-      for (const w of ALL_WORDS) {
-        if (!w.themes || !w.themes.length) continue;
-        for (const t of w.themes) {
-          (_themePosCounts[t] || (_themePosCounts[t] = {}));
-          _themePosCounts[t][w.pos] = (_themePosCounts[t][w.pos] || 0) + 1;
-        }
-      }
-      updateThemeVisibility();
+      BASE_WORDS = ALL_WORDS;
+      dictSyncAdultWords();   // "Hide adult words" may already be off: its file can arrive before this list does
+      dictReindex();
       if (translitStyle !== 'default') {
         // Load the lib and repaint visible cards; translitDisplayOf() styles each on demand.
         window.HebrewTransliterator.ensureLoaded().then(() => {
@@ -5722,12 +5878,14 @@ function toggleEmojiMode(on) {
 }
 
 function fetchEmojiData() {
-  return fetchJsonWithProgress('data/hebrew_emojis.json?v=2', (pct) => {
+  return fetchJsonWithProgress('data/hebrew_emojis.json?v=3', (pct) => {
     const rc = document.getElementById('resultCount');
     if (rc) rc.textContent = (pct === null || pct === undefined) ? I18n.t('dictionary.loading.emojis') : I18n.t('dictionary.loading.emojis_pct', { pct: pct });
   })
     .then(data => {
       EMOJI_DATA = data;
+      EMOJI_BASE = data.emojis;   // as fetched: "Hide adult words" adds its pictures to a copy, never to this list
+      dictSyncAdultEmojis();
       // Restore persisted exclusions, or default to "all selected"
       const saved = loadEmojiSettings();
       const allSubs = new Set();
@@ -6573,6 +6731,7 @@ function copyDictShareLink(btn) {
 function resetDictFilters() {
   if (!DICT_SHARE_DEFAULTS) return;
   const curMode = getDictState().mode;
+  setHideAdult(true, true);   // a default too, though no part of the state: the adult words are hidden again (the render is applyDictState's)
   applyDictState(ivritSafeAssign(_dictClone(DICT_SHARE_DEFAULTS), { mode: curMode }));
   refocusAfterFilterReset(0);
 }
@@ -6632,7 +6791,7 @@ function saveDictSessionFlush() {
 // Toolbar sync: show the Reset button only when the view differs from defaults.
 function updateDictToolbar() {
   const rb = document.getElementById('dictResetBtn');
-  if (rb) rb.style.display = (serializeDictState().indexOf('?s=') !== -1) ? '' : 'none';
+  if (rb) rb.style.display = (!hideAdult || serializeDictState().indexOf('?s=') !== -1) ? '' : 'none';   // adult words shown is a view to reset too
   updatePrintSizeNote();
 }
 
@@ -6665,6 +6824,7 @@ function computeActiveChips() {
   if (shoreshMode || _wlActiveListName) return chips;
   const q = document.getElementById('searchInput').value.trim();
   if (q) chips.push({ key: 'search', label: I18n.t('dictionary.chips.search', { query: q }), panel: '.search-wrap' });
+  if (!hideAdult) chips.push({ key: 'adult', label: I18n.t('dictionary.chips.showing_adult'), panel: '#hideAdultCb' });   // "Hide adult words" is off: say so above the results, in every view
 
   if (!emojiMode) {
     const lenAll = [...document.querySelectorAll('.lcb')], lenN = lenAll.filter(c => c.checked).length;
@@ -6729,6 +6889,7 @@ function rebuildFilterChips() {
 // Reset one filter group to its default (syncs its panel controls too).
 function resetChipGroup(key) {
   if (key === 'search') { document.getElementById('searchInput').value = ''; onFilter(); return; }
+  if (key === 'adult') { setHideAdult(true); return; }
   if (key === 'len') { const cb = document.getElementById('lenAllCb'); cb.checked = true; toggleAllLengths(cb); return; }
   if (key === 'pos') { setPosAll(true); return; }
   if (key === 'era') { document.getElementById('eraBib').checked = true; document.getElementById('eraMod').checked = true; onFilter(); return; }

@@ -31,7 +31,7 @@ for (const cell of [{ lang: 'en', dark: false, w: 1280 }, { lang: 'he', dark: tr
   await page.route('**/*', r => { const u = r.request().url(); (u.startsWith(base) || u.startsWith('data:') || u.startsWith('blob:')) ? r.continue() : r.abort(); });
   await page.addInitScript(([lang, dark]) => { localStorage.setItem('hebrewBlender_lang', lang); localStorage.setItem('hebrewBlender_darkMode', dark ? '1' : '0'); localStorage.setItem('hebrewDictionary_tourSeen', '1'); }, [cell.lang, cell.dark]);
   await page.goto(base + '/hebrew_dictionary.html', { waitUntil: 'domcontentloaded' });
-  await page.waitForFunction(() => window.I18n && typeof ALL_WORDS !== 'undefined' && ALL_WORDS.length > 13000, null, { timeout: 60000 });
+  await page.waitForFunction(() => window.I18n && typeof ALL_WORDS !== 'undefined' && ALL_WORDS.length > 12000, null, { timeout: 60000 });
   await page.evaluate(() => window.I18n.ready); await page.waitForTimeout(400);
   await page.evaluate(() => document.querySelectorAll('.overlay.open').forEach(o => o.classList.remove('open')));
   const show = async sel => { await page.evaluate(sel => { const el = document.querySelector(sel); if (!el) return; const panel = el.closest('.panel'); if (panel && panel.classList.contains('collapsed')) panel.querySelector('.panel-title').click(); const adv = el.closest('.adv-section'); if (adv && adv.classList.contains('collapsed')) adv.querySelector('.adv-section-title').click(); const sec = el.closest('.pos-sec'); if (sec && !sec.classList.contains('open')) sec.querySelector('.pos-sec-hdr').click(); el.scrollIntoView({ block: 'center' }); }, sel); await page.waitForTimeout(150); };

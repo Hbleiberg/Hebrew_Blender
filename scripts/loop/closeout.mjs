@@ -3,7 +3,7 @@
  *
  * Runs, in order: compact-ledger --apply, check-ledger --vs origin/main, check-i18n, check-inline-js,
  * update-llms-txt --check, update-sitemap --check (skipped with a note on a shallow clone),
- * coverage --check, every committed detector (scripts/loop/detect-*.mjs, which must pass their
+ * coverage --check, build-adult-words --check, every committed detector (scripts/loop/detect-*.mjs, which must pass their
  * --plant control before a clean run counts), then the static checks that exist. What is not
  * mechanical stays on CLAUDE.md's checklist: sw.js VERSION (until check-sw-version lands), the
  * FONT_MAKER_VERSION bump + changelog, legal text, the backend smokes.
@@ -32,6 +32,7 @@ const steps = [
   { name: 'update-llms-txt --check', cmd: [node, 'scripts/update-llms-txt.mjs', '--check'] },
   { name: 'update-sitemap --check', cmd: [node, 'scripts/update-sitemap.mjs', '--check'], skipIf: /SHALLOW clone/ },
   { name: 'coverage --check', cmd: [node, 'scripts/loop/coverage.mjs', '--check'] },
+  { name: 'build-adult-words --check', cmd: [node, 'scripts/build-adult-words.mjs', '--check'] },   // the word list every tool reads holds no hidden entry
 ];
 const detectors = existsSync(join(root, 'scripts/loop')) ? readdirSync(join(root, 'scripts/loop')).filter(f => /^detect-.*\.mjs$/.test(f)).sort() : [];
 for (const d of detectors) steps.push({ name: d + ' --plant', cmd: [node, `scripts/loop/${d}`, '--plant'] }, { name: d, cmd: [node, `scripts/loop/${d}`, '--json'] });

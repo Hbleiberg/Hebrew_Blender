@@ -3434,7 +3434,7 @@ html[lang="he"] .beta-tag { letter-spacing: normal; text-transform: none; }   /*
         <div class="toggle-row" id="rowRealWords" style="margin-top:4px;">
           <span><span data-i18n="worksheet.modes.realwords.label">Real Words Mode</span>
             <span class="tooltip-wrap">?
-              <span class="tooltip-box" data-i18n="worksheet.modes.realwords.tooltip">Includes several drill types using real Hebrew words from a dictionary of over 13,000 words.</span>
+              <span class="tooltip-box" data-i18n="worksheet.modes.realwords.tooltip">Includes several drill types using real Hebrew words from a dictionary of about 13,000 words.</span>
             </span>
           </span>
           <label class="toggle">
@@ -11866,7 +11866,7 @@ let _realWordsFailed = false;   // a load was ATTEMPTED and failed — distinct 
 function ensureRealWords() {
   if (_realWordsPromise) return _realWordsPromise;
   _realWordsFailed = false;
-  _realWordsPromise = fetch('data/hebrew_words.json?v=10')
+  _realWordsPromise = fetch('data/hebrew_words.json?v=11')
     .then(r => r.json())
     .then(data => {
       REAL_WORDS = Object.entries(data).flatMap(([count, words]) =>
@@ -13056,7 +13056,7 @@ function generateRealWords(reuse) {
 // word's bare (un-niqqud) Hebrew to its emoji glyph. Mirrors the hebrew_words fetch.
 function loadEmojiMap() {
   if (EMOJI_MAP) return Promise.resolve(EMOJI_MAP);
-  return fetch('data/hebrew_emojis.json?v=2')
+  return fetch('data/hebrew_emojis.json?v=3')
     .then(r => r.json())
     .then(data => {
       const m = new Map();

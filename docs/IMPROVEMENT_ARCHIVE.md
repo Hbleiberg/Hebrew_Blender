@@ -103096,3 +103096,17 @@ _(prior)_ **Next session (S833):** **Branch `claude/stoic-thompson-1lb1jr` (S831
 ### from Done
 
 - [x] 2026-12-16 | 4e03e58d | classroom_dashboard.html, holiday_guide.html, parsha_emojis.html, torah_trainer.html, holidays/*.html | **P4 (S666) the holiday icons' outline follows the system's text colour in forced colours.** …[full text: IMPROVEMENT_ARCHIVE.md]
+
+
+<!-- archived by compact-ledger at the S834 boundary, 2026-12-17 -->
+## Compaction (S834, 2026-12-17) — moved verbatim from the live ledger
+
+### from Candidates (prioritized, top = next)
+
+- [ ] P3 (**NEW S833**) | scripts/loop/probes/S634-new-tab-links-name-the-new-tab.mjs, scripts/loop/probes/S679-tefillah-a-row-that-cannot-act-reads-whole.mjs | **Two older fix probes fail on `origin/main` too, after page changes made outside the loop**: S634 clicks Name Tags' `#ntDashOpen`, gone with the shared class roster (2 of 14 steps); S679 wants the te'amim note right after the Show-cantillation row, and *Larger letters with trope marks* now stands between them (0 / 6). Re-true both; for S679 first check the new row dims on a text without te'amim. | found S833
+
+### from Done
+
+- [x] 2026-12-17 | (S833, gate 2 answered: a switch, on by default) | hebrew_dictionary.html, data/hebrew_words*.json, data/hebrew_emojis.json, source-data/adult-words.json, scripts/build-adult-words.mjs | **"Hide adult words", ticked at every load: 86 rude, sexual and drug entries and 1 emoji leave the lists every tool reads; 21 ordinary words show an everyday meaning** (words ?v=11, emoji ?v=3, adult file ?v=1; sw v1715) | probe 34 / 34 (the tree before 4 / 16; a hidden word planted back fails 4 cells); builder round trip byte-identical; 33 older corpus probes: 31 pass, 2 fail on main too (queued); smoke-tools 22 + 23 + 23; EN / HE × light / dark × 1280 / 800 0 errors; offline with the worker
+
+- [x] 2026-12-17 | (S833, gate 2 answered: add them) | hebrew_dictionary.html | **A typed word that is also another word's everyday spelling lists that word right after it** (אדום → אָדֹם; words only, a stricter reading); sw v1714 | 62,544 searches vs the page before: 247 gain words (each read), 5 reordered, the rest identical; generated spellings listed 1,662 → 1,779; probe 37 / 37 (28 before)

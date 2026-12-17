@@ -6,6 +6,10 @@ runtime, so they live outside `data/` (and out of the service-worker cache).
 
 - `hebrew_dictionary_4_19_2026.csv` → builds `data/hebrew_words.json`
 - `hebrew_emojis.csv` → builds `data/hebrew_emojis.json`
+- `adult-words.json` → the entries the dictionary's *Hide adult words* switch hides, and the everyday meaning of the
+  ordinary words that showed a rude one. `node scripts/build-adult-words.mjs` moves them between
+  `data/hebrew_words.json`, `data/hebrew_words_adult.json` and `data/hebrew_emojis.json` to match; this file is the
+  only copy edited by hand (`docs/reference/dictionary.md`).
 - `totaltorah-adas/<book>.tsv` → builds `scripts/totaltorah-videos.mjs` (the Total Torah whitelist) through
   `node scripts/build-totaltorah-bulk.mjs adas --accept`: one row per video link on each Adas Israel book page
   (https://www.adasisrael.org/trope-breishit … -dvarim), as read off the page — parasha heading, entry label, column

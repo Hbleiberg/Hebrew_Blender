@@ -4206,7 +4206,7 @@ function fetchEmojiData() {
   if (EMOJI_DATA) return Promise.resolve();
   if (_emojiFetchP) return _emojiFetchP;   // reuse the in-flight fetch — the file is ~450KB, never load it twice
   _emojiFailed = false;
-  _emojiFetchP = fetch('data/hebrew_emojis.json?v=2')
+  _emojiFetchP = fetch('data/hebrew_emojis.json?v=3')
     .then(r => r.json())
     .then(data => {
       const allowed = new Set(EMOJI_VISIBLE_CATEGORIES);
@@ -4295,7 +4295,7 @@ let _wordsFetchP = null;   // the in-flight fetch: a shared link's wait and the 
 function fetchAllWordsData() {
   if (_wordsFetchP) return _wordsFetchP;
   _wordsLoadFailed = false;
-  return (_wordsFetchP = fetch('data/hebrew_words.json?v=10')
+  return (_wordsFetchP = fetch('data/hebrew_words.json?v=11')
     .then(r => r.json())
     .then(data => { ALL_WORDS_DATA = data; updateWordsCount(); })
     .catch(() => {

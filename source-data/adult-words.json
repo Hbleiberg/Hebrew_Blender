@@ -1,0 +1,63 @@
+{
+  "_about": [
+    "The only hand-edited copy of what the dictionary's 'Hide adult words' switch hides.",
+    "After any edit run: node scripts/build-adult-words.mjs   (then bump the word list's ?v= on every page that fetches",
+    "it, and the adult file's and the emoji file's where they changed, and sw.js; --check proves the files agree with this list).",
+    "",
+    "hide    — entries moved out of data/hebrew_words.json into data/hebrew_words_adult.json, each named by its `word`",
+    "          exactly as the list spells it (with its vowels). The three headings only organise the list for a reader.",
+    "          The rule: a meaning that is vulgar (every entry the source dictionary labels vulgar is here), about sex,",
+    "          sexual anatomy or sexual violence, or about illegal drugs. Words of Torah and halacha, health words, words",
+    "          about identity and mild insults stay in the main list.",
+    "plain   — ordinary words whose one stored meaning was a rude or adult sense: the main list shows `plain` (and `pos`",
+    "          where the everyday sense is another part of speech); with adult words shown, the dictionary shows the everyday",
+    "          meaning, then ' / ', then the meaning the list had before (`shown` replaces that text for one word).",
+    "emojis  — pictures moved out of data/hebrew_emojis.json the same way, each named by its emoji."
+  ],
+  "hide": {
+    "vulgar": [
+      "אֲחוּ", "זֶרֶג", "זַיָּן", "חָרָא", "כּוּס", "עַרְס", "זִיּוּן", "חִרְבֵּן", "יָזִיז", "ציצי", "שָׂם פַּס",
+      "שַׁק לִי בַּ תַּחַת", "לֵךְ תִּזְדַּיֵּן", "קוֹץ בַּ תַּחַת", "קוֹקְסִינֶל", "כוס אמכ", "שַׁרְמוּטָה", "חֹר תַּחַת",
+      "כּוּסִית", "מִזְדַּיֵּן", "אֲחוּשַׁרְמוּטָה", "בֶּן־זוֹנָה", "פְרֵחָה", "צַ׳חְלָה",
+      "פָאק", "חְמָאר"
+    ],
+    "sexual": [
+      "חַרְמָן", "חַשְׂפָן", "אֲבִיזָר מִין", "אוֹרְגַּזְמָה", "אוֹנָנוּת", "סֶרֶט כָּחֹל", "אֶרוֹטִי", "אָנָאלִי", "דִּילְדוֹ",
+      "פּוֹרְנוֹ", "מִין אוֹרָאלִי", "פּוֹרְנוֹגְרָפִי", "פּוֹרְנוֹגְרַפְיָה", "זִקְפַּת בֹּקֶר",
+      "אֶשֶׁךְ", "א־שׁ־ך", "פִּין", "רֹאשׁ הַ פִּין", "פֹּת", "דַּגְדְּגָן", "שַׂק הָאֲשָׁכִים", "כִּיס הָאֲשָׁכִים",
+      "מְבוּשִׁים", "מְאוּשְׁכָּן", "בְּתוּלִים", "פָלוּס", "פָלִי",
+      "זִקְפָּה", "קְרִי לַיְלָה", "זִרְמָה", "נוֹזֵל זֶרַע", "תָּא זֶרַע", "יַחֲסֵי מִין", "קִיֵּם יְחָסִים",
+      "קִיֵּם יַחֲסֵי מִין", "חִנּוּךְ מִינִי", "מִינִי", "מִינִיּוּת", "סֶקְסוּאָלִי", "סֶקְסִי", "קוֹנְדּוֹם", "זִיבָה",
+      "עַגֶּבֶת", "יֻחַם", "לִיבִּידוֹ",
+      "תְּקִיפָה מִינִית", "אַנָּס", "שָׁגַל"
+    ],
+    "drugs": [
+      "טְרִיפּ", "פָיְסְל", "קריסטל מת׳", "צִינְגָּלֶה", "גּ׳וֹיְנְט", "הִסְנִיף", "מַסְטוּל",
+      "חֲשִׁישׁ", "מָרִיחוּאָנָה", "קָנַבּוֹס", "נַרְקוֹמָן", "מְסֻמָּם"
+    ]
+  },
+  "plain": {
+    "זַיִן": { "plain": "weapon, arms", "pos": "noun" },
+    "בֵּיצִים": { "plain": "eggs (the plural of בֵּיצָה)" },
+    "כַּלְבָּה": { "plain": "female dog" },
+    "חֲמוֹר": { "plain": "donkey" },
+    "שִׁפְשֵׁף": { "plain": "to rub, to scrub" },
+    "הֶעֱמִיד": { "plain": "to stand (something) up; to set up, to place" },
+    "מְצִיצָה": { "plain": "sucking" },
+    "אוֹנֵן": { "plain": "a mourner in the time between a death and the burial" },
+    "הִלְהִיט": { "plain": "to heat up; to excite, to fire up" },
+    "שְׁפִיכָה": { "plain": "pouring, spilling" },
+    "אוֹן": { "plain": "strength, power" },
+    "חֲתִיכָה": { "plain": "a piece" },
+    "גְּלוּלָה": { "plain": "pill, tablet" },
+    "תְּנוּחָה": { "plain": "a posture, a position of the body", "shown": "A posture, a position (of the body), such as sitting or standing, or such as a sexual position." },
+    "בוקר טוב אליהו": { "plain": "no kidding, you don't say" },
+    "גֵּאֶה": { "plain": "proud" },
+    "נָכֶה": { "plain": "a disabled person" },
+    "בָּעַל": { "plain": "to marry; to own, to rule over" },
+    "רוֹמָן": { "plain": "a novel" },
+    "א־נ־ס": { "plain": "Related to coercion and force.", "shown": "Related to coercion, force, rape." },
+    "בְּתוּלָה": { "plain": "a virgin, a maiden", "shown": "virgin (female who has never had sexual intercourse)" }
+  },
+  "emojis": ["🖕"]
+}

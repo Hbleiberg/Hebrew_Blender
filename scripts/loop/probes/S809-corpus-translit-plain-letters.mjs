@@ -23,7 +23,7 @@ const ALLOW = /[’״–]/g;
 const d = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/hebrew_words.json'), 'utf8'));
 const all = Object.values(d).flat();
 const bad = all.filter(w => typeof w.translit === 'string' && /[^\x00-\x7F]/.test(w.translit.normalize('NFD').replace(/́/g, '').replace(ALLOW, '')));
-if (all.length < 13000) notes.push(`corpus read ${all.length} entries — expected about 13,081`);
+if (all.length < 12000) notes.push(`corpus read ${all.length} entries — expected about 13,000`);
 if (bad.length) notes.push(`${bad.length} transliterations hold letters outside the plain set, e.g. ${bad.slice(0, 6).map(w => w.translit).join(' | ')}`);
 const vs = ['flash_cards.html', 'hebrew_blend_generator.html', 'hebrew_dictionary.html'].map(f => (fs.readFileSync(path.join(ROOT, f), 'utf8').match(/hebrew_words\.json\?v=(\d+)/) || [])[1]);
 if (vs.includes(undefined) || new Set(vs).size !== 1) notes.push(`the fetchers disagree on ?v=: ${vs.join(', ')}`);
