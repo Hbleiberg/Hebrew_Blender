@@ -671,6 +671,8 @@ body.dark .panel-title:hover{background:#345090;}
 .adv-section.collapsed .adv-section-title::after{transform:rotate(-90deg);}
 .adv-section-body{padding:10px;}
 .adv-section.collapsed .adv-section-body{display:none !important;}
+.must-vowel{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-top:6px;font-size:0.75rem;}
+.must-vowel select{font:inherit;padding:3px 6px;border:1px solid var(--border);border-radius:5px;background:var(--white);color:var(--text);min-width:0;max-width:100%;}
 .cb-label{display:flex;align-items:center;gap:4px;font-size:0.75rem;cursor:pointer;line-height:1.6;min-height:24px;}
 .filter-note{font-size:0.68rem;color:var(--muted);line-height:1.4;}   /* the panels' one-line hints (Theme, Vowel), as the Advanced panel's */
 .cb-label input{accent-color:var(--gold);cursor:pointer;flex-shrink:0;width:16px;height:16px;}
@@ -1501,6 +1503,11 @@ html[lang="he"] .beta-tag { letter-spacing: normal; text-transform: none; }   /*
         <div class="vowel-grid" id="vowelFilterGrid"></div>
         <hr style="border:none;border-top:1px solid var(--border);margin:10px 0;">
         <label class="cb-label"><input type="checkbox" id="hideNoVowelsCb" onchange="hideNoVowels=this.checked;onFilter()"> <span data-i18n="dictionary.filters.hide_no_vowels">Hide words with no vowels</span></label>
+        <!-- This week's vowel: a word must contain it (the grid above only limits which vowels may appear). -->
+        <div class="must-vowel">
+          <label for="mustVowelSel" data-i18n="dictionary.filters.must_vowel">Every word must have:</label>
+          <select id="mustVowelSel" onchange="mustVowel=this.value;onFilter()"></select>
+        </div>
       </div>
     </div>
 
@@ -1972,6 +1979,16 @@ const VOWEL_DEFS = DICT_VOWEL_GROUPS.flatMap(g => g.vowels);
 const MAIN_VOWEL_US = new Set(VOWEL_DEFS.filter(v => v.isMain).map(v => v.u));
 const vowelFilters = new Set();
 let hideNoVowels = false;
+let mustVowel = '';   // "Every word must have": one vowel's code (VOWEL_DEFS[].u) every word contains; '' = off
+// The menu: "Any vowel" (off), then each vowel in the grid's order, named as the grid names it.
+function buildMustVowelSel() {
+  const sel = document.getElementById('mustVowelSel');
+  if (!sel) return;
+  sel.innerHTML = '';
+  const off = document.createElement('option'); off.value = ''; off.textContent = I18n.t('dictionary.filters.must_vowel_any'); sel.appendChild(off);
+  VOWEL_DEFS.forEach(v => { const o = document.createElement('option'); o.value = v.u; o.textContent = v.ex + '  ' + glyphVowelName(v.label); sel.appendChild(o); });
+  sel.value = mustVowel;
+}
 
 let ALL_WORDS = [];
 let _themePosCounts = {};   // {theme: {pos: count}} — drives POS-aware theme-panel visibility (built at load)
@@ -2469,6 +2486,7 @@ function wlSuggestedName() {
     const on = VOWEL_DEFS.filter(v => vowelFilters.has(v.u));
     if (on.length <= 3) parts.push(on.map(v => glyphVowelName(v.label)).join(', '));
   }
+  if (mustVowel) { const mv = VOWEL_DEFS.find(v => v.u === mustVowel); if (mv) parts.push(I18n.t('dictionary.chips.must_vowel', { vowel: glyphVowelName(mv.label) })); }
   return parts.join(' · ');
 }
 function wlOpenSaveModal() {
@@ -3664,6 +3682,8 @@ function onFilter() {
     }
 
     if (hideNoVowels && !w.hasVowel) return false;
+
+    if (mustVowel && !w.vowelSet.has(mustVowel)) return false;   // this week's vowel
 
     if (q) {
       _dictPreQuery.push(w);   // passed everything but the text — the gate's real candidate set
@@ -5932,6 +5952,7 @@ document.addEventListener('DOMContentLoaded', () => {
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') saveDictSessionFlush(); });
   window.addEventListener('pagehide', saveDictSessionFlush);   // leaving the page → flush the debounced save
   initVowelFilter();
+  buildMustVowelSel();
   initPosFilters();
   // Section 1: capture the pristine filter baseline and parse restore sources NOW —
   // before the localStorage pref/emoji restores below can mutate any control.
@@ -6071,6 +6092,7 @@ function applyI18n() {
   if (_db) (_db.querySelector('.hi-lbl') || _db).textContent = I18n.t(document.body.classList.contains('dark') ? 'shared.darkmode.label_light' : 'shared.darkmode.label_dark');
   initColorPickers();
   relabelVowelFilter();
+  buildMustVowelSel();   // its vowel names and "Any vowel" follow the language
   refreshDictVowelGroupColors();   // re-localize the vowel-group "Sound" headers
   initPosFilters();
   initFontSelector();
@@ -6189,6 +6211,7 @@ function getDictState() {
     era: { bib: document.getElementById('eraBib').checked, mod: document.getElementById('eraMod').checked },
     vowels: [...vowelFilters],
     hideNoVowels: hideNoVowels,
+    mustVowel: mustVowel,
     posLetters: posFilters.map(s => [...s]),
     anyLetters: [...anyLetterFilter],
     anyLetterOnly: anyLetterOnly,
@@ -6260,6 +6283,11 @@ function applyDictState(s) {
       // Known vowels only: a garbage member used to inflate the Set past VOWEL_DEFS.length (filter silently off) and ride into lastState.
       dictKnownMembers(s.vowels, '#vowelFilterGrid input[data-u]', 'u').forEach(u => vowelFilters.add(u));
       document.querySelectorAll('#vowelFilterGrid input[data-u]').forEach(cb => { cb.checked = vowelFilters.has(cb.dataset.u); });
+    }
+    if (typeof s.mustVowel === 'string') {   // a code the menu does not hold reads as off
+      mustVowel = VOWEL_DEFS.some(v => v.u === s.mustVowel) ? s.mustVowel : '';
+      const mv = document.getElementById('mustVowelSel');
+      if (mv) mv.value = mustVowel;
     }
     if (typeof s.hideNoVowels === 'boolean') {   // getDictState writes it; a reload, a ?s= link and an imported state now read it back
       hideNoVowels = s.hideNoVowels;
@@ -6525,6 +6553,7 @@ function computeActiveChips() {
       chips.push({ key: 'theme_' + cb.value, label: I18n.t('dictionary.themes.' + cb.value), panel: '#panelThemes' });
     });
     if (vowelFilters.size !== VOWEL_DEFS.length) chips.push({ key: 'vowels', label: I18n.t('dictionary.chips.vowels', { count: vowelFilters.size, total: VOWEL_DEFS.length }), panel: '#panelVowel' });
+    if (mustVowel) { const mv = VOWEL_DEFS.find(v => v.u === mustVowel); if (mv) chips.push({ key: 'mustVowel', label: I18n.t('dictionary.chips.must_vowel', { vowel: glyphVowelName(mv.label) }), panel: '#panelVowel' }); }
     if (hideNoVowels) chips.push({ key: 'noVowel', label: I18n.t('dictionary.chips.hiding_vowelless'), panel: '#panelVowel' });
     for (let i = 0; i < posFilters.length; i++) if (posFilters[i].size) chips.push({ key: 'pos' + i, label: I18n.t('dictionary.chips.position_letters', { ordinal: I18n.t('dictionary.ordinal_' + POS_ORD[i]), letters: [...posFilters[i]].join(' ') }), panel: '#panelLetter' });
     if (taughtLetterFilter.size) chips.push({ key: 'taught', label: I18n.t('dictionary.chips.taught_letters', { letters: [...taughtLetterFilter].join(' ') }), panel: '#panelLetter' });
@@ -6577,6 +6606,7 @@ function resetChipGroup(key) {
   if (key === 'pos') { setPosAll(true); return; }
   if (key === 'era') { document.getElementById('eraBib').checked = true; document.getElementById('eraMod').checked = true; onFilter(); return; }
   if (key === 'vowels') { setAllVowels(true); return; }
+  if (key === 'mustVowel') { mustVowel = ''; const mv = document.getElementById('mustVowelSel'); if (mv) mv.value = ''; onFilter(); return; }
   if (key === 'noVowel') { const cb = document.getElementById('hideNoVowelsCb'); if (cb) cb.checked = false; hideNoVowels = false; onFilter(); return; }
   if (key.indexOf('pos') === 0 && key.length === 4) { clearPos(parseInt(key.slice(3))); return; }
   if (key.indexOf('theme_') === 0) { const cb = document.querySelector('.tcb[value="' + key.slice(6) + '"]'); if (cb) { cb.checked = false; onFilter(); } return; }

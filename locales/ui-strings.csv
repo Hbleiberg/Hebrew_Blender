@@ -801,6 +801,7 @@ dictionary.chips.era_modern_only,Era: Modern only,תקופה: מודרנית ב�
 dictionary.chips.era_none,Era: none,תקופה: ללא,active filter chip,
 dictionary.chips.gematria,Gematria {op} {value},גימטרייה {op} {value},active filter chip,
 dictionary.chips.hiding_vowelless,Hiding vowelless,מסתיר מילים ללא ניקוד,active filter chip,
+dictionary.chips.must_vowel,Must have: {vowel},חייב לכלול: {vowel},active filter chip for Every word must have,mixed UI+content — do not translate {…}
 dictionary.chips.length,Length: {count}/{total},אורך: {count}/{total},active filter chip,
 dictionary.chips.pos,POS: {count}/{total},חלק דיבר: {count}/{total},active filter chip,
 dictionary.chips.position_letters,{ordinal} letter: {letters},אות {ordinal}: {letters},active filter chip,mixed UI+content — do not translate {…}
@@ -876,6 +877,8 @@ dictionary.filters.era_biblical,Biblical,מקראית,era checkbox,
 dictionary.filters.era_head,Era,תקופה,era subheading,
 dictionary.filters.era_modern,Modern,מודרנית,era checkbox,
 dictionary.filters.hide_no_vowels,Hide words with no vowels,הסתרת מילים ללא ניקוד,vowel filter checkbox,
+dictionary.filters.must_vowel,Every word must have:,כל מילה חייבת לכלול:,vowel panel: label of the menu of one vowel every word contains (this week's vowel),
+dictionary.filters.must_vowel_any,Any vowel (off),כל ניקוד (כבוי),must-have-vowel menu: the off option,
 dictionary.filters.len_2,2-Letter,2 אותיות,word-length checkbox,
 dictionary.filters.len_3,3-Letter,3 אותיות,word-length checkbox,
 dictionary.filters.len_4,4-Letter,4 אותיות,word-length checkbox,

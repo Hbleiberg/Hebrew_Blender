@@ -103032,3 +103032,11 @@ _(prior)_ **Next session (S833):** **Branch `claude/stoic-thompson-1lb1jr` (S831
 ### from Done
 
 - [x] 2026-12-17 | (S833, maintainer-picked seed) | hebrew_dictionary.html | **"Letters taught so far"** (seed 2026-10-03 M): a third tile grid under the letter filters, an allowed set (every letter of a word must be picked; ת matches a dagesh-tav pick, ש either shin), its chip "Only: …", the word-list suggested name, `taughtLetters` in the share/last state, dagesh-tav sync | Playwright EN light 1280 + HE dark 800: 861 of 13,081 words for an 11-letter set, all inside the set; chip ✕ clears; restore + dagesh tav; 0 pageerrors; smoke-tools --sdk 22/22
+
+
+<!-- archived by compact-ledger at the S834 boundary, 2026-12-17 -->
+## Compaction (S834, 2026-12-17) — moved verbatim from the live ledger
+
+### from Done
+
+- [x] 2026-12-17 | (S833, maintainer-picked seed) | hebrew_dictionary.html | **"Every word must have: [vowel]"** (seed 2026-10-03 S–M): a menu under the vowel grid; every listed word contains that vowel (`w.vowelSet.has`), its chip "Must have: …", the word-list suggested name, `mustVowel` in the share/last state (an unknown code reads as off), menu relabelled on a language switch | Playwright EN light 1280 + HE dark 800: segol 1,966 words all containing it; with a 15-letter taught set 273; chip ✕ clears; 0 pageerrors; smoke-tools --sdk 22/22
