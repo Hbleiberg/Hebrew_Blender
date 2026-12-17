@@ -1559,6 +1559,8 @@
   "dictionary.pos.root": "Root (שׁורש)",
   "dictionary.pos.verb": "Verb",
   "dictionary.print.filters_label": "Filters:",
+  "dictionary.results.also_everyday.one": "Also listed: a word that matches “{query}” without the extra vav or yod",
+  "dictionary.results.also_everyday.other": "Also listed: {count} words that match “{query}” without the extra vav or yod",
   "dictionary.results.count_emojis.one": "{count} emoji",
   "dictionary.results.count_emojis.other": "{count} emojis",
   "dictionary.results.count_everyday.one": "“{query}” is not spelled that way here: {count} word matches without the extra vav or yod",

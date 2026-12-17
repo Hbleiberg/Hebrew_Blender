@@ -262,7 +262,7 @@ printed/exported artifact a student receives, (3) dual-audience (Hebrew + secula
 
 ## Awaiting the maintainer (an action or an answer only the maintainer can give; a session that resolves one moves it to Done)
 
-- [ ] P3 (**NEW S833 — GATE 2 asked in the report**) | hebrew_dictionary.html | **An everyday spelling that is itself another entry never reaches its word** (אדום finds only Edom; 117 of 1,779 generated spellings). Proposed: list the word whose pointing fits there too (142 of 5,693 corpus-word searches gain one). | found S833
+- [ ] P2 (**NEW S833 — asked in the report**) | data/hebrew_words.json | **The word list holds rude and adult entries, and no page filters them** (the dictionary, the generator's Real Words, Flash Cards). On main כוס lists a vulgar word #2 and ביצים "testicles" #1; 31 ordinary words show one in the first five. Proposed: remove 45, re-gloss 19 — the lists are in `loop-findings.md`. | found S833
 
 - [ ] P2 (**NEW S681 H — GATE 2, a corpus content call; logged, not asked**) | data/hebrew_words.json, source-data/hebrew_dictionary_4_19_2026.csv | **3,818 of the corpus's 13,081 words have several senses in the source CSV, whose rows run in alphabetical order of their gloss, and the corpus kept each word's first row**: שָׁלוֹם reads "goodbye", בַּיִת "byte", עֵץ "heads (a coin's side)", סוּס "a …[full text: IMPROVEMENT_ARCHIVE.md]
 
@@ -342,7 +342,7 @@ _(none)_
 
 ## Done
 
-- [x] 2026-12-16 | (S833 close-out) | branch/deploy note | **S833 = P on `sefaria_enhancement_suite.html` (its first P, rotation override 4) + `parsha_emojis.html` + `name_tags.html` (S778 → S833): FOUND 0 on all three; + the dashboard's three new countdown holidays audited (0 defects, 1 gate-2 copy P4); 2 fixes.** Fresh branch `claude/zealous-thompson-fzlyrt` off `origin/main` (PR #450 merged). …[full text: IMPROVEMENT_ARCHIVE.md]
+- [x] 2026-12-16 | (S833 close-out) | branch/deploy note | **S833 = P on `sefaria_enhancement_suite.html` (its first P) + `parsha_emojis.html` + `name_tags.html`: FOUND 0 on all three; the dashboard's three new countdown holidays audited; 2 fixes.** Branch `claude/zealous-thompson-fzlyrt`. …[full text: IMPROVEMENT_ARCHIVE.md]
 
 - [x] 2026-12-16 | (S833, gate 2 answered) | locales/ui-strings.csv | `dashboard.days.holiday_countdown.one` Hebrew now "עוד יום אחד עד {title}" (maintainer chose it); sw v1705 | Playwright clock on 2027-01-22 HE: "עוד יום אחד עד …", EN and 2-day plural unchanged, 0 errors; check-i18n clean
 
@@ -356,7 +356,7 @@ _(none)_
 
 - [x] 2026-12-17 | (S833, maintainer-picked seed) | hebrew_dictionary.html | **Everyday-spelling search** (seed 2026-10-03 S–M dual): a Hebrew search that finds nothing as typed matches without its added ו / י …[full text: IMPROVEMENT_ARCHIVE.md]
 
-- [x] 2026-12-17 | (S833, the maintainer-asked review) | review note | **Adversarial review of everything S833 put on the branch: 2 P2, 5 P3 and 13 P4 confirmed and fixed in five commits; smoke-sync had been left failing 1 check.** Gate 2 asked, since answered and built. …[full text: IMPROVEMENT_ARCHIVE.md]
+- [x] 2026-12-17 | (S833, the maintainer-asked review) | review note | **Adversarial review of everything S833 put on the branch: 2 P2, 5 P3 and 13 P4 confirmed and fixed in five commits.** …[full text: IMPROVEMENT_ARCHIVE.md]
 
 - [x] 2026-12-17 | df627041 (S833 review) | js/ivrit-classes.js, scripts/smoke-classes.mjs | **P2 the roster's name splitter tests letters again** (a second `HEB_RE` had replaced it); P3 a sheet name's direction; P4 the class menu's direction and isolates …[full text: IMPROVEMENT_ARCHIVE.md]
 
@@ -368,11 +368,11 @@ _(none)_
 
 - [x] 2026-12-17 | 23fedc84 (S833 review) | locales/ui-strings.csv, docs/reference/class-roster.md, sw.js | **P4 two new Hebrew strings use the page's own words**; the class-roster reference; `sw.js` v1711 | check-i18n clean
 
-- [x] 2026-12-17 | (S833, the maintainer's report) | classroom_dashboard.html, CLAUDE.md, docs/reference/dashboard.md, the editors probe | **The message editors — 3 reported bugs + 1 found beside them: Center moves every selected line; a hidden spoiler stays hidden (in forced colours too); the colour box paints at the click; a joined or pasted line keeps its size on the board** (`setAlign` by …[full text: IMPROVEMENT_ARCHIVE.md]
+- [x] 2026-12-17 | (S833, the maintainer's report) | classroom_dashboard.html, the editors probe | **The message editors — 3 reported bugs + 1 found beside them: Center, the spoiler, the colour box, a joined or pasted line's size.** …[full text: IMPROVEMENT_ARCHIVE.md]
 
 - [x] 2026-12-17 | (S833, gate 2 answered: build it) | hebrew_dictionary.html | **The typed word first when a search finds only look-alikes** (אישה → אִשָּׁה); sw v1713 | 1,779 generated spellings: word first 1,121 → 1,594; 10,502 other searches identical; probe 29 / 29 (18 before) …[full text: IMPROVEMENT_ARCHIVE.md]
 
-- [x] 2026-12-16 | 4e03e58d | classroom_dashboard.html, holiday_guide.html, parsha_emojis.html, torah_trainer.html, holidays/*.html, docs/reference/shared-components.md, scripts/loop/probes/S833-holiday-icon-outline-follows-forced-colours.mjs | **P4 (S666) the holiday icons' outline follows the system's text colour in forced colours** (`svg-ink-keeps-the-page-theme-in-forced-colors`; the shared …[full text: IMPROVEMENT_ARCHIVE.md]
+- [x] 2026-12-17 | (S833, gate 2 answered: add them) | hebrew_dictionary.html | **A typed word that is also another word's everyday spelling lists that word right after it** (אדום → אָדֹם; words only, a stricter reading); sw v1714 | 62,544 searches vs the page before: 247 gain words (each read), 5 reordered, the rest identical; generated spellings listed 1,662 → 1,779; probe 37 / 37 (28 before)
 
 - [x] 2026-12-16 | 516ac561 | name_tags.html | **P4 (S831) the Tags-per-page 30 tile spans its row instead of standing alone under two rows of three** | `p833/per.mjs` EN light 1280 / HE dark 800 / EN dark 390 × plain / Avery: the last tile = the grid's width, 0 overflow, 0 errors; control (the old file) one column wide; picture viewed
 
@@ -876,4 +876,4 @@ _(none)_
 
 - F cross-tool consistency: 2026-12-01 (**S783 — 43rd F, share buttons and their links (S717's F-next)**: 6 carriers — the generator `#shareBtn`, the dictionary `#dictShareBtn`, Flash Cards `#copyShareLinkBtn` (+ the results' `#shareDeckBtn`, the same writer), the Torah and Tefillah Trainers' `#ttShareBtn`, `letter_discrimination.html` `#ldLinkBtn`; `f783/share.mjs` by real clicks × clipboard …[full text: IMPROVEMENT_ARCHIVE.md]
 
-**Next session (S834):** **Branch `claude/zealous-thompson-fzlyrt` (S833, draft PR): open → continue; merged → fresh branch off `origin/main`.** `sw.js` **v1713**, FM **6.1**, corpus ?v=**10**, catalog ?v=**9**. ⚑ drift: main=c9e5177 sw=v1702 fm=6.1 migration=0014_saves_tool_tefillah_trainer.sql live=yes functions=eb3e7ad sdk=2.116.0 config=58edf33 keepalive=aed4e7b (the branch adds S833) ⚑ Stalest next (coverage): H generator (S772); M letter_learner + parsha_emojis (S773); C letter_learner + parsha_emojis (S774); the oldest suite pass is E (S775). ⚑ `scripts/loop/regress.mjs` does not exist yet: skip it. ⚑ A fresh clone is shallow: `git fetch --unshallow origin` first. ⚑ Harnesses: accounts `p833/`, perf `d832/`, print `g831/`, the S833 review `rv/` (loop-findings). ⚑ The S833 review's probes: `scripts/loop/probes/S833-class-names-*.mjs` (50 cells), `S833-dictionary-*.mjs` (14). ⚑ Queue: the dictionary's whole-corpus transliteration freeze (S823 P3), the S829 Volume-row 1px (not reproduced S833 outside the real drawer — measure it with the drawer open), the S830 P4, the S831 Name Tags extra-line size (gate 2), the RTL fold-arrow convention (F), the FM Enter flake (S807 P4), the generator's footer-alone page (S779 P4). ⚑ Awaiting: S833 (gate 2, the dictionary's everyday-spelling recall), S827 (gate 4), S681, S662, S653, S652.
+**Next session (S834):** **Branch `claude/zealous-thompson-fzlyrt` (S833, draft PR): open → continue; merged → fresh branch off `origin/main`.** `sw.js` **v1714**, FM **6.1**, corpus ?v=**10**, catalog ?v=**9**. ⚑ drift: main=c9e5177 sw=v1702 fm=6.1 migration=0014_saves_tool_tefillah_trainer.sql live=yes functions=eb3e7ad sdk=2.116.0 config=58edf33 keepalive=aed4e7b (the branch adds S833) ⚑ Stalest next (coverage): H generator (S772); M letter_learner + parsha_emojis (S773); C letter_learner + parsha_emojis (S774); the oldest suite pass is E (S775). ⚑ `scripts/loop/regress.mjs` does not exist yet: skip it. ⚑ A fresh clone is shallow: `git fetch --unshallow origin` first. ⚑ Harnesses: accounts `p833/`, perf `d832/`, print `g831/`, the S833 review `rv/` (loop-findings). ⚑ The S833 review's probes: `scripts/loop/probes/S833-class-names-*.mjs` (50 cells), `S833-dictionary-*.mjs` (37). ⚑ Queue: the dictionary's whole-corpus transliteration freeze (S823 P3), the S829 Volume-row 1px (not reproduced S833 outside the real drawer — measure it with the drawer open), the S830 P4, the S831 Name Tags extra-line size (gate 2), the RTL fold-arrow convention (F), the FM Enter flake (S807 P4), the generator's footer-alone page (S779 P4). ⚑ Awaiting: S833 (the word list's rude and adult entries: remove 45, re-gloss 19 — a corpus edit), S827 (gate 4), S681, S662, S653, S652.

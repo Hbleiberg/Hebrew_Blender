@@ -103088,3 +103088,11 @@ _(prior)_ **Next session (S833):** **Branch `claude/stoic-thompson-1lb1jr` (S831
 ### from Done
 
 - [x] 2026-12-17 | (S833, gate 2 answered: build it) | hebrew_dictionary.html, locales/ui-strings.csv, the dictionary probe | **The typed word first when a search finds only look-alikes** (אישה → אִשָּׁה, which found only בַּחוּרָה; גינה, מיטה, אימא, ציפור, דיבר): the word whose pointing accounts for the added ו / י, its phrases, then what was found as typed, under a line that counts them; a search that finds the typed word is untouched. Nothing-found searches now lead with the same word (חודש → חֹדֶשׁ) and find one-letter skeletons (וידוי). `sw.js` v1713 | 1,779 generated spellings: word first 1,121 → 1,594, listed 1,539 → 1,662; 10,502 other searches identical on both pages; 45,892 prefix / suffix forms: fewer on 0; probe 29 / 29 (18 on the page before); recipe 44 / 44 EN + HE, light + dark, 1280 + 800; smoke-tools 22 / 22
+
+
+<!-- archived by compact-ledger at the S834 boundary, 2026-12-17 -->
+## Compaction (S834, 2026-12-17) — moved verbatim from the live ledger
+
+### from Done
+
+- [x] 2026-12-16 | 4e03e58d | classroom_dashboard.html, holiday_guide.html, parsha_emojis.html, torah_trainer.html, holidays/*.html | **P4 (S666) the holiday icons' outline follows the system's text colour in forced colours.** …[full text: IMPROVEMENT_ARCHIVE.md]
