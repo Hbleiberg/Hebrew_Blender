@@ -1746,40 +1746,75 @@
   }
 
   /* ══════════════════════════════════════════════════════
-     NAMES ON COLORING SHEETS — Parsha Emojis, the Letter Learner and the Holiday Guide print one copy per student
-     with the child's name on the Name line. Read-only: nothing here writes the store.
+     NAMES ON SHEETS — Parsha Emojis, the Letter Learner and the Holiday Guide print one copy per student with the
+     child's name on the Name line, and the generator's Class Set one version. Read-only: nothing here writes the store.
      ══════════════════════════════════════════════════════ */
-  var HEB_RE = /[\u0590-\u05FF\uFB1D-\uFB4F]/;
+  // Its own names: HEB_RE above is the name splitter's, and a second `var` of it would replace that one.
+  var SHEET_LETTER_RE = /[A-Za-z\u00C0-\u024F\u0370-\u03FF\u0400-\u052F\u05D0-\u05EA\uFB1D-\uFB4F]/, SHEET_HEB_RE = /[\u05D0-\u05EA\uFB1D-\uFB4F]/;
+  // A name reads right to left when its first letter is a Hebrew one, as dir="auto" decides: "O׳Brien" and
+  // "David ״Dudi״ Cohen" hold a Hebrew geresh yet are English names, and set right to left they print as
+  // "Brien׳O" and "Cohen ״Dudi״ David".
+  function sheetIsHeb(text) { var m = SHEET_LETTER_RE.exec(text); return !!m && SHEET_HEB_RE.test(m[0]); }
   // One name per student, in class order: the Hebrew or the English name as asked (`prefer` 'he' | 'en'), else the
-  // other one; a student with neither is left out. [{ text, he }] — `he`: the name is in Hebrew letters.
+  // other one; a student with neither is left out. [{ text, he }] — `he`: the name starts in Hebrew letters (its
+  // language and direction on the page).
   function sheetNames(cls, prefer) {
     var c = typeof cls === 'string' ? get(cls) : cls;
     if (!isObj(c) || !Array.isArray(c.students)) return [];
     var out = [];
     c.students.forEach(function (s) {
       var he = str(s.he).trim(), en = str(s.en).trim(), text = prefer === 'en' ? (en || he) : (he || en);
-      if (text) out.push({ text: text, he: HEB_RE.test(text) });
+      if (text) out.push({ text: text, he: sheetIsHeb(text) });
     });
     return out;
   }
   // A page's class menu: "No names (a blank line)", then every class with its count of named students (a class with
   // none is offered disabled). `keep` stays chosen while it is still a class with names. Returns the chosen id ('' for none).
+  // A closed menu clips at the end of its own direction, so the class menu takes the chosen class's: a long name
+  // written the other way from the page (a Hebrew class in the English UI) keeps its first words. "No names" and a
+  // name without letters follow the page. Set when the menu is filled and on every choice; the listener is added once
+  // per menu (pattern menu-clips-the-start-of-an-other-direction-name).
+  function classMenuDir(select) {
+    var o = select.options[select.selectedIndex], d = o ? o.getAttribute('data-dir') : '';
+    if (d) select.setAttribute('dir', d); else select.removeAttribute('dir');
+  }
+  // An option reads "{name} ({count} students)": the name is the teacher's and the words around it the UI's, and the
+  // two may be written in opposite directions. The UI's words are isolated (first strong isolate … pop) so they keep
+  // their own order in an option laid out the name's way — without it a Hebrew class in the English UI read
+  // "(students 3)", and an English one in the Hebrew UI the same way round. The name is put in after the sentence is
+  // built (a class called "{count}" stays that), and it stays first in the text so typing its first letter jumps to it.
+  function classOptionText(name, n) {
+    var MARK = '\uE000', s = t(n === 1 ? 'shared.classnames.option.one' : 'shared.classnames.option.other', n === 1 ? '{name} (1 student)' : '{name} ({count} students)', { name: MARK, count: n });
+    var i = s.indexOf(MARK);
+    if (i < 0) return s;
+    function iso(part) { var m = /^(\s*)([\s\S]*?)(\s*)$/.exec(part); return m[2] ? m[1] + '\u2068' + m[2] + '\u2069' + m[3] : part; }
+    return iso(s.slice(0, i)) + name + iso(s.slice(i + MARK.length));
+  }
   function fillClassMenu(select, keep) {
     var doc = select.ownerDocument, classes = list(), chosen = '';
+    // Each option also carries its own direction — its name's, or the UI's when the name has no letter and for
+    // "No names" — so the open list reads every class its own way whichever one is chosen.
+    var ui = doc.documentElement && doc.documentElement.getAttribute('dir') === 'rtl' ? 'rtl' : 'ltr';
     select.textContent = '';
     var none = doc.createElement('option');
     none.value = '';
     none.textContent = t('shared.classnames.none', 'No names (a blank line)');
+    none.setAttribute('dir', ui);
     select.appendChild(none);
     classes.forEach(function (c) {
-      var n = sheetNames(c, 'he').length, o = doc.createElement('option');
+      var n = sheetNames(c, 'he').length, o = doc.createElement('option'), first = SHEET_LETTER_RE.exec(str(c.name));
+      var d = first ? (SHEET_HEB_RE.test(first[0]) ? 'rtl' : 'ltr') : '';
       o.value = c.id;
-      o.textContent = t(n === 1 ? 'shared.classnames.option.one' : 'shared.classnames.option.other', n === 1 ? '{name} (1 student)' : '{name} ({count} students)', { name: c.name || '—', count: n });
+      o.textContent = classOptionText(str(c.name) || '—', n);
+      o.setAttribute('dir', d || ui);
+      if (d) o.setAttribute('data-dir', d);
       if (!n) o.disabled = true;
       else if (c.id === keep) chosen = c.id;
       select.appendChild(o);
     });
     select.value = chosen;
+    classMenuDir(select);
+    if (!select._ivClassMenuDir) { select._ivClassMenuDir = true; select.addEventListener('change', function () { classMenuDir(select); }); }
     return chosen;
   }
 
@@ -1797,7 +1832,7 @@
            mergeRows: mergeRows, pairRows: pairRows, decode: decodeCsv, cell: csvCell, text: csvText, HEAD: CSV_HEAD },
     t: t, hasStoredSession: hasStoredSession,
     _test: { canon: canon, shortHash: shortHash, classFromSource: classFromSource, dashSourcesFrom: dashSourcesFrom, ntSourcesFrom: ntSourcesFrom,
-             readStore: readStore, absorb: absorb, alive: alive, FOLD_STAMP: FOLD_STAMP }
+             readStore: readStore, absorb: absorb, alive: alive, FOLD_STAMP: FOLD_STAMP, classOptionText: classOptionText }
   };
   root.IvritClasses = api;
 })(typeof window !== 'undefined' ? window : globalThis);

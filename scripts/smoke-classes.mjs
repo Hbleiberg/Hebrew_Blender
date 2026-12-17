@@ -293,7 +293,36 @@ const LISTS = { 'Kitah Alef': { v: 1, rows: [{ he: 'נֹעָה', en: 'Noa' }, { 
   assert.equal(C.csv.text({ extra: 'Room 4', students: [{ he: 'דָּוִד', en: '=SUM(A1)', tr: '', ex: '' }] }), 'Hebrew,English,Transliteration,Extra\r\nדָּוִד,\'=SUM(A1),,Room 4\r\n', 'the export guards a formula and prints the class\'s extra line');
   assert.equal(C.csv.matchKey('  דָּוִד־בֶּן  '), 'דוד-בן');
   assert.deepEqual(J(C.csv.splitRosterLine('בַּת־שֶׁבַע - Batsheva')), { he: 'בַּת־שֶׁבַע', en: 'Batsheva' });
+  // A Hebrew punctuation mark is not a Hebrew name: a line in Latin letters with a geresh or gershayim stays whole
+  // (the sheet-name helper's wider "is it Hebrew" test once replaced the splitter's own, and "O׳Brien" became a Hebrew name).
+  assert.deepEqual(J(C.csv.splitRosterLine('David ״Dudi״ Cohen')), { he: '', en: 'David ״Dudi״ Cohen' });
+  assert.deepEqual(J(C.csv.splitName('O׳Brien Sarah')), { he: '', en: 'O׳Brien Sarah' });
   ok('CSV: headers, script sorting, the export\'s formula guard');
+}
+
+// ── 7b. names for a printed sheet (sheetNames): read-only, one per student, the asked language first ──
+{
+  const { C, data } = device();
+  const cls = { students: [{ he: 'דָּוִד', en: 'David' }, { he: '', en: 'Maya' }, { he: 'נֹעָה', en: '' }, { he: ' ', en: '' }] };
+  assert.deepEqual(J(C.sheetNames(cls, 'he')), [{ text: 'דָּוִד', he: true }, { text: 'Maya', he: false }, { text: 'נֹעָה', he: true }]);
+  assert.deepEqual(J(C.sheetNames(cls, 'en')), [{ text: 'David', he: false }, { text: 'Maya', he: false }, { text: 'נֹעָה', he: true }]);
+  assert.deepEqual(J(C.sheetNames('no-such-class', 'he')), []);
+  assert.equal(Object.keys(data).length, 0, 'reading names writes nothing');
+  ok('sheet names: the asked language first, the other as the fallback, a nameless student left out, nothing written');
+  // `he` is the name's direction on the page: the first letter decides, as dir="auto" does. An English name that
+  // holds a Hebrew geresh or gershayim set right to left prints as "Brien Sarah׳O" and "Cohen ״Dudi״ David".
+  const dir = (n) => C.sheetNames({ students: [{ he: '', en: n }] }, 'en')[0].he;
+  for (const n of ['O׳Brien Sarah', 'David ״Dudi״ Cohen', 'D׳vorah', 'Sarah (שָׂרָה)', 'Ève', 'Иван', '123']) assert.equal(dir(n), false, n + ' reads left to right');
+  for (const n of ['דָּוִד', 'ז׳קלין', '(דוד)', '5 דוד', 'שָׂרָה (Sarah)', 'רחל-Lea']) assert.equal(dir(n), true, n + ' reads right to left');
+  ok('sheet names: the first letter decides the direction (a Hebrew geresh in an English name leaves it left to right)');
+  // A class menu's option: the name first (typing its first letter jumps to it), the UI's words after it isolated so
+  // they keep their own order in a menu that reads the name's way, and a name that looks like a placeholder left alone.
+  const opt = C._test.classOptionText;
+  assert.equal(opt('Kitah Alef', 3), 'Kitah Alef \u2068(3 students)\u2069');
+  assert.equal(opt('כיתה א', 1), 'כיתה א \u2068(1 student)\u2069');
+  assert.equal(opt('{count}', 2), '{count} \u2068(2 students)\u2069');
+  assert.equal(opt('{name}', 0), '{name} \u2068(0 students)\u2069');
+  ok('class menu option: the name first, the count isolated, a "{count}" class name kept as typed');
 }
 
 // ── 8. a fold that is still only a view: deleting, backing up and restoring ──
