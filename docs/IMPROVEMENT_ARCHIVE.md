@@ -103024,3 +103024,11 @@ _(prior)_ **Next session (S833):** **Branch `claude/stoic-thompson-1lb1jr` (S831
 - [x] 2026-12-16 | (S833, maintainer-asked feature) | parsha_emojis.html, letter_learner.html, holiday_guide.html, js/ivrit-classes.js | **Names from a class list on the coloring sheets** (seed S629 H, widened by the maintainer to the Letter Learner and the Holiday Guide): a "Fill in names?" checkbox shows the class menu; one copy per student, the name on its Name line, Hebrew / English choice, never stored; read-only `sheetNames` / …[full text: IMPROVEMENT_ARCHIVE.md]
 
 - [x] 2026-12-16 | (S833, maintainer-asked feature) | hebrew_blend_generator.html | **Names from a class list on Class Set versions** (seed M, the generator's twin of the coloring-sheet names): "Fill in names?" under Class Set; one version per student (max 40), the name on its Name line and as its answer key's label, standard sheets and Matching; never stored (getSettings keeps the earlier count); alsoPull Classes | Playwright EN light 1280 + HE dark 800, Matching, answer keys, `<b>` name escaped, untick restores count, 0 pageerrors; smoke-tools --sdk 23/23; smoke-classes 17/17
+
+
+<!-- archived by compact-ledger at the S834 boundary, 2026-12-17 -->
+## Compaction (S834, 2026-12-17) — moved verbatim from the live ledger
+
+### from Done
+
+- [x] 2026-12-17 | (S833, maintainer-picked seed) | hebrew_dictionary.html | **"Letters taught so far"** (seed 2026-10-03 M): a third tile grid under the letter filters, an allowed set (every letter of a word must be picked; ת matches a dagesh-tav pick, ש either shin), its chip "Only: …", the word-list suggested name, `taughtLetters` in the share/last state, dagesh-tav sync | Playwright EN light 1280 + HE dark 800: 861 of 13,081 words for an 11-letter set, all inside the set; chip ✕ clears; restore + dagesh tav; 0 pageerrors; smoke-tools --sdk 22/22

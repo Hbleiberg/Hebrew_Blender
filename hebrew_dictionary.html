@@ -737,6 +737,7 @@ body.dark .color-mode-btn.active{background:#2a4070;color:#dde4f0;}
 .pos-sec:not(.open) .pos-arrow{transform:rotate(-90deg);}
 .pos-sec-body{display:none;padding-top:6px;}
 .pos-sec.open .pos-sec-body{display:block;}
+.taught-note{margin:0 0 6px;font-size:0.74rem;line-height:1.35;color:var(--muted);}
 .letter-pos-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;direction:rtl;}
 .lpt{display:flex;flex-direction:column;align-items:center;padding:3px 1px;border:1px solid var(--border);border-radius:3px;cursor:pointer;transition:border-color 0.12s,background 0.12s,color 0.12s;user-select:none;background:var(--white);}
 .lpt:hover{border-color:var(--gold);}
@@ -2458,6 +2459,7 @@ function wlSuggestedName() {
   const q = (document.getElementById('searchInput').value || '').trim();
   if (q) parts.push(q);
   if (anyLetterFilter.size) parts.push([...anyLetterFilter].join(' '));
+  if (taughtLetterFilter.size) parts.push(I18n.t('dictionary.chips.taught_letters', { letters: [...taughtLetterFilter].join(' ') }));
   posFilters.forEach((s, i) => { if (s.size) parts.push([...s].join(' ') + ' (' + I18n.t('dictionary.filters.pos_letter_heading', { ordinal: I18n.t('dictionary.ordinal_' + POS_ORD[i]) }) + ')'); });
   const lens = some('.lcb'); if (lens && lens.length <= 3) parts.push(lens.map(labelOf).join(', '));
   const pos = some('#panelPos .pcb'); if (pos && pos.length <= 2) parts.push(pos.map(labelOf).join(', '));
@@ -2901,6 +2903,18 @@ const posLetterAt = (w, i) => w.cons[i === POS_LAST ? w.cons.length - 1 : i];
 const posFilters = POS_ORD.map(() => new Set());
 let anyLetterFilter = new Set();
 let anyLetterOnly = false;
+// "Letters taught so far": an allowed set — a word passes only when every one of its letters is in it (the generator's
+// getRwPool rule), so "only our nine letters" is one pick, with no letter required. Empty = off.
+let taughtLetterFilter = new Set();
+// One letter of a word against the taught set: the data spells tav ת only (a dagesh-tav pick counts as it), and a
+// pointless ש is read by either shin pick, as a dotted one by the Shin/Sin tile.
+function taughtHas(L) {
+  if (taughtLetterFilter.has(L)) return true;
+  if (L === 'ת') return taughtLetterFilter.has('תּ');
+  if (L === 'ש') return taughtLetterFilter.has('שׁ') || taughtLetterFilter.has('שׂ');
+  if (L === 'שׁ' || L === 'שׂ') return taughtLetterFilter.has('ש');
+  return false;
+}
 let dageshTavEnabled = false;
 
 // Debounce hot text inputs (search + gematria range) so a full re-filter/sort of
@@ -3439,6 +3453,62 @@ function initPosFilters() {
   bindHdrA11y(anySec.querySelector('.pos-sec-hdr'));
   buildAnyLetterTiles(anySec.querySelector('#pgAny'));
   updatePBAny();
+
+  const taughtSec = document.createElement('div');
+  taughtSec.className = 'pos-sec';
+  taughtSec.innerHTML = `
+    <div class="pos-sec-hdr" onclick="this.parentElement.classList.toggle('open')" aria-labelledby="plTaught pbTaught">
+      <div class="hdr-left">
+        <span class="lbl" id="plTaught">${esc(I18n.t('dictionary.filters.taught_head'))}</span>
+        <div class="pos-badges" id="pbTaught"></div>
+      </div>
+      <button class="pos-clear" onclick="event.stopPropagation();clearTaughtLetters()" title="${esc(I18n.t('dictionary.filters.pos_clear_title'))}" aria-label="${esc(I18n.t('dictionary.filters.pos_clear_title'))}"><svg class="hi hi-sm hi-close" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 7.5l9 9M16.5 7.5l-9 9"/></svg></button>
+      <span class="pos-arrow" aria-hidden="true">▾</span>
+    </div>
+    <div class="pos-sec-body">
+      <p class="taught-note">${esc(I18n.t('dictionary.filters.taught_note'))}</p>
+      <div class="letter-pos-grid" id="pgTaught"></div>
+    </div>`;
+  body.appendChild(taughtSec);
+  bindHdrA11y(taughtSec.querySelector('.pos-sec-hdr'));
+  buildTaughtLetterTiles(taughtSec.querySelector('#pgTaught'));
+  updatePBTaught();
+}
+
+function buildTaughtLetterTiles(grid) {
+  grid.innerHTML = '';
+  CONSONANTS.forEach(c => {
+    if (c.normalTav && dageshTavEnabled) return;
+    if (c.dageshTav && !dageshTavEnabled) return;
+    if (c.savVariant && !dageshTavEnabled) return;
+    const t = document.createElement('div');
+    t.className = 'lpt' + (taughtLetterFilter.has(c.h) ? ' selected' : '');
+    t.dataset.h = c.h;
+    t.innerHTML = `<span class="h" lang="he">${c.h}</span><span class="n">${esc(glyphLetterName(c.n))}</span>`;
+    t.onclick = () => {
+      taughtLetterFilter.has(c.h) ? taughtLetterFilter.delete(c.h) : taughtLetterFilter.add(c.h);
+      t.classList.toggle('selected');
+      t.setAttribute('aria-pressed', t.classList.contains('selected') ? 'true' : 'false');
+      updatePBTaught();
+      onFilter();
+    };
+    bindLptA11y(t);
+    grid.appendChild(t);
+  });
+  roveTileGrid(grid, '.lpt');
+}
+
+function clearTaughtLetters() {
+  taughtLetterFilter.clear();
+  document.querySelectorAll('#pgTaught .lpt').forEach(t => t.classList.remove('selected'));
+  syncLptAria('#pgTaught .lpt');
+  updatePBTaught();
+  onFilter();
+}
+
+function updatePBTaught() {
+  const el = document.getElementById('pbTaught');
+  if (el) el.innerHTML = [...taughtLetterFilter].map(h => `<span class="pbadge">${h}</span>`).join('');
 }
 
 function buildAnyLetterTiles(grid) {
@@ -3490,6 +3560,8 @@ function setDictDageshTav(enabled) {
   });
   if (enabled) { if (anyLetterFilter.has('ת')) anyLetterFilter.add('תּ'); }
   else { anyLetterFilter.delete('תּ'); }
+  if (enabled) { if (taughtLetterFilter.has('ת')) taughtLetterFilter.add('תּ'); }
+  else { taughtLetterFilter.delete('תּ'); }
   initPosFilters();
   posFilters.forEach((f, i) => updatePB(i));
   onFilter();
@@ -3579,6 +3651,10 @@ function onFilter() {
           if (L && !anyLetterFilter.has(L)) return false;
         }
       }
+    }
+
+    if (taughtLetterFilter.size > 0) {   // letters taught so far: every letter of the word must be one of them
+      for (let i = 0; i < w.cons.length; i++) { const L = w.cons[i]; if (L && !taughtHas(L)) return false; }
     }
 
     if (vowelFilters.size < VOWEL_DEFS.length) {
@@ -6116,6 +6192,7 @@ function getDictState() {
     posLetters: posFilters.map(s => [...s]),
     anyLetters: [...anyLetterFilter],
     anyLetterOnly: anyLetterOnly,
+    taughtLetters: [...taughtLetterFilter],
     dageshTav: dageshTavEnabled,
     gem: {
       show: showGematria,
@@ -6211,6 +6288,13 @@ function applyDictState(s) {
       anyLetterOnly = s.anyLetterOnly;
       const alo = document.getElementById('anyLetterOnlyCb');
       if (alo) alo.checked = anyLetterOnly;
+    }
+    // 5b. letters taught so far (absent from a state saved before it existed: left as it is)
+    if (Array.isArray(s.taughtLetters)) {
+      taughtLetterFilter = new Set(dictKnownMembers(s.taughtLetters, '#pgTaught .lpt', 'h'));
+      document.querySelectorAll('#pgTaught .lpt').forEach(t => t.classList.toggle('selected', taughtLetterFilter.has(t.dataset.h)));
+      syncLptAria('#pgTaught .lpt');
+      updatePBTaught();
     }
 
     // 6. length
@@ -6443,6 +6527,7 @@ function computeActiveChips() {
     if (vowelFilters.size !== VOWEL_DEFS.length) chips.push({ key: 'vowels', label: I18n.t('dictionary.chips.vowels', { count: vowelFilters.size, total: VOWEL_DEFS.length }), panel: '#panelVowel' });
     if (hideNoVowels) chips.push({ key: 'noVowel', label: I18n.t('dictionary.chips.hiding_vowelless'), panel: '#panelVowel' });
     for (let i = 0; i < posFilters.length; i++) if (posFilters[i].size) chips.push({ key: 'pos' + i, label: I18n.t('dictionary.chips.position_letters', { ordinal: I18n.t('dictionary.ordinal_' + POS_ORD[i]), letters: [...posFilters[i]].join(' ') }), panel: '#panelLetter' });
+    if (taughtLetterFilter.size) chips.push({ key: 'taught', label: I18n.t('dictionary.chips.taught_letters', { letters: [...taughtLetterFilter].join(' ') }), panel: '#panelLetter' });
     if (anyLetterFilter.size) chips.push({ key: 'any', label: I18n.t('dictionary.chips.any_letters', { letters: [...anyLetterFilter].join(' ') }) + (anyLetterOnly ? ' ' + I18n.t('dictionary.chips.any_only_suffix') : ''), panel: '#panelLetter' });
     const gt = document.getElementById('gematriaFilterType');
     if (gt && gt.value !== 'none') {
@@ -6496,6 +6581,7 @@ function resetChipGroup(key) {
   if (key.indexOf('pos') === 0 && key.length === 4) { clearPos(parseInt(key.slice(3))); return; }
   if (key.indexOf('theme_') === 0) { const cb = document.querySelector('.tcb[value="' + key.slice(6) + '"]'); if (cb) { cb.checked = false; onFilter(); } return; }
   if (key === 'any') { clearAnyLetters(); return; }
+  if (key === 'taught') { clearTaughtLetters(); return; }
   if (key === 'gem') { const gt = document.getElementById('gematriaFilterType'); if (gt) { gt.value = 'none'; onGematriaFilterChange(true); } return; }
   if (key === 'egender') { setEmojiGender('all'); return; }
   if (key === 'ecats') { setAllEmojiCats(true); return; }

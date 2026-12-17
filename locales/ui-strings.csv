@@ -790,6 +790,7 @@ dictionary.card.hear_title,Hear pronunciation,השמעת הגייה,word card sp
 dictionary.card.form_fem_only,♀ Feminine (only form),♀ נקבה (הצורה היחידה),emoji card gender label when only this form exists,leading-emoji
 dictionary.card.form_masc_only,♂ Masculine (only form),♂ זכר (הצורה היחידה),emoji card gender label when only this form exists,leading-emoji
 dictionary.chips.any_letters,All: {letters},כל אחת מ: {letters},active filter chip,mixed UI+content — do not translate {…}
+dictionary.chips.taught_letters,Only: {letters},רק: {letters},active filter chip for Letters taught so far,mixed UI+content — do not translate {…}
 dictionary.chips.any_only_suffix,(only),(בלבד),active filter chip suffix,
 dictionary.chips.body_aria,{label} — show filter,{label} — הצגת המסנן,filter chip body aria-label,aria-label only
 dictionary.chips.categories,Categories: {count}/{total},קטגוריות: {count}/{total},active filter chip (emoji),
@@ -862,6 +863,8 @@ dictionary.faq.summary,Frequently Asked Questions,שאלות נפוצות,footer
 dictionary.filters.all_words,All Words,כל המילים,word-length checkbox,
 dictionary.filters.any_letters_head,All of these letters,כל אחת מהאותיות האלה,any-letter section header,
 dictionary.filters.any_no_others,No other letters?,ללא אותיות אחרות?,any-letter checkbox,
+dictionary.filters.taught_head,Letters taught so far,האותיות שלמדנו עד כה,allowed-letter section header (a word passes only when all its letters are picked),
+dictionary.filters.taught_note,Only words made entirely from the letters you pick. Pick Vav too for words spelled with holam male or shuruk.,רק מילים שכל האותיות שלהן מתוך האותיות שבחרתם. אם המילים כוללות וֹ או וּ — בחרו גם את הוי״ו.,note under the Letters taught so far header,
 dictionary.filters.dagesh_tav,Dagesh Tav / Sav,תו דגושה / תו רפה,letter filter toggle,REVIEW: 'Dagesh Tav / Sav' rendered תו דגושה / תו רפה — confirm phrasing
 dictionary.filters.emoji_all,All,הכול,emoji category select-all,
 dictionary.filters.emoji_gender_all,All,הכול,emoji gender button,
