@@ -346,11 +346,11 @@ html[lang="he"] .hg-set legend{letter-spacing:normal;text-transform:none;}
 .hg-chip-name[lang="he"]{font-family:var(--heb-font);font-size:0.88rem;}
 .hg-chip-soon{font-size:0.66rem;color:var(--muted);line-height:1.2;}
 .hg-note{margin:0 0 10px;font-size:0.9rem;color:var(--text);}
-.hg-note:empty{margin:0;}
+.hg-note:empty{margin:0;}   /* empty, it collapses by margin, not display:none: a hidden role=status leaves the accessibility tree */
 .hg-class{flex-wrap:wrap;}
 .hg-class select{font:inherit;font-size:0.9rem;padding:4px 6px;border:1.5px solid var(--border);border-radius:6px;background:var(--white);color:var(--text);max-width:100%;min-width:0;}
 .hg-which{display:flex;flex-wrap:wrap;align-items:center;column-gap:14px;font-size:0.9rem;}
-.hg-which[hidden]{display:none;}   /* shown only while a class is chosen */   /* empty, it collapses by margin, not display:none: a hidden role=status leaves the accessibility tree */
+.hg-which[hidden]{display:none;}   /* shown only while a class is chosen */
 .hg-pages{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:18px 16px;align-items:start;}
 /* One page: as wide as shows the whole sheet in the popup's height (its head, footer and padding come to about 190px). */
 .hg-pages[data-count="1"]{grid-template-columns:minmax(0,min(560px,max(300px,calc((100dvh - 190px) * 0.7557))));justify-content:center;}
@@ -378,7 +378,7 @@ html[lang="he"] .hg-set legend{letter-spacing:normal;text-transform:none;}
 .hg-nameline{flex:none;display:flex;align-items:flex-end;gap:1.2cqmin;font-family:'Libre Baskerville',serif;font-size:3.2cqmin;}
 .hg-nameline[lang="he"]{font-family:var(--heb-font);}
 .hg-blank{display:inline-block;width:45cqmin;border-block-end:0.3cqmin solid #000;}
-.hg-blank.hg-named{width:auto;min-width:45cqmin;padding-inline:1.5cqmin;white-space:nowrap;font-family:'Libre Baskerville',serif;}   /* a student's name from a class list, written on the line */
+.hg-blank.hg-named{width:auto;min-width:45cqmin;padding-inline:1.5cqmin;white-space:nowrap;font-family:'Libre Baskerville',serif;text-align:-webkit-match-parent;text-align:match-parent;}   /* a student's name from a class list, written on the line — beside the label whatever the name's own direction */
 .hg-blank.hg-named:lang(he){font-family:var(--heb-font);}
 /* The title in letters to colour in: white inside a black outline (the stroke is painted first, so the fill keeps the
    letter's shape and the nikkud stay hollow dots). English at the left and Hebrew at the right, as in a Chumash. */

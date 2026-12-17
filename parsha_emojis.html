@@ -477,7 +477,6 @@ html[lang="he"] .et-cs-set legend,html[lang="he"] .et-cs-legend{letter-spacing:n
 .et-cs-size input[type="range"]:disabled{opacity:0.4;}
 .et-cs-size output{font-variant-numeric:tabular-nums;color:var(--muted);font-size:0.82rem;}
 .et-cs-note{margin:0 0 10px;font-size:0.85rem;color:var(--text);}
-.et-cs-note:empty{margin:0;}
 .et-cs-class select{font:inherit;font-size:0.9rem;padding:4px 6px;border:1.5px solid var(--border);border-radius:6px;background:var(--white);color:var(--text);max-width:100%;min-width:0;}
 .et-cs-which{display:flex;flex-wrap:wrap;align-items:center;column-gap:14px;font-size:0.9rem;}
 .et-cs-which[hidden]{display:none;}   /* shown only while a class is chosen */
@@ -533,7 +532,7 @@ html[lang="he"] .et-cs-set legend,html[lang="he"] .et-cs-legend{letter-spacing:n
 .et-cs-name{flex:none;display:flex;align-items:flex-end;gap:1.2cqmin;font-family:'Libre Baskerville',serif;font-size:calc(3.2cqmin * var(--s-name) * var(--k));}
 .et-cs-name[lang="he"]{font-family:var(--heb-font);}
 .et-cs-blank{display:inline-block;width:45cqmin;border-block-end:0.3cqmin solid #000;}
-.et-cs-blank.et-cs-named{width:auto;min-width:45cqmin;padding-inline:1.5cqmin;white-space:nowrap;font-family:'Libre Baskerville',serif;}   /* a student's name from a class list, written on the line */
+.et-cs-blank.et-cs-named{width:auto;min-width:45cqmin;padding-inline:1.5cqmin;white-space:nowrap;font-family:'Libre Baskerville',serif;text-align:-webkit-match-parent;text-align:match-parent;}   /* a student's name from a class list, written on the line — beside the label whatever the name's own direction */
 .et-cs-blank.et-cs-named:lang(he){font-family:var(--heb-font);}
 .et-cs-heads{flex:none;text-align:center;display:flex;flex-direction:column;align-items:center;gap:0.4cqmin;}
 .et-cs-en{font-family:'Libre Baskerville',serif;font-weight:700;font-size:calc(6.4cqmin * var(--s-en) * var(--k));line-height:1.2;}
@@ -1656,9 +1655,11 @@ function etCsClassMenu(rebuild) {
   const names = etCsNames(), on = names.length > 0, has = sel.options.length > 1;
   document.getElementById('etCsWhich').hidden = !on;
   document.querySelectorAll('input[name="etCsWhich"]').forEach(r => { r.checked = r.value === etCsWhichNow(); });
+  // The Copies field stands for the class only while names are on; otherwise it is the teacher's own and is never
+  // rewritten here (this runs on every keystroke in it: a cleared field or a "50" must stay as typed, with its note).
   const copies = document.getElementById('etCsCopies');
-  copies.disabled = on;
-  copies.value = String(on ? names.length : etCs.copies);
+  if (on) { copies.disabled = true; copies.value = String(names.length); }
+  else if (copies.disabled) { copies.disabled = false; copies.value = String(etCs.copies); }   // names just went off: the teacher's own count again
   const note = document.getElementById('etCsClassNote');
   const text = on ? I18n.t(names.length === 1 ? 'shared.classnames.note.one' : 'shared.classnames.note.other', { count: names.length }) : has ? '' : I18n.t('shared.classnames.empty');
   if (note.textContent !== text) note.textContent = text;

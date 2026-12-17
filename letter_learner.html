@@ -925,7 +925,7 @@ html[lang="he"] .ll-vgroup { letter-spacing:normal; text-transform:none; }
 .ll-cs-sheet[data-orient="portrait"] { --cs-h:64vh; --cs-main-base:40cqmin; --cs-pic-base:17cqmin; }
 .ll-cs-name { font-family:'Libre Baskerville', serif; font-size:3.4cqmin; display:flex; align-items:flex-end; gap:1.2cqmin; margin:0 0 1.5cqmin; }
 .ll-cs-blank { display:inline-block; width:45cqmin; border-bottom:0.3cqmin solid #000; }
-.ll-cs-blank.ll-cs-named { width:auto; min-width:45cqmin; padding-inline:1.5cqmin; white-space:nowrap; }   /* a student's name from a class list, written on the line */
+.ll-cs-blank.ll-cs-named { width:auto; min-width:45cqmin; padding-inline:1.5cqmin; white-space:nowrap; text-align:-webkit-match-parent; text-align:match-parent; }   /* a student's name from a class list, written on the line — beside the label whatever the name's own direction */
 .ll-cs-blank.ll-cs-named:lang(he) { font-family:var(--heb-font); }
 .ll-cs-body {
   flex:1; min-height:0; display:grid; gap:2cqmin 3cqmin;
@@ -3947,7 +3947,7 @@ function llCsLetter(art, card, alive) {
 // an unmeasured drawing converts wrongly without any error — so a host that is not laid out gets nothing (null).
 // Otherwise { sheet, noHint, fit }: noHint = "Letter hint" was chosen but the card has no picture (the sheet shows the
 // letter), fit = the hollow letter's re-measure (null when the middle is a picture).
-function llCsBuildSheet(host, card, alive) {
+function llCsBuildSheet(host, card, alive, named) {   // named: the bulk run prints a class list's names (the card's own sheet never does)
   const L = llCheckDrawings(card.L);
   if (card.kind === 'cursive') llCheckCursive(card.T);
   const sheet = el('div', 'll-cs-sheet');
@@ -3956,7 +3956,7 @@ function llCsBuildSheet(host, card, alive) {
   llCsApplySizes(sheet);
   const page = el('div', 'll-cs-page');
   sheet.appendChild(page);
-  if (settings.colorName || llBpNamesOn()) {   // names from a class list print on the Name line, so it is there for them
+  if (settings.colorName || named) {   // names from a class list print on the Name line, so the bulk run's sheets have it
     const nm = el('div', 'll-cs-name');
     nm.appendChild(el('span', null, 'Name:'));   // i18n-ignore: printed learner content (English, like the captions)
     nm.appendChild(el('span', 'll-cs-blank'));
@@ -4230,9 +4230,11 @@ function llBpClassMenu(rebuild) {
   const names = llBpNames(), on = names.length > 0, has = sel.options.length > 1;
   document.getElementById('llBpWhich').hidden = !on;
   document.querySelectorAll('input[name="llBpWhich"]').forEach(r => { r.checked = r.value === llBpWhichNow(); });
+  // The Copies field stands for the class only while names are on; otherwise it is the teacher's own and is never
+  // rewritten here (this runs on every keystroke in it: a cleared field or a "50" must stay as typed, with its note).
   const copies = document.getElementById('llBpCopies');
-  copies.disabled = on;
-  copies.value = String(on ? names.length : settings.bulkCopies);
+  if (on) { copies.disabled = true; copies.value = String(names.length); }
+  else if (copies.disabled) { copies.disabled = false; copies.value = String(settings.bulkCopies); }   // names just went off: the teacher's own count again
   const note = document.getElementById('llBpClassNote');
   const text = on ? _fbT(names.length === 1 ? 'shared.classnames.note.one' : 'shared.classnames.note.other', names.length === 1 ? "Prints once, with the student's name on the Name line." : 'Prints once for each of the {count} students, each with their own name on the Name line.', { count: names.length })
     : has ? '' : _fbT('shared.classnames.empty', 'No class lists on this device yet: add one in the Classroom Dashboard or Name Tags.');
@@ -4399,7 +4401,7 @@ function llBpBuildOne(id) {
   if (!entry || !card) return true;
   const token = _llBpToken;
   const ph = entry.host.firstChild;
-  const r = llCsBuildSheet(entry.host, card, () => token === _llBpToken);
+  const r = llCsBuildSheet(entry.host, card, () => token === _llBpToken, llBpNamesOn());
   if (!r) return false;
   if (ph && ph !== r.sheet) ph.remove();
   entry.built = r;
