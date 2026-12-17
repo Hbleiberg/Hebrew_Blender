@@ -641,7 +641,7 @@ body.dark .sidebar-toggle-btn:hover,body.dark .sidebar-show-btn:hover{background
 /* Under a finger these fields compute 12–13.6px, and iOS Safari zooms the page into a focused field under 16px and
    leaves it zoomed (16/13.6 = 1.18× on the search box). 16px only where the pointer is coarse; the desktop fields keep
    their size (contact's form sets the same rule). !important outranks the inline sizes; the bulk box is readonly, so no zoom. */
-@media (pointer:coarse){.search-wrap input,.sort-sel,#translitStyleSelect,#gematriaFilterType,#gematriaVal1,#gematriaVal2,#wlNewName,#wlAddExisting,#bulkTextarea{font-size:16px !important;}}   /* the Word List windows' name box and list menu and Bulk Copy's box are sized inline (0.85rem, 0.75rem): a phone zooms the page on a field under 16px, a read-only one a tap focuses included — pattern text-field-under-16px-zooms-on-ios-focus */
+@media (pointer:coarse){.search-wrap input,.sort-sel,#translitStyleSelect,#gematriaFilterType,#gematriaVal1,#gematriaVal2,#mustVowelSel,#wlNewName,#wlAddExisting,#bulkTextarea{font-size:16px !important;}}   /* the Word List windows' name box and list menu and Bulk Copy's box are sized inline (0.85rem, 0.75rem): a phone zooms the page on a field under 16px, a read-only one a tap focuses included — pattern text-field-under-16px-zooms-on-ios-focus */
 .search-kbd-hint kbd{direction:ltr;unicode-bidi:isolate;display:inline-block;font-family:ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace;font-size:0.68rem;line-height:1;padding:2px 5px;min-width:1.1em;text-align:center;background:var(--cream);color:var(--muted);border:1px solid var(--border);border-bottom-width:2px;border-radius:4px;}
 /* Section 4: mobile sticky bar (populated by JS at ≤680px) */
 #mobileBar{display:none;}
@@ -744,6 +744,7 @@ body.dark .color-mode-btn.active{background:#2a4070;color:#dde4f0;}
 .lpt{display:flex;flex-direction:column;align-items:center;padding:3px 1px;border:1px solid var(--border);border-radius:3px;cursor:pointer;transition:border-color 0.12s,background 0.12s,color 0.12s;user-select:none;background:var(--white);}
 .lpt:hover{border-color:var(--gold);}
 .lpt.selected{background:var(--navy);border-color:var(--navy);color:#fff;}
+body.dark .lpt.selected{background:#2a4070;border-color:#4a6aaa;color:#dde4f0;}   /* the suite's dark navy-control fill, as on the generator's letter tiles: in dark the navy tile was 1.04:1 from the unchosen tile beside it (pattern dark-navy-fill-matches-its-ground) */
 .lpt .h{font-size:0.9rem;font-family:var(--heb-font);direction:rtl;line-height:1.3;}
 .lpt .n{font-size:0.7rem;text-align:center;opacity:0.7;direction:ltr;line-height:1;}   /* 0.7rem = 11.2px, the S312 functional-text floor; was 0.38rem = 6.08px (S315 Pass O → C) */
 /* Main */
@@ -783,6 +784,7 @@ body.dark .dict-tool-btn.copied:hover{background:var(--gold);}   /* the dark hov
 .filter-chips:empty{display:none;}
 .everyday-note{margin:0;padding:8px 20px;font-size:0.82rem;color:var(--text);background:var(--cream);border-bottom:1px solid var(--border);}
 .everyday-note[hidden]{display:none;}
+body.shoresh-mode .everyday-note{display:none;}   /* a root's family is not a search result: Shoresh mode never passes onFilter, which hides it */
 .filter-chips.has-chips{padding:8px 20px;}
 .fchip{display:inline-flex;align-items:center;background:var(--white);border:1px solid var(--border);border-radius:14px;overflow:hidden;transition:border-color 0.15s;}
 .fchip:hover{border-color:var(--gold);}
@@ -1298,6 +1300,8 @@ footer details > summary:hover{text-decoration:underline;}   /* FAQ / How-To row
   #printHead:not([hidden]) { display:block; margin-inline:20px; margin-block:0 10px; padding-block-end:6px; border-block-end:1px solid var(--border); break-inside:avoid; }
   #printHead .ph-title { font-family:'Libre Baskerville',serif; font-weight:700; font-size:1.05rem; color:var(--navy); }
   #printHead .ph-meta, #printHead .ph-filters { font-size:0.78rem; color:var(--muted); margin-block-start:2px; }
+  /* The everyday-spelling line reads as one more line under that header: no bar of its own. */
+  .everyday-note { background:none; border:0; padding:0 20px 8px; font-size:0.78rem; color:var(--muted); }
   /* Background-graphics-off (the print-dialog default) drops every fill, so elements whose only
      legibility channel was a background need a text+border channel to survive on paper — and
      dark-theme label colors must revert to the legible light-theme values (S127 Pass G). */
@@ -1335,6 +1339,9 @@ html[lang="he"] .beta-tag { letter-spacing: normal; text-transform: none; }   /*
      once the card opts out, so they take the label's (S571). */
   .font-opt.active, body.dark .font-opt.active { background: Highlight; border-color: Highlight; color: HighlightText; forced-color-adjust: none; }
   .font-opt.active .font-opt-attr, .font-opt.active .font-opt-default { color: HighlightText; }
+  /* A chosen letter tile too — the one tile every letter filter is built from (a letter's place, any of these letters,
+     letters taught so far): its navy fill was its only mark, so a chosen letter read exactly like the letters around it. */
+  .lpt.selected, .lpt.selected:hover, body.dark .lpt.selected, body.dark .lpt.selected:hover { background: Highlight; border-color: Highlight; color: HighlightText; forced-color-adjust: none; }
 }
 </style>
 </head>
@@ -1718,10 +1725,11 @@ html[lang="he"] .beta-tag { letter-spacing: normal; text-transform: none; }   /*
       <button class="dict-tool-btn hi-btn" id="dictResetBtn" onclick="resetDictFilters()" title="Reset all filters to their defaults" style="display:none;" data-i18n-title="dictionary.toolbar.reset_filters_title"><svg class="hi hi-sm hi-reset" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15.8 18.58 A7.6 7.6 0 1 0 8.2 18.58 M8.2 18.58 L4.85 19.17 M8.2 18.58 L7.04 15.39"/></svg><span class="hi-lbl" data-i18n="dictionary.toolbar.reset_filters">Reset filters</span></button>
     </div>
     <div class="filter-chips" id="filterChips" aria-label="Active filters" data-i18n-aria-label="dictionary.toolbar.active_filters_aria"></div>
-    <!-- A Hebrew search found only in everyday spelling (its added ו / י set aside) says so here; empty otherwise -->
-    <p class="everyday-note" id="everydayNote" hidden></p>
     <div id="printHead" hidden aria-hidden="true"></div><!-- print-only: fillPrintHead() -->
     <div id="wlActiveBanner" role="status" aria-live="polite"></div>
+    <!-- A Hebrew search found only in everyday spelling (its added ו / י set aside) says so here; empty otherwise.
+         After the print header, so paper reads title, filters, then this line. -->
+    <p class="everyday-note" id="everydayNote" hidden></p>
     <div class="content">
       <div id="shoreshControls">
         <label style="display:block;font-size:0.8rem;font-weight:600;color:var(--text);margin-bottom:6px;" data-i18n="dictionary.shoresh.enter_label">Enter a שׁורש (root)</label>
@@ -2817,8 +2825,8 @@ function wlToCardObj(sw) {
 // Show exactly this list's words in the results view (in-memory override, not the real filter).
 function wlLoadListAsFilter(id) {
   const list = wlGetList(id);
-  { const ev = document.getElementById('everydayNote'); if (ev) ev.hidden = true; }   // a list's view is not a search
   if (!list) return;
+  { const ev = document.getElementById('everydayNote'); if (ev) ev.hidden = true; }   // a list's view is not a search
   wlFilterOverride = list.words.map(wlToCardObj);
   filtered = wlFilterOverride;
   shown = 0;
@@ -2896,6 +2904,8 @@ let _dictPreQuery = [];
 // two meet; it is used only when a Hebrew search finds nothing as typed (onFilter), never to widen a search that hits.
 function dictSkel(s) { return String(s || '').replace(/[֑-ׇ]/g, '').replace(/[^א-ת ]/g, '').replace(/[וי]/g, '').replace(/\s+/g, ' ').trim(); }
 function wordSkel(w) { if (w._skel === undefined) w._skel = dictSkel(w.bareWords || w.bare); return w._skel; }
+// `from` is `to` with only ו / י added (סוכה → סכה; not יסכה, which has a י the query lacks).
+function dictDropsTo(from, to) { let j = 0; for (const ch of from) { if (j < to.length && ch === to[j]) j++; else if (ch !== 'ו' && ch !== 'י') return false; } return j === to.length; }
 let _dictSkelQuery = '';   // the skeleton the current results were found by ('' = found as typed)
 function dictTextMatch(w, s) {
   return w.word.includes(s) || (w.bareWords || w.bare).includes(s) ||
@@ -3589,8 +3599,10 @@ function setDictDageshTav(enabled) {
   });
   if (enabled) { if (anyLetterFilter.has('ת')) anyLetterFilter.add('תּ'); }
   else { anyLetterFilter.delete('תּ'); }
+  // Taught letters: off, the two tav tiles become the one ת — a class that learned either still knows Tav (dropping
+  // it, as the filter above does, would silently take every word with a tav out of the list).
   if (enabled) { if (taughtLetterFilter.has('ת')) taughtLetterFilter.add('תּ'); }
-  else { taughtLetterFilter.delete('תּ'); }
+  else if (taughtLetterFilter.delete('תּ')) taughtLetterFilter.add('ת');
   initPosFilters();
   posFilters.forEach((f, i) => updatePB(i));
   onFilter();
@@ -3722,12 +3734,17 @@ function onFilter() {
   }
 
   // Nothing found as typed, and the query is Hebrew: try it in everyday spelling (its added ו / י set aside) against the
-  // words that passed every other filter. Two letters at least remain, or the match says nothing.
+  // words that passed every other filter. Two letters at least remain, or the match says nothing. Hebrew only: a Latin
+  // word typed beside it ("kita כיתה") would be set aside with the ו / י, and the note would claim a match for all of it.
   _dictSkelQuery = '';
-  if (!filtered.length && q && /[א-ת]/.test(q) && _dictPreQuery.length) {
-    const qs = dictSkel(q);
-    if (qs.replace(/ /g, '').length >= 2 && /[וי]/.test(stripDictNikud(q))) {   // the query held a ו or י to set aside
-      const hits = _dictPreQuery.filter(w => wordSkel(w).includes(qs));
+  if (!filtered.length && q && /[א-ת]/.test(q) && !/[a-z0-9]/.test(q) && _dictPreQuery.length) {
+    const qs = dictSkel(q), qLetters = q.replace(/[^א-ת]/g, ''), skelLen = qs.replace(/ /g, '').length;
+    if (skelLen >= 2 && /[וי]/.test(qLetters)) {   // the query held a ו or י to set aside
+      // Three letters or more: every word that holds the skeleton (its plurals and phrases come along). Two say too
+      // little for that — חייל held 185 words with ח־ל in them — so only a word the query spells with ו / י added
+      // (חַיָּל, חַיִל), alone or as a word of a phrase.
+      const hits = skelLen >= 3 ? _dictPreQuery.filter(w => wordSkel(w).includes(qs))
+        : _dictPreQuery.filter(w => (w.bareWords || w.bare).split(' ').some(x => { const y = x.replace(/[^א-ת]/g, ''); return y.length >= 2 && dictDropsTo(qLetters, y); }));
       if (hits.length) { filtered = hits; _dictSkelQuery = qs; }
     }
   }
@@ -3741,10 +3758,9 @@ function onFilter() {
   const qb = qn.replace(/[^א-ת]/g, '');
   if (_dictSkelQuery) {   // everyday spelling: first a word the query spells with only ו / י added (סוכה → סכה, not
     // יסכה), then any word of the same skeleton, then the rest
-    const dropsTo = (from, to) => { let j = 0; for (const ch of from) { if (j < to.length && ch === to[j]) j++; else if (ch !== 'ו' && ch !== 'י') return false; } return j === to.length; };
     for (const w of filtered) {
       if (wordSkel(w) !== _dictSkelQuery) continue;
-      tier.set(w, dropsTo(qb, (w.bareWords || w.bare).replace(/ /g, '')) ? 0 : 1);
+      tier.set(w, dictDropsTo(qb, (w.bareWords || w.bare).replace(/ /g, '')) ? 0 : 1);
     }
   } else if (qb) {
     const one = !/\s/.test(qn);
@@ -3781,7 +3797,9 @@ function onFilter() {
   document.getElementById('sidebarWordCount').textContent = countText;
   const evNote = document.getElementById('everydayNote');
   if (evNote) {
-    evNote.textContent = _dictSkelQuery ? I18n.t(n === 1 ? 'dictionary.results.count_everyday.one' : 'dictionary.results.count_everyday.other', { count: n.toLocaleString(), query: '\u2068' + q + '\u2069' }) : '';   // the query isolated: a Hebrew word must not turn an English line
+    const evText = _dictSkelQuery ? I18n.t(n === 1 ? 'dictionary.results.count_everyday.one' : 'dictionary.results.count_everyday.other', { count: n.toLocaleString(), query: '\u2068' + q + '\u2069' }) : '';   // the query isolated: a Hebrew word must not turn an English line
+    if (evText && evNote.textContent !== evText) announce(evText);   // said once when it applies: the count alone ("2 words") would not say they are other spellings
+    evNote.textContent = evText;
     evNote.hidden = !_dictSkelQuery;
   }
   updateLenAll();
