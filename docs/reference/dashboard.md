@@ -609,9 +609,63 @@ both feed one `text-shadow`, so a run can wear both, nested either way. Light su
 a dark drop shadow; dark ones (`body.dark`, and always the black Intermission sheet) a neon glow in the
 text's own colour and a light offset. The dark pair is set on the element, out of the print block's token
 remap, so the print block gives `body.dark .fx-glow` / `.fx-shadow` the light pair back: paper from a dark
-page wears the gold halo and the dark shadow, as from a light one. An unrevealed spoiler on a display surface gets `text-shadow: none`
-(it paints even when the text is transparent, so the effect would draw the hidden letters). The buttons'
+page wears the gold halo and the dark shadow, as from a light one. An unrevealed spoiler on a display surface loses the shadow
+(it paints even when the text is transparent, so the effect would draw the hidden letters) — part of the one hiding
+rule, below. The buttons'
 faces are sample letters, so `nameFromTitle` gives them their title as the accessible name.
+
+---
+
+## Message editing — alignment, spoilers, the colour box, browser-written styles (`classroom_dashboard.html`)
+`EDITOR_COMMANDS` builds the toolbar of five editors: the drawer's message editor, each Bulk preset edit card, the
+board's in-place editor, the Intermission section's editor and the Intermission sheet's in-place editor. A change to
+any of the four behaviours below is tried on all five (their text is loose, in a `<div>`, sized, tinted or scaled
+from another base, depending on the editor and on what the teacher did first).
+
+- **Left / Center / Right move lines.** `text-align` acts only on a block, and the first line of a message is loose
+  in its editor: bare text, or text inside a `<font>`, `<b>`, link or spoiler once it has a size, a font, a colour or
+  a plate — an inline element takes the property and ignores it, so an alignment written on the editor's children
+  moved some of the selected lines and not others. `setAlign(dir)` walks the editor into lines (a block with no block
+  inside it, or a run of loose inline nodes ended by a `<br>` or by a block; white space alone is no line), takes the
+  lines the selection touches (a line it only borders is left alone; a caret names the line it stands in), sets
+  `text-align` on a leaf block and gives a loose run a `<div>` of its own carrying it (loose lines that follow each
+  other share one), clears a left-over `text-align` from an inline element, and puts the selection back
+  (`_savedEditorRange` too). An empty editor gets one aligned empty line, which `_dashTextEmpty` still reads as
+  empty. Never `execCommand('justify…')`: its paragraph mover writes the editor's font size into the text (below).
+- **A hidden spoiler is hidden by one rule.** `.spoiler:not(.revealed):not(:is(.editor, .editing) *)` and everything
+  inside it: `color: transparent !important`, no `text-shadow`, a transparent `text-decoration-color`; what is inside
+  also loses its `-webkit-text-fill-color` and its own background (a `<font color>`, a link, a highlight or an inline
+  colour in a spoiler each used to show through). `.spoiler` itself is only the plate. **No rule that matches a
+  spoiler inside an editor declares a colour** — the editors show a spoiler's letters by not being matched by the
+  hiding rule, never by `color: inherit`: the browser copies every property such a rule declares into the text's
+  `style` attribute when it joins two lines or pastes, and a colour written there outranked the board's transparent
+  one. In forced colours the same selector takes `forced-color-adjust: none` and a `CanvasText` plate (the system
+  repaints transparent text in its own text colour, so every hidden word showed). A message saved with such a
+  colour is hidden by the rule as it stands — nothing rewrites a stored message at load.
+- **The colour box is a pen.** A browser's colour control fires `change` only when its popup closes on a value other
+  than the one it opened with, so the box's own colour (black, first; the same colour for a second word) could never
+  be applied. A click on the box paints the selection with the colour the box shows, and a `change` paints the picked
+  one and marks the box (`data-picked`). Until a colour is picked the box shows its editor's own text colour
+  (`penSync`, on the editor's `focusin` and again at the click): painting that changes nothing, where a box left at
+  the control's black would write black into a message at the first click — unseen on the dark board and on the
+  Intermission screen. After a pick, closing the popup with Escape leaves that colour on the selection (Ctrl+Z
+  undoes it).
+- **A style the browser writes by itself is taken out at once.** Joining two lines and pasting make the browser write
+  the editor's own look into `style` attributes — the editor's font size on every word it moved, so a joined line was
+  drawn on the board at the editor's small size; the editor's background behind a word pasted into a tint.
+  `tidyEditorStyles(ed)` runs on every `input` in an editor, in the capture phase on the document (before each
+  editor's own mirror or save, and for cards built later): from each `style` attribute it drops the declarations of
+  `TIDY_PROPS` whose removal leaves the computed value as it was (taken off, compared, the attribute put back as
+  written when anything stays), and a `background-color` equal to the canvas behind the editor. A declaration that
+  changes how the text looks is a teacher's or a pasted document's and stays, as does every `<font>` attribute and
+  class. On the `.im-text` editors alone a size step is a multiple of that surface's base, so the browser rewrites a
+  moved step as the editor's pixels; there a pixel size equal to one of the editor's seven steps (measured by a
+  hidden probe) becomes the step again — the `size` of a `<font>`, or a `<font>` around the element's words — and
+  the caret is put back. An old message carrying such sizes is tidied by its first edit.
+
+The proof is `scripts/loop/probes/S833-dashboard-editors-center-spoiler-pen.mjs`: each bullet has cells that fail on
+the page as it was. The colour popup itself cannot be opened by a headless browser; its two facts above were
+measured in a headed Chrome with real pointer and key input.
 
 ---
 

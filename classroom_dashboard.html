@@ -992,7 +992,7 @@
      drawer's mini rendering (.im-pv-text) share them. */
   #intermissionText.editing { outline: 2px dashed var(--gold); outline-offset: 10px; border-radius: 6px;
     cursor: text; min-width: 2ch; min-height: 1.2em; }
-  #intermissionText.editing .spoiler { background: #c0392b55; color: inherit; cursor: text; user-select: text; }
+  #intermissionText.editing .spoiler { background: #c0392b55; cursor: text; user-select: text; }
   #intermission .im-foot { position: fixed; inset-inline: 0; bottom: 0; padding-block-end: 16px;
     display: flex; align-items: center; justify-content: center; gap: 12px; }
   #intermission.editing .im-foot { display: none; }
@@ -1640,9 +1640,11 @@ html[lang="he"] .hk-subhead{letter-spacing:normal;text-transform:none;}
   .editor:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: -2px; }   /* the suite's focus ring, inside the box (the toolbar sits on its top edge); the border's colour change alone was a 1px hint */
 
   /* ── Spoiler ── */
+  /* The plate. No rule that matches a spoiler inside an editor declares a colour, here or below: when a teacher
+     joins two lines or pastes inside an editor, the browser copies every colour a matching rule declares into the
+     word's own style attribute, and on the board that copy outranked the rule that hid the word. */
   .spoiler {
     background: #111;
-    color: transparent;
     border-radius: 3px;
     cursor: pointer;
     user-select: none;
@@ -1651,13 +1653,31 @@ html[lang="he"] .hk-subhead{letter-spacing:normal;text-transform:none;}
     display: inline-block;
   }
   .spoiler:not(.revealed):hover { background: #333; }
-  .spoiler.revealed { background: rgba(0,0,0,0.08); color: inherit; }
+  .spoiler.revealed { background: rgba(0,0,0,0.08); }
   body.dark .spoiler.revealed { background: rgba(255,255,255,0.08); }
+  /* What hides the word: one rule for every place a spoiler stands, except inside an editor (.editor, or the board's
+     and the sheet's .editing), where it does not match at all. !important and the * are the point: a colour picked
+     for a word inside the spoiler (<font color>), a colour or shadow in a style attribute, a text effect inside or
+     around it, a highlight behind a pasted word — none of them may draw the letters. A revealed spoiler matches
+     nothing here and shows its words in their own colours. */
+  .spoiler:not(.revealed):not(:is(.editor, .editing) *),
+  .spoiler:not(.revealed):not(:is(.editor, .editing) *) * {
+    color: transparent !important; text-shadow: none !important; text-decoration-color: transparent !important;
+  }
+  .spoiler:not(.revealed):not(:is(.editor, .editing) *) * {
+    -webkit-text-fill-color: transparent !important; background-color: transparent !important;
+  }
+  /* Forced colours (Windows High Contrast) repaint every text in the system's text colour, which un-hid every
+     spoiler: there the hidden word keeps the transparent ink above, on a plate in the system's own text colour so it
+     shows on a light theme and a dark one. A revealed spoiler goes back to the system's colours. */
+  @media (forced-colors: active) {
+    .spoiler:not(.revealed):not(:is(.editor, .editing) *) { forced-color-adjust: none; background-color: CanvasText !important; }
+  }
   /* In the editor, always show spoiler text so teacher can read/edit it. The Bulk preset edit cards are editors of the
      same message: unnamed here (an id, to outrank the hover rule above), a card showed a spoiler as a blank black bar
      whose words the teacher could not read while editing them, and its links in the browser's blue, 1.99:1 on the
      dark editor. */
-  #dashEditor .spoiler, #bpeCards .bpe-editor .spoiler { background: #c0392b33; color: inherit; cursor: text; user-select: text; }
+  #dashEditor .spoiler, #bpeCards .bpe-editor .spoiler { background: #c0392b33; cursor: text; user-select: text; }
   /* Links */
   #dashEditor a, #bpeCards .bpe-editor a, .dash-text-display a { color: #8a6216; text-decoration: underline; cursor: pointer; }   /* darker gold: AA text contrast on cream */
   body.dark #dashEditor a, body.dark #bpeCards .bpe-editor a, body.dark .dash-text-display a { color: var(--gold-light); }
@@ -1672,9 +1692,8 @@ html[lang="he"] .hk-subhead{letter-spacing:normal;text-transform:none;}
   .fx-glow, .fx-shadow { text-shadow: var(--fx-shadow, 0 0 transparent), var(--fx-glow, 0 0 transparent); }
   body.dark .fx-glow { --fx-glow: 0 0 0.05em currentColor, 0 0 0.22em currentColor, 0 0 0.55em currentColor; }   /* the Intermission words repeat these two under .im-text below */
   body.dark .fx-shadow { --fx-shadow: 0.06em 0.07em 0 rgba(255, 255, 255, 0.3); }
-  /* A hidden spoiler stays hidden: text-shadow paints even when the text itself is transparent, so an
-     effect inside (or around) an unrevealed spoiler would draw its letters. Editors show spoilers anyway. */
-  .dash-text-display:not(.editing) .spoiler:not(.revealed), .dash-text-display:not(.editing) .spoiler:not(.revealed) * { text-shadow: none; }
+  /* (An effect inside or around an unrevealed spoiler draws nothing: the spoiler's hiding rule above takes the
+     text-shadow too, which paints even when the text itself is transparent.) */
 
   /* ── The Intermission words, on two surfaces: the sheet's #intermissionText and the settings drawer's mini
      rendering (.im-pv-text). Typography, the <font size> scale off --im-size, links, spoilers (the board's #111
@@ -1699,7 +1718,6 @@ html[lang="he"] .hk-subhead{letter-spacing:normal;text-transform:none;}
   .im-text .spoiler.revealed, body.dark .im-text .spoiler.revealed { background: rgba(255,255,255,0.12); }
   .im-text .fx-glow { --fx-glow: 0 0 0.05em currentColor, 0 0 0.22em currentColor, 0 0 0.55em currentColor; }
   .im-text .fx-shadow { --fx-shadow: 0.06em 0.07em 0 rgba(255, 255, 255, 0.3); }
-  .im-text:not(.editing) .spoiler:not(.revealed), .im-text:not(.editing) .spoiler:not(.revealed) * { text-shadow: none; }
   /* The drawer's mini rendering: a 16:9 black card that is a size container, so the words scale with it the way the
      sheet's scale with the screen (11cqmin ↔ 11vmin, 92cqw ↔ 92vw). Container units measure the container's
      CONTENT box, so the card carries no padding (measured: 3.3% block padding shrank the words by 12%); the 1px
@@ -1714,7 +1732,7 @@ html[lang="he"] .hk-subhead{letter-spacing:normal;text-transform:none;}
      white centred words and the <font size> steps off a readable --im-size. Spoilers show their words while editing, as
      in the other editors. The id beats .editor's cream plate and dark mode's navy one. */
   #intermissionEditor { --im-size: 1.15rem; background: #000; color: #fff; padding: 10px 12px; }
-  #intermissionEditor .spoiler { background: #c0392b55; color: inherit; cursor: text; user-select: text; }
+  #intermissionEditor .spoiler { background: #c0392b55; cursor: text; user-select: text; }
 
   /* ───── Font selector ───── */
   .font-options { display: flex; flex-direction: column; gap: 4px; }
@@ -2182,7 +2200,7 @@ html[lang="he"] .hk-subhead{letter-spacing:normal;text-transform:none;}
     box-shadow: var(--shadow-md); border: 1px solid var(--border); border-radius: 8px; background: var(--white); }
   body.dark .inplace-toolbar { background: var(--navy-deep); }
   .dash-text-display.editing { outline: 2px dashed var(--gold); outline-offset: 4px; border-radius: 6px; min-height: 1.4em; cursor: text; }
-  .dash-text-display.editing .spoiler { background: #c0392b33; color: inherit; cursor: text; user-select: text; }
+  .dash-text-display.editing .spoiler { background: #c0392b33; cursor: text; user-select: text; }
   /* Empty-state affordance: when the message surface is on but blank, invite the teacher to add text
      (the whole strip is click-to-edit). Placeholder text comes from data-i18n-placeholder → the
      `placeholder` attribute. Hidden while editing and in fullscreen (projected) so students never see
@@ -11669,6 +11687,104 @@ else ivritInit();
     document.execCommand(cmd, false, val);
     syncActive();
   }
+  // ── The colour box shows what it paints ──
+  // Until a teacher picks a colour on a toolbar, its box shows the text colour of the editor it serves: navy on the
+  // light board, pale on the dark one, white on the Intermission screen. Painting that changes nothing on ordinary
+  // text (the browser drops a colour equal to the one inherited), where a box left at the control's black would have
+  // written black into the message at the first click: unseen on the light board, unreadable on the dark one.
+  function penSync(box, ed) {
+    if (!box || !ed || box.dataset.picked) return;
+    const m = /^rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?\)$/.exec(getComputedStyle(ed).color);
+    if (m && (m[4] === undefined || +m[4] === 1)) box.value = '#' + [m[1], m[2], m[3]].map(v => (+v).toString(16).padStart(2, '0')).join('');
+  }
+  // The box is brought up to date when its editor takes the focus (the click on the box does it again, for a theme
+  // switched or an edit begun since): a drawer editor and a bulk card name their toolbar by data-editor, the board
+  // and the Intermission sheet share the floating one.
+  document.addEventListener('focusin', e => {
+    const ed = e.target;
+    if (!(ed && ed.nodeType === 1 && ed.isContentEditable && ed.matches('.editor, .editing'))) return;
+    const tb = ed.matches('.editor') ? document.querySelector('.editor-toolbar[data-editor="' + CSS.escape(ed.id) + '"]') : document.getElementById('inplaceToolbarCmds');
+    penSync(tb && tb.querySelector('.ed-color'), ed);
+  }, true);
+  // ── Styles the browser writes by itself ──
+  // Joining two lines (Backspace at a line's start, Delete at its end) and pasting make the browser copy the editor's
+  // own look into the text's style attributes: the editor's font size on every word it moved, the editor's background
+  // behind a word pasted into a spoiler. In the editor that changes nothing, which is the trouble: the board's base
+  // size is the Display size and the Intermission sheet's a tenth of the screen, so a joined line was drawn there at
+  // the editor's 15px. After every edit, each such declaration that changes nothing in the editor is dropped (taken
+  // off, the computed value compared, put back if it moved; a background, when it is the editor's own canvas), so
+  // the board shows what the editor shows. What a teacher chose is a <font> attribute or a class, never touched.
+  // On the Intermission surfaces alone a size step is not the browser's own: .im-text font[size] makes each a multiple
+  // of that surface's base size, so there the browser rewrites a moved or pasted step as the editor's pixels (40px in
+  // the drawer, where the projected step is a fifth of the screen). A pixel size that is exactly one of the editor's
+  // seven steps goes back to being the step: the size attribute of a <font>, or a <font> around the element's words.
+  const TIDY_PROPS = ['font-size', 'color', 'font-family', 'font-weight', 'font-style', 'line-height'];
+  function tidyEditorStyles(ed) {
+    let canvas = 'rgba(0, 0, 0, 0)';                       // the first background behind the editor that paints
+    for (let n = ed; n && n.nodeType === 1; n = n.parentElement) {
+      const c = getComputedStyle(n).backgroundColor;
+      if (c && c !== 'transparent' && c !== 'rgba(0, 0, 0, 0)') { canvas = c; break; }
+    }
+    const scaled = ed.matches('.im-text');
+    let steps = null;                                      // this editor's seven sizes in px, measured when first needed
+    const stepOf = px => {
+      if (!steps) {
+        const probe = document.createElement('span');
+        probe.style.cssText = 'position:absolute;visibility:hidden;pointer-events:none';
+        probe.innerHTML = [1, 2, 3, 4, 5, 6, 7].map(n => '<font size="' + n + '">x</font>').join('');
+        ed.appendChild(probe);
+        steps = Array.prototype.map.call(probe.children, f => parseFloat(getComputedStyle(f).fontSize));
+        probe.remove();
+      }
+      return steps.findIndex(v => Math.abs(v - px) < 0.02) + 1;
+    };
+    const sel = window.getSelection(), live = sel && sel.rangeCount && ed.contains(sel.anchorNode) && ed.contains(sel.focusNode)
+      ? [sel.anchorNode, sel.anchorOffset, sel.focusNode, sel.focusOffset] : null;
+    const moved = new Map();                               // an element whose words went into a new <font> → that <font>
+    ed.querySelectorAll('[style]').forEach(el => {
+      const st = el.style, text = el.getAttribute('style'), drop = [];
+      let kept = false;
+      for (const prop of TIDY_PROPS) {
+        if (!st.getPropertyValue(prop)) continue;
+        const was = getComputedStyle(el).getPropertyValue(prop);
+        st.removeProperty(prop);
+        if (getComputedStyle(el).getPropertyValue(prop) === was) drop.push(prop); else kept = true;
+      }
+      if (st.backgroundColor && getComputedStyle(el).backgroundColor === canvas) drop.push('background-color');
+      if (kept) el.setAttribute('style', text);            // put the attribute back as it was written, then take
+      drop.forEach(prop => st.removeProperty(prop));       // out only what changed nothing (the rest keeps its order)
+      if (scaled && /px$/.test(st.fontSize) && !Array.prototype.some.call(el.childNodes, n => n.nodeType === 1 && ALIGN_BLOCK.test(n.nodeName))) {
+        const step = stepOf(parseFloat(getComputedStyle(el).fontSize));
+        if (step) {
+          st.removeProperty('font-size');
+          if (el.nodeName === 'FONT') el.setAttribute('size', step);
+          else {
+            const font = document.createElement('font'); font.setAttribute('size', step);
+            while (el.firstChild) font.appendChild(el.firstChild);
+            el.appendChild(font); moved.set(el, font);
+          }
+        }
+      }
+      if (!el.getAttribute('style')) el.removeAttribute('style');
+    });
+    // Moving the words takes the caret out of them: put it back in the same text, at the same place.
+    if (moved.size && live) { try { sel.setBaseAndExtent(moved.get(live[0]) || live[0], live[1], moved.get(live[2]) || live[2], live[3]); } catch (e) {} }
+  }
+  // Capture phase, on the document: before every editor's own input handler mirrors or saves the text (the drawer's
+  // inline oninput, a bulk card's, the Intermission editors', the board's), and for the cards built later.
+  document.addEventListener('input', e => {
+    const ed = e.target;
+    if (ed && ed.nodeType === 1 && ed.isContentEditable && ed.matches('.editor, .editing')) tidyEditorStyles(ed);
+  }, true);
+  // Left / Center / Right move LINES. text-align only acts on a block, and the first line a teacher types is loose in
+  // the editor: bare text, or text inside a <font>, <b> or <span> once it has a size, a font, a colour or a spoiler
+  // (an inline element takes the property and ignores it). So every line the selection touches is either a block
+  // with no block inside it, which takes the alignment itself, or a run of loose inline content, which gets a <div>
+  // of its own (a <br> ends a loose line; a paragraph's soft breaks stay with their paragraph). A line the
+  // selection only borders — it ends at the start of the next one — is left alone, and the selection is put back.
+  // Never document.execCommand('justify…'): it moves a loose paragraph into its <div> through the browser's
+  // paragraph mover, which writes the editor's own font size (and a spoiler's colour) into the text.
+  const ALIGN_BLOCK = /^(DIV|P|UL|OL|LI|BLOCKQUOTE|H[1-6]|HR)$/;
   function setAlign(dir) {
     restoreEditorFocus();
     const ed = activeEditor();
@@ -11677,49 +11793,73 @@ else ivritInit();
     const sel = window.getSelection();
     if (!sel || !sel.rangeCount) return;
     const range = sel.getRangeAt(0);
-
-    // Return the direct child of `ed` that contains `node`
-    function editorBlock(node) {
-      let n = node.nodeType === Node.TEXT_NODE ? node.parentNode : node;
-      while (n && n.parentNode !== ed) n = n.parentNode;
-      return (n && n !== ed) ? n : null;
+    if (!ed.contains(range.commonAncestorContainer)) return;
+    const isBlock = n => n.nodeType === 1 && ALIGN_BLOCK.test(n.nodeName);
+    const leaf = box => box !== ed && !Array.prototype.some.call(box.childNodes, isBlock);
+    const childIndex = n => Array.prototype.indexOf.call(n.parentNode.childNodes, n);
+    // Every line in document order: its box (the editor or a block) and the sibling nodes that make it up.
+    const lines = [];
+    (function walk(box) {
+      let run = [];
+      const flush = () => { if (run.some(n => n.nodeType !== 3 || n.textContent.trim())) lines.push({ box, nodes: run }); run = []; };   // loose white space between blocks is no line
+      for (const n of Array.from(box.childNodes)) {
+        if (isBlock(n)) { flush(); walk(n); }
+        else { run.push(n); if (n.nodeName === 'BR') flush(); }
+      }
+      flush();
+      if (box !== ed && !box.childNodes.length) lines.push({ box, nodes: [] });   // an empty block is still a line
+    })(ed);
+    const lr = document.createRange();
+    const span = L => { if (L.nodes.length) { lr.setStartBefore(L.nodes[0]); lr.setEndAfter(L.nodes[L.nodes.length - 1]); } else lr.selectNodeContents(L.box); return lr; };
+    const holdsCaret = L => span(L).comparePoint(range.startContainer, range.startOffset) === 0;
+    let touched = range.collapsed ? [] : lines.filter(L => {
+      span(L);
+      if (range.compareBoundaryPoints(Range.END_TO_START, lr) > 0 || range.compareBoundaryPoints(Range.START_TO_END, lr) < 0) return false;   // the selection starts after the line, or ends before it
+      const s = range.compareBoundaryPoints(Range.START_TO_START, lr), e = range.compareBoundaryPoints(Range.END_TO_END, lr);
+      if (s <= 0 && e >= 0) return true;                                           // the whole line is selected (an empty line too)
+      const o = document.createRange();
+      if (s <= 0) o.setStart(lr.startContainer, lr.startOffset); else o.setStart(range.startContainer, range.startOffset);
+      if (e >= 0) o.setEnd(lr.endContainer, lr.endOffset); else o.setEnd(range.endContainer, range.endOffset);
+      return o.toString() !== '';                                                   // some of its text is selected, not only its edge
+    });
+    // A caret (or a selection that holds no text) names the line it stands in: the later one where two meet (after
+    // a <br> the caret shows on the next line), else the next line down, else the last line.
+    if (!touched.length && lines.length) {
+      touched = lines.filter(holdsCaret).slice(-1);
+      if (!touched.length) touched = [lines.find(L => span(L).comparePoint(range.startContainer, range.startOffset) < 0) || lines[lines.length - 1]];
     }
-
-    const startBlock = editorBlock(range.startContainer);
-    // When a drag-selection ends between block children, endContainer is the
-    // editor element itself and endOffset is the index of the next child.
-    // The last *included* child is at endOffset-1.
-    let endBlock = editorBlock(range.endContainer);
-    if (!endBlock && range.endContainer === ed) {
-      const idx = range.endOffset - 1;
-      if (idx >= 0) endBlock = ed.childNodes[idx];
-    }
-
-    if (!startBlock) {
-      // Bare text with no block wrapper — wrap everything once
+    // The selection's two ends, held by nodes that survive the regrouping: a text node keeps its offset, a
+    // position between children is remembered by the child it stands before (or after).
+    const pin = (node, off) => node.nodeType !== 1 ? { node, off } : node.childNodes[off] ? { before: node.childNodes[off] }
+      : node.lastChild ? { after: node.lastChild } : { node, off: 0 };
+    const unpin = q => q.before ? [q.before.parentNode, childIndex(q.before)] : q.after ? [q.after.parentNode, childIndex(q.after) + 1] : [q.node, q.off];
+    let from = pin(range.startContainer, range.startOffset), to = pin(range.endContainer, range.endOffset);
+    if (!lines.length) {
+      // An empty message: one aligned line with the caret in it, so what is typed next is aligned.
       const div = document.createElement('div');
       div.style.textAlign = alignVal;
-      while (ed.firstChild) div.appendChild(ed.firstChild);
+      div.appendChild(document.createElement('br'));
       ed.appendChild(div);
-      syncActive();
-      return;
+      from = to = { node: div, off: 0 };
     }
-
-    // Align every direct child of the editor between start and end
-    const children = Array.from(ed.childNodes);
-    const from = children.indexOf(startBlock);
-    const to   = endBlock ? children.indexOf(endBlock) : from;
-    for (let i = Math.min(from, to); i <= Math.max(from, to); i++) {
-      const child = children[i];
-      if (child.nodeType === Node.ELEMENT_NODE) {
-        child.style.textAlign = alignVal;
-      } else if (child.nodeType === Node.TEXT_NODE && child.textContent.trim()) {
-        const div = document.createElement('div');
-        div.style.textAlign = alignVal;
-        ed.insertBefore(div, child);
-        div.appendChild(child);
-      }
+    let group = null;                                                               // loose lines that follow each other share one new <div>
+    for (const L of touched) {
+      // An earlier press may have left the property on an inline element, where it does nothing.
+      L.nodes.forEach(n => { if (n.nodeType === 1 && n.style && n.style.textAlign) { n.style.textAlign = ''; if (!n.getAttribute('style')) n.removeAttribute('style'); } });
+      if (leaf(L.box)) { L.box.style.textAlign = alignVal; group = null; continue; }
+      if (group && group.box === L.box && group.div.nextSibling === L.nodes[0]) { L.nodes.forEach(n => group.div.appendChild(n)); continue; }
+      const div = document.createElement('div');
+      div.style.textAlign = alignVal;
+      L.box.insertBefore(div, L.nodes[0]);
+      L.nodes.forEach(n => div.appendChild(n));
+      group = { box: L.box, div };
     }
+    try {
+      const r = document.createRange();
+      r.setStart(...unpin(from)); r.setEnd(...unpin(to));
+      sel.removeAllRanges(); sel.addRange(r);
+      _savedEditorRange = r.cloneRange();
+    } catch (e) {}
     syncActive();
   }
   function insertLink() {
@@ -11833,7 +11973,12 @@ else ivritInit();
       else if (c.type === 'color') {
         node = document.createElement('input'); node.type = 'color'; node.className = 'ed-color'; node.title = I18n.t(c.titleKey);
         node.setAttribute('aria-label', node.title);
-        node.addEventListener('change', e => c.run(e.target.value));
+        // The box is a pen: a click paints the selection with the colour it shows, then the picker opens. 'change' alone
+        // fires only when the picker closes on a colour other than the one it opened with, so the colour the box
+        // already showed (black, on a fresh toolbar) and the same colour for a second word did nothing; it stays for a
+        // colour picked there, and marks the box as the teacher's own (penSync).
+        node.addEventListener('click', () => { penSync(node, activeEditor()); c.run(node.value); });
+        node.addEventListener('change', () => { node.dataset.picked = '1'; c.run(node.value); });
       } else if (c.type === 'size') {
         node = document.createElement('select'); node.className = 'ed-select'; node.title = I18n.t(c.titleKey);
         node.setAttribute('aria-label', node.title);
