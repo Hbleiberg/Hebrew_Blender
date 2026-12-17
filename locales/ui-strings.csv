@@ -878,7 +878,7 @@ dictionary.filters.era_head,Era,תקופה,era subheading,
 dictionary.filters.era_modern,Modern,מודרנית,era checkbox,
 dictionary.filters.hide_no_vowels,Hide words with no vowels,הסתרת מילים ללא ניקוד,vowel filter checkbox,
 dictionary.filters.must_vowel,Every word must have:,כל מילה חייבת לכלול:,vowel panel: label of the menu of one vowel every word contains (this week's vowel),
-dictionary.filters.must_vowel_any,Any vowel (off),כל ניקוד (כבוי),must-have-vowel menu: the off option,
+dictionary.filters.must_vowel_any,Any vowel (off),כל תנועה (כבוי),must-have-vowel menu: the off option,
 dictionary.filters.len_2,2-Letter,2 אותיות,word-length checkbox,
 dictionary.filters.len_3,3-Letter,3 אותיות,word-length checkbox,
 dictionary.filters.len_4,4-Letter,4 אותיות,word-length checkbox,
@@ -5387,7 +5387,7 @@ worksheet.layout.title,Title,כותרת,layout option label,
 worksheet.layout.title_aria,Worksheet title,כותרת דף העבודה,input aria-label,
 worksheet.layout.total_blends,Total Blends,סך הצירופים,layout option label,
 worksheet.layout.versions,versions,גרסאות,count suffix,
-worksheet.layout.class_names_capped,A Class Set holds {max} versions: the first {max} students get one.,ערכת כיתה מכילה {max} גרסאות: {max} התלמידים הראשונים מקבלים אחת.,Generator: under the class-list names note when a class has more students than a Class Set holds,
+worksheet.layout.class_names_capped,A Class Set holds {max} versions: the first {max} students get one.,סט כיתתי מכיל {max} גרסאות: {max} התלמידים הראשונים מקבלים גרסה.,Generator: under the class-list names note when a class has more students than a Class Set holds,
 worksheet.letters.combos,{count} possible combinations,{count} צירופים אפשריים,letters panel count,
 worksheet.letters.first_letter,First Letter,אות ראשונה,lock position label,
 worksheet.letters.lock_letters,Lock Letters,נעילת אותיות,section label,
@@ -8205,8 +8205,8 @@ shared.classes.unnamed,a student without a name,תלמיד ללא שם,Shared ro
 shared.classes.near,"Two classes are named “{name}”. They were not joined automatically; merge them if they are the same class.","שתי כיתות נקראות ”{name}“. הן לא אוחדו אוטומטית; אפשר למזג אותן אם זו אותה כיתה.",Shared roster editor: one-time notice about a Dashboard class and a Name Tags list with the same name,shared; js/ivrit-classes.js
 shared.classes.near_merge,Merge them,למזג אותן,Shared roster editor: button in the notice,shared; js/ivrit-classes.js
 shared.classes.near_keep,Keep both,להשאיר את שתיהן,Shared roster editor: button in the notice,shared; js/ivrit-classes.js
-shared.classnames.fill,Fill in names?,למלא שמות?,"Coloring-sheet print popups (Parsha Emojis, Letter Learner, Holiday Guide): checkbox that shows the class menu",shared
-shared.classnames.label,Names from a class list,שמות מרשימת כיתה,"Coloring-sheet print popups (Parsha Emojis, Letter Learner, Holiday Guide): label of the class menu",shared; js/ivrit-classes.js
+shared.classnames.fill,Fill in names?,למלא שמות?,"Coloring-sheet print popups (Parsha Emojis, Letter Learner, Holiday Guide) and the generator's Class Set: checkbox that shows the class menu",shared
+shared.classnames.label,Names from a class list,שמות מרשימת כיתה,"Coloring-sheet print popups (Parsha Emojis, Letter Learner, Holiday Guide) and the generator's Class Set: label of the class menu",shared; js/ivrit-classes.js
 shared.classnames.none,No names (a blank line),בלי שמות (קו ריק),Coloring-sheet class menu: first option (print the Name line blank),shared; js/ivrit-classes.js
 shared.classnames.option.one,{name} (1 student),{name} (תלמיד אחד),Coloring-sheet class menu: a class with one named student,plural; {name} is the class's name
 shared.classnames.option.other,{name} ({count} students),{name} ({count} תלמידים),Coloring-sheet class menu: a class and its count of named students,plural; {name} is the class's name

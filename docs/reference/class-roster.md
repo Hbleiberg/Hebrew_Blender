@@ -321,7 +321,36 @@ which name (the other one when that is empty; a student with neither is left out
 - **The copies follow the class.** On Parsha Emojis and the Letter Learner the Copies field shows the student count
   and is disabled; *Collated sets* gives each child one pile, *Grouped* runs each page's pile in class order. The
   Holiday Guide, which has no copies, prints each student's set in turn. The preview shows the first child's name.
-- **The Name line prints whenever names do**, whether or not its own checkbox is ticked.
+  **The field is written only when names go on (the class size) and when they go off (the teacher's own count
+  again)** — the menu's sync runs on every keystroke in the field, and a write there on each run put the saved count
+  back over a cleared field or a "50" being typed. A class may be larger than the field's own maximum: every student
+  still gets a sheet.
+- **A name's `he` flag is its direction on the page, and the first letter decides it** (`sheetIsHeb`, as
+  `dir="auto"` would): the line's `lang` / `dir` follow it. A test for "any Hebrew character" set "O׳Brien Sarah"
+  and "David ״Dudi״ Cohen" right to left, where they print as "Brien Sarah׳O" and "Cohen ״Dudi״ David" — a geresh
+  typed on a Hebrew keyboard is not a Hebrew name. The name splitter's `HEB_RE` is letters only for the same reason,
+  and `sheetNames`' patterns never share its variable (`smoke-classes` pins both).
+- **The Name line prints whenever names do**, whether or not its own checkbox is ticked. The Letter Learner's sheet
+  builder also draws the letter card's own Coloring tab, so the bulk run tells it (`llCsBuildSheet`'s `named`
+  argument): a builder that asked "are names on?" by itself gave the card's sheet behind the popup a Name line its
+  own checkbox had switched off.
+- **A name stands beside the "Name" label, whichever way it reads.** The filled line keeps its own `dir` (the
+  name's) and takes `text-align: match-parent` (with the `-webkit-` form before it), so it starts where the sheet's
+  own text starts; with `text-align: start` a Hebrew name on an English sheet stood at the far end of the line, an
+  English one on a Hebrew sheet likewise. The generator's `.ws-field-named` carries the same pair (§6.7).
+- **The class menu reads from the chosen class's first letter.** `fillClassMenu` gives each option a `data-dir`
+  (`rtl` for a Hebrew first letter, `ltr` for any other letter, none when the name has no letter) and sets the
+  select's `dir` from the chosen option, at fill time and on every change (`classMenuDir`; one listener per menu) —
+  a closed select clips at its inline end, so in an English UI a long Hebrew class name showed only its last words,
+  and a Hebrew UI did the same to an English one. *No names* and a name without letters leave the attribute off.
+- **An option's words keep their own order in it.** The text is "{name} ({count} students)": the name is the
+  teacher's, the rest the UI's, and a menu that reads the name's way would lay the UI's words out backwards (a Hebrew
+  class in the English UI read "(students 3)"). `classOptionText` builds the sentence around a placeholder, wraps the
+  UI's words on either side of the name in a first-strong isolate (U+2068 … U+2069, the spaces left outside) and puts
+  the name in last — so a class named "{count}" stays that, and the name stays the first character of the option
+  (typing a letter on the closed menu still jumps to that class; a leading bidi control would stop it). Each option
+  also carries its own `dir` — its name's, or the UI's (`<html dir>`) for *No names* and a name without letters — so
+  every row of the open list reads its own class's way whichever class is chosen. `smoke-classes` pins the text.
 - **Sync.** Parsha Emojis and the Letter Learner pass `alsoPull: ['Classes']`, `merges.class` and the
   `class` / `retired` branch of `onLocalChanged` (§4), so a class made on another device is there. The Holiday Guide
   has no account layer and reads this device's copy only.
@@ -338,9 +367,20 @@ per name) in place of its "Version A" label, and the answer key's version label 
 
 - **Never stored**, as §6.6: the checkbox, class and name choice last while the page is open. While names are on,
   `getSettings().classSetCount` reports the count from before the class was chosen (`_gnPrevCount`), so a preset,
-  the remembered setup, a link or a file never carries a class's size; unticking puts that count back.
+  the remembered setup, a link or a file never carries a class's size; unticking puts that count back. A restore
+  while names are on puts its count there too, to wait for the untick — only when it is a number, by
+  `applyNumberValue`'s own test; anything else goes through `applyNumberValue` as on any restore (kept raw, it was
+  saved back with the remembered setup as `"[object Object]"`).
+- **The browser must not restore the two controls either.** `#gnFill` and `#classSetCount` carry
+  `autocomplete="off"`: a browser that restores form fields (history Back without the page cache; a reload, in some
+  browsers) brought the checkbox back ticked with no menu under it and the class's size back into the count field as
+  if the teacher had typed it — and the next save kept it. The three popups of §6.6 need nothing: each opening resets
+  its own controls.
 - **Sync** as §6.6's two account pages: `alsoPull: ['Dictionary', 'Classes']`, `merges.class`, the `class` /
-  `retired` branch of `onLocalChanged`; `IvritClasses.onChange` rebuilds the menu and the sheet.
+  `retired` branch of `onLocalChanged` (`smoke-sync`'s generator reload lists `Classes` with its own tools).
+  `IvritClasses.onChange` rebuilds the menu and, when the names moved, the sheet: it compares with the names the
+  controls last stood for (`_gnSig`, set by `gnSync`), never with a fresh read — by the time the listener runs the
+  store already holds the change, and a fresh read compared with itself left a removed student's sheet on screen.
 
 ## 7. Existing data
 
