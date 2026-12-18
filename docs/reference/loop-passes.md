@@ -258,9 +258,14 @@ keeps the static `CORE_ASSETS` and `?v=` history census, B/I keep load gates wit
 Nothing else re-runs an issue-specific page-layer probe (A re-checks pattern classes over the delta; the
 backend smokes' D-scenarios cover sync fixes). A fix commits its probe as
 `scripts/loop/probes/S<N>-<slug>.mjs` on the shared harness **only when no smoke scenario or ACTIVE
-pattern row covers it**; `node scripts/loop/regress.mjs --last 2` runs in session-start step 4 on HEAD
-beside its `git archive <fix>^` control; a probe needing the `--sdk` build, web fonts or Pyodide skips
-loudly; a failure is a P2 ahead of the rotation pass.
+pattern row covers it**; `node scripts/loop/regress.mjs` (`--last 2` by default) runs in session-start
+step 4 on the working tree, in the background; a probe needing the `--sdk` build, web fonts or Pyodide skips
+loudly; a failure is a P2 ahead of the rotation pass, printed with the commit that added the probe and its
+control (the probe on `git archive <that commit>^`, where it should fail). A failing probe means one of two
+things, and the control tells them apart: the page regressed (fix the page), or the page moved on and took
+the probe's handle with it (re-true the probe to the page as it is now — first asking whether what it
+guarded still holds there; never weaken it to pass). A probe that only fails beside another browser is
+reported as flaky under load, not as a failure.
 
 ## Micro-feature track (an iteration type, not a pass)
 - **Source:** only the ledger's Feature seeds (from pass H or explicit human request). Never invent one.
