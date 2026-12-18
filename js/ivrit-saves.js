@@ -3017,6 +3017,14 @@
           return seqMap(localItems(entry), function (it) {
             var mem = memOf(tool, entry.kind, it.name);
             if (!mem) return Promise.resolve();
+            // A settings row stripped down to its per-device fields (the tab that pressed Sign out already took the
+            // rest away) holds nothing of the account's: it is no change made here, so no memory is kept for it — a
+            // following tab once wrote the memory back, its page then stored its defaults, and the next sign-in sent
+            // those defaults up over the account (Schedule Sync off, the colour coding gone).
+            if (entry.shape === 'single' && entry.omit && entry.omit.length) {
+              var travelling = project(entry, it.value);
+              if (isPlainObject(travelling) && !Object.keys(travelling).length) { metaDelete(uid, tool, entry.kind, it.name); return Promise.resolve(); }
+            }
             return hashItem(entry, it.value).then(function (h) {
               if (h !== mem.h) {
                 var seenH = seenHashOf(tool, entry.kind, it.name);

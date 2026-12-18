@@ -4374,8 +4374,9 @@ const ICON_RESET_SM = '<svg class="hi hi-sm hi-reset" viewBox="0 0 24 24" width=
     saveSettingsToStorage();
   }
   let _frPrevFocus = null;
-  // The starter card opened by itself on a signed-in first visit, before the account's settings were known (a slow
-  // listing): if they land while it is still open it closes, and a starter is never applied over them.
+  // The starter card opened by itself on a first visit — signed in, before the account's settings were known (a slow
+  // listing), or signed out (a sign-in may follow while it is open): if the account's settings land while it is still
+  // open it closes, and a starter is never applied over them.
   let _frAutoOpened = false;
   function frAccountHasSettings() {
     try { const p = window.IvritSaves && IvritSaves.lastPlan && IvritSaves.lastPlan('Dashboard'); return !!(p && p.rows && p.rows.some(r => r.kind === 'settings' && r.cloud)); } catch (e) { return false; }
@@ -13095,7 +13096,7 @@ async function onUploadEngFontPick(input){
     if (_linkPanel) { const go = () => openSettingsAtPanel(_linkPanel); if (window.I18n) I18n.ready.then(go, go); else go(); }
     if (isFirstVisit && !_linkPanel && !localStorage.getItem('hebrewDashboard_setupSeen')) {
       const pending = !!(window.IvritAccount && typeof IvritAccount.hasStoredSession === 'function' && IvritAccount.hasStoredSession() && window.IvritSaves);
-      if (!pending) openFirstRun();
+      if (!pending) { _frAutoOpened = true; openFirstRun(); }   // signed out: a sign-in while it is open closes it too (frAccountLanded)
       else {
         let decided = false;
         const decide = (landed) => { if (decided) return; decided = true; if (!landed && !localStorage.getItem('hebrewDashboard_setupSeen')) { _frAutoOpened = true; openFirstRun(); } };

@@ -77,7 +77,8 @@
  *      in the stored blob; every travelling field leaves.
  *  D7. Tab B changes a setting and tab A signs out inside B's 2 s debounce → A's sign-out flush sends the change
  *      B saved (A writes no older copy of its own over it), nothing is sent after the logout, the device copy goes
- *      with the rest of what the account holds, and the next sign-in PATCHes the row and brings the change back.
+ *      with the rest of what the account holds (B keeps no record for the row A stripped), and the next sign-in
+ *      downloads the row and brings the change back.
  *  D8. The Torah Trainer's "Reset all settings" (confirmed) → a PATCH of the settings row carrying the defaults,
  *      no DELETE.
  *  D9. A first sign-in whose account settings replace the device's own: ivritSuite_replaced keeps the device's
@@ -179,6 +180,12 @@
  *      a page left open while another device chose a prayer keeps the one picked on it; a fresh load still opens
  *      the prayer the account holds.
  *  D47. The same on the Torah Trainer, whose reading is the parasha with its portion, custom range and holiday.
+ *  D48. A button sign-out, then a sign-in on the same device (a reload, the emailed code with no reload, a period on
+ *       the board, the starter card a signed-out visit opens skipped or used before or after): the board gets Schedule
+ *       Sync and its colour coding back and the account keeps them. Then the board open in one tab while the hub signs
+ *       out and in again: the board tab, which only follows (its copy already stripped by the hub), keeps no memory for
+ *       its settings — once it wrote one back, stored its signed-out defaults and the next sign-in sent them up over the
+ *       account — and it reloads signed in when the hub signs in.
  */
 import pkg from '/opt/node22/lib/node_modules/playwright/index.js';
 import { spawn } from 'node:child_process';
@@ -266,6 +273,8 @@ class FakeCloud {
       if (m === 'PUT' && entry.body && entry.body.data) this.user.user_metadata = Object.assign({}, this.user.user_metadata, entry.body.data);
       return json(200, this.user);
     }
+    if (url.pathname.endsWith('/auth/v1/otp')) { this.log.push({ m, kind: 'otp' }); return json(200, {}); }
+    if (url.pathname.endsWith('/auth/v1/verify')) { this.log.push({ m, kind: 'verify' }); return json(200, Object.assign({ expires_in: 3600 }, SESSION, { user: this.user })); }
     if (url.pathname.endsWith('/auth/v1/token')) return json(200, Object.assign({ expires_in: 3600 }, SESSION, { user: this.user }));
     if (url.pathname.endsWith('/auth/v1/logout')) {
       this.log.push({ m, kind: 'logout', status: this.failLogout ? 500 : 204 });
@@ -1270,7 +1279,10 @@ try {
       const s = JSON.parse(localStorage.getItem('hebrewDashboard_settings') || '{}'), m = JSON.parse(localStorage.getItem('ivritSuite_syncMeta2') || '{}');
       return { status: IvritAccount.status(), location: s.location, mem: ((((m.users || {})[UID] || {}).Dashboard || {}).settings || {}).default || null };
     }, UID);
-    check("D7: signed out, the device copy went with what the account holds (the change is in the account) and the sync memory keeps a record for that row", bNow.status === 'anonymous' && bNow.location !== 'Tiberias' && !!bNow.mem && bNow.mem.id === row.id, JSON.stringify(Object.assign(bNow, { warnings: A.warnings.concat(B.warnings) })));
+    // Tab A stripped the row before B followed, so B holds only its per-device fields: nothing of the row is B's own
+    // change, and B keeps no record for it (a record kept here once made the next sign-in send the signed-out
+    // defaults up as "changed here" — D48)
+    check("D7: signed out, the device copy went with what the account holds (the change is in the account) and the sync memory keeps no record for that row", bNow.status === 'anonymous' && bNow.location !== 'Tiberias' && !bNow.mem, JSON.stringify(Object.assign(bNow, { warnings: A.warnings.concat(B.warnings) })));
     check('D7: 0 pageerrors in both tabs (through the sign-out)', A.errors.length === 0 && B.errors.length === 0, A.errors.concat(B.errors).join(' | '));
     await A.page.close();
     // the next sign-in on this device sends the change up
@@ -1280,7 +1292,7 @@ try {
     await waitSignedIn(B.page);
     const ok = await settled(B.page, DASH_TOOLS, HYDRATE_MS);
     const local = ((await lsJSON(B.page, 'hebrewDashboard_settings')) || {}).location;
-    check('D7: the next sign-in PATCHes that change up (not the account copy over it)', ok && patchesSince(cloud, from, row.id).length >= 1 && row.data.location === 'Tiberias' && local === 'Tiberias' && reqs(cloud, from, 'DELETE').length === 0, JSON.stringify({ ok, cloudLocation: row.data.location, local, calls: methods(cloud, from) }));
+    check("D7: the next sign-in brings the change back from the account (downloaded, nothing sent over it)", ok && patchesSince(cloud, from, row.id).length === 0 && row.data.location === 'Tiberias' && local === 'Tiberias' && reqs(cloud, from, 'DELETE').length === 0, JSON.stringify({ ok, cloudLocation: row.data.location, local, calls: methods(cloud, from) }));
     check('D7: 0 pageerrors after the sign-in', B.errors.length === 0, B.errors.join(' | '));
     await ctx.close();
   }
@@ -2385,6 +2397,77 @@ try {
   };
   if (want('D46')) await readingStays('D46', { file: 'tefillah_trainer.html', tool: 'TefillahTrainer', lsKey: 'hebrewTefillahTrainer_settings', sel: '#prayerSelect', field: 'prayerKey', omit: [], tourKey: 'hebrewTefillahTrainer_tourSeen' });
   if (want('D47')) await readingStays('D47', { file: 'torah_trainer.html', tool: 'TorahTrainer', lsKey: 'hebrewTorahTrainer_settings', sel: '#parshaSelect', field: 'parshahKey', omit: ['*Collapsed', 'lastPos', 'loopVerse'], tourKey: 'hebrewTorahTrainer_tourSeen' });
+
+  // ---- D48. a button sign-out, then a sign-in on the same device: Schedule Sync and the colour coding come back ----
+  const signInByCode = async (page) => {
+    await page.evaluate(() => IvritAccount.openMenu());
+    await page.fill('.ivacct-menu input[type=email]', EMAIL);
+    await page.click('.ivacct-menu button[type=submit]');
+    await page.waitForFunction(() => { const c = document.querySelector('.ivacct-menu .ivacct-code'); return !!c && !c.hidden; }, null, { timeout: 15000 });
+    await page.fill('.ivacct-menu input[name=code]', '123456');
+    await page.click('.ivacct-menu .ivacct-code button');
+    await waitSignedIn(page);
+  };
+  for (const [viaCode, busy, fr] of [[false, false, null], [true, false, null], [true, true, null], [true, false, 'skip-first'], [true, false, 'skip-after'], [true, false, 'starter-after'], [true, false, 'starter-first'], [false, false, 'starter-first']]) if (want('D48')) {
+    // busy: every period of every day is the Morning preset, all day long — a period is on the board at the sign-in
+    const ALLDAY = { v: 1, periods: [{ start: '00:00', end: '23:59' }], weekend: true, cells: {} };
+    DAYS.forEach(d => { ALLDAY.cells[d] = ['Morning']; });
+    const settings = Object.assign({}, ACCOUNT_SETTINGS, { colorCodeNikkud: true, nikudColorOverrides: { kamatz: '#123456' } }, busy ? { scheduleWeek: ALLDAY } : {});
+    const rows = CLOUD_ROWS().map(r => r.kind === 'settings' ? Object.assign({}, r, { data: settings }) : r);
+    const cloud = new FakeCloud(rows);
+    const ctx = await openContext(browser, cloud, SEED(fr ? { firstRun: true } : {}));
+    const { page, errors } = await openPage(ctx, 'classroom_dashboard.html');
+    const look = () => page.evaluate(() => { const s = JSON.parse(localStorage.getItem('hebrewDashboard_settings') || '{}'); return { enabled: s.scheduleEnabled, week: !!s.scheduleWeek, ccn: s.colorCodeNikkud, ov: JSON.stringify(s.nikudColorOverrides || {}), box: document.getElementById('scheduleEnabled').checked }; });
+    const before = await look();
+    const out = await clickSignOut(page);
+    const signedOut = await look();
+    const frOpen = await page.evaluate(() => document.getElementById('frModal').classList.contains('open'));
+    if (fr === 'skip-first') { await page.evaluate(() => frDismiss()); }
+    if (fr === 'starter-first') { await page.evaluate(() => frApplyStarter('hebrew')); }
+    const from = cloud.log.length;
+    if (viaCode) await signInByCode(page);
+    else { await setSession(page); await page.reload({ waitUntil: 'domcontentloaded' }); await waitSignedIn(page); }
+    const ok = await settled(page, DASH_TOOLS);
+    const frOpenAfter = await page.evaluate(() => document.getElementById('frModal').classList.contains('open'));
+    if (fr === 'skip-after') await page.evaluate(() => { if (document.getElementById('frModal').classList.contains('open')) frDismiss(); });
+    if (fr === 'starter-after') await page.evaluate(() => { if (document.getElementById('frModal').classList.contains('open')) frApplyStarter('hebrew'); });
+    await sleep(WRITE_MS); await settled(page, DASH_TOOLS);
+    const after = await look();
+    const row = cloud.rows.find(r => r.tool === 'Dashboard' && r.kind === 'settings');
+    check('D48' + (viaCode ? ' (code, no reload)' : ' (reload)') + (busy ? ' (a period running)' : '') + (fr ? ' (starter card: ' + fr + ')' : '') + ': signed in again after a button sign-out, the board has Schedule Sync on and its colour coding back, and the account keeps them', before.enabled === true && before.ccn === true && out && ok && after.enabled === true && after.box === true && after.week && after.ccn === true && after.ov === '{"kamatz":"#123456"}' && row.data.scheduleEnabled === true && row.data.colorCodeNikkud === true && JSON.stringify(row.data.nikudColorOverrides) === '{"kamatz":"#123456"}', JSON.stringify({ before, signedOut, out, ok, after, account: { enabled: row.data.scheduleEnabled, ccn: row.data.colorCodeNikkud, ov: row.data.nikudColorOverrides }, calls: methods(cloud, from) }));
+    check('D48: 0 pageerrors', errors.length === 0, errors.join(' | '));
+    await ctx.close();
+  }
+  // D48 two tabs: the board in tab A, the sign-out and the sign-in on the hub in tab B
+  for (const act of ['none', 'skip', 'starter']) if (want('D48')) {
+    const settings = Object.assign({}, ACCOUNT_SETTINGS, { colorCodeNikkud: true, nikudColorOverrides: { kamatz: '#123456' } });
+    const rows = CLOUD_ROWS().map(r => r.kind === 'settings' ? Object.assign({}, r, { data: settings }) : r);
+    const cloud = new FakeCloud(rows);
+    const ctx = await openContext(browser, cloud, SEED({ firstRun: true }));
+    const A = await openPage(ctx, 'classroom_dashboard.html');
+      const B = await openPage(ctx, 'index.html', { tools: [] });
+    await A.page.evaluate(() => { window.__before = true; });
+    await clickSignOut(B.page);
+    await afterReload(A.page, 15000);
+    await A.page.waitForTimeout(1500);
+    const look = () => A.page.evaluate(() => { const s = JSON.parse(localStorage.getItem('hebrewDashboard_settings') || '{}'); return { st: IvritAccount.status(), enabled: s.scheduleEnabled, ccn: s.colorCodeNikkud, ov: JSON.stringify(s.nikudColorOverrides || {}), box: document.getElementById('scheduleEnabled').checked, mem: { enabled: settings.scheduleEnabled, ccn: settings.colorCodeNikkud }, fr: document.getElementById('frModal').classList.contains('open') }; });
+    const mid = await look();
+    const from = cloud.log.length;
+    await A.page.evaluate(() => { window.__before = true; });
+    await signInByCode(B.page);
+    const reloadedA = await afterReload(A.page, 15000);   // the board tab follows the sign-in: it reloads, signed in
+    await A.page.waitForFunction(() => IvritAccount.status() === 'signed-in', null, { timeout: 15000 }).catch(() => {});
+    await settled(A.page, DASH_TOOLS); await sleep(1000);
+    const landed = await look();
+    if (act === 'skip') await A.page.evaluate(() => { if (document.getElementById('frModal').classList.contains('open')) frSkip(); });
+    if (act === 'starter') await A.page.evaluate(() => { if (document.getElementById('frModal').classList.contains('open')) frApplyStarter('hebrew'); });
+    await sleep(WRITE_MS); await settled(A.page, DASH_TOOLS);
+    const after = await look();
+    const row = cloud.rows.find(r => r.tool === 'Dashboard' && r.kind === 'settings');
+    check('D48 (two tabs, starter card: ' + act + "): the board tab follows the hub's sign-out and sign-in; Schedule Sync and the colour coding stay, here and in the account", reloadedA && landed.mem.enabled === true && landed.mem.ccn === true && after.st === 'signed-in' && after.enabled === true && after.box === true && after.ccn === true && after.ov === '{"kamatz":"#123456"}' && !after.fr && row.data.scheduleEnabled === true && row.data.colorCodeNikkud === true, JSON.stringify({ mid, landed, after }));
+    check('D48 (two tabs): 0 pageerrors', A.errors.length === 0 && B.errors.length === 0, A.errors.concat(B.errors).join(' | '));
+    await ctx.close();
+  }
 } finally {
   await browser.close();
   srv.kill();
