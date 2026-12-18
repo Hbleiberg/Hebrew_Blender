@@ -11018,10 +11018,16 @@ function renderWorksheet(animate = false) {
     sheet.className = 'sheet';
     const header = document.createElement('div');
     header.className = 'ws-header';
+    // Fill Vowels and Inverse are offered under 1-Letter and Vowels Only too: the sheet and its line follow the drill,
+    // as appendStandardBlendSheets does (this branch printed the Reading sheet under Inverse, and the Reading line
+    // over a Fill Vowels sheet).
+    const drillLine = oneLetter
+      ? (fillVowels ? 'Add the nikkud to each letter.' : isInverse ? 'Write the Hebrew letter that matches each sound.' : 'Read each Hebrew letter aloud.')
+      : (fillVowels ? 'Add the vowel that matches each sound.' : isInverse ? 'Write the vowel that matches each sound.' : 'Say the vowel sound aloud.');
     header.innerHTML = `
       <div>
         <div class="ws-title">${title}</div>
-        <div class="ws-subtitle">${subtitle || (oneLetter ? 'Read each Hebrew letter aloud.' : 'Say the vowel sound aloud.')}</div>
+        <div class="ws-subtitle">${subtitle || drillLine}</div>
       </div>
       ${wsMetaHTML()}`;
     sheet.appendChild(header);
@@ -11029,8 +11035,12 @@ function renderWorksheet(animate = false) {
     grid.className = 'blends-grid';
     grid.style.gridTemplateColumns = `repeat(${autoCols(blends.length)}, 1fr)`;
     grid.style.direction = 'rtl';
+    if (isInverse) blendGridFit(grid, autoCols(blends.length), 84);   // the sound over its write box
     sheet.appendChild(grid);
-    blends.forEach((b, idx) => renderHebrewCell(grid, b, idx, false, fillVowels));
+    blends.forEach((b, idx) => {
+      if (isInverse) renderInverseCell(grid, b, idx, false);
+      else renderHebrewCell(grid, b, idx, false, fillVowels);
+    });
     const footer = document.createElement('div');
     footer.style.cssText = 'margin-top:20px;display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:0.72rem;color:var(--muted);border-top:1px solid var(--border);padding-top:8px;';
     footer.innerHTML = `<span class="ws-brand">IvritSuite.com</span><span>${blends.length} items · Hebrew Blend Generator</span>`;
@@ -11040,7 +11050,7 @@ function renderWorksheet(animate = false) {
       if (fillVowels) {
         appendQrToFooter(footer, akPayload('fillvowels', rawTitle, blends.map(b => String(b.hebrewDisplay ?? ''))));
       } else {
-        appendQrToFooter(footer, akPayload('reading', rawTitle,
+        appendQrToFooter(footer, akPayload(isInverse ? 'inverse' : 'reading', rawTitle,
           blends.map(b => [String(b.hebrewDisplay ?? ''), String(b.translitDisplay ?? b.combined ?? '')])));
       }
     }
@@ -11061,8 +11071,12 @@ function renderWorksheet(animate = false) {
       akGrid.className = 'blends-grid';
       akGrid.style.gridTemplateColumns = `repeat(${autoCols(blends.length)}, 1fr)`;
       akGrid.style.direction = 'rtl';
+      if (isInverse) blendGridFit(akGrid, autoCols(blends.length), 84);
       answerSheet.appendChild(akGrid);
-      blends.forEach((b, idx) => renderHebrewCell(akGrid, b, idx, true));
+      blends.forEach((b, idx) => {
+        if (isInverse) renderInverseCell(akGrid, b, idx, true);
+        else renderHebrewCell(akGrid, b, idx, true);
+      });
       const akFooter = document.createElement('div');
       akFooter.style.cssText = 'margin-top:20px;display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:0.72rem;color:var(--muted);border-top:1px solid var(--border);padding-top:8px;';
       akFooter.innerHTML = `<span class="ws-brand">IvritSuite.com</span><span>${blends.length} items · Hebrew Blend Generator — Answer Key</span>`;

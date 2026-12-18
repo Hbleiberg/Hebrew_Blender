@@ -387,3 +387,10 @@ Export PDF's capture — screen media, with `#worksheet` pinned at its 760px —
 ten where they fit and fewer where they do not (the floor is `--bg-floor`, or 46px where a grid carries none), so an
 Inverse sheet shows and exports seven whole columns rather than ten with the last one past the sheet's edge. A new
 blend grid whose cells have a hard minimum width calls `blendGridFit`.
+
+**Two builders draw a blend sheet, and both read the drill.** `appendStandardBlendSheets` draws 2-Letter and 3-Letter
+(and each Class Set version); the `oneLetter || nikudOnly` branch of `renderWorksheet` draws 1-Letter and Vowels Only.
+Reading, Fill Vowels and Inverse are offered under all four practice types, so each builder picks the cell
+(`renderInverseCell` with its `blendGridFit` under Inverse, else `renderHebrewCell`), the answer key's cell, the QR
+payload's type and the instruction line from `isInverse` / `fillVowels` — a drill added to one builder is added to
+the other (the second once printed the Reading sheet, answers and all, under Inverse).
