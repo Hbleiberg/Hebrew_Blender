@@ -12,8 +12,11 @@
  * resend.com/docs/add-a-domain — the values themselves are generated per domain, shown in Resend's
  * dashboard under the domain's Records tab):
  *   resend._domainkey   TXT  p=…                                   DKIM (Resend signs with this key)
- *   send                MX   10 feedback-smtp.<region>.amazonses.com   return path (bounces); us-east-1 by default
- *   send                TXT  v=spf1 include:amazonses.com ~all     SPF for that return path
+ *   send                MX   10 feedback-smtp.<region>.amazonses.com   return path (bounces), as the docs print it, or
+ *                            10 feedback.forge.rmta.net               Resend's own servers, what ivritsuite.com was given
+ *   send                TXT  v=spf1 include:amazonses.com ~all     SPF for that return path (or include:_spf.forge.rmta.net)
+ * Resend's dashboard is the authority: the docs show the Amazon SES values, while a domain added later was given
+ * Resend's own (the `send` name then also answers as a CNAME to send.forge.rmta.net). Both are accepted.
  * plus, outside Resend:
  *   @ (root)            TXT  v=spf1 include:_spf.mx.cloudflare.net ~all   Cloudflare Email Routing (inbound mail);
  *                                                                          left as it is — the return path has its own SPF
@@ -82,8 +85,8 @@ const spfOf = (r) => r.records.filter(v => /^v=spf1(\s|$)/i.test(v));
 // 3. Return path: MX on send.<domain> pointing at Amazon SES's feedback host (the region varies).
 {
   const r = await mx(SEND);
-  const hit = r.records.find(m => /^feedback-smtp\.[a-z0-9-]+\.amazonses\.com\.?$/i.test(m.exchange));
-  report(`return-path MX at ${SEND} → feedback-smtp.<region>.amazonses.com`, !!hit,
+  const hit = r.records.find(m => /^feedback-smtp\.[a-z0-9-]+\.amazonses\.com\.?$/i.test(m.exchange) || /^feedback\.[a-z0-9.-]*rmta\.net\.?$/i.test(m.exchange));
+  report(`return-path MX at ${SEND} → Resend's feedback host (feedback.forge.rmta.net or feedback-smtp.<region>.amazonses.com)`, !!hit,
     'found ' + (r.records.length ? r.records.map(m => m.priority + ' ' + m.exchange).join(' | ') : show(r)));
 }
 
@@ -91,8 +94,8 @@ const spfOf = (r) => r.records.filter(v => /^v=spf1(\s|$)/i.test(v));
 {
   const r = await txt(SEND);
   const spf = spfOf(r);
-  const ok = spf.length === 1 && /include:amazonses\.com/i.test(spf[0]);
-  report(`return-path SPF TXT at ${SEND} includes amazonses.com`, ok,
+  const ok = spf.length === 1 && /include:(amazonses\.com|_spf\.[a-z0-9.-]*rmta\.net)/i.test(spf[0]);
+  report(`return-path SPF TXT at ${SEND} includes Resend's senders (_spf.forge.rmta.net or amazonses.com)`, ok,
     'found ' + (spf.length ? spf.map(v => JSON.stringify(v)).join(' | ') : show(r)));
 }
 

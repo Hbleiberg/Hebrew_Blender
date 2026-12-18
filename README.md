@@ -256,8 +256,10 @@ How it works inside: `docs/reference/accounts-and-cloud.md`.
    - In Resend, add the domain `ivritsuite.com` and copy its records into Cloudflare DNS (every one
      *DNS only*, never proxied; names without the domain, as Cloudflare adds it):
      `TXT resend._domainkey` = the `p=…` key Resend shows (DKIM); `MX send` = the
-     `feedback-smtp.<region>.amazonses.com` host Resend shows, priority 10; `TXT send` =
-     `v=spf1 include:amazonses.com ~all` (the return path's SPF). Add `TXT _dmarc` =
+     feedback host Resend shows, priority 10; `TXT send` = the return path's SPF Resend shows. Copy
+     Resend's values, not the docs' examples: `ivritsuite.com` was given Resend's own servers
+     (`feedback.forge.rmta.net`, `v=spf1 include:_spf.forge.rmta.net ~all`), where the docs print Amazon
+     SES ones (`feedback-smtp.<region>.amazonses.com`, `include:amazonses.com`); the check accepts both. Add `TXT _dmarc` =
      `v=DMARC1; p=none;`. **Leave the root SPF (`v=spf1 include:_spf.mx.cloudflare.net ~all`, Cloudflare
      Email Routing's, for incoming mail) alone** — the return path has its own, and a second root SPF
      record breaks both.
