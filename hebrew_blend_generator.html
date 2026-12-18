@@ -8601,9 +8601,17 @@ function generateNikudOnly() {
   const result = [];
   for (let i = 0; i < count; i++) {
     const vowel = vowelKeys[Math.floor(Math.random() * vowelKeys.length)];
-    const mark = NIKUD[vowel] || '';
-    const hebrewDisplay = 'א' + mark;
-    const combined = getSound(alefObj, vowel);
+    // Vav Holam and Shuruk are written with a vav, which NIKUD has no mark for: draw them as the
+    // 1-Letter sheet does — the vav alone while "Count וֹ/וּ as a letter" is ticked, else on the alef.
+    let hebrewDisplay, combined;
+    if (vavAsLetter && vowel === 'vcholam') {
+      hebrewDisplay = 'וֹ'; combined = getSound(getLetter('ו'), vowel);
+    } else if (vavAsLetter && vowel === 'shuruk') {
+      hebrewDisplay = 'וּ'; combined = getSound(getLetter('ו'), vowel);
+    } else {
+      hebrewDisplay = withNikud(alefObj, vowel, true);
+      combined = getSound(alefObj, vowel);
+    }
     result.push({ hebrewDisplay, combined, vowel, nikudOnly: true });
   }
   return result;

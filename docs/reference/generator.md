@@ -209,6 +209,11 @@ let selectedVowels = new Set(/* MAIN_VOWEL_KEYS by default */);
 let vavAsLetter    = true;
 ```
 
+**The two vowels written with a vav (Vav Holam `vcholam`, Shuruk `shuruk`) have no mark in `NIKUD`** — a generator that
+builds an item as "letter + `NIKUD[vowel]`" prints the letter bare. Every generator goes through `withNikud()` (which
+appends `וֹ` / `וּ`) or, while `vavAsLetter` is on, draws the vav alone: the 1-Letter generator, the Bingo single-item
+draw and `generateNikudOnly()` (Vowels Only, whose other vowels stand on a silent alef) share that one rule.
+
 ---
 
 ## Worksheet Chunked Build (`hebrew_blend_generator.html`)
