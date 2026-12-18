@@ -1408,6 +1408,18 @@
       setStatus('anonymous');
       resolveReady();
     }
+    // A sign-in in another tab (the SDK's session key appears) while this one is signed out: a page holding synced
+    // data reloads, as it does after another tab's sign-out — its in-memory copy is the signed-out one, and its next
+    // save would put that over what the account just brought (a board's defaults over its Schedule Sync and
+    // colours); any other page just takes the session up.
+    window.addEventListener('storage', function (e) {
+      if (e.key !== AUTH_KEY || !e.newValue || status !== 'anonymous' || client) return;
+      var s = window.IvritSaves, reload = false;
+      if (s && typeof s.needsReload === 'function') { try { reload = !!s.needsReload(); } catch (err) {} }
+      if (reload) { location.reload(); return; }
+      setStatus('loading'); renderChip();
+      getClient().catch(function (err) { setStatus(err && err.code === 'offline' ? 'offline' : 'unavailable'); renderChip(); fire(); });
+    });
     window.addEventListener('online', function () {
       if ((status === 'offline' || status === 'unavailable') && hasStoredSession()) {
         sdkPromise = null; clientPromise = null;
