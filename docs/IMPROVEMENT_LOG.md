@@ -8,11 +8,21 @@ printed/exported artifact a student receives, (3) dual-audience (Hebrew + secula
 
 ## Candidates (prioritized, top = next)
 
+- [ ] P2 (**NEW S834 H**) | hebrew_blend_generator.html | **A Vowels Only sheet prints Vav Holam and Shuruk — two of the nine default vowels — as a bare א** (`generateNikudOnly` reads `NIKUD`, which holds neither): about 2 items in 9 on every sheet type, keyed "Oh" / "Oo". | found S834
+
+- [ ] P2 (**NEW S834 H**) | hebrew_blend_generator.html | **Under 1-Letter and Vowels Only the Inverse type prints the Reading sheet, and Fill Vowels keeps the Reading instruction line** ("Read each Hebrew letter aloud." / "Say the vowel sound aloud."): that branch of `renderWorksheet` never reads the drill. | found S834
+
 - [ ] P2 (**NEW S559 H — the FM at the cap; S593: the order half FIXED `55e45af`**) | Hebrew_Font_Maker.html | **Auto-detect matches a printed template page only when every row's box count is exact, and rows group by the box's top edge**: lamed's ascender splits its row (4,4,4,3,1,4), a letter in two strokes or a ה in two pieces adds a box (5,4,4,4,4; 21 for 20), and every later letter shifts one …[full text: IMPROVEMENT_ARCHIVE.md]
 
 - [ ] P2 (**NEW S559 H; S593 root-caused, BenOr Rashi FIXED `cd875c6`**) | Hebrew_Font_Maker.html | **4 of 132 untouched starting fonts still fail the export's shaping check**: Miriam CLM (9 units) and Shuneet Square / Classic (25) pin their vowels, and `uniE0B1` attaches at the shared below anchor, not the qamats's pin (riding the meteg's pin put it on the wrong side: findings S593; Shuneet's …[full text: IMPROVEMENT_ARCHIVE.md]
 
 - [ ] P2 (**S567 P; S573 P root-caused — a shared module, not small**) | js/ivrit-saves.js | **A page write made after a hydration planned its uploads, before it ends, is not sent, and the tab's next sync downloads the account's copy over it**: the hook is not armed yet, and step 4's `snapshotNames` takes the post-write hash as the tab's seen view, so `actionFor` reads it as another tab's write. …[full text: IMPROVEMENT_ARCHIVE.md]
+
+- [ ] P3 (**NEW S834 H — pattern `translated-text-in-a-pinned-ltr-box`**) | hebrew_blend_generator.html | **In the Hebrew UI the Self-Check hint line (`.sc-tap-sub`, three builders) puts its full stop before its first word**: a translated sentence in the sheet's left-to-right header. | found S834
+
+- [ ] P3 (**NEW S834 H — as S779's `rwSheetTitle`**) | hebrew_blend_generator.html | **A Name the Letter sheet is headed "Hebrew Blends"**: its own title ('Name the Letter') is reached only with the Title box emptied, and the box starts as "Hebrew Blends" (the ready-made Alef-Bet sheet too; Tracing's 'Hebrew Tracing' likewise). | found S834
+
+- [ ] P3 (**NEW S834 H — gate 2: switch it off there, or show the letters**) | hebrew_blend_generator.html | **Vowels Only + Bingo prints two-letter blends drawn from the Letters panel, which that practice type hides**; Vowels Only + Gematria asks the value of א forty times. | found S834
 
 - [ ] P3 (**NEW S833**) | scripts/loop/probes/S634-*.mjs, S679-*.mjs | **Two older fix probes fail on `origin/main` too**: S634 clicks Name Tags' `#ntDashOpen`, gone with the shared class roster; S679 wants the te'amim note right after the Show-cantillation row, and *Larger letters with trope marks* now stands between. Re-true both (S679: first check the new row dims without te'amim). | found S833
 
@@ -71,6 +81,8 @@ printed/exported artifact a student receives, (3) dual-audience (Hebrew + secula
 - [ ] P3 (**NEW 2026-09-26**) | trope_tutor.html (trope_index.json) | **8 Learn example clips sit where PocketTorah's taps slip by a word** (`build-trope-phrases.mjs` TIMING_SLIPS), so each likely plays a neighbouring word; the index builder could skip those verses. **S454: not small** (findings S454). | found 2026-09-26
 
 - [ ] P3 (**NEW 2026-09-26**) | torah_trainer.html | **The karaoke highlight likely runs a word off in the 19 TIMING_SLIPS stretches** (Shemini 6 from Leviticus 11:8 on), where a timing file slips while its count still matches. | found 2026-09-26
+
+- [ ] P4 (**NEW S834 H**) | hebrew_blend_generator.html | **Under Name the Letter the count below the letters still multiplies by the hidden vowels** ("45 possible combinations" for five letters) and leaves out the sofit letters the sheet does draw. | found S834
 
 - [ ] P4 (**NEW S833 review — gate 2 for the sentence**) | hebrew_blend_generator.html | **Class Set names with "Name / Date line" off: the note still says "on the Name line" (the name then stands as the version label), and an English name there, as on an answer key, is drawn in capitals** (`.ws-version-label`). | found S833
 
@@ -163,6 +175,8 @@ printed/exported artifact a student receives, (3) dual-audience (Hebrew + secula
 - [ ] P4 (**NEW S283**) | Hebrew_Font_Maker.html | **The Yerushalam lamed-patah-hiriq rule and `jalt` wide-letter justification alternates** — `AddHebrewContextualGPOS.py` / `WideLetters.fea`. The jalt half overlaps the shipped ss02 wide forms (v5.33): the glyphs exist, only the `jalt` feature registration is missing. | found: 2026-08-29, S283
 
 ## Feature seeds (micro-features only; see the Micro-feature track in the session prompt)
+
+- [ ] S | hebrew_blend_generator.html, parsha_emojis.html, letter_learner.html, holiday_guide.html | **"Fill in names?": make or edit a class list right there.** With no class the box only says to add one in the Dashboard or Name Tags; Flash Cards already opens the shared roster editor in place (`IvritClasses.openEditor`). | found S834
 
 - [ ] S | classroom_dashboard.html | **The groups the Group Maker made cannot be printed**: its overlay (`#pickOverlay`) is on the print-hide list, so a teacher who split the class into groups copies them out by hand; a Print button on the overlay with a one-sheet list of the groups would carry them to paper. | found S825
 
