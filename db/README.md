@@ -144,7 +144,7 @@ surprises:
 
 | File | Live? | Where it goes |
 |---|---|---|
-| `email-templates/sign-in-code.html` | no — until it is pasted; the project still sends Supabase's default emails, which hold Supabase's own link and no code | Supabase dashboard → *Authentication → Emails → Templates* → **both** *Confirm signup* and *Magic Link*: subject **Your IvritSuite sign-in code**, body = the whole file |
+| `email-templates/sign-in-code.html` | yes — pasted into both *Confirm signup* and *Magic Link*; an edit of this file is live only once it is pasted there again | Supabase dashboard → *Authentication → Emails → Templates* → **both** *Confirm signup* and *Magic Link*: subject **Your IvritSuite sign-in code**, body = the whole file |
 
 It is sent through Resend (SMTP `smtp.resend.com`, sender `no-reply@ivritsuite.com`, DKIM-signed for
 `ivritsuite.com`; README → dashboard step 4, checked by `node scripts/check-email-dns.mjs`), so the
