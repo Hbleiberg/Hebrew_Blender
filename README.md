@@ -235,7 +235,7 @@ How it works inside: `docs/reference/accounts-and-cloud.md`.
    origins — changing one means changing all three; they answer no localhost origin, so a local server can
    neither delete an account nor manage student logins.
 2. *Sign In / Providers → Email* — enabled, sign-ups allowed, Email OTP length 6. Passwords are never
-   used; people get an email with a 6-digit code, and a link that opens the site with the code filled in.
+   used; people get an email with a sign-in code (6 digits by default; *Email OTP Length* in the dashboard sets 6–10), and a link that opens the site with the code filled in.
 3. *Emails → Templates* — for **both** *Confirm signup* (a person's first email) and *Magic Link*
    (every later one): open it, set the subject to **Your IvritSuite sign-in code**, replace the whole
    body with the whole of `db/email-templates/sign-in-code.html` (the same text in both), and save. The
@@ -370,7 +370,7 @@ upgrade of an older device's sync memory (nothing deleted, nothing removed from 
   check the current policy); nothing in the repository changes.
 - **Before other people sign in** (once): custom SMTP configured and proven with a sign-in from an address that is
   not on the project's team (dashboard step 4 above — the built-in sender refuses other addresses); both email
-  templates pasted (step 3), proven by a sign-in email that shows a 6-digit code and a *Sign in to IvritSuite*
+  templates pasted (step 3), proven by a sign-in email that shows a code and a *Sign in to IvritSuite*
   button that opens the page with the code filled in; *Rate Limits →
   emails per hour* raised; the Google consent screen published (step 5); the redirect URLs (step 1); a
   scheduled run of the keep-alive on `main` green (Actions → *Supabase keep-alive*).

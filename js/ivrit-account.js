@@ -12,7 +12,7 @@
  *   user()                     { id, email, name, provider } | null
  *   onChange(fn)               fn(user|null, status): called once when known, then on every change
  *   signIn('google')           Promise<void> — full-page redirect to Google and back to THIS page
- *   signIn('email', {email})   Promise<{sent:true}> — emails a 6-digit code and a link that fills it in
+ *   signIn('email', {email})   Promise<{sent:true}> — emails a code (its length is the dashboard's Email OTP Length, 6–10 digits) and a link that fills it in
  *                              (the email's text: db/email-templates/sign-in-code.html); refuses an address
  *                              under the student domain (those accounts have no inbox)
  *   signIn('student', {username, password})   Promise<user> — a student account a teacher created (Torah Trainer
@@ -623,6 +623,17 @@
     if (code === 'fn_failed' || /^fn_/.test(code)) return t('shared.account.error_delete', 'Your account could not be deleted. Nothing was changed — try again in a moment.');
     return t('shared.account.error_generic', 'Something went wrong. Please try again.');
   }
+  // A failure to send the sign-in email. The auth server answers a mail provider's refusal (a rejected SMTP login,
+  // a bounce at the provider) with a bare 500, which errorText() can only call "Something went wrong" — so any 5xx
+  // to a send says the email could not be sent and offers Google. The pinned SDK throws that 500 as an
+  // AuthRetryableFetchError with status 500 (measured), so the status decides, not the class: a network failure
+  // is the same class with status 0 and keeps errorText()'s own wording.
+  function sendErrorText(err) {
+    var st = err && err.status;
+    if (err && ((typeof st === 'number' && st >= 500) || err.code === 'unexpected_failure'))
+      return t('shared.account.error_send_failed', 'The sign-in email could not be sent right now. Try “Continue with Google”, or try again later.');
+    return errorText(err);
+  }
   // What an emailed link does here, decided once the session state is known: already signed in, nothing
   // (the code is dropped); otherwise the menu opens once at the code step with the code filled in, and the
   // address too when this browser asked for it. Only the Verify press sends anything.
@@ -938,7 +949,7 @@
     // across the nine carriers, opening wide and then narrowing: 15 of 32 cells leave the viewport,
     // the worst 202px of a 282px menu on the generator -- the same geometry clampMenu() exists to
     // prevent, arrived at from the other direction. Re-clamp rather than close, which is what the
-    // pages' own tree menus do on resize: this menu holds a typed email and a 6-digit code mid
+    // pages' own tree menus do on resize: this menu holds a typed email and an emailed code mid
     // sign-in, and a phone's on-screen keyboard fires resize just by focusing that field.
     window.addEventListener('resize', clampMenu);
     window.addEventListener('orientationchange', clampMenu);
@@ -1196,14 +1207,14 @@
 
     var codeWrap = el('div', 'ivacct-code');
     codeWrap.hidden = menuStage !== 'code';
-    var codeLabel = el('label', 'ivacct-label', t('shared.account.code_label', '6-digit code from the email'));
+    var codeLabel = el('label', 'ivacct-label', t('shared.account.code_label', 'Code from the email'));
     var codeInput = el('input', 'ivacct-input');
     codeInput.setAttribute('data-ivk', 'code');
     codeInput.type = 'text';
     codeInput.name = 'code';
     codeInput.inputMode = 'numeric';
     codeInput.autocomplete = 'one-time-code';
-    codeInput.maxLength = 8;
+    codeInput.maxLength = 10;   // Supabase's Email OTP Length runs 6 to 10 digits; the strings never name a length
     codeInput.dir = 'ltr';
     codeInput.value = keepCode || pendingCode;
     codeLabel.appendChild(codeInput);
@@ -1261,7 +1272,7 @@
         var st = err && err.status, c = err && err.code;
         if (st === 429 || c === 'over_email_send_rate_limit' || c === 'over_request_rate_limit') { resendReadyAt = Date.now() + RESEND_WAIT_MS; resendSaid = ''; }
         setBusy(false);
-        setNote(errorText(err), true);
+        setNote(sendErrorText(err), true);
       });
     });
     resendWrap.appendChild(resend);
@@ -1285,12 +1296,12 @@
         // render. Rebuild the menu as the code step and focus the live field.
         var oldCode = chip && chip.menu.querySelector('input[name=code]');
         if (oldCode) oldCode.value = '';
-        setNote(t('shared.account.code_sent', 'We emailed a 6-digit code to {email}. Type it here.', { email: email }), false);
+        setNote(t('shared.account.code_sent', 'We emailed a sign-in code to {email}. Type it here.', { email: email }), false);
         renderMenu();
         setBusy(false);
         var liveInput = chip && chip.menu.querySelector('.ivacct-code input');
         if (liveInput) liveInput.focus();
-      }).catch(function (err) { setBusy(false); setNote(errorText(err), true); });
+      }).catch(function (err) { setBusy(false); setNote(sendErrorText(err), true); });
     });
     verify.addEventListener('click', function () {
       if (menuBusy) return;

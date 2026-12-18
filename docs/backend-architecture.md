@@ -113,7 +113,7 @@ sequenceDiagram
   participant M as Email provider
   T->>P: clicks Sign in, types the email
   P->>A: send a code to this address (signInWithOtp)
-  A->>M: the email with the 6-digit code, and a link back to this page
+  A->>M: the email with the code, and a link back to this page
   M-->>T: arrives in the inbox
   T->>P: types the code, or opens the link, which fills it in and sends nothing
   T->>P: presses Verify code
@@ -253,6 +253,7 @@ only when someone presses *Delete my account* or manages student logins on the a
 |---|---|
 | The chip says *Offline* or that the account is unavailable | the SDK could not load: the device's connection, or a school filter blocking `cdn.jsdelivr.net`; the browser console — each module logs one line and never throws into the page |
 | The chip looks normal, but every sign-in fails, or the status line reads *Couldn't save — will retry* on every page | the project paused (Supabase dashboard → *Restore*; the keep-alive's tracking issue says so first), or a school filter blocking `*.supabase.co`; the browser console |
+| The sign-in box says *The sign-in email could not be sent right now* | Supabase → *Authentication → Logs*, the `POST /otp` line's `error`: `535 "Authentication credentials invalid"` is the SMTP username or password (README, dashboard step 4: username `resend`, the whole API key); otherwise Resend's dashboard |
 | The code email never arrives | Supabase → *Authentication → Logs*: "Email address not authorized" means custom SMTP is not set up yet (README, dashboard step 4); "rate limit" means *Rate Limits → emails per hour*; otherwise Resend's dashboard → *Emails*. The sign-in box shows the address the code went to (a typo shows there), offers *Send again* a minute after each send, and tells the teacher to look in spam and to ask school IT to allow `no-reply@ivritsuite.com` |
 | A teacher at Yahoo, AOL or Verizon gets no code, and the email provider shows a bounce `550 5.7.9 … requires this sender to authenticate with DKIM` | the email was not DKIM-signed for `ivritsuite.com`, or the signature failed: run `node scripts/check-email-dns.mjs` (the DKIM, return-path and DMARC records), then Resend's dashboard → *Domains* (verified?) and → *Emails* (that message's status and bounce reason); Supabase's *SMTP Settings* must still point at `smtp.resend.com` with sender `no-reply@ivritsuite.com` (README, dashboard step 4) |
 | The sign-in email holds only a link — no code, no *Sign in to IvritSuite* button | the dashboard's two email templates are still Supabase's defaults: paste `db/email-templates/sign-in-code.html` into both (README, dashboard step 3; `db/README.md` → *The sign-in email*). A push never changes them |
@@ -287,7 +288,7 @@ to a paid plan removes the pausing rule and adds daily backups; nothing in the r
 - **Row Level Security (RLS)** — rules inside the database that decide, per row, who may read or change it. Ours say "the row's owner, signed in". They run on the server, so a page cannot skip them.
 - **Data API / PostgREST** — the web address in front of the tables. The modules send "list my rows", "insert", "update"; it turns them into SQL under the caller's identity.
 - **Storage / bucket** — files, in named containers called buckets. Ours are private; a file's path starts with its owner's id, and the same kind of rule as RLS guards it.
-- **Auth** — sign-in. Email codes (one-time, six digits) and Google; sessions; no passwords anywhere.
+- **Auth** — sign-in. Email codes (one-time, 6 digits unless *Email OTP Length* says otherwise) and Google; sessions; no passwords anywhere.
 - **Session token (JWT)** — the signed note the browser holds after sign-in that says who it is; every request carries it; the database reads the id inside it.
 - **PKCE** — the safe way to bring a sign-in back to the page: a one-time code in the address that only the browser that started the sign-in can redeem.
 - **Publishable key** — the public identifier of the project, committed in `js/supabase-config.js`. Not a secret.

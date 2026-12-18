@@ -243,7 +243,7 @@ try {
       await page.waitForFunction(() => window.supabase && window.supabase.createClient, null, { timeout: 15000 }).catch(() => {});
       await page.fill('.ivacct-menu input[type=email]', 'teacher@example.org');
       await page.click('.ivacct-menu button[type=submit]');
-      await page.waitForFunction(() => /6-digit/.test(document.querySelector('.ivacct-note').textContent), null, { timeout: 15000 }).catch(() => {});
+      await page.waitForFunction(() => /sign-in code to/.test(document.querySelector('.ivacct-note').textContent), null, { timeout: 15000 }).catch(() => {});
       const st = await page.evaluate(() => { const c = document.querySelector('.ivacct-menu .ivacct-code'); const i = c && c.querySelector('input'); return { shown: !!c && !c.hidden, focused: !!i && document.activeElement === i }; });
       check(`${tag} — the code field appears after the first send`, st.shown, JSON.stringify(st));
       check(`${tag} — and takes the focus`, st.focused, JSON.stringify(st));
@@ -272,6 +272,7 @@ try {
       if (req.method() === 'OPTIONS') return route.fulfill({ status: 204, headers });
       if (p.endsWith('/otp')) {
         otp.push(JSON.parse(req.postData() || '{}').email);
+        if (refuseNext === 'smtp') { refuseNext = false; return route.fulfill({ status: 500, headers, body: JSON.stringify({ code: 500, error_code: 'unexpected_failure', msg: 'Error sending magic link email' }) }); }
         if (refuseNext) { refuseNext = false; return route.fulfill({ status: 429, headers, body: JSON.stringify({ code: 'over_email_send_rate_limit', error_code: 'over_email_send_rate_limit', msg: 'For security purposes, you can only request this after 60 seconds.' }) }); }
         return route.fulfill({ status: 200, headers, body: '{}' });
       }
@@ -302,9 +303,18 @@ try {
     check('H2: nothing is sent by opening the menu', otp.length === 0, JSON.stringify(otp));
     check('H2: no Send again before a code was asked for', !s.resendShown && !s.sentShown, JSON.stringify(s));
     await page.fill('.ivacct-menu input[type=email]', 'teacher@example.org');
+    // The auth server's answer when its mail provider refuses (seen live: SMTP 535, a bare 500 'unexpected_failure').
+    refuseNext = 'smtp';
     await page.click('.ivacct-menu button[type=submit]');
-    await page.waitForFunction(() => /6-digit/.test(document.querySelector('.ivacct-note').textContent), null, { timeout: 15000 }).catch(() => {});
+    await page.waitForFunction(() => /could not be sent/.test(document.querySelector('.ivacct-note').textContent), null, { timeout: 15000 }).catch(() => {});
     s = await step();
+    check('H2: a send the mail provider refused says so and points to Google (not "Something went wrong")', /could not be sent right now/.test(s.note) && /Continue with Google/.test(s.note) && !s.sentShown && s.emailShown, JSON.stringify(s));
+    otp.length = 0;
+    await page.click('.ivacct-menu button[type=submit]');
+    await page.waitForFunction(() => /sign-in code to/.test(document.querySelector('.ivacct-note').textContent), null, { timeout: 15000 }).catch(() => {});
+    s = await step();
+    const lbl = await page.evaluate(() => { const i = document.querySelector('.ivacct-menu input[name=code]'); return { label: i.closest('label').textContent, max: i.maxLength }; });
+    check('H2: the code field names no length and takes up to 10 digits (Email OTP Length 6–10)', !/\d-digit/.test(lbl.label) && !/\d-digit/.test(s.note) && lbl.max === 10, JSON.stringify(lbl));
     check('H2: one code sent, to the typed address', otp.length === 1 && otp[0] === 'teacher@example.org', JSON.stringify(otp));
     check('H2: the code step shows the address it went to', s.sentShown && /teacher@example\.org/.test(s.sent), JSON.stringify(s));
     check('H2: "Use a different email" is shown and the address field is put away', s.changeShown && !s.emailShown, JSON.stringify(s));

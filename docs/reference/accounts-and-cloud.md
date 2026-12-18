@@ -56,7 +56,7 @@ hydration** — so those two pages, which render no registry key, call `IvritSav
 | `user()` | `{ id, email, name, provider }` or `null` in every non-signed-in state — `null` while loading and offline too, so page code keys its "signed in" branches on `hasStoredSession()`, never on this |
 | `onChange(fn)` | `fn(user|null, status)` — once when known, then on every change, including sign-outs in other tabs |
 | `signIn('google')` | Full-page OAuth redirect and back to the same page |
-| `signIn('email', {email})` | Sends the email: a 6-digit code and a link that opens this page with the code filled in (`db/email-templates/sign-in-code.html`); on success remembers the address in `ivritSuite_signInRequest` |
+| `signIn('email', {email})` | Sends the email: a code and a link that opens this page with the code filled in (`db/email-templates/sign-in-code.html`); on success remembers the address in `ivritSuite_signInRequest` |
 | `verifyCode(email, code)` | Signs in with the emailed code — works in any browser or device |
 | `signOut(opts)` | This device only (`scope: 'local'`). Runs every `onSignOut` hook first — awaited, each bounded to 10 s, a failing hook never stops the sign-out — while the token is still valid, so the saves module can flush the last edits and remove the account's cached rows; then the SDK sign-out. The device is signed out whether or not the server call succeeds, and the chip and the name step reload either way — unless `IvritSaves.needsReload()` says the page holds nothing a reload must drop (a page that attaches only `Suite`: the Font Maker, the account page). `{ keepLocal: true }` (account deletion) tells the hooks to leave the device's copies alone. Records the uid for `signOutHandled()` |
 | `client()` | Promise → the Supabase client, loading the SDK on demand; rejects with `err.code` `'disabled' \| 'offline' \| 'blocked'` |
@@ -119,7 +119,7 @@ read IVRIT_SUPABASE
   So an inline script sets `.ivframed` on `<html>` when `window.top !== window.self` and CSS hides
   everything but a `target="_top"` link out. Deleting an account was never clickjackable anyway: it
   needs the account's own email typed into a field.
-- **Email sends a 6-digit code, and a link that only fills it in.** `signInWithOtp` (`shouldCreateUser:
+- **Email sends a code, and a link that only fills it in.** Its length is the dashboard's *Email OTP Length* (6–10 digits), so no string names a length and the field takes 10 characters. A send the auth server answers with a 5xx that is not a network failure (its mail provider refused: `535` credentials, a bounce) reads `shared.account.error_send_failed` (`sendErrorText`), which points to Google. `signInWithOtp` (`shouldCreateUser:
   true`) sends it; `verifyOtp` (type `email`, with the address) signs in anywhere — another device, a
   mail app's in-app browser, the installed PWA. The email's text is `db/email-templates/sign-in-code.html`,
   pasted into both dashboard templates (*Confirm signup* for a person's first email, *Magic Link* after

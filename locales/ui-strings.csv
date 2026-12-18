@@ -6593,10 +6593,10 @@ shared.account.google,Continue with Google,המשך עם Google,Account popover 
 shared.account.email_label,Email,אימייל,Account popover field label,shared
 shared.account.email_placeholder,you@school.org,you@school.org,Account popover email placeholder (an example address; not translated),shared; placeholder
 shared.account.send_code,Email me a sign-in code,שלחו לי קוד כניסה באימייל,Account popover submit button,shared
-shared.account.code_label,6-digit code from the email,הקוד בן 6 הספרות מהאימייל,Account popover code field label,shared
+shared.account.code_label,Code from the email,הקוד מהאימייל,Account popover code field label (names no length: the dashboard sets 6 to 10 digits),shared
 shared.account.verify,Verify code,אימות הקוד,Account popover verify button,shared
 shared.account.sending,Sending…,שולח…,Account popover note while a request is in flight,shared
-shared.account.code_sent,We emailed a 6-digit code to {email}. Type it here.,שלחנו קוד בן 6 ספרות אל {email}. הקלידו אותו כאן.,Account popover note after the email was sent,shared; template
+shared.account.code_sent,We emailed a sign-in code to {email}. Type it here.,שלחנו קוד כניסה אל {email}. הקלידו אותו כאן.,Account popover note after the email was sent,shared; template
 shared.account.code_sent_to,Code sent to {email},הקוד נשלח אל {email},"Account popover code step: the address the code went to, so a typo can be spotted",shared; template
 shared.account.change_email,Use a different email,שימוש בכתובת אימייל אחרת,Account popover code step button: back to the email field,shared
 shared.account.send_again,Didn't get it? Send again,לא הגיע? שליחה חוזרת,Account popover code step button: sends another code to the same address,shared
@@ -6617,6 +6617,7 @@ shared.account.error_email,Please enter a valid email address.,נא להזין �
 shared.account.error_invalid_code,That code is not valid or has expired. Check the email and try again.,הקוד אינו תקין או שפג תוקפו. בדקו את האימייל ונסו שוב.,Account popover error,shared
 shared.account.error_expired,That sign-in code or link has expired. Request a new one.,תוקף קוד או קישור הכניסה פג. בקשו חדש.,Account popover error (the auth server sent an error back in the URL),shared
 shared.account.error_link_other_browser,That link was opened in a different browser. Enter the code from the email here instead.,הקישור נפתח בדפדפן אחר. הקלידו כאן במקום זאת את הקוד מהאימייל.,Account popover error (?code= arrived without this browser's verifier),shared
+shared.account.error_send_failed,"The sign-in email could not be sent right now. Try “Continue with Google”, or try again later.",לא הצלחנו לשלוח את אימייל הכניסה כרגע. נסו ״המשך עם Google״ או נסו שוב מאוחר יותר.,Account popover error when the auth server could not send the email (a 500 from its mail provider); names the Google button,shared
 shared.account.error_rate_limited,Too many attempts. Wait a few minutes and try again.,יותר מדי ניסיונות. המתינו כמה דקות ונסו שוב.,Account popover error,shared
 shared.account.error_finish,Couldn't finish signing in. Please try again.,לא הצלחנו להשלים את הכניסה. נסו שוב.,Account popover error (unknown callback failure),shared
 shared.account.error_session,Your sign-in has expired. Sign in again.,תוקף הכניסה פג. היכנסו שוב.,Account error: the session is no longer valid (account page actions),shared

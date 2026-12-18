@@ -356,7 +356,7 @@ _(none)_
 
 ## Done
 
-- [x] 2026-12-18 | (maintainer-asked fix) | js/ivrit-account.js, scripts/check-email-dns.mjs | **Sign-in code step: the address, *Use a different email*, *Send again* after 60 s, a spam / school-IT hint; a DNS check for Resend; the SMTP / DNS switch is the maintainer's (README step 4).** | smoke-account 134 / 134
+- [x] 2026-12-18 | (maintainer-asked fix) | js/ivrit-account.js, scripts/check-email-dns.mjs | **Sign-in code step: the address, *Use a different email*, *Send again* after 60 s, a spam / school-IT hint, a send-failure message, no code length named; a DNS check for Resend; the SMTP / DNS switch is the maintainer's (README step 4).** | smoke-account 134 / 134
 
 - [x] 2026-12-18 | (S834 close-out) | branch/deploy note | **S834 = H on `hebrew_blend_generator.html` (S772 → S834): FOUND 7 + 1 seed; 4 fixes.** Lesson: a kindergarten teacher's first alef-bet weeks with her class list (`h834/`), EN light 1280 + HE dark 800, the student cell 10 / 10 cards × 4, 0 page errors. Fixed: Vowels Only's bare alef (P2), Inverse and Fill Vowels under 1-Letter and Vowels …[full text: IMPROVEMENT_ARCHIVE.md]
 
