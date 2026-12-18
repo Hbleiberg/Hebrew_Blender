@@ -248,9 +248,26 @@ How it works inside: `docs/reference/accounts-and-cloud.md`.
    never changes these templates — only pasting does (`db/README.md` → *The sign-in email*).
 4. *Emails → SMTP Settings* — **required before anyone but the project's team members can sign in**:
    Supabase's built-in sender refuses other addresses ("Email address not authorized") and allows only a
-   few messages per hour. Use a transactional provider with a free tier (Resend, Brevo, Postmark), sender
-   `no-reply@ivritsuite.com`, and add the SPF/DKIM records it gives you at Cloudflare. Then raise
-   *Rate Limits → emails per hour* above the default 30.
+   few messages per hour. The project sends through **Resend**:
+   - *Enable custom SMTP* on; sender email **`no-reply@ivritsuite.com`**, sender name **IvritSuite**;
+     host **`smtp.resend.com`**, port **`465`** (implicit TLS), username **`resend`**, password = a Resend
+     API key with sending access only. The key lives in this dashboard field and nowhere else — never in
+     the repository, a page or a chat.
+   - In Resend, add the domain `ivritsuite.com` and copy its records into Cloudflare DNS (every one
+     *DNS only*, never proxied; names without the domain, as Cloudflare adds it):
+     `TXT resend._domainkey` = the `p=…` key Resend shows (DKIM); `MX send` = the
+     `feedback-smtp.<region>.amazonses.com` host Resend shows, priority 10; `TXT send` =
+     `v=spf1 include:amazonses.com ~all` (the return path's SPF). Add `TXT _dmarc` =
+     `v=DMARC1; p=none;`. **Leave the root SPF (`v=spf1 include:_spf.mx.cloudflare.net ~all`, Cloudflare
+     Email Routing's, for incoming mail) alone** — the return path has its own, and a second root SPF
+     record breaks both.
+   - Wait for Resend to mark the domain *Verified*, then run `node scripts/check-email-dns.mjs` (exit 0 = all
+     five records present; exit 2 means that machine's resolver could not answer, so try another network or
+     `--server 1.1.1.1`). Send yourself a code at a Yahoo or AOL address: Yahoo, AOL and Verizon refuse mail
+     without a DKIM signature (`550 5.7.9 … requires this sender to authenticate with DKIM`).
+   - **Revoke the Gmail app password** the old SMTP setting used (Google Account → *Security* → *App
+     passwords*): sending from a personal Gmail as `@ivritsuite.com` is what failed DKIM.
+   - Then raise *Rate Limits → emails per hour* above the default 30.
 5. *Sign In / Providers → Google* — in Google Cloud Console (Google Auth Platform) create the consent
    screen (External, app name IvritSuite, authorized domains `ivritsuite.com` and
    `hhkmqwpjsyxdeuhvcyis.supabase.co`, basic scopes only, then **Publish**; with no logo and only basic

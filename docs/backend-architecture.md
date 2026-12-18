@@ -99,7 +99,7 @@ Two things never happen. A tool page never calls Supabase itself — only the fi
 one place to audit and one switch (`enabled: false` in `js/supabase-config.js`) that turns everything off. And
 the browser polls nothing and holds no live connection (no Realtime): signed in, a page reads the account once
 at load and then sends what changed, two seconds after the last edit; that debounce and the Font Maker's
-autosave of a project that is already in the account (ten seconds after a change) are the only timers.
+autosave of a project that is already in the account (ten seconds after a change) are the only timers (besides the sign-in box's one-minute *Send again* countdown, which ticks only while that box is open after a send).
 
 ## Four things, step by step
 
@@ -253,7 +253,8 @@ only when someone presses *Delete my account* or manages student logins on the a
 |---|---|
 | The chip says *Offline* or that the account is unavailable | the SDK could not load: the device's connection, or a school filter blocking `cdn.jsdelivr.net`; the browser console — each module logs one line and never throws into the page |
 | The chip looks normal, but every sign-in fails, or the status line reads *Couldn't save — will retry* on every page | the project paused (Supabase dashboard → *Restore*; the keep-alive's tracking issue says so first), or a school filter blocking `*.supabase.co`; the browser console |
-| The code email never arrives | Supabase → *Authentication → Logs*: "Email address not authorized" means custom SMTP is not set up yet (README, dashboard step 4); "rate limit" means *Rate Limits → emails per hour*; otherwise the email provider's own dashboard |
+| The code email never arrives | Supabase → *Authentication → Logs*: "Email address not authorized" means custom SMTP is not set up yet (README, dashboard step 4); "rate limit" means *Rate Limits → emails per hour*; otherwise Resend's dashboard → *Emails*. The sign-in box shows the address the code went to (a typo shows there), offers *Send again* a minute after each send, and tells the teacher to look in spam and to ask school IT to allow `no-reply@ivritsuite.com` |
+| A teacher at Yahoo, AOL or Verizon gets no code, and the email provider shows a bounce `550 5.7.9 … requires this sender to authenticate with DKIM` | the email was not DKIM-signed for `ivritsuite.com`, or the signature failed: run `node scripts/check-email-dns.mjs` (the DKIM, return-path and DMARC records), then Resend's dashboard → *Domains* (verified?) and → *Emails* (that message's status and bounce reason); Supabase's *SMTP Settings* must still point at `smtp.resend.com` with sender `no-reply@ivritsuite.com` (README, dashboard step 4) |
 | The sign-in email holds only a link — no code, no *Sign in to IvritSuite* button | the dashboard's two email templates are still Supabase's defaults: paste `db/email-templates/sign-in-code.html` into both (README, dashboard step 3; `db/README.md` → *The sign-in email*). A push never changes them |
 | The status line says an item could not be saved (*Couldn't save "…"*) | Supabase → *Logs → API*: `42501` is a policy, `23514` a cap (2 MB / 2000 rows / 25 projects), `23505` a taken name — `db/README.md`, *If something goes wrong* |
 | A Font Maker upload is refused | *Logs → Storage*: the file's type or size against the bucket's allow-list (`db/README.md`) |

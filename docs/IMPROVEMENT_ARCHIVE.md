@@ -103163,3 +103163,11 @@ _(prior)_ **Next session (S833):** **Branch `claude/stoic-thompson-1lb1jr` (S831
 ### from Tool coverage (last-touched date per tool)
 
 - **Snapshot S834 (2026-12-18):** hebrew_blend_generator ×2, tefillah_trainer, scripts/loop (pass H on hebrew_blend_generator: FOUND 7 + 1 seed) · S833: name_tags, the holiday-icons block (classroom_dashboard, holiday_guide, parsha_emojis, torah_trainer, holidays/) (pass P on sefaria_enhancement_suite + parsha_emojis + name_tags: FOUND 0) · S832: hebrew_dictionary, trope_review, scripts/compact-ledger.mjs · S831: classroom_dashboard, reading_assignments · S830: letter_learner, classroom_dashboard · S829: js/ivrit-classes.js, classroom_dashboard, flash_cards
+
+
+<!-- moved by hand at the 2026-12-18 sign-in email fix: the ledger was at its byte limit -->
+## Compaction (2026-12-18, sign-in email fix) — moved verbatim from the live ledger
+
+### from Done
+
+- [x] 2026-12-11 | e00b7ecc | letter_learner.html, scripts/loop/probes/S830-letter-learner-portrait-sheet-keeps-its-letter.mjs | **P2 (NEW S830 G) a portrait coloring sheet keeps its letter with the sizes turned up** (the middle row got nothing at 150%: the sheet printed without its letter) | probe 62 / 0 (before 50 / 12); 7,936 layouts: 7,412 identical, letter under 18cqmin 492 → 0

@@ -131,6 +131,14 @@
   var menuBusy = false;      // a sign-in or sign-out is in flight — kept here, not on the buttons, which a re-render replaces
   var pendingCode = '';      // the code an emailed link brought (#ivsignin=): filled into the field, never sent without a press
   var linkSettled = false;   // what that link does here has been decided (settleLink), so the menu opens for it only once
+  // The code step after a send from this page: the address the code went to (shown, so a typo is seen), and when
+  // "Send again" opens. Kept here, not on the nodes, because the menu is rebuilt on every render. Supabase refuses
+  // a second code to one address within a minute, so the button waits that long instead of earning a "Too many attempts".
+  var codeSentTo = '';
+  var resendReadyAt = 0;     // Date.now() at which Send again is offered again
+  var RESEND_WAIT_MS = 60000;
+  var resendTimer = null;    // the countdown's one-second tick: alive only while the wait runs and the menu is open
+  var resendSaid = '';       // the last wait the live region announced ('60', '30', '10', 'ready'), so a tick never repeats one
 
   /* ---------- tiny helpers ---------- */
   function refFromUrl(u) { try { return new URL(u).hostname.split('.')[0]; } catch (e) { return ''; } }
@@ -755,7 +763,14 @@
       'body.dark .ivacct-note.is-error{color:var(--danger-text,#ff9c94);}' +
       '.ivacct-who{margin:0 0 6px;font-size:0.8rem;color:var(--muted,#6b6050);overflow-wrap:anywhere;}' +
       '.ivacct-sep{border:0;border-top:1px solid var(--border,#c8bfa8);margin:8px 0;}' +
-      '[hidden].ivacct-code,[hidden].ivacct-form{display:none;}' +
+      '[hidden].ivacct-code,[hidden].ivacct-form,.ivacct-form [hidden]{display:none;}' +
+      '.ivacct-sent{color:inherit;margin-block:8px 2px;font-size:0.8rem;overflow-wrap:anywhere;}' +
+      '.ivacct-hint{margin:6px 0 0;font-size:0.76rem;line-height:1.4;color:var(--muted,#6b6050);overflow-wrap:anywhere;}' +
+      // The menu sits in the page's header, and a page may hide its header paragraphs on a phone (the Torah Trainer's
+      // header p{display:none} at 720px took the note line, its errors and the code step's address with it).
+      '.ivacct-menu p{display:block;}' +
+      '.ivacct-ltr{unicode-bidi:isolate;}.ivacct-nowrap{white-space:nowrap;}' +
+      '.ivacct-sr{position:absolute;inline-size:1px;block-size:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0;}' +
       // The required-name step: one modal card, the same palette vars as the menu.
       '.ivacct-modal{position:fixed;inset:0;z-index:9000;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(0,0,0,.45);font-family:inherit;}' +
       '.ivacct-card{box-sizing:border-box;inline-size:100%;max-inline-size:420px;padding:16px 18px;border:1px solid var(--border,#c8bfa8);border-radius:10px;' +
@@ -774,6 +789,18 @@
 
   // The signed-out chip's glyph: the header-icons set's user-in-circle (docs/reference/shared-components.md → Header icons).
   var ICON_USER = '<svg class="hi hi-user" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="10" r="3"/><path d="M6.3 18.4a6.5 6.5 0 0 1 11.4 0"/></svg>';
+  // Text holding an address: the address goes in an LTR isolate, so a Hebrew sentence neither reorders nor splits it
+  // ("no-reply@…" had its hyphen carried to the other end of the line). Text nodes only, never markup.
+  function textWithLtr(node, text, value, nowrap) {
+    var at = value ? text.indexOf(value) : -1;
+    if (at < 0) { node.textContent = text; return node; }
+    node.appendChild(document.createTextNode(text.slice(0, at)));
+    var b = el('bdi', nowrap ? 'ivacct-ltr ivacct-nowrap' : 'ivacct-ltr', value);
+    b.dir = 'ltr';
+    node.appendChild(b);
+    node.appendChild(document.createTextNode(text.slice(at + value.length)));
+    return node;
+  }
   function el(tag, cls, text) {
     var n = document.createElement(tag);
     if (cls) n.className = cls;
@@ -858,7 +885,9 @@
   function focusables() {
     if (!chip) return [];
     return Array.prototype.filter.call(chip.menu.querySelectorAll('button,input,a[href]'), function (n) {
-      return !n.disabled && !n.hidden && n.getAttribute('aria-disabled') !== 'true' && n.offsetParent !== null;
+      // A button locked by setBusy() leaves the loop; Send again during its wait stays in it (data-ivwait), so the
+      // countdown on its label can be reached and read.
+      return !n.disabled && !n.hidden && (n.getAttribute('aria-disabled') !== 'true' || n.hasAttribute('data-ivwait')) && n.offsetParent !== null;
     });
   }
   function menuKeydown(e) {
@@ -931,6 +960,7 @@
     if (!chip || !chip.open) return;
     chip.menu.hidden = true;
     chip.open = false;
+    if (resendTimer) { clearTimeout(resendTimer); resendTimer = null; }
     chip.btn.setAttribute('aria-expanded', 'false');
     document.removeEventListener('pointerdown', onDocPointer, true);
     window.removeEventListener('resize', clampMenu);
@@ -962,6 +992,36 @@
     Array.prototype.forEach.call(chip.menu.querySelectorAll('button'), function (b) {
       if (on) b.setAttribute('aria-disabled', 'true'); else b.removeAttribute('aria-disabled');
     });
+    if (!on) syncResend();   // the Send again wait outlives the lock
+  }
+  function resendLeft() { return Math.max(0, resendReadyAt - Date.now()); }
+  // Writes the Send again button's label and lock from the clock, announces the wait at 60 / 30 / 10 seconds and when it
+  // ends (a polite live region: a per-second announcement would talk over everything), and keeps the tick alive only
+  // while there is something left to count and someone to see it.
+  function syncResend() {
+    if (resendTimer) { clearTimeout(resendTimer); resendTimer = null; }
+    if (!chip) return;
+    var b = chip.menu.querySelector('[data-ivk="resend"]');
+    var live = chip.menu.querySelector('.ivacct-resend-live');
+    if (!b) return;
+    var left = resendLeft();
+    var secs = Math.ceil(left / 1000);
+    b.textContent = secs > 0
+      ? t('shared.account.send_again_wait', 'Send again in {seconds} s', { seconds: secs })
+      : t('shared.account.send_again', "Didn't get it? Send again");
+    if (secs > 0 || menuBusy) b.setAttribute('aria-disabled', 'true'); else b.removeAttribute('aria-disabled');
+    if (secs > 0) b.setAttribute('data-ivwait', ''); else b.removeAttribute('data-ivwait');
+    var say = secs <= 0 ? 'ready' : secs > 30 ? '60' : secs > 10 ? '30' : '10';
+    if (live && say !== resendSaid) {
+      // A wait already announced and the menu rebuilt: the new region is filled silently with the same words.
+      live.textContent = say === 'ready'
+        ? t('shared.account.send_again_ready', 'You can ask for another code now.')
+        : t('shared.account.send_again_wait_sr', 'You can ask for another code in {seconds} seconds.', { seconds: secs });
+      resendSaid = say;
+    } else if (live && !live.textContent && secs > 0) {
+      live.textContent = t('shared.account.send_again_wait_sr', 'You can ask for another code in {seconds} seconds.', { seconds: secs });
+    }
+    if (secs > 0 && chip.open) resendTimer = setTimeout(syncResend, (left % 1000) || 1000);
   }
 
   // The button: label + avatar reflect the current state.
@@ -1153,6 +1213,61 @@
     codeWrap.appendChild(codeLabel);
     codeWrap.appendChild(verify);
 
+    // After a send from this page: the address it went to, a way back to the address field, and Send again.
+    // (A code an emailed link brought has no send behind it here, so that step keeps the address field instead.)
+    var sentStep = menuStage === 'code' && !!codeSentTo;
+    var sentWrap = el('div', 'ivacct-sentwrap');
+    sentWrap.hidden = !sentStep;
+    var sentTo = textWithLtr(el('p', 'ivacct-sent'), t('shared.account.code_sent_to', 'Code sent to {email}', { email: codeSentTo }), codeSentTo);
+    var change = el('button', 'ivacct-item', t('shared.account.change_email', 'Use a different email'));
+    change.setAttribute('data-ivk', 'changeemail');
+    change.type = 'button';
+    change.addEventListener('click', function () {
+      if (menuBusy) return;
+      var typedNow = chip && chip.menu.querySelector('input[type=email]');
+      lastEmail = codeSentTo || (typedNow && typedNow.value) || lastEmail;
+      menuStage = 'email'; codeSentTo = ''; resendReadyAt = 0; resendSaid = ''; pendingCode = ''; noteState = null;
+      var oldCode = chip && chip.menu.querySelector('input[name=code]');
+      if (oldCode) oldCode.value = '';
+      renderMenu();
+      var f = chip && chip.menu.querySelector('input[type=email]');
+      if (f) { f.focus(); try { f.select(); } catch (e) {} }
+    });
+    sentWrap.appendChild(sentTo);
+    sentWrap.appendChild(change);
+    emailLabel.hidden = sentStep;
+    send.hidden = sentStep;
+
+    var resendWrap = el('div', 'ivacct-resendwrap');
+    resendWrap.hidden = !sentStep;
+    var resend = el('button', 'ivacct-item', t('shared.account.send_again', "Didn't get it? Send again"));
+    resend.setAttribute('data-ivk', 'resend');
+    resend.type = 'button';
+    // aria-disabled, never disabled, during the wait: the button stays in the Tab order and says how long is left.
+    var resendLive = el('p', 'ivacct-sr ivacct-resend-live');
+    resendLive.setAttribute('aria-live', 'polite');
+    var hint = textWithLtr(el('p', 'ivacct-hint'), t('shared.account.spam_hint', 'Check your spam or promotions folder. At a school, ask IT to allow no-reply@ivritsuite.com.'), 'no-reply@ivritsuite.com', true);
+    resend.addEventListener('click', function () {
+      if (menuBusy || resendLeft() > 0 || !codeSentTo) return;
+      var to = codeSentTo;
+      setBusy(true);
+      setNote(t('shared.account.sending', 'Sending…'), false);
+      signIn('email', { email: to }).then(function () {
+        resendReadyAt = Date.now() + RESEND_WAIT_MS; resendSaid = '';
+        setBusy(false);
+        setNote(t('shared.account.code_resent', 'We emailed a new code to {email}. Use the newest one.', { email: to }), false);
+      }).catch(function (err) {
+        // A refusal for sending too soon starts the wait again, so the button cannot be pressed into it twice.
+        var st = err && err.status, c = err && err.code;
+        if (st === 429 || c === 'over_email_send_rate_limit' || c === 'over_request_rate_limit') { resendReadyAt = Date.now() + RESEND_WAIT_MS; resendSaid = ''; }
+        setBusy(false);
+        setNote(errorText(err), true);
+      });
+    });
+    resendWrap.appendChild(resend);
+    resendWrap.appendChild(resendLive);
+    resendWrap.appendChild(hint);
+
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       if (menuBusy) return;
@@ -1161,17 +1276,20 @@
       setBusy(true);
       setNote(t('shared.account.sending', 'Sending…'), false);
       signIn('email', { email: email }).then(function () {
-        setBusy(false);
         menuStage = 'code';
+        codeSentTo = email;
+        resendReadyAt = Date.now() + RESEND_WAIT_MS; resendSaid = '';
         pendingCode = '';   // a new code replaces the one a link brought: the server has just retired it
         // The first sign-in on a page creates the SDK client, whose INITIAL_SESSION event re-renders the open
         // menu while the code is on its way — so codeWrap and codeInput can be detached copies from the earlier
-        // render, and showing them would leave "Type it here" above no field. Show and focus the live ones.
-        var liveCode = chip && chip.menu.querySelector('.ivacct-code');
-        if (liveCode) liveCode.hidden = false;
+        // render. Rebuild the menu as the code step and focus the live field.
+        var oldCode = chip && chip.menu.querySelector('input[name=code]');
+        if (oldCode) oldCode.value = '';
         setNote(t('shared.account.code_sent', 'We emailed a 6-digit code to {email}. Type it here.', { email: email }), false);
-        var liveInput = liveCode && liveCode.querySelector('input');
-        if (liveInput) { liveInput.value = ''; liveInput.focus(); }
+        renderMenu();
+        setBusy(false);
+        var liveInput = chip && chip.menu.querySelector('.ivacct-code input');
+        if (liveInput) liveInput.focus();
       }).catch(function (err) { setBusy(false); setNote(errorText(err), true); });
     });
     verify.addEventListener('click', function () {
@@ -1183,7 +1301,7 @@
       setNote(t('shared.account.sending', 'Sending…'), false);
       verifyCode(email, codeInput.value).then(function () {
         setBusy(false);
-        menuStage = 'email';
+        menuStage = 'email'; codeSentTo = ''; resendReadyAt = 0;
         closeMenu(true);
       }).catch(function (err) { setBusy(false); pendingCode = ''; setNote(errorText(err), true); });
     });
@@ -1192,13 +1310,13 @@
     // Inside an installed app, OAuth can finish in the system browser (separate storage), so the
     // email path — which works anywhere — comes first there.
     if (isStandalone()) {
-      form.appendChild(emailLabel); form.appendChild(send); form.appendChild(codeWrap);
+      form.appendChild(emailLabel); form.appendChild(send); form.appendChild(sentWrap); form.appendChild(codeWrap); form.appendChild(resendWrap);
       form.appendChild(el('hr', 'ivacct-sep'));
       form.appendChild(google);
     } else {
       form.appendChild(google);
       form.appendChild(el('hr', 'ivacct-sep'));
-      form.appendChild(emailLabel); form.appendChild(send); form.appendChild(codeWrap);
+      form.appendChild(emailLabel); form.appendChild(send); form.appendChild(sentWrap); form.appendChild(codeWrap); form.appendChild(resendWrap);
     }
     m.appendChild(form);
     if (initOpts && initOpts.studentSignIn) {
@@ -1222,6 +1340,7 @@
     } else if (status === 'offline') {
       setNote(t('shared.account.needs_internet', 'Sign-in needs an internet connection.'), false);
     }
+    syncResend();
     clampMenu();   // a re-render while open changes the menu's size (the code field appears)
   }
 

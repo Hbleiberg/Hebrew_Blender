@@ -146,6 +146,10 @@ surprises:
 |---|---|---|
 | `email-templates/sign-in-code.html` | no — until it is pasted; the project still sends Supabase's default emails, which hold Supabase's own link and no code | Supabase dashboard → *Authentication → Emails → Templates* → **both** *Confirm signup* and *Magic Link*: subject **Your IvritSuite sign-in code**, body = the whole file |
 
+It is sent through Resend (SMTP `smtp.resend.com`, sender `no-reply@ivritsuite.com`, DKIM-signed for
+`ivritsuite.com`; README → dashboard step 4, checked by `node scripts/check-email-dns.mjs`), so the
+template's text is the same whichever provider delivers it.
+
 Supabase writes the sign-in email from two templates kept in its dashboard, not in this repository, so a
 push never changes what a teacher receives: the file here is the text to paste, and *Live?* says whether
 the dashboard holds it. A person's **first** email uses *Confirm signup*; every later one uses *Magic

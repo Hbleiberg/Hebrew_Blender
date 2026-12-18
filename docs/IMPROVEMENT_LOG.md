@@ -356,6 +356,8 @@ _(none)_
 
 ## Done
 
+- [x] 2026-12-18 | (maintainer-asked fix) | js/ivrit-account.js, scripts/check-email-dns.mjs | **Sign-in code step: the address, *Use a different email*, *Send again* after 60 s, a spam / school-IT hint; a DNS check for Resend; the SMTP / DNS switch is the maintainer's (README step 4).** | smoke-account 134 / 134
+
 - [x] 2026-12-18 | (S834 close-out) | branch/deploy note | **S834 = H on `hebrew_blend_generator.html` (S772 → S834): FOUND 7 + 1 seed; 4 fixes.** Lesson: a kindergarten teacher's first alef-bet weeks with her class list (`h834/`), EN light 1280 + HE dark 800, the student cell 10 / 10 cards × 4, 0 page errors. Fixed: Vowels Only's bare alef (P2), Inverse and Fill Vowels under 1-Letter and Vowels …[full text: IMPROVEMENT_ARCHIVE.md]
 
 - [x] 2026-12-18 | 555f3d0b | hebrew_blend_generator.html, its probe | **P2 (NEW S834 H) Inverse and Fill Vowels are honoured under 1-Letter and Vowels Only** (four new printed instruction lines). | probe 40 / 40 (before 16 / 40); sheet + key = 2 PDF pages
@@ -413,8 +415,6 @@ _(none)_
 - [x] 2026-12-11 | (S830 close-out) | branch/deploy note | **S830 = G on `letter_learner.html` (S770 → S830): FOUND 2, FIXED 2; + two queued dashboard P4s.** PR #447 continued. Drift: nothing moved. `sw.js` v1689 → v1693. Gates: none. Close-out clean. Maintainer: merge PR #447, confirm the Pages run.
 
 - [x] 2026-12-11 | 423c1084 | letter_learner.html, scripts/loop/probes/S830-letter-learner-card-prints-on-one-sheet.mjs | **P3 (NEW S830 G) a cursive Final Mem / Final Nun card prints on one sheet of Letter paper** (990px of 979 → 950) | probe 18 / 0 (before 16 / 2); 2,144 PDFs: 0 multi-page, dark = light
-
-- [x] 2026-12-11 | e00b7ecc | letter_learner.html, scripts/loop/probes/S830-letter-learner-portrait-sheet-keeps-its-letter.mjs | **P2 (NEW S830 G) a portrait coloring sheet keeps its letter with the sizes turned up** (the middle row got nothing at 150%: the sheet printed without its letter) | probe 62 / 0 (before 50 / 12); 7,936 layouts: 7,412 identical, letter under 18cqmin 492 → 0
 
 ## Metrics
 

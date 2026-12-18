@@ -6597,6 +6597,14 @@ shared.account.code_label,6-digit code from the email,הקוד בן 6 הספרו
 shared.account.verify,Verify code,אימות הקוד,Account popover verify button,shared
 shared.account.sending,Sending…,שולח…,Account popover note while a request is in flight,shared
 shared.account.code_sent,We emailed a 6-digit code to {email}. Type it here.,שלחנו קוד בן 6 ספרות אל {email}. הקלידו אותו כאן.,Account popover note after the email was sent,shared; template
+shared.account.code_sent_to,Code sent to {email},הקוד נשלח אל {email},"Account popover code step: the address the code went to, so a typo can be spotted",shared; template
+shared.account.change_email,Use a different email,שימוש בכתובת אימייל אחרת,Account popover code step button: back to the email field,shared
+shared.account.send_again,Didn't get it? Send again,לא הגיע? שליחה חוזרת,Account popover code step button: sends another code to the same address,shared
+shared.account.send_again_wait,Send again in {seconds} s,שליחה חוזרת בעוד {seconds} שנ׳,"Account popover code step button label during the 60-second wait after a send (counts down every second; ""s"" = seconds)",shared; template
+shared.account.send_again_wait_sr,You can ask for another code in {seconds} seconds.,אפשר לבקש קוד נוסף בעוד {seconds} שניות.,"Screen-reader announcement of the wait (said at 60, 30 and 10 seconds only)",shared; template
+shared.account.send_again_ready,You can ask for another code now.,אפשר לבקש קוד נוסף עכשיו.,Screen-reader announcement when the wait ends,shared
+shared.account.code_resent,We emailed a new code to {email}. Use the newest one.,שלחנו קוד חדש אל {email}. השתמשו בקוד החדש ביותר.,Account popover note after Send again succeeded (the earlier code stops working),shared; template
+shared.account.spam_hint,"Check your spam or promotions folder. At a school, ask IT to allow no-reply@ivritsuite.com.","כדאי לבדוק בתיקיית הספאם או קידומי המכירות. בבית ספר, בקשו מצוות המחשוב לאשר את no-reply@ivritsuite.com.",Account popover code step hint under Send again (the sender address is not translated),shared
 shared.account.link_filled,The code from your email link is filled in. Press “Verify code” to sign in on this device.,הקוד מקישור האימייל כבר מולא. לחצו על ״אימות הקוד״ כדי להיכנס במכשיר הזה.,Account popover note when the page was opened from the emailed sign-in link in the browser that asked for the code (the address is filled in too); names the Verify code button,shared
 shared.account.link_filled_email,"The code from your email link is filled in. Enter your email address, then press “Verify code”.",הקוד מקישור האימייל כבר מולא. הזינו את כתובת האימייל שלכם ולחצו על ״אימות הקוד״.,Account popover note when the emailed link was opened in a browser that did not ask for the code (only the code is filled in); names the Verify code button,shared
 shared.account.signed_in_as,Signed in as {email},מחוברים בתור {email},Account popover first line when signed in,shared; template

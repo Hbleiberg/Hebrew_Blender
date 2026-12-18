@@ -21,6 +21,10 @@
  *      is pressed; another browser types its address; an expired code is explained; a signed-in
  *      device ignores the link; Hebrew + dark at 800 / 390; two real tool pages.
  *   J. Every analytics page leaves the link's code out of page_location and strips it from the URL.
+ *   H2. The code step after a send (fake clock): the address the code went to is shown with "Use a different
+ *      email"; "Send again" is locked for 60 s with a visible countdown and a polite live region, sends nothing
+ *      while locked or until pressed, sends once when pressed, a 429 restarts the wait, the Tab order runs
+ *      change → code → Verify → Send again, and "Use a different email" returns to the filled address field.
  *   K. The name step: a nameless sign-in gets one required step (Continue → PUT /auth/v1/user), "Not now" after a
  *      failed save, "Sign out instead" signs out, a failing getUser() or a named sign-in gets no step.
  *
@@ -62,7 +66,7 @@ async function startServer() {
   throw new Error('http.server did not start');
 }
 
-async function openPage(browser, { serveSdk = false, seed = {}, viewport = { width: 1280, height: 800 }, url = PAGE, auth = null } = {}) {
+async function openPage(browser, { serveSdk = false, seed = {}, viewport = { width: 1280, height: 800 }, url = PAGE, auth = null, clock = false } = {}) {
   const ctx = await browser.newContext({ serviceWorkers: 'block', viewport });
   await ctx.addInitScript((seed) => { for (const k of Object.keys(seed)) localStorage.setItem(k, seed[k]); }, seed);
   const page = await ctx.newPage();
@@ -77,6 +81,7 @@ async function openPage(browser, { serveSdk = false, seed = {}, viewport = { wid
     if (auth && u.startsWith(CFG.url + '/auth/v1/')) return auth(route);
     return route.abort();
   });
+  if (clock) await page.clock.install();   // fake timers that still run on their own until fastForward() jumps them
   await page.goto(url, { waitUntil: 'domcontentloaded' });
   await page.waitForSelector('.ivacct-btn', { timeout: 10000 });
   return { ctx, page, errors };
@@ -253,6 +258,104 @@ try {
       await ctx.close();
     }
   } else { console.log('SKIP H: no --sdk file given'); }
+  // ---- H2. The code step: the address shown, Send again and its 60-second wait ---------------------------
+  // Yahoo and AOL refused the sign-in email for a while, and a teacher waiting on a code that never came had no
+  // way to see a mistyped address or ask again. The wait matches Supabase's own one-code-a-minute limit.
+  if (SDK_BYTES) {
+    const user = { id: '11111111-1111-4111-8111-111111111111', email: 'teacher@example.org', user_metadata: {}, app_metadata: { provider: 'email' } };
+    const otp = [];
+    let refuseNext = false;
+    const auth = (route) => {
+      const req = route.request();
+      const p = new URL(req.url()).pathname;
+      const headers = { 'content-type': 'application/json', 'access-control-allow-origin': '*', 'access-control-allow-headers': '*', 'access-control-allow-methods': 'GET,POST,PUT,OPTIONS' };
+      if (req.method() === 'OPTIONS') return route.fulfill({ status: 204, headers });
+      if (p.endsWith('/otp')) {
+        otp.push(JSON.parse(req.postData() || '{}').email);
+        if (refuseNext) { refuseNext = false; return route.fulfill({ status: 429, headers, body: JSON.stringify({ code: 'over_email_send_rate_limit', error_code: 'over_email_send_rate_limit', msg: 'For security purposes, you can only request this after 60 seconds.' }) }); }
+        return route.fulfill({ status: 200, headers, body: '{}' });
+      }
+      if (p.endsWith('/user')) return route.fulfill({ status: 200, headers, body: JSON.stringify(user) });
+      return route.fulfill({ status: 404, headers, body: '{}' });
+    };
+    const { ctx, page, errors } = await openPage(browser, { serveSdk: true, auth, clock: true });
+    // The fake clock also owns requestAnimationFrame, which Playwright's "stable" check waits on: once time has been
+    // jumped, clicks skip the actionability wait (force) — what they press is checked by the step() reads instead.
+    const step = () => page.evaluate(() => {
+      const m = document.querySelector('.ivacct-menu');
+      const vis = (n) => !!n && !n.closest('[hidden]') && n.getClientRects().length > 0;
+      const r = m.querySelector('[data-ivk="resend"]');
+      const a = document.activeElement;
+      return {
+        sent: (m.querySelector('.ivacct-sent') || {}).textContent || '', sentShown: vis(m.querySelector('.ivacct-sent')),
+        changeShown: vis(m.querySelector('[data-ivk="changeemail"]')), emailShown: vis(m.querySelector('input[type=email]')),
+        email: (m.querySelector('input[type=email]') || {}).value, resendShown: vis(r),
+        resend: r ? r.textContent : '', locked: !!r && r.getAttribute('aria-disabled') === 'true', disabledAttr: !!r && r.disabled,
+        live: (m.querySelector('.ivacct-resend-live') || {}).textContent || '', liveAttr: (m.querySelector('.ivacct-resend-live') || { getAttribute() {} }).getAttribute('aria-live'),
+        hint: vis(m.querySelector('.ivacct-hint')) ? m.querySelector('.ivacct-hint').textContent : '',
+        note: m.querySelector('.ivacct-note').textContent, focus: a && (a.getAttribute('data-ivk') || a.tagName),
+      };
+    });
+    await page.click('.ivacct-btn');
+    await page.waitForFunction(() => window.supabase && window.supabase.createClient, null, { timeout: 15000 }).catch(() => {});
+    let s = await step();
+    check('H2: nothing is sent by opening the menu', otp.length === 0, JSON.stringify(otp));
+    check('H2: no Send again before a code was asked for', !s.resendShown && !s.sentShown, JSON.stringify(s));
+    await page.fill('.ivacct-menu input[type=email]', 'teacher@example.org');
+    await page.click('.ivacct-menu button[type=submit]');
+    await page.waitForFunction(() => /6-digit/.test(document.querySelector('.ivacct-note').textContent), null, { timeout: 15000 }).catch(() => {});
+    s = await step();
+    check('H2: one code sent, to the typed address', otp.length === 1 && otp[0] === 'teacher@example.org', JSON.stringify(otp));
+    check('H2: the code step shows the address it went to', s.sentShown && /teacher@example\.org/.test(s.sent), JSON.stringify(s));
+    check('H2: "Use a different email" is shown and the address field is put away', s.changeShown && !s.emailShown, JSON.stringify(s));
+    check('H2: the code field has the focus', s.focus === 'code', s.focus);
+    check('H2: Send again is shown, locked with aria-disabled (still focusable), counting down', s.resendShown && s.locked && !s.disabledAttr && /Send again in 60 s/.test(s.resend), JSON.stringify(s));
+    check('H2: the wait is announced in a polite live region', s.liveAttr === 'polite' && /in 60 seconds/.test(s.live), JSON.stringify(s));
+    check('H2: the spam / school IT hint is shown', /spam/.test(s.hint) && /no-reply@ivritsuite\.com/.test(s.hint), s.hint);
+    // Tab order: change → code → Verify → Send again.
+    await page.focus('.ivacct-menu [data-ivk="changeemail"]');
+    const order = [];
+    for (let i = 0; i < 3; i++) { await page.keyboard.press('Tab'); order.push(await page.evaluate(() => document.activeElement.getAttribute('data-ivk'))); }
+    check('H2: Tab runs change → code → Verify → Send again', order.join(',') === 'code,verify,resend', order.join(','));
+    await page.keyboard.press('Enter');   // on the locked button
+    await page.click('.ivacct-menu [data-ivk="resend"]', { force: true });
+    await page.waitForTimeout(400);
+    check('H2: a locked Send again sends nothing (Enter or click)', otp.length === 1, JSON.stringify(otp));
+    await page.clock.fastForward(30000);
+    s = await step();
+    check('H2: 30 s later the countdown has moved and is still locked', s.locked && /Send again in (29|30|31) s/.test(s.resend) && /in (29|30|31) seconds/.test(s.live), JSON.stringify(s));
+    await page.clock.fastForward(31000);
+    s = await step();
+    check('H2: after 60 s Send again is offered, and that is announced', !s.locked && /Didn.t get it\? Send again/.test(s.resend) && /another code now/.test(s.live), JSON.stringify(s));
+    check('H2: still nothing sent until it is pressed', otp.length === 1, JSON.stringify(otp));
+    await page.focus('.ivacct-menu [data-ivk="resend"]');
+    await page.keyboard.press('Enter');
+    await page.waitForFunction(() => /new code/.test(document.querySelector('.ivacct-note').textContent), null, { timeout: 15000 }).catch(() => {});
+    s = await step();
+    check('H2: pressing it sends one more code to the same address', otp.length === 2 && otp[1] === 'teacher@example.org', JSON.stringify(otp));
+    check('H2: the note says a new code went out; the wait starts again', /new code to teacher@example\.org/.test(s.note) && s.locked && /Send again in 60 s/.test(s.resend), JSON.stringify(s));
+    check('H2: the focus stays on Send again', s.focus === 'resend', s.focus);
+    await page.clock.fastForward(61000);
+    refuseNext = true;
+    await page.click('.ivacct-menu [data-ivk="resend"]', { force: true });
+    await page.waitForFunction(() => /Too many attempts/.test(document.querySelector('.ivacct-note').textContent), null, { timeout: 15000 }).catch(() => {});
+    s = await step();
+    check('H2: a 429 is explained by errorText and restarts the wait', otp.length === 3 && /Too many attempts/.test(s.note) && s.locked, JSON.stringify(s));
+    await page.click('.ivacct-menu [data-ivk="changeemail"]', { force: true });
+    s = await step();
+    check('H2: "Use a different email" returns to the address field, filled and focused', s.emailShown && s.email === 'teacher@example.org' && s.focus === 'email' && !s.sentShown && !s.resendShown, JSON.stringify(s));
+    check('H2: and sends nothing', otp.length === 3, JSON.stringify(otp));
+    // Hebrew: the new strings are translated, not the English fallback.
+    await page.evaluate(() => I18n.setLang('he'));
+    await page.waitForFunction(() => document.documentElement.lang === 'he', null, { timeout: 5000 }).catch(() => {});
+    await page.click('.ivacct-menu button[type=submit]', { force: true });
+    await page.waitForFunction(() => !!document.querySelector('.ivacct-menu .ivacct-sentwrap:not([hidden])'), null, { timeout: 15000 }).catch(() => {});
+    s = await step();
+    check('H2: Hebrew UI — the code step is in Hebrew', /הקוד נשלח אל/.test(s.sent) && /שליחה חוזרת/.test(s.resend) && /ספאם/.test(s.hint), JSON.stringify(s));
+    await page.screenshot({ path: path.join(SHOTS, 'h2-code-step-he.png') });
+    check('H2: 0 pageerrors', errors.length === 0, errors.join(' | '));
+    await ctx.close();
+  } else { console.log('SKIP H2: no --sdk file given'); }
   // ---- I. The emailed link (#ivsignin=<code>) ---------------------------------------------------
   // The sign-in email carries the code and a link back to the page it was asked from with the code in the
   // hash (db/email-templates/sign-in-code.html). School mail filters open every link to scan it, so the link
