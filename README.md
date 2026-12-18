@@ -450,9 +450,10 @@ upgrade of an older device's sync memory (nothing deleted, nothing removed from 
 | `scripts/update-llms-txt.mjs` | Regenerates both from `sitemap.xml` + each page's JSON-LD and `<head>` metadata (plain Node, zero deps; `--check` reports staleness) |
 | `scripts/update-sitemap.mjs` | Refreshes every `<lastmod>` in `sitemap.xml` from each page's last git commit (refuses to run on a shallow clone) |
 | `.github/workflows/os-fonts-audit.yml`, `.github/workflows/supabase-keepalive.yml` | The two authored GitHub Actions workflows: the weekly OpenSiddur font-list audit + intake, and the daily Supabase keep-alive (one database query with the publishable key, plus a check that the account tables refuse an anonymous read) |
-| `data/hebrew_words.json` | Structured word data (~2.9 MB, 13,036 entries) loaded by the generator, dictionary and flash cards via `fetch()` — every entry but the ones the dictionary's *Hide adult words* switch hides |
+| `data/hebrew_words.json` | Structured word data (~2.9 MB, 12,995 entries) loaded by the generator, dictionary and flash cards via `fetch()` — every entry but the adult words in the two files below |
+| `data/hebrew_words_dictionary_only.json` | The 41 adult words the dictionary shows like any other word but no worksheet or deck may draw (words for private parts, sex education and sexual health, the standard names of drugs, words about sexual violence). Fetched by the dictionary alone, at every load |
 | `data/hebrew_words_adult.json` | The 45 entries that switch hides (swearing, slurs and rude slang, explicit words about sex, drug slang), the earlier meaning of 21 ordinary words the main list shows with an everyday meaning, and one emoji. Fetched by the dictionary alone, and only once the switch is unticked |
-| `source-data/adult-words.json`, `scripts/build-adult-words.mjs` | The hand-kept list of what is hidden, and the script that keeps `data/hebrew_words.json`, `data/hebrew_words_adult.json` and `data/hebrew_emojis.json` in step with it (`--check` proves they agree). How it works and how to change the list: `docs/reference/dictionary.md` |
+| `source-data/adult-words.json`, `scripts/build-adult-words.mjs` | The hand-kept list of what is hidden and of what only the dictionary shows, and the script that keeps `data/hebrew_words.json`, `data/hebrew_words_dictionary_only.json`, `data/hebrew_words_adult.json` and `data/hebrew_emojis.json` in step with it (`--check` proves they agree). How it works and how to change the list: `docs/reference/dictionary.md` |
 | `scripts/build-kern-pairs.mjs` | Counts the letter pairs that stand next to each other in `data/hebrew_words.json` (each different `bare` spelling once) and writes the 60 most common into `Hebrew_Font_Maker.html` between its `kern-pairs` markers — the Font Maker's *Common pairs* chips, so that page never fetches the word list. Plain Node, zero deps. `--check` exits 1 when the block is out of date; run it after an edit that changes a word's `bare` spelling or adds / removes a word (an edit of `themes` or a translation changes nothing), then bump `sw.js` |
 | `source-data/hebrew_dictionary_4_19_2026.csv` | Pipeline-input CSV used to build `data/hebrew_words.json` (Hebrew w/ nikkud, transliteration, translation, POS, era); not served at runtime |
 | `data/hebrew_emojis.json` (+ `source-data/hebrew_emojis.csv` pipeline input) | Hebrew word ↔ emoji mappings used by the dictionary's and flash cards' emoji modes and the generator's Matching worksheet (its emoji targets) |
@@ -521,7 +522,7 @@ upgrade of an older device's sync memory (nothing deleted, nothing removed from 
 }
 ```
 
-Top-level keys are consonant counts. There are **13,036 entries** (another 45, hidden by the dictionary's *Hide adult words* switch, are in `data/hebrew_words_adult.json` under the same keys) across keys ranging from `"1"` to `"42"` (the buckets are sparse above `"6"` — most words are 2–6 consonants, and only a handful are longer). Each entry has:
+Top-level keys are consonant counts. There are **12,995 entries** (another 41, which the dictionary shows but no worksheet or deck draws, are in `data/hebrew_words_dictionary_only.json`, and another 45, hidden by the dictionary's *Hide adult words* switch, in `data/hebrew_words_adult.json` — both under the same keys) across keys ranging from `"1"` to `"42"` (the buckets are sparse above `"6"` — most words are 2–6 consonants, and only a handful are longer). Each entry has:
 
 - `word` — Hebrew with nikkud (vowel points)
 - `bare` — Hebrew consonants only (no nikkud)
@@ -587,10 +588,10 @@ npx serve .
 
 1. Edit `source-data/hebrew_dictionary_4_19_2026.csv` (or replace with a new export)
 2. Run whatever processing script converts the CSV to `data/hebrew_words.json`
-3. Run `node scripts/build-adult-words.mjs`, which moves the entries the dictionary hides by default out of that file (a list rebuilt whole holds them again, and the script says what to do first; a new rude word is added to `source-data/adult-words.json` — `docs/reference/dictionary.md`), then `node scripts/build-kern-pairs.mjs`
-4. Bump the cache-busting version in **all three** files that fetch the JSON — `hebrew_blend_generator.html`, `hebrew_dictionary.html`, and `flash_cards.html` (and `hebrew_words_adult.json`'s in the dictionary, if that file changed):
+3. Run `node scripts/build-adult-words.mjs`, which moves the entries the dictionary hides by default, and the ones it alone shows, out of that file (a list rebuilt whole holds them again, and the script says what to do first; a new rude or adult word is added to `source-data/adult-words.json` — `docs/reference/dictionary.md`), then `node scripts/build-kern-pairs.mjs`
+4. Bump the cache-busting version in **all three** files that fetch the JSON — `hebrew_blend_generator.html`, `hebrew_dictionary.html`, and `flash_cards.html` (and `hebrew_words_dictionary_only.json`'s or `hebrew_words_adult.json`'s in the dictionary, if that file changed):
    ```js
-   fetch('data/hebrew_words.json?v=12')   // increment v= each time the JSON changes
+   fetch('data/hebrew_words.json?v=13')   // increment v= each time the JSON changes
    ```
 5. Commit both the new JSON and the HTML version bumps together. (If you edited any precached file, also bump `VERSION` in `sw.js` — see `CLAUDE.md`.)
 

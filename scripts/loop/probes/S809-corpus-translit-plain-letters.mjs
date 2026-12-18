@@ -21,7 +21,10 @@ const ROOT = process.env.ROOT || path.resolve(path.dirname(new URL(import.meta.u
 const notes = [];
 const ALLOW = /[’״–]/g;
 const d = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/hebrew_words.json'), 'utf8'));
-const all = Object.values(d).flat();
+// …and the entries the dictionary alone fetches (S833: the dictionary-only words and the hidden adult words, each in a
+// file of its own beside the word list); a tree without those files reads the word list alone.
+const side = f => { try { return Object.values(JSON.parse(fs.readFileSync(path.join(ROOT, f), 'utf8')).words || {}).flat(); } catch (e) { return []; } };
+const all = Object.values(d).flat().concat(side('data/hebrew_words_dictionary_only.json'), side('data/hebrew_words_adult.json'));
 const bad = all.filter(w => typeof w.translit === 'string' && /[^\x00-\x7F]/.test(w.translit.normalize('NFD').replace(/́/g, '').replace(ALLOW, '')));
 if (all.length < 12000) notes.push(`corpus read ${all.length} entries — expected about 13,000`);
 if (bad.length) notes.push(`${bad.length} transliterations hold letters outside the plain set, e.g. ${bad.slice(0, 6).map(w => w.translit).join(' | ')}`);

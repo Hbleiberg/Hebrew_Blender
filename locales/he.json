@@ -1350,6 +1350,8 @@
   "dictionary.copy.bulk_hint": "כשהעתקה מרובה פעילה, לחיצה על כרטיס בוחרת אותו (במקום לפתוח את פרטיו).",
   "dictionary.copy.bulk_mode": "מצב העתקה מרובה",
   "dictionary.copy.bulk_mode_title": "בחרו כמה מילים מהתוצאות. כל מילה שנבחרה מתווספת לתיבת טקסט למטה — אחת בכל שורה — לפי מצב ההעתקה הפעיל.",
+  "dictionary.copy.bulk_skipped.one": "מילה אחת בנושא למבוגרים לא נבחרה. לחיצה על הכרטיס שלה בוחרת אותה.",
+  "dictionary.copy.bulk_skipped.other": "{count} מילים בנושאים למבוגרים לא נבחרו. לחיצה על כרטיס בוחרת אותו.",
   "dictionary.copy.bulk_textarea_aria": "מילים שהועתקו במצב מרובה",
   "dictionary.copy.copied_flash": "✓ הועתק!",
   "dictionary.copy.copied_toast": "הועתק ללוח",

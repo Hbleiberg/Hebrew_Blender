@@ -32,7 +32,10 @@ function badCircles(s) {
   });
   return out;
 }
-const corpus = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/hebrew_words.json'), 'utf8'));
+// The entries the dictionary alone fetches (S833: the dictionary-only words and the hidden adult words, moved out of the
+// word list into two files of their own) are held to the same rule; a tree without those files reads the word list alone.
+const side = f => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, f), 'utf8')); } catch (e) { return null; } };
+const corpus = [JSON.parse(fs.readFileSync(path.join(ROOT, 'data/hebrew_words.json'), 'utf8')), side('data/hebrew_words_dictionary_only.json'), side('data/hebrew_words_adult.json')];
 const strings = [];
 (function walk(v) { if (typeof v === 'string') strings.push(v); else if (v && typeof v === 'object') for (const k of Object.keys(v)) walk(v[k]); })(corpus);
 const circles = strings.filter(s => s.includes('◌'));

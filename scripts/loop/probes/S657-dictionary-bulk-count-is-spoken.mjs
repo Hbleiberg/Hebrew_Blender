@@ -4,6 +4,8 @@
 // Keyboard only: Bulk Copy Mode on by Space, then Enter on Select page, Select all matching, Clear and Select page again
 // (after a search narrows the list), × EN/HE × light/dark × 1280/800. The region's role and politeness are read from
 // Chromium's accessibility tree.
+// Since S833 a press that leaves dictionary-only words out (Select all matching over the whole list does) speaks the
+// count and then the note that stands under the buttons; a tree without that note speaks the count alone, as before.
 //
 //   node scripts/loop/probes/S657-dictionary-bulk-count-is-spoken.mjs
 //   exit 1 when a step fails or a handle is missing. ROOT=<a git archive of the tree> runs another copy (the tree before
@@ -42,12 +44,12 @@ for (const cell of (process.env.ONE ? CELLS.slice(0, 1) : CELLS)) {
     if (!nodeId) return null;
     const { nodes } = await cdp.send('Accessibility.getPartialAXTree', { nodeId, fetchRelatives: false });
     const n = nodes[0]; const p = Object.fromEntries((n.properties || []).map(x => [x.name, x.value.value]));
-    return await page.evaluate(([role, live, ignored]) => ({ role, live, ignored, said: document.getElementById('a11yStatus').textContent, count: document.getElementById('bulkCount').textContent, cards: document.querySelectorAll('#resultsGrid .wc-bulk-cb:checked').length, focus: document.activeElement && (document.activeElement.getAttribute('onclick') || document.activeElement.id) }), [n.role && n.role.value, p.live || null, !!n.ignored]);
+    return await page.evaluate(([role, live, ignored]) => ({ role, live, ignored, said: document.getElementById('a11yStatus').textContent, count: document.getElementById('bulkCount').textContent, note: (n => (n && !n.hidden ? n.textContent : ''))(document.getElementById('bulkSkipNote')), cards: document.querySelectorAll('#resultsGrid .wc-bulk-cb:checked').length, focus: document.activeElement && (document.activeElement.getAttribute('onclick') || document.activeElement.id) }), [n.role && n.role.value, p.live || null, !!n.ignored]);
   };
   const step = async (name, fn, check) => {
     let r = null;
     try { await fn(); await page.waitForTimeout(200); r = await read(); } catch (e) { r = { error: String(e).split('\n')[0] }; }
-    const ok = !!(r && !r.error && r.role === 'status' && r.live === 'polite' && !r.ignored && r.said === r.count && check(r)); if (!ok) fail++;
+    const ok = !!(r && !r.error && r.role === 'status' && r.live === 'polite' && !r.ignored && r.said === (r.note ? r.count + ' ' + r.note : r.count) && check(r)); if (!ok) fail++;
     record.push({ cell: id, name, ok, r });
     if (!JSON_OUT) console.log(`${ok ? '✔' : '✘'} ${id} — ${name}: ${JSON.stringify(r)}`);
   };
@@ -58,7 +60,7 @@ for (const cell of (process.env.ONE ? CELLS.slice(0, 1) : CELLS)) {
   const btn = sel => page.locator(`#bulkPanel button[onclick="${sel}"]`);
   const enter = async sel => { await btn(sel).focus(); await page.keyboard.press('Enter'); };
   await step('1 Select page: the page\'s count is spoken', () => enter('selectAllOnPage()'), r => r.cards > 0 && r.said.includes(String(r.cards)) && r.focus === 'selectAllOnPage()');
-  await step('2 Select all matching: the whole list\'s count is spoken', () => enter('selectAllMatching()'), r => /\d/.test(r.said) && r.focus === 'selectAllMatching()');
+  await step('2 Select all matching: the whole list\'s count is spoken', () => enter('selectAllMatching()'), r => /\d/.test(r.said) && (!r.note || /\d/.test(r.note)) && r.focus === 'selectAllMatching()');
   await step('3 Clear: "0 selected" is spoken', () => enter('clearBulkSelection()'), r => r.cards === 0 && /(^|\D)0(\D|$)/.test(r.said) && r.focus === 'clearBulkSelection()');
   await step('4 a search, then Select page: the narrower count is spoken', async () => {
     await page.fill('#searchInput', cell.lang === 'he' ? 'שלום' : 'peace'); await page.waitForTimeout(700); await enter('selectAllOnPage()');

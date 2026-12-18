@@ -822,6 +822,8 @@ dictionary.copy.bulk_count,{count} selected,{count} נבחרו,bulk selection co
 dictionary.copy.bulk_hint,"While Bulk Copy is on, clicking a card selects it (instead of opening its details).","כשהעתקה מרובה פעילה, לחיצה על כרטיס בוחרת אותו (במקום לפתוח את פרטיו).",bulk copy hint,
 dictionary.copy.bulk_mode,Bulk Copy Mode,מצב העתקה מרובה,bulk copy checkbox,
 dictionary.copy.bulk_mode_title,Select multiple words from the results. Each selected word is added to a text box below — one per line — in whatever Copy Mode is active.,בחרו כמה מילים מהתוצאות. כל מילה שנבחרה מתווספת לתיבת טקסט למטה — אחת בכל שורה — לפי מצב ההעתקה הפעיל.,bulk copy checkbox title,aria-label only
+dictionary.copy.bulk_skipped.one,1 word about an adult topic was not selected. Click its card to select it.,מילה אחת בנושא למבוגרים לא נבחרה. לחיצה על הכרטיס שלה בוחרת אותה.,"note under Select page / Select all matching, after a press that left a dictionary-only word out",plural
+dictionary.copy.bulk_skipped.other,{count} words about adult topics were not selected. Click a card to select it.,{count} מילים בנושאים למבוגרים לא נבחרו. לחיצה על כרטיס בוחרת אותו.,"note under Select page / Select all matching, after a press that left dictionary-only words out",plural
 dictionary.copy.bulk_textarea_aria,Bulk-copied words,מילים שהועתקו במצב מרובה,readonly output textarea in the bulk-copy panel,aria-label only
 dictionary.copy.copied_flash,✓ Copied!,✓ הועתק!,copy button flash (word modal / share link),leading-emoji
 dictionary.copy.copied_toast,Copied to clipboard,הועתק ללוח,copy announce,toast

@@ -4,13 +4,15 @@
 //   list     — data/hebrew_words.json holds no entry of source-data/adult-words.json's `hide`, every `plain` word shows
 //              its everyday meaning there, data/hebrew_words_adult.json holds exactly the hidden entries and each plain
 //              word's earlier meaning, and data/hebrew_emojis.json holds no listed picture.
-//   source   — the main list keeps a sense the source dictionary labels vulgar for exactly the three entries the
-//              maintainer's choice ("only rude words": the 45 chosen) leaves visible — פָאק, חְמָאר, שָׁגַל — so a
-//              word list rebuilt with a new vulgar entry fails here until somebody decides about it.
+//   source   — no sense the source dictionary labels vulgar is left in the main list, and the dictionary-only file
+//              keeps one for exactly the three entries the maintainer's choice ("only rude words": the 45 chosen)
+//              leaves visible — פָאק, חְמָאר, שָׁגַל — so a word list rebuilt with a new vulgar entry fails here until
+//              somebody decides about it.
 //   fetchers — the three pages that fetch the word list name one ?v=, the same for the emoji list; only the dictionary
 //              names the adult file, and sw.js precaches none of them.
-//   default  — at load the box is ticked, the page holds the main list alone, no chip, no Reset, and the adult file was
-//              never requested.
+//   default  — at load the box is ticked, the page holds the main list and the dictionary-only words (its second
+//              file; S833-dictionary-only-words-stay-off-worksheets.mjs holds that one), no chip, no Reset, and the
+//              adult file was never requested.
 //   clean    — hidden, a search for each hidden entry's own spelling lists none of them, English searches for their
 //              meanings find nothing, no meaning on the page names one of the rude terms (whole words), and
 //              the ordinary words show their everyday meaning (כוס: כּוֹס first; חמור: donkey).
@@ -54,18 +56,22 @@ const json = (rel) => { const t = read(rel); try { return t === null ? null : JS
 const list = json('source-data/adult-words.json') || { hide: {}, plain: {}, emojis: [] };
 const mainData = json('data/hebrew_words.json') || {};
 const adultData = json('data/hebrew_words_adult.json') || { words: {}, plain: {}, emojis: [] };
+const onlyData = json('data/hebrew_words_dictionary_only.json') || { words: {} };   // shown by the dictionary, drawn by no tool
 const emojiData = json('data/hebrew_emojis.json') || { emojis: [] };
 const MAIN = Object.values(mainData).flat();
 const HIDDEN = Object.values(adultData.words || {}).flat();
+const ONLY = Object.values(onlyData.words || {}).flat();
 const hide = Object.values(list.hide || {}).flat();
 const hideSet = new Set(hide), hiddenWords = new Set(HIDDEN.map((e) => e.word));
 const N_MAIN = MAIN.length, N_HIDDEN = HIDDEN.length;
+const N_SHOWN = N_MAIN + ONLY.length;   // what the dictionary holds with the box ticked
 // Meanings the main list must not show (each a whole word or the start of one): the rude terms. Words for body parts,
 // sex education, the standard names of drugs and words of Torah are in the main list by the maintainer's choice.
 const RUDE_TERMS = ['\\bfuck', '\\bshit', '\\bcunt\\b', '\\basshole\\b', '\\barsehole\\b', '\\bbutthole\\b', '\\bdick\\b', '\\bcock\\b', '\\bpussy\\b', '\\bslut\\b', '\\bwhore\\b', '\\bbitch\\b',
   '\\btits\\b', '\\bboobs\\b', '\\bhorny\\b', '\\bmasturbat', '\\bdildo\\b', '\\bsex toy\\b', '\\boral sex\\b', '\\banal\\b', '\\bfellatio\\b', '\\bporn', '\\berotic', '\\bstripper\\b',
   '\\bbimbo\\b', '\\bhoochie\\b', '\\bdouchebag\\b', '\\bscumbag\\b', '\\bcrap\\b', '\\bcocaine\\b', '\\bheroin\\b', '\\bmethamphetamine\\b', '\\bdrug trip\\b'];
-// The entries whose kept sense the source labels vulgar and which the maintainer's choice leaves in the main list.
+// The entries whose kept sense the source labels vulgar and which the maintainer's choice leaves visible: they are in
+// the dictionary-only file, so the dictionary shows them and no worksheet or deck draws one.
 const VULGAR_LEFT_VISIBLE = ['חְמָאר', 'פָאק', 'שָׁגַל'];
 
 { const r = spawnSync(process.execPath, [path.join(ROOT, 'scripts', 'build-adult-words.mjs'), '--check'], { encoding: 'utf8' });
@@ -93,8 +99,9 @@ const VULGAR_LEFT_VISIBLE = ['חְמָאר', 'פָאק', 'שָׁגַל'];
   const W = col('Hebrew (Nikkud)'), T = col('Translation'), NOTES = col('Notes');
   const norm = (s) => String(s || '').trim().toLowerCase().replace(/\s+/g, ' ');
   const vulgar = new Set(rows.slice(1).filter((r) => /vulgar|offensive|derogatory|pejorative|obscene/i.test(r[NOTES] || '')).map((r) => (r[W] || '').trim() + '\u0000' + norm(r[T])));
-  const kept = MAIN.filter((e) => vulgar.has(e.word + '\u0000' + norm(e.translation))).map((e) => e.word);
-  check('source: the main list keeps a sense the source labels vulgar only for the three entries left visible by choice', W >= 0 && T >= 0 && NOTES >= 0 && vulgar.size > 20 && [...kept].sort().join('|') === [...VULGAR_LEFT_VISIBLE].sort().join('|'), { rows: rows.length, labelled: vulgar.size, kept }); }
+  const keptMain = MAIN.filter((e) => vulgar.has(e.word + '\u0000' + norm(e.translation))).map((e) => e.word);
+  const kept = ONLY.filter((e) => vulgar.has(e.word + '\u0000' + norm(e.translation))).map((e) => e.word);
+  check('source: no sense the source labels vulgar is in the main list; the dictionary-only file keeps exactly the three left visible by choice', W >= 0 && T >= 0 && NOTES >= 0 && vulgar.size > 20 && keptMain.length === 0 && [...kept].sort().join('|') === [...VULGAR_LEFT_VISIBLE].sort().join('|'), { rows: rows.length, vulgar: vulgar.size, keptMain, kept }); }
 { const pages = ['hebrew_dictionary.html', 'hebrew_blend_generator.html', 'flash_cards.html'].map((f) => [f, read(f) || '']);
   const vs = (re) => pages.map(([, t]) => [...new Set([...t.matchAll(re)].map((m) => m[1]))].join(','));
   const words = vs(/data\/hebrew_words\.json\?v=(\d+)/g), emo = vs(/data\/hebrew_emojis\.json\?v=(\d+)/g);
@@ -168,7 +175,7 @@ if (!(await hasSwitch(d.p))) {
 } else {
   const p = d.p;
   const s0 = await snap(p);
-  check('default: ticked, the main list alone, no chip, no Reset, the adult file not requested', s0.ticked && s0.hide && s0.total === N_MAIN && s0.adult === 0 && s0.chip.length === 0 && !s0.reset && d.adultFetches() === 0, { s0, N_MAIN, fetches: d.adultFetches() });
+  check('default: ticked, the main list alone, no chip, no Reset, the adult file not requested', s0.ticked && s0.hide && s0.total === N_SHOWN && s0.adult === 0 && s0.chip.length === 0 && !s0.reset && d.adultFetches() === 0, { s0, N_SHOWN, fetches: d.adultFetches() });
   // clean: each hidden entry's own spelling, searched while hidden
   const leaks = await p.evaluate((bares) => { const out = []; const si = document.getElementById('searchInput');
     for (const b of bares) { si.value = b; onFilter(); if (filtered.some((w) => w.adult)) out.push(b); }
@@ -187,7 +194,7 @@ if (!(await hasSwitch(d.p))) {
   await box(p, false); await shown(p);
   const s1 = await snap(p);
   const kos1 = await find(p, 'כוס'), hamor1 = await find(p, 'חמור');
-  check('untick: every hidden entry joins, a chip says so, Reset appears, one fetch', !s1.ticked && !s1.hide && s1.total === N_MAIN + N_HIDDEN && s1.adult === N_HIDDEN && s1.chip.length === 1 && s1.chip[0] === EN['dictionary.chips.showing_adult'] && s1.reset && s1.note === '' && d.adultFetches() === 1, { s1, fetches: d.adultFetches() });
+  check('untick: every hidden entry joins, a chip says so, Reset appears, one fetch', !s1.ticked && !s1.hide && s1.total === N_SHOWN + N_HIDDEN && s1.adult === N_HIDDEN && s1.chip.length === 1 && s1.chip[0] === EN['dictionary.chips.showing_adult'] && s1.reset && s1.note === '' && d.adultFetches() === 1, { s1, fetches: d.adultFetches() });
   check('untick: כוס now lists the hidden entries too; חמור shows both meanings', kos1.some((x) => x.adult && x.word === 'כּוּס') && kos1[0].word === 'כּוֹס' && tOf(hamor1, 'חֲמוֹר') === adultData.plain['חֲמוֹר'].shown && /^donkey \/ /.test(tOf(hamor1, 'חֲמוֹר')), { kos1: kos1.slice(0, 5), hamor: tOf(hamor1, 'חֲמוֹר') });
   const plainShown = await p.evaluate((plain) => ALL_WORDS.filter((w) => Object.prototype.hasOwnProperty.call(plain, w.word)).filter((w) => w.translation !== plain[w.word].shown || w.translationLower !== plain[w.word].shown.toLowerCase()).map((w) => w.word), adultData.plain);
   check('untick: every ordinary word shows the text the file gives it', plainShown.length === 0, plainShown);
@@ -196,11 +203,11 @@ if (!(await hasSwitch(d.p))) {
   await box(p, true);
   const s2 = await snap(p); const hamor2 = await find(p, 'חמור');
   const plainBack = await p.evaluate((plain) => ALL_WORDS.filter((w) => Object.prototype.hasOwnProperty.call(plain, w.word)).filter((w) => w.translation !== plain[w.word].plain).map((w) => w.word), list.plain);
-  check('retick: hidden at once, every meaning back, chip and Reset gone', s2.ticked && s2.hide && s2.total === N_MAIN && s2.adult === 0 && s2.chip.length === 0 && tOf(hamor2, 'חֲמוֹר') === 'donkey' && plainBack.length === 0, { s2, plainBack });
+  check('retick: hidden at once, every meaning back, chip and Reset gone', s2.ticked && s2.hide && s2.total === N_SHOWN && s2.adult === 0 && s2.chip.length === 0 && tOf(hamor2, 'חֲמוֹר') === 'donkey' && plainBack.length === 0, { s2, plainBack });
   await find(p, '');
   const s2b = await snap(p);
   await box(p, false); await shown(p);
-  check('retick: the search cleared, Reset is hidden again; a second untick fetches nothing', !s2b.reset && d.adultFetches() === 1 && (await snap(p)).total === N_MAIN + N_HIDDEN, { reset: s2b.reset, fetches: d.adultFetches() });
+  check('retick: the search cleared, Reset is hidden again; a second untick fetches nothing', !s2b.reset && d.adultFetches() === 1 && (await snap(p)).total === N_SHOWN + N_HIDDEN, { reset: s2b.reset, fetches: d.adultFetches() });
 
   // chip
   await p.evaluate(() => { const cb = document.getElementById('hideAdultCb'); cb.closest('.panel').classList.add('collapsed'); });
@@ -208,7 +215,7 @@ if (!(await hasSwitch(d.p))) {
   const opened = await p.evaluate(() => !document.getElementById('hideAdultCb').closest('.panel').classList.contains('collapsed'));
   await p.click('#filterChips .fchip-x[data-reset="adult"]');
   const s3 = await snap(p); const focus3 = await p.evaluate(() => document.activeElement && document.activeElement !== document.body);
-  check('chip: its body opens the Advanced panel; its ✕ hides them, ticks the box and leaves the focus somewhere', opened && s3.ticked && s3.hide && s3.total === N_MAIN && s3.chip.length === 0 && focus3, { opened, s3, focus3 });
+  check('chip: its body opens the Advanced panel; its ✕ hides them, ticks the box and leaves the focus somewhere', opened && s3.ticked && s3.hide && s3.total === N_SHOWN && s3.chip.length === 0 && focus3, { opened, s3, focus3 });
 
   // reset
   await box(p, false); await shown(p);
@@ -217,7 +224,7 @@ if (!(await hasSwitch(d.p))) {
   await box(p, false); await shown(p);
   await p.click('#dictResetBtn');
   const s5 = await snap(p);
-  check('reset: "Reset all" hides them; so does the toolbar\'s Reset filters', s4.ticked && s4.hide && s4.total === N_MAIN && s4.chip.length === 0 && s5.ticked && s5.hide && s5.total === N_MAIN && !s5.reset, { s4, s5 });
+  check('reset: "Reset all" hides them; so does the toolbar\'s Reset filters', s4.ticked && s4.hide && s4.total === N_SHOWN && s4.chip.length === 0 && s5.ticked && s5.hide && s5.total === N_SHOWN && !s5.reset, { s4, s5 });
 
   // emojis
   const emojiOf = () => p.evaluate((listed) => ({ n: EMOJI_DATA.emojis.length, at: EMOJI_DATA.emojis.findIndex((e) => listed.includes(e.emoji)), adult: EMOJI_DATA.emojis.filter((e) => e.adult).length,
@@ -249,7 +256,7 @@ if (!(await hasSwitch(d.p))) {
     const r1 = await rootChips(); const total1 = (await snap(q)).total;
     await q.evaluate(() => resetDictFilters()); await q.waitForTimeout(300);
     const r2 = await rootChips(); const s6 = await snap(q);
-    check('shoresh: a hidden root is among the root chips only while they are shown', hiddenRoots.includes('זסע') && total1 === N_MAIN + N_HIDDEN + 1 && r0.length > 500 && hiddenRoots.every((r) => !r0.includes(r)) && hiddenRoots.every((r) => r1.includes(r)) && r1.length === r0.length + hiddenRoots.length && s6.hide && hiddenRoots.every((r) => !r2.includes(r)) && r2.length === r0.length, { hiddenRoots, total1, r0: r0.length, r1: r1.length, r2: r2.length, hide: s6.hide });
+    check('shoresh: a hidden root is among the root chips only while they are shown', hiddenRoots.includes('זסע') && total1 === N_SHOWN + N_HIDDEN + 1 && r0.length > 500 && hiddenRoots.every((r) => !r0.includes(r)) && hiddenRoots.every((r) => r1.includes(r)) && r1.length === r0.length + hiddenRoots.length && s6.hide && hiddenRoots.every((r) => !r2.includes(r)) && r2.length === r0.length, { hiddenRoots, total1, r0: r0.length, r1: r1.length, r2: r2.length, hide: s6.hide });
     await sh.ctx.close();
   }
 
@@ -267,7 +274,7 @@ if (!(await hasSwitch(d.p))) {
   const s7 = await snap(p);
   await p.goto(link, { waitUntil: 'load' }); await ready(p);
   const s8 = await snap(p); const linked = await p.evaluate(() => ({ q: document.getElementById('searchInput').value, any: filtered.some((w) => w.adult), n: filtered.length }));
-  check('state: a reload comes back ticked; a link copied while they were shown opens with them hidden', s7.ticked && s7.hide && s7.total === N_MAIN && s7.chip.length === 0 && /\?s=/.test(link) && s8.ticked && s8.hide && s8.total === N_MAIN && linked.q === 'כוס' && !linked.any && linked.n > 0, { s7, link: link.slice(-40), s8, linked });
+  check('state: a reload comes back ticked; a link copied while they were shown opens with them hidden', s7.ticked && s7.hide && s7.total === N_SHOWN && s7.chip.length === 0 && /\?s=/.test(link) && s8.ticked && s8.hide && s8.total === N_SHOWN && linked.q === 'כוס' && !linked.any && linked.n > 0, { s7, link: link.slice(-40), s8, linked });
 
   // bulk
   await find(p, 'כוס');
@@ -287,7 +294,7 @@ await d.ctx.close();
     await f.p.waitForFunction(() => document.getElementById('hideAdultCb').checked && !document.getElementById('adultNote').hidden && document.getElementById('adultNote').getAttribute('data-i18n') === 'dictionary.adult.load_failed', null, { timeout: 15000 }).catch(() => {});
     await f.p.waitForTimeout(200);
     const s = await snap(f.p); const role = await f.p.evaluate(() => ({ visible: document.getElementById('adultNote').getClientRects().length > 0, said: document.getElementById('a11yStatus').textContent, focus: document.activeElement && document.activeElement.id }));
-    check('failure: the box ticks itself again and the note says why, aloud too; nothing is shown', s.ticked && s.hide && s.total === N_MAIN && s.adult === 0 && s.chip.length === 0 && s.note === EN['dictionary.adult.load_failed'] && role.visible && role.said === EN['dictionary.adult.load_failed'] && role.focus === 'hideAdultCb', { s, role });
+    check('failure: the box ticks itself again and the note says why, aloud too; nothing is shown', s.ticked && s.hide && s.total === N_SHOWN && s.adult === 0 && s.chip.length === 0 && s.note === EN['dictionary.adult.load_failed'] && role.visible && role.said === EN['dictionary.adult.load_failed'] && role.focus === 'hideAdultCb', { s, role });
     // a second failure is spoken again: the live region is emptied first
     const spoken = []; await f.p.exposeFunction('__said', (t) => spoken.push(t));
     await f.p.evaluate(() => new MutationObserver(() => window.__said(document.getElementById('a11yStatus').textContent)).observe(document.getElementById('a11yStatus'), { childList: true, characterData: true, subtree: true }));
@@ -296,7 +303,7 @@ await d.ctx.close();
     block = false;
     await box(f.p, false); await shown(f.p).catch(() => {});
     const t = await snap(f.p);
-    check('failure: a later untick tries again and shows them, the note gone', !t.ticked && !t.hide && t.total === N_MAIN + N_HIDDEN && t.note === '' && t.chip.length === 1, t);
+    check('failure: a later untick tries again and shows them, the note gone', !t.ticked && !t.hide && t.total === N_SHOWN + N_HIDDEN && t.note === '' && t.chip.length === 1, t);
   } else check('failure: the switch exists', false, 'no switch');
   await f.ctx.close();
 }
@@ -308,7 +315,7 @@ await d.ctx.close();
     await box(l.p, true);
     await l.p.waitForTimeout(1500);
     const end = await snap(l.p);
-    check('loading: the note says Loading… while the file is on its way; ticked again first, nothing is shown', mid.note === EN['dictionary.toolbar.loading'] && mid.hide && !mid.ticked && end.ticked && end.hide && end.total === N_MAIN && end.note === '' && end.chip.length === 0 && l.adultFetches() === 1, { mid, end });
+    check('loading: the note says Loading… while the file is on its way; ticked again first, nothing is shown', mid.note === EN['dictionary.toolbar.loading'] && mid.hide && !mid.ticked && end.ticked && end.hide && end.total === N_SHOWN && end.note === '' && end.chip.length === 0 && l.adultFetches() === 1, { mid, end });
   } else check('loading: the switch exists', false, 'no switch');
   await l.ctx.close();
 }
@@ -321,7 +328,7 @@ await d.ctx.close();
     await ready(e.p); await shown(e.p).catch(() => {});
     await e.p.waitForTimeout(200);
     const s = await snap(e.p);
-    check('early: unticked before the word list arrived, the entries are there once it has', !early.ready && !s.ticked && !s.hide && s.total === N_MAIN + N_HIDDEN && s.adult === N_HIDDEN && s.chip.length === 1, { early, s });
+    check('early: unticked before the word list arrived, the entries are there once it has', !early.ready && !s.ticked && !s.hide && s.total === N_SHOWN + N_HIDDEN && s.adult === N_HIDDEN && s.chip.length === 1, { early, s });
   } else check('early: the switch exists', false, 'no switch');
   await e.ctx.close();
 }

@@ -1350,6 +1350,8 @@
   "dictionary.copy.bulk_hint": "While Bulk Copy is on, clicking a card selects it (instead of opening its details).",
   "dictionary.copy.bulk_mode": "Bulk Copy Mode",
   "dictionary.copy.bulk_mode_title": "Select multiple words from the results. Each selected word is added to a text box below — one per line — in whatever Copy Mode is active.",
+  "dictionary.copy.bulk_skipped.one": "1 word about an adult topic was not selected. Click its card to select it.",
+  "dictionary.copy.bulk_skipped.other": "{count} words about adult topics were not selected. Click a card to select it.",
   "dictionary.copy.bulk_textarea_aria": "Bulk-copied words",
   "dictionary.copy.copied_flash": "✓ Copied!",
   "dictionary.copy.copied_toast": "Copied to clipboard",

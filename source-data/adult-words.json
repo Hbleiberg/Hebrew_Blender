@@ -1,16 +1,25 @@
 {
   "_about": [
-    "The only hand-edited copy of what the dictionary's 'Hide adult words' switch hides.",
+    "The only hand-edited copy of two choices about the dictionary's adult words: which entries its 'Hide adult words'",
+    "switch hides, and which entries the dictionary shows but no worksheet or deck may draw.",
     "After any edit run: node scripts/build-adult-words.mjs   (then bump the word list's ?v= on every page that fetches",
-    "it, and the adult file's and the emoji file's where they changed, and sw.js; --check proves the files agree with this list).",
+    "it, and the adult file's, the dictionary-only file's and the emoji file's where they changed, and sw.js; --check",
+    "proves the files agree with this list).",
     "",
     "hide    — entries moved out of data/hebrew_words.json into data/hebrew_words_adult.json, each named by its `word`",
     "          exactly as the list spells it (with its vowels). The three headings only organise the list for a reader.",
     "          The rule, which the maintainer chose: rude words only — swearing, slurs and rude slang, the most explicit",
-    "          words about sex (sex acts, pornography) and drug slang. Everything else stays in the main list: words for",
-    "          body parts and health, sex education, the standard names of drugs, words about sexual violence, words of",
-    "          Torah and halacha, words about identity, and mild insults. Three entries the source dictionary labels",
-    "          vulgar are not among the words chosen and stay too: פָאק, חְמָאר, שָׁגַל.",
+    "          words about sex (sex acts, pornography) and drug slang. Everything else stays visible in the dictionary:",
+    "          words for body parts and health, sex education, the standard names of drugs, words about sexual violence,",
+    "          words of Torah and halacha, words about identity, and mild insults. Three entries the source dictionary",
+    "          labels vulgar are not among the words chosen and stay visible too: פָאק, חְמָאר, שָׁגַל.",
+    "dictionaryOnly — entries moved out of data/hebrew_words.json into data/hebrew_words_dictionary_only.json, named",
+    "          the same way. The dictionary fetches that file at every load and shows them like any other word; the",
+    "          generator's Real Words and the Flash Cards read the main list alone, so no worksheet or deck can draw",
+    "          one. The rule, which the maintainer chose: the adult words the switch does not hide — words for private",
+    "          parts, sex education and sexual health, the standard names of drugs, words about sexual violence, and the",
+    "          three entries the source labels vulgar. (Words of Torah and halacha, the other words of the body and of",
+    "          health, words about identity and mild insults are on neither list: every tool reads them.)",
     "plain   — ordinary words whose one stored meaning was a rude or adult sense: the main list shows `plain` (and `pos`",
     "          where the everyday sense is another part of speech); with adult words shown, the dictionary shows the everyday",
     "          meaning, then ' / ', then the meaning the list had before (`shown` replaces that text for one word).",
@@ -28,6 +37,26 @@
     ],
     "drugs": [
       "טְרִיפּ", "פָיְסְל", "קריסטל מת׳", "צִינְגָּלֶה", "גּ׳וֹיְנְט", "הִסְנִיף", "מַסְטוּל"
+    ]
+  },
+  "dictionaryOnly": {
+    "body": [
+      "פֹּת", "אֶשֶׁךְ", "א־שׁ־ך", "פִּין", "פָלִי", "פָלוּס", "דַּגְדְּגָן", "בְּתוּלִים", "מְאוּשְׁכָּן",
+      "מְבוּשִׁים", "רֹאשׁ הַ פִּין", "שַׂק הָאֲשָׁכִים", "כִּיס הָאֲשָׁכִים"
+    ],
+    "health": [
+      "יֻחַם", "זִיבָה", "זִקְפָּה", "זִרְמָה", "מִינִי", "סֶקְסִי", "עַגֶּבֶת", "תָּא זֶרַע", "לִיבִּידוֹ",
+      "מִינִיּוּת", "קוֹנְדּוֹם", "יַחֲסֵי מִין", "נוֹזֵל זֶרַע", "סֶקְסוּאָלִי", "קְרִי לַיְלָה",
+      "חִנּוּךְ מִינִי", "קִיֵּם יְחָסִים", "קִיֵּם יַחֲסֵי מִין"
+    ],
+    "drugs": [
+      "חֲשִׁישׁ", "מְסֻמָּם", "קָנַבּוֹס", "נַרְקוֹמָן", "מָרִיחוּאָנָה"
+    ],
+    "violence": [
+      "אַנָּס", "תְּקִיפָה מִינִית"
+    ],
+    "sourceVulgar": [
+      "פָאק", "שָׁגַל", "חְמָאר"
     ]
   },
   "plain": {
