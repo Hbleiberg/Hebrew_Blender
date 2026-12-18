@@ -5,18 +5,21 @@
 // words without the arrow, then "(opens in a new tab)" / "(נפתח בכרטיסייה חדשה)" — the label still starts with what
 // is on screen (WCAG 2.5.3).
 //
-// Each link reached through its page's real path in EN light 1280 and HE dark 800: Name Tags' From the Classroom
-// Dashboard box by a click (its link to the dashboard); the dashboard's Student Picker settings (its Open Name Tags,
-// shown on a device holding Name Tags lists) and its parasha popup's two links (static markup, read after the
-// language applies); the dictionary's word window by a click on a word; the Font Maker's starting-font picker through
+// Each link reached through its page's real path in EN light 1280 and HE dark 800: the dashboard's Student Picker
+// settings (its Open Name Tags, shown on a device holding Name Tags lists) and its parasha popup's two links (static
+// markup, read after the language applies); the dictionary's word window by a click on a word; the Font Maker's starting-font picker through
 // `osPickOpen` (its partner link); the Trainer's Total Torah credit line through `ttCreditHTML` with a video id (the
 // YouTube link, built where the reader shows it). A visible link is read from Chromium's accessibility tree; a link
 // inside a closed popup by its attribute.
 //
 //   node scripts/loop/probes/S634-new-tab-links-name-the-new-tab.mjs
 //   exit 1 when a link's name carries ↗, lacks the new-tab words, does not start with its visible words, or a handle is
-//   missing. ROOT=<a git archive of the tree> runs another copy (the tree before S634 fails all seven); --json prints
+//   missing. ROOT=<a git archive of the tree> runs another copy (the tree before S634 fails every one); --json prints
 //   the record.
+//
+// S834: the seventh link, in Name Tags' "From the Classroom Dashboard" box, left the page with the box when the class
+// lists became the suite's shared classes (`#ntDashOpen` is gone; Name Tags carries no new-tab link of its own now), so
+// its row left this probe: six links remain.
 import pkg from '/opt/node22/lib/node_modules/playwright/index.js';
 import http from 'node:http';
 import fs from 'node:fs';
@@ -36,11 +39,8 @@ await new Promise(r => server.listen(0, '127.0.0.1', r));
 const BASE = `http://127.0.0.1:${server.address().port}`;
 const browser = await chromium.launch();
 const NT_LIST = JSON.stringify({ 'Class 3B': { v: 1, rows: [{ he: 'דָּוִד', en: 'David' }], extra: '' } });
-const DASH = JSON.stringify({ rosters: { c1: { name: 'Grade 3', names: ['דָּוִד David'] } }, activeRosterId: 'c1' });
 // [label, page, seed, reach(page) → the link's selector, how the name is read]
 const LINKS = [
-  ['Name Tags: Open the Classroom Dashboard\'s class lists', 'name_tags.html', { hebrewNameTags_lists: NT_LIST, hebrewNameTags_activeList: 'Class 3B', hebrewNameTags_tourSeen: '1', hebrewDashboard_settings: DASH },
-    async (p) => { await p.click('#ntDashOpen'); await p.waitForSelector('#ntDashRow:not([hidden])'); return '#ntDashLink'; }, 'ax'],
   ['Dashboard: Open Name Tags', 'classroom_dashboard.html', { hebrewNameTags_lists: NT_LIST, hebrewDashboard_tourSeen: '1', hebrewDashboard_firstRunSeen: '1', hebrewDashboard_setupSeen: '1' }, async () => '#pickerNtLink', 'attr'],
   ['Dashboard: View in Torah Trainer', 'classroom_dashboard.html', { hebrewDashboard_tourSeen: '1', hebrewDashboard_firstRunSeen: '1', hebrewDashboard_setupSeen: '1' }, async () => '#ppTrainer', 'attr'],
   ['Dashboard: Open Parsha Emojis', 'classroom_dashboard.html', { hebrewDashboard_tourSeen: '1', hebrewDashboard_firstRunSeen: '1', hebrewDashboard_setupSeen: '1' }, async () => '#ppEmojis', 'attr'],
@@ -89,5 +89,5 @@ for (const [label, pg, seed, reach, how] of LINKS) for (const cell of [{ lang: '
 }
 await browser.close(); server.close();
 if (JSON_OUT) console.log(JSON.stringify(records, null, 1));
-else { for (const r of records) console.log(`${r.ok ? '✔' : '✘'} ${r.cell} — ${r.link}: ${JSON.stringify({ name: r.name, visible: r.visible, error: r.error, pageErrors: r.pageErrors })}`); console.log(fail ? `FAIL: ${fail} step(s)` : 'PASS: all seven links in both cells'); }
+else { for (const r of records) console.log(`${r.ok ? '✔' : '✘'} ${r.cell} — ${r.link}: ${JSON.stringify({ name: r.name, visible: r.visible, error: r.error, pageErrors: r.pageErrors })}`); console.log(fail ? `FAIL: ${fail} step(s)` : 'PASS: all six links in both cells'); }
 process.exit(fail ? 1 : 0);

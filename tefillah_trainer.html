@@ -5164,6 +5164,10 @@ function syncReadingControls() {
   const hasInst = lines.some(v => v.inst || (v.kind === 'siddur' && readingWords(v.hebrew).length !== v.hebrew.replace(/־/g, ' ').split(/\s+/).filter(w => HEB_LETTER_RE.test(w)).length));
   const tm = document.getElementById('optShowCantillation'), tmNote = document.getElementById('ttTeamimNote');
   if (tm) { tm.disabled = !hasTeamim; tm.closest('.form-row').classList.toggle('is-off', !hasTeamim); }
+  // "Larger letters with trope marks" has nothing to enlarge on such a text either: it reads as off with the row
+  // above it, and the note under the pair explains both.
+  const tb = document.getElementById('optTropeBig');
+  if (tb) { tb.disabled = !hasTeamim; tb.closest('.form-row').classList.toggle('is-off', !hasTeamim); }
   if (tmNote) tmNote.hidden = hasTeamim || !lines.length;
   const tropeSet = document.querySelector('.tt-set[data-set="trope_color"]'), tropeNote = document.getElementById('ttTropeNone');
   if (tropeSet) tropeSet.classList.toggle('is-off', !hasTrope);
