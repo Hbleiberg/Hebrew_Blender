@@ -1293,7 +1293,7 @@
   "dictionary.a11y.skip_results": "דלג על התוצאות",
   "dictionary.a11y.skip_to_dictionary": "דילוג למילון",
   "dictionary.adult.hide": "הסתרת מילים למבוגרים",
-  "dictionary.adult.hint": "משמיט מילים גסות ומילים בענייני מין וסמים. מסומן מחדש בכל פתיחה של הדף.",
+  "dictionary.adult.hint": "משמיט מילים גסות: קללות, כינויי גנאי, מילים בוטות בענייני מין וסלנג סמים. מסומן מחדש בכל פתיחה של הדף.",
   "dictionary.adult.load_failed": "לא ניתן לטעון את המילים למבוגרים. בדקו את חיבור האינטרנט ונסו שוב.",
   "dictionary.advanced.color_enable": "הפעלת צביעה",
   "dictionary.advanced.color_head": "צביעת ניקוד",

@@ -765,7 +765,7 @@ dashboard.weather.wmo_thunderstorm,Thunderstorm,סופת רעמים,weather desc
 dictionary.a11y.skip_results,Skip past results,דלג על התוצאות,keyboard bypass link before the results grid,
 dictionary.a11y.skip_to_dictionary,Skip to the dictionary,דילוג למילון,Skip-link (a11y),aria/skip-link
 dictionary.adult.hide,Hide adult words,הסתרת מילים למבוגרים,"checkbox, the last row of the Advanced panel; ticked at every page load",
-dictionary.adult.hint,"Leaves out rude, sexual and drug-related words. Ticked again each time this page opens.",משמיט מילים גסות ומילים בענייני מין וסמים. מסומן מחדש בכל פתיחה של הדף.,"hint under the Hide adult words checkbox; true whether the box is ticked or not",
+dictionary.adult.hint,"Leaves out rude words: swearing, slurs, explicit words about sex, and drug slang. Ticked again each time this page opens.","משמיט מילים גסות: קללות, כינויי גנאי, מילים בוטות בענייני מין וסלנג סמים. מסומן מחדש בכל פתיחה של הדף.","hint under the Hide adult words checkbox; true whether the box is ticked or not",
 dictionary.adult.load_failed,Couldn't load the adult words. Check your internet connection and try again.,לא ניתן לטעון את המילים למבוגרים. בדקו את חיבור האינטרנט ונסו שוב.,"status note under the Hide adult words checkbox, when its file cannot be fetched",
 dictionary.advanced.color_enable,Enable color coding,הפעלת צביעה,color coding checkbox,
 dictionary.advanced.color_head,Color Code Nikkud,צביעת ניקוד,advanced section title,

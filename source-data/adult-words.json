@@ -6,9 +6,11 @@
     "",
     "hide    — entries moved out of data/hebrew_words.json into data/hebrew_words_adult.json, each named by its `word`",
     "          exactly as the list spells it (with its vowels). The three headings only organise the list for a reader.",
-    "          The rule: a meaning that is vulgar (every entry the source dictionary labels vulgar is here), about sex,",
-    "          sexual anatomy or sexual violence, or about illegal drugs. Words of Torah and halacha, health words, words",
-    "          about identity and mild insults stay in the main list.",
+    "          The rule, which the maintainer chose: rude words only — swearing, slurs and rude slang, the most explicit",
+    "          words about sex (sex acts, pornography) and drug slang. Everything else stays in the main list: words for",
+    "          body parts and health, sex education, the standard names of drugs, words about sexual violence, words of",
+    "          Torah and halacha, words about identity, and mild insults. Three entries the source dictionary labels",
+    "          vulgar are not among the words chosen and stay too: פָאק, חְמָאר, שָׁגַל.",
     "plain   — ordinary words whose one stored meaning was a rude or adult sense: the main list shows `plain` (and `pos`",
     "          where the everyday sense is another part of speech); with adult words shown, the dictionary shows the everyday",
     "          meaning, then ' / ', then the meaning the list had before (`shown` replaces that text for one word).",
@@ -18,22 +20,14 @@
     "vulgar": [
       "אֲחוּ", "זֶרֶג", "זַיָּן", "חָרָא", "כּוּס", "עַרְס", "זִיּוּן", "חִרְבֵּן", "יָזִיז", "ציצי", "שָׂם פַּס",
       "שַׁק לִי בַּ תַּחַת", "לֵךְ תִּזְדַּיֵּן", "קוֹץ בַּ תַּחַת", "קוֹקְסִינֶל", "כוס אמכ", "שַׁרְמוּטָה", "חֹר תַּחַת",
-      "כּוּסִית", "מִזְדַּיֵּן", "אֲחוּשַׁרְמוּטָה", "בֶּן־זוֹנָה", "פְרֵחָה", "צַ׳חְלָה",
-      "פָאק", "חְמָאר"
+      "כּוּסִית", "מִזְדַּיֵּן", "אֲחוּשַׁרְמוּטָה", "בֶּן־זוֹנָה", "פְרֵחָה", "צַ׳חְלָה"
     ],
     "sexual": [
       "חַרְמָן", "חַשְׂפָן", "אֲבִיזָר מִין", "אוֹרְגַּזְמָה", "אוֹנָנוּת", "סֶרֶט כָּחֹל", "אֶרוֹטִי", "אָנָאלִי", "דִּילְדוֹ",
-      "פּוֹרְנוֹ", "מִין אוֹרָאלִי", "פּוֹרְנוֹגְרָפִי", "פּוֹרְנוֹגְרַפְיָה", "זִקְפַּת בֹּקֶר",
-      "אֶשֶׁךְ", "א־שׁ־ך", "פִּין", "רֹאשׁ הַ פִּין", "פֹּת", "דַּגְדְּגָן", "שַׂק הָאֲשָׁכִים", "כִּיס הָאֲשָׁכִים",
-      "מְבוּשִׁים", "מְאוּשְׁכָּן", "בְּתוּלִים", "פָלוּס", "פָלִי",
-      "זִקְפָּה", "קְרִי לַיְלָה", "זִרְמָה", "נוֹזֵל זֶרַע", "תָּא זֶרַע", "יַחֲסֵי מִין", "קִיֵּם יְחָסִים",
-      "קִיֵּם יַחֲסֵי מִין", "חִנּוּךְ מִינִי", "מִינִי", "מִינִיּוּת", "סֶקְסוּאָלִי", "סֶקְסִי", "קוֹנְדּוֹם", "זִיבָה",
-      "עַגֶּבֶת", "יֻחַם", "לִיבִּידוֹ",
-      "תְּקִיפָה מִינִית", "אַנָּס", "שָׁגַל"
+      "פּוֹרְנוֹ", "מִין אוֹרָאלִי", "פּוֹרְנוֹגְרָפִי", "פּוֹרְנוֹגְרַפְיָה", "זִקְפַּת בֹּקֶר"
     ],
     "drugs": [
-      "טְרִיפּ", "פָיְסְל", "קריסטל מת׳", "צִינְגָּלֶה", "גּ׳וֹיְנְט", "הִסְנִיף", "מַסְטוּל",
-      "חֲשִׁישׁ", "מָרִיחוּאָנָה", "קָנַבּוֹס", "נַרְקוֹמָן", "מְסֻמָּם"
+      "טְרִיפּ", "פָיְסְל", "קריסטל מת׳", "צִינְגָּלֶה", "גּ׳וֹיְנְט", "הִסְנִיף", "מַסְטוּל"
     ]
   },
   "plain": {

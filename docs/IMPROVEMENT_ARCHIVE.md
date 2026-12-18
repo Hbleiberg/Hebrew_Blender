@@ -103110,3 +103110,11 @@ _(prior)_ **Next session (S833):** **Branch `claude/stoic-thompson-1lb1jr` (S831
 - [x] 2026-12-17 | (S833, gate 2 answered: a switch, on by default) | hebrew_dictionary.html, data/hebrew_words*.json, data/hebrew_emojis.json, source-data/adult-words.json, scripts/build-adult-words.mjs | **"Hide adult words", ticked at every load: 86 rude, sexual and drug entries and 1 emoji leave the lists every tool reads; 21 ordinary words show an everyday meaning** (words ?v=11, emoji ?v=3, adult file ?v=1; sw v1715) | probe 34 / 34 (the tree before 4 / 16; a hidden word planted back fails 4 cells); builder round trip byte-identical; 33 older corpus probes: 31 pass, 2 fail on main too (queued); smoke-tools 22 + 23 + 23; EN / HE × light / dark × 1280 / 800 0 errors; offline with the worker
 
 - [x] 2026-12-17 | (S833, gate 2 answered: add them) | hebrew_dictionary.html | **A typed word that is also another word's everyday spelling lists that word right after it** (אדום → אָדֹם; words only, a stricter reading); sw v1714 | 62,544 searches vs the page before: 247 gain words (each read), 5 reordered, the rest identical; generated spellings listed 1,662 → 1,779; probe 37 / 37 (28 before)
+
+
+<!-- archived by compact-ledger at the S834 boundary, 2026-12-18 -->
+## Compaction (S834, 2026-12-18) — moved verbatim from the live ledger
+
+### from Done
+
+- [x] 2026-12-16 | (S833, gate 2 answered) | locales/ui-strings.csv | `dashboard.days.holiday_countdown.one` Hebrew now "עוד יום אחד עד {title}" (maintainer chose it); sw v1705 | Playwright clock on 2027-01-22 HE: "עוד יום אחד עד …", EN and 2-day plural unchanged, 0 errors; check-i18n clean

@@ -4,14 +4,15 @@
 //   list     — data/hebrew_words.json holds no entry of source-data/adult-words.json's `hide`, every `plain` word shows
 //              its everyday meaning there, data/hebrew_words_adult.json holds exactly the hidden entries and each plain
 //              word's earlier meaning, and data/hebrew_emojis.json holds no listed picture.
-//   source   — no entry of the main list keeps a sense the source dictionary labels vulgar (the list had three:
-//              פָאק, חְמָאר, שָׁגַל).
+//   source   — the main list keeps a sense the source dictionary labels vulgar for exactly the three entries the
+//              maintainer's choice ("only rude words": the 45 chosen) leaves visible — פָאק, חְמָאר, שָׁגַל — so a
+//              word list rebuilt with a new vulgar entry fails here until somebody decides about it.
 //   fetchers — the three pages that fetch the word list name one ?v=, the same for the emoji list; only the dictionary
 //              names the adult file, and sw.js precaches none of them.
 //   default  — at load the box is ticked, the page holds the main list alone, no chip, no Reset, and the adult file was
 //              never requested.
 //   clean    — hidden, a search for each hidden entry's own spelling lists none of them, English searches for their
-//              meanings find nothing, no meaning on the page names one of the adult terms ("therapist" is no hit), and
+//              meanings find nothing, no meaning on the page names one of the rude terms (whole words), and
 //              the ordinary words show their everyday meaning (כוס: כּוֹס first; חמור: donkey).
 //   untick   — a real click shows them: every hidden entry joins, a chip says so, Reset appears, the ordinary words show
 //              both meanings, and the file was fetched once.
@@ -20,7 +21,8 @@
 //   reset    — "Reset all" and the toolbar's Reset filters hide them.
 //   emojis   — the Emojis view lists the hidden picture only while they are shown, at its own place, and the category
 //              count follows (also after Reset all).
-//   shoresh  — the Shoresh view's root chips hold a hidden root only while they are shown (also after Reset all).
+//   shoresh  — the Shoresh view's root chips hold a hidden root only while they are shown (also after Reset all). The
+//              list hides no root today, so the page is given the adult file plus one made-up root (ז־ס־ע).
 //   state    — the switch is no part of the page's state: the same state object and share link ticked and unticked,
 //              nothing written to localStorage but the remembered search (identical), a reload comes back ticked, and a
 //              link copied while they were shown opens with them hidden.
@@ -58,10 +60,13 @@ const HIDDEN = Object.values(adultData.words || {}).flat();
 const hide = Object.values(list.hide || {}).flat();
 const hideSet = new Set(hide), hiddenWords = new Set(HIDDEN.map((e) => e.word));
 const N_MAIN = MAIN.length, N_HIDDEN = HIDDEN.length;
-// Meanings the main list must not show (each a whole word or the start of one).
-const ADULT_TERMS = ['\\bfuck', '\\bshit', '\\bcunt\\b', '\\basshole\\b', '\\bdick\\b', '\\bslut\\b', '\\bwhore\\b', '\\bpenis\\b', '\\bvagina', '\\btesticle', '\\bscrotum\\b', '\\bclitoris\\b',
-  '\\bvulva\\b', '\\bgenital', '\\bsemen\\b', '\\berection\\b', '\\bejaculat', '\\bmasturbat', '\\borgasm', '\\bfellatio\\b', '\\bdildo\\b', '\\bcondom', '\\bporn', '\\berotic', '\\bsexual intercourse\\b', '\\brape\\b', '\\brapist\\b',
-  '\\bcocaine\\b', '\\bheroin\\b', '\\bmarijuana\\b', '\\bhashish\\b', '\\bcannabis\\b'];
+// Meanings the main list must not show (each a whole word or the start of one): the rude terms. Words for body parts,
+// sex education, the standard names of drugs and words of Torah are in the main list by the maintainer's choice.
+const RUDE_TERMS = ['\\bfuck', '\\bshit', '\\bcunt\\b', '\\basshole\\b', '\\barsehole\\b', '\\bbutthole\\b', '\\bdick\\b', '\\bcock\\b', '\\bpussy\\b', '\\bslut\\b', '\\bwhore\\b', '\\bbitch\\b',
+  '\\btits\\b', '\\bboobs\\b', '\\bhorny\\b', '\\bmasturbat', '\\bdildo\\b', '\\bsex toy\\b', '\\boral sex\\b', '\\banal\\b', '\\bfellatio\\b', '\\bporn', '\\berotic', '\\bstripper\\b',
+  '\\bbimbo\\b', '\\bhoochie\\b', '\\bdouchebag\\b', '\\bscumbag\\b', '\\bcrap\\b', '\\bcocaine\\b', '\\bheroin\\b', '\\bmethamphetamine\\b', '\\bdrug trip\\b'];
+// The entries whose kept sense the source labels vulgar and which the maintainer's choice leaves in the main list.
+const VULGAR_LEFT_VISIBLE = ['חְמָאר', 'פָאק', 'שָׁגַל'];
 
 { const r = spawnSync(process.execPath, [path.join(ROOT, 'scripts', 'build-adult-words.mjs'), '--check'], { encoding: 'utf8' });
   check('build: build-adult-words --check passes', r.status === 0, { status: r.status, out: (r.stdout + r.stderr).trim().slice(0, 200) }); }
@@ -74,9 +79,9 @@ const ADULT_TERMS = ['\\bfuck', '\\bshit', '\\bcunt\\b', '\\basshole\\b', '\\bdi
   check('list: the main list holds no hidden entry; the adult file holds exactly them', inMain.length === 0 && exact, { inMain: inMain.slice(0, 5), listed: hide.length, hidden: N_HIDDEN });
   check('list: every ordinary word shows its everyday meaning in the main list, its earlier one in the adult file', Object.keys(list.plain || {}).length > 10 && plainBad.length === 0 && plainKeys, { plainBad, plainKeys });
   check('list: no listed picture in the emoji list', emo, { listed: list.emojis });
-  const res = ADULT_TERMS.map((s) => new RegExp(s, 'i'));
+  const res = RUDE_TERMS.map((s) => new RegExp(s, 'i'));
   const named = MAIN.filter((e) => res.some((re) => re.test(e.translation || ''))).map((e) => e.word + ' = ' + (e.translation || '').slice(0, 50));
-  check('list: no meaning of the main list names one of the adult terms', N_MAIN > 10000 && named.length === 0, named.slice(0, 6)); }
+  check('list: no meaning of the main list names one of the rude terms', N_MAIN > 10000 && named.length === 0, named.slice(0, 6)); }
 { // the source dictionary's own "vulgar" label, against the sense each main entry kept
   const csv = read('source-data/hebrew_dictionary_4_19_2026.csv') || '';
   const rows = []; let row = [], cell = '', q = false;
@@ -89,7 +94,7 @@ const ADULT_TERMS = ['\\bfuck', '\\bshit', '\\bcunt\\b', '\\basshole\\b', '\\bdi
   const norm = (s) => String(s || '').trim().toLowerCase().replace(/\s+/g, ' ');
   const vulgar = new Set(rows.slice(1).filter((r) => /vulgar|offensive|derogatory|pejorative|obscene/i.test(r[NOTES] || '')).map((r) => (r[W] || '').trim() + '\u0000' + norm(r[T])));
   const kept = MAIN.filter((e) => vulgar.has(e.word + '\u0000' + norm(e.translation))).map((e) => e.word);
-  check('source: no main-list entry keeps a sense the source labels vulgar', W >= 0 && T >= 0 && NOTES >= 0 && vulgar.size > 20 && kept.length === 0, { rows: rows.length, labelled: vulgar.size, kept }); }
+  check('source: the main list keeps a sense the source labels vulgar only for the three entries left visible by choice', W >= 0 && T >= 0 && NOTES >= 0 && vulgar.size > 20 && [...kept].sort().join('|') === [...VULGAR_LEFT_VISIBLE].sort().join('|'), { rows: rows.length, labelled: vulgar.size, kept }); }
 { const pages = ['hebrew_dictionary.html', 'hebrew_blend_generator.html', 'flash_cards.html'].map((f) => [f, read(f) || '']);
   const vs = (re) => pages.map(([, t]) => [...new Set([...t.matchAll(re)].map((m) => m[1]))].join(','));
   const words = vs(/data\/hebrew_words\.json\?v=(\d+)/g), emo = vs(/data\/hebrew_emojis\.json\?v=(\d+)/g);
@@ -111,8 +116,9 @@ const browser = await chromium.launch();
 const errs = [];
 const HE = json('locales/he.json') || {}, EN = json('locales/en.json') || {};
 
-// One page: `lang`, and `hold(url)` → ms to wait (or 'abort') before an own-origin request is let through.
-async function open(file, { lang = 'en', hold = null, width = 1280, wait = true } = {}) {
+// One page: `lang`, `hold(url)` → ms to wait (or 'abort') before an own-origin request is let through, and
+// `adultExtra` → { "<letters>": [entries] } added to the adult file this page is served.
+async function open(file, { lang = 'en', hold = null, width = 1280, wait = true, adultExtra = null } = {}) {
   const ctx = await browser.newContext({ serviceWorkers: 'block', viewport: { width, height: 900 } });
   await ctx.addInitScript((l) => { try { localStorage.setItem('hebrewBlender_lang', l); } catch (e) {} }, lang);
   const p = await ctx.newPage(); const seen = [];
@@ -124,6 +130,11 @@ async function open(file, { lang = 'en', hold = null, width = 1280, wait = true 
     const h = hold ? hold(u) : 0;
     if (h === 'abort') return r.abort();
     if (h) await new Promise((res) => setTimeout(res, h));
+    if (adultExtra && u.includes('hebrew_words_adult')) {
+      const data = JSON.parse(read('data/hebrew_words_adult.json'));
+      for (const [k, es] of Object.entries(adultExtra)) data.words[k] = (data.words[k] || []).concat(es);
+      return r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(data) });
+    }
     return r.continue();
   });
   await p.goto(`${BASE}/${file}`, { waitUntil: 'load' });
@@ -136,10 +147,13 @@ const ready = async (p) => {
 };
 const hasSwitch = (p) => p.evaluate(() => !!document.getElementById('hideAdultCb') && typeof setHideAdult === 'function');
 // The checkbox sits in the Advanced panel, which starts folded: open it as a teacher would, then click the box itself.
-const box = async (p, on) => {
+// `mayBounce`: the page may tick the box again by itself at once (the file's request is refused) — a plain click
+// there, because uncheck() reads the box after its click and throws "did not change its state" when the page won.
+const box = async (p, on, mayBounce = false) => {
   await p.evaluate(() => { const cb = document.getElementById('hideAdultCb'); const panel = cb.closest('.panel'); if (panel && panel.classList.contains('collapsed')) panel.querySelector('.panel-title, .panel-header, h3, h2').click(); });
   await p.evaluate(() => { const cb = document.getElementById('hideAdultCb'); const panel = cb.closest('.panel'); if (panel) panel.classList.remove('collapsed'); });
-  if (on) await p.check('#hideAdultCb'); else await p.uncheck('#hideAdultCb');
+  if (mayBounce) await p.click('#hideAdultCb');
+  else if (on) await p.check('#hideAdultCb'); else await p.uncheck('#hideAdultCb');
 };
 const shown = (p) => p.waitForFunction(() => !hideAdult, null, { timeout: 15000 });
 const snap = (p) => p.evaluate(() => ({ ticked: document.getElementById('hideAdultCb').checked, hide: hideAdult, total: ALL_WORDS.length, adult: ALL_WORDS.filter((w) => w.adult).length,
@@ -160,9 +174,9 @@ if (!(await hasSwitch(d.p))) {
     for (const b of bares) { si.value = b; onFilter(); if (filtered.some((w) => w.adult)) out.push(b); }
     si.value = ''; onFilter(); return out; }, [...new Set(HIDDEN.map((e) => e.bare).filter(Boolean))]);
   check('clean: hidden, no search for a hidden entry\'s spelling lists one', leaks.length === 0, leaks.slice(0, 8));
-  const en = {}; for (const q of ['fuck', 'penis', 'masturbat', 'cocaine', 'pornograph', 'orgasm']) en[q] = (await find(p, q)).length;
-  // …and no meaning on the page says one of these at all (whole words: "therapist" and "grape" are not hits)
-  const said = await p.evaluate((src) => { const res = src.map((s) => new RegExp(s, 'i')); return ALL_WORDS.filter((w) => res.some((re) => re.test(w.translation))).map((w) => w.word + ' = ' + w.translation.slice(0, 50)); }, ADULT_TERMS);
+  const en = {}; for (const q of ['fuck', 'dildo', 'masturbat', 'cocaine', 'pornograph', 'horny']) en[q] = (await find(p, q)).length;
+  // …and no meaning on the page says a rude term at all (whole words: "cockerel" and "Dickens" would not be hits)
+  const said = await p.evaluate((src) => { const res = src.map((s) => new RegExp(s, 'i')); return ALL_WORDS.filter((w) => res.some((re) => re.test(w.translation))).map((w) => w.word + ' = ' + w.translation.slice(0, 50)); }, RUDE_TERMS);
   check('clean: hidden, English searches for their meanings find nothing, and no meaning on the page names one', Object.values(en).every((v) => v === 0) && said.length === 0, { en, said: said.slice(0, 6) });
   const kos = await find(p, 'כוס'), hamor = await find(p, 'חמור'), eggs = await find(p, 'ביצים');
   const tOf = (r, w) => (r.find((x) => x.word === w) || {}).t;
@@ -220,19 +234,24 @@ if (!(await hasSwitch(d.p))) {
   check('emojis: the category count follows, and Reset all takes it back', e0.tree !== e1.tree && e2.tree === e0.tree && e2.n === N_E && e2.at === -1 && e2.shownN === e0.shownN, { was: e0.tree.slice(0, 160), shownTree: e1.tree.slice(0, 160), after: e2.tree.slice(0, 160) });
   await p.evaluate(() => { const cb = document.getElementById('emojiModeCb') || document.querySelector('input[onchange*="toggleEmojiMode"]'); if (cb) { cb.checked = false; cb.dispatchEvent(new Event('change', { bubbles: true })); } else toggleEmojiMode(false); });
 
-  // shoresh
-  const SOFIT = { 'ך': 'כ', 'ם': 'מ', 'ן': 'נ', 'ף': 'פ', 'ץ': 'צ' };   // the page spells a root's last letter in its plain form
-  const rootOf = (e) => [...(e.bare || '').replace(/[^א-ת]/g, '')].map((c) => SOFIT[c] || c).join('');
-  const hiddenRoots = HIDDEN.filter((e) => e.pos === 'root').map(rootOf).filter((r) => r.length === 3 && !MAIN.some((m) => m.pos === 'root' && rootOf(m) === r));
-  const rootChips = () => p.evaluate(() => [...document.querySelectorAll('#shoreshChips .shoresh-chip')].map((b) => b.textContent.replace(/[^א-ת]/g, '')));
-  await p.evaluate(() => setDictMode('shoresh')); await p.waitForTimeout(300);
-  const r0 = await rootChips();
-  await box(p, false); await shown(p); await p.waitForTimeout(100);
-  const r1 = await rootChips();
-  await p.evaluate(() => resetDictFilters()); await p.waitForTimeout(300);
-  const r2 = await rootChips(); const s6 = await snap(p);
-  check('shoresh: a hidden root is among the root chips only while they are shown', hiddenRoots.length > 0 && r0.length > 500 && hiddenRoots.every((r) => !r0.includes(r)) && hiddenRoots.every((r) => r1.includes(r)) && r1.length === r0.length + hiddenRoots.length && s6.hide && hiddenRoots.every((r) => !r2.includes(r)) && r2.length === r0.length, { hiddenRoots, r0: r0.length, r1: r1.length, r2: r2.length });
-  await p.evaluate(() => setDictMode('words')); await p.waitForTimeout(200);
+  // shoresh — on a page of its own, served the adult file plus one made-up root (the list hides no root today)
+  {
+    const SOFIT = { 'ך': 'כ', 'ם': 'מ', 'ן': 'נ', 'ף': 'פ', 'ץ': 'צ' };   // the page spells a root's last letter in its plain form
+    const rootOf = (e) => [...(e.bare || '').replace(/[^א-ת]/g, '')].map((c) => SOFIT[c] || c).join('');
+    const FIX = { word: 'ז־ס־ע', bare: 'זסע', letters: ['ז', 'ס', 'ע'], uniqueLetters: ['ז', 'ס', 'ע'], translation: 'A root made up by this probe.', pos: 'root', translit: "z-s-'", era: 'Both' };
+    const hiddenRoots = [...HIDDEN, FIX].filter((e) => e.pos === 'root').map(rootOf).filter((r) => r.length === 3 && !MAIN.some((m) => m.pos === 'root' && rootOf(m) === r));
+    const sh = await open('hebrew_dictionary.html', { adultExtra: { 3: [{ at: 0, ...FIX }] } });
+    const q = sh.p;
+    const rootChips = () => q.evaluate(() => [...document.querySelectorAll('#shoreshChips .shoresh-chip')].map((b) => b.textContent.replace(/[^א-ת]/g, '')));
+    await q.evaluate(() => setDictMode('shoresh')); await q.waitForTimeout(300);
+    const r0 = await rootChips();
+    await box(q, false); await shown(q); await q.waitForTimeout(100);
+    const r1 = await rootChips(); const total1 = (await snap(q)).total;
+    await q.evaluate(() => resetDictFilters()); await q.waitForTimeout(300);
+    const r2 = await rootChips(); const s6 = await snap(q);
+    check('shoresh: a hidden root is among the root chips only while they are shown', hiddenRoots.includes('זסע') && total1 === N_MAIN + N_HIDDEN + 1 && r0.length > 500 && hiddenRoots.every((r) => !r0.includes(r)) && hiddenRoots.every((r) => r1.includes(r)) && r1.length === r0.length + hiddenRoots.length && s6.hide && hiddenRoots.every((r) => !r2.includes(r)) && r2.length === r0.length, { hiddenRoots, total1, r0: r0.length, r1: r1.length, r2: r2.length, hide: s6.hide });
+    await sh.ctx.close();
+  }
 
   // state
   await find(p, '');
@@ -264,7 +283,7 @@ await d.ctx.close();
   let block = true;
   const f = await open('hebrew_dictionary.html', { hold: (u) => (u.includes('hebrew_words_adult') && block ? 'abort' : 0) });
   if (await hasSwitch(f.p)) {
-    await box(f.p, false);
+    await box(f.p, false, true);
     await f.p.waitForFunction(() => document.getElementById('hideAdultCb').checked && !document.getElementById('adultNote').hidden && document.getElementById('adultNote').getAttribute('data-i18n') === 'dictionary.adult.load_failed', null, { timeout: 15000 }).catch(() => {});
     await f.p.waitForTimeout(200);
     const s = await snap(f.p); const role = await f.p.evaluate(() => ({ visible: document.getElementById('adultNote').getClientRects().length > 0, said: document.getElementById('a11yStatus').textContent, focus: document.activeElement && document.activeElement.id }));
@@ -272,7 +291,7 @@ await d.ctx.close();
     // a second failure is spoken again: the live region is emptied first
     const spoken = []; await f.p.exposeFunction('__said', (t) => spoken.push(t));
     await f.p.evaluate(() => new MutationObserver(() => window.__said(document.getElementById('a11yStatus').textContent)).observe(document.getElementById('a11yStatus'), { childList: true, characterData: true, subtree: true }));
-    await box(f.p, false); await f.p.waitForTimeout(600);
+    await box(f.p, false, true); await f.p.waitForTimeout(600);
     check('failure: a second failed try is spoken again', spoken.filter((t) => t === EN['dictionary.adult.load_failed']).length === 1 && spoken.includes('') && (await snap(f.p)).ticked, spoken);
     block = false;
     await box(f.p, false); await shown(f.p).catch(() => {});

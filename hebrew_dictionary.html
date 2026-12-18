@@ -1697,7 +1697,7 @@ html[lang="he"] .beta-tag { letter-spacing: normal; text-transform: none; }   /*
              script): unticking fetches the entries the word list leaves out and shows them until the page is left. -->
         <div class="adult-row">
           <label class="cb-label"><input type="checkbox" id="hideAdultCb" checked aria-describedby="hideAdultHint" onchange="setHideAdult(this.checked)"> <span data-i18n="dictionary.adult.hide">Hide adult words</span></label>
-          <div class="filter-note" id="hideAdultHint" data-i18n="dictionary.adult.hint">Leaves out rude, sexual and drug-related words. Ticked again each time this page opens.</div>
+          <div class="filter-note" id="hideAdultHint" data-i18n="dictionary.adult.hint">Leaves out rude words: swearing, slurs, explicit words about sex, and drug slang. Ticked again each time this page opens.</div>
           <div class="filter-note" id="adultNote" hidden></div>
         </div>
 
@@ -3133,15 +3133,16 @@ function dictReindex() {
 }
 
 /* ── Adult words ────────────────────────────────────────────────────────────────────────────────────────────────────
-   data/hebrew_words.json — the list this page, the generator's Real Words and the Flash Cards read — holds no entry
-   whose meaning is vulgar, about sex or about illegal drugs, and data/hebrew_emojis.json no such picture. Those live in
+   data/hebrew_words.json — the list this page, the generator's Real Words and the Flash Cards read — holds none of
+   the rude entries the maintainer chose to hide (swearing, slurs and rude slang, explicit words about sex, drug slang),
+   and data/hebrew_emojis.json no such picture. Those live in
    data/hebrew_words_adult.json, which this page alone fetches, and only once "Hide adult words" is unticked
    (scripts/build-adult-words.mjs keeps the files apart, from source-data/adult-words.json; docs/reference/dictionary.md).
    The switch is ON at every page load and is deliberately no part of the dictionary's state: no share link, remembered
    search, save file or account row carries it, so a device somebody unticked it on is hiding them again at its next
    visit. Unticked, the page shows the hidden entries, and each ordinary word whose everyday meaning the main list
    carries shows the meaning the list held before as well (`plain` in the file). */
-const ADULT_WORDS_URL = 'data/hebrew_words_adult.json?v=1';
+const ADULT_WORDS_URL = 'data/hebrew_words_adult.json?v=2';
 let hideAdult = true;      // what the page shows now
 let _adultWant = true;     // what the checkbox last asked for (the file may still be on its way)
 let ADULT_DATA = null;     // the parsed file, once fetched
@@ -3265,7 +3266,7 @@ function setHideAdult(on, quiet) {
 }
 
 function loadWordCorpus() {   // callable (not a bare top-level chain) so the failure card's ↻ Try again can re-run it
-  return fetchJsonWithProgress('data/hebrew_words.json?v=11', updateDictLoadProgress)
+  return fetchJsonWithProgress('data/hebrew_words.json?v=12', updateDictLoadProgress)
   .then(data => {
     // Flatten in batches so slow devices don't block the main thread for the whole
     // ~13k-word pass (per-word calcGematria is the main cost). The loading UI stays up

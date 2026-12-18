@@ -5,9 +5,9 @@ of the page (the filters, the everyday-spelling search, the Shoresh view, word l
 
 ## Hide adult words
 
-The dictionary's source data holds rude slang, words about sex and words about illegal drugs, and three tools read
-it: the dictionary, the Blend Generator's *Real Words* and the Flash Cards' whole-dictionary source (two of them print
-or project what they draw, in front of a class). So the split is made **in the data, not in a page**:
+The dictionary's source data holds rude words — swearing, slurs, crude slang about sex and drugs — and three tools
+read it: the dictionary, the Blend Generator's *Real Words* and the Flash Cards' whole-dictionary source (two of them
+print or project what they draw, in front of a class). So the split is made **in the data, not in a page**:
 
 | File | Read by | Holds |
 |---|---|---|
@@ -16,7 +16,8 @@ or project what they draw, in front of a class). So the split is made **in the d
 | `data/hebrew_emojis.json` | the dictionary's and the Flash Cards' emoji modes, the generator's Matching | every picture except the hidden ones |
 
 A worksheet or a deck therefore cannot draw a hidden word whatever its page does: the word is not in the file it
-fetches. Neither other tool has, or needs, a switch.
+fetches. Neither other tool has, or needs, a switch. The reverse holds too: a word that is not hidden is in the list
+those two tools draw from, so narrowing the list returns words to worksheets and decks as well as to the dictionary.
 
 ### The list — `source-data/adult-words.json`
 The only hand-edited copy of the choice. `hide` names entries by their `word` exactly as the word list spells it (with
@@ -25,12 +26,15 @@ everyday meaning (`plain`, plus `pos` where that sense is another part of speech
 dictionary shows while adult words are shown — otherwise it is the everyday meaning, ` / `, the earlier meaning);
 `emojis` names pictures by their emoji.
 
-**The rule for `hide`:** a meaning that is vulgar (every entry the source dictionary labels *vulgar* is on the list),
-about sex, sexual anatomy or sexual violence, or about illegal drugs. **Deliberately not hidden:** words of Torah and
-halacha (adultery, forbidden relations, a mamzer, a eunuch), other body words (breast, buttocks), health words, words
-about identity, and mild insults (idiot, "go to hell"). Where one of those carried an explicit phrase in its meaning,
-it is a `plain` word instead: the entry stays, its wording is plainer. Moving the line is a change of the list, never
-of a page — and it is the maintainer's decision.
+**The rule for `hide`, which the maintainer chose: rude words only** — swearing, slurs and rude slang, the most
+explicit words about sex (sex acts, pornography) and drug slang. **Deliberately not hidden:** words for body parts and
+health (the sexual anatomy and the sexually transmitted diseases among them), sex education (sexual intercourse, a
+condom), the standard names of drugs (hashish, marijuana), words about sexual violence, words of Torah and halacha
+(adultery, forbidden relations, a mamzer, a eunuch), words about identity, and mild insults (idiot, "go to hell").
+Three entries the source dictionary itself labels *vulgar* were not among the words chosen and stay visible too:
+פָאק, חְמָאר, שָׁגַל. A `plain` word is different: an ordinary word whose one stored meaning was a rude or adult sense
+keeps its entry and shows its everyday meaning (two words left visible, the root א־נ־ס and בְּתוּלָה, carry a plainer
+wording the same way). Moving the line is a change of the list, never of a page — and it is the maintainer's decision.
 
 ### The builder — `scripts/build-adult-words.mjs`
 `node scripts/build-adult-words.mjs` makes the three data files agree with the list; `--check` writes nothing and
@@ -76,10 +80,12 @@ with a one-line hint. Its code is the block marked *Adult words* in the page's f
 
 ### What must stay true
 `node scripts/loop/probes/S833-dictionary-hide-adult-words.mjs` holds all of it: the files against the list and
-against the source's *vulgar* labels, the switch's every path (default, untick, re-tick, chip, both resets, Emojis,
-Shoresh, state and reload, Bulk Copy, failure, loading, an early untick, the Hebrew interface), and that the
-generator and the Flash Cards read the main list alone. Run it after any change to the list, the builder, the three
-files or the switch.
+against the source's *vulgar* labels (it names the three such entries left visible, so a word list rebuilt with
+another one fails there until somebody decides about it), the rude terms no meaning of the main list may show, the
+switch's every path (default, untick, re-tick, chip, both resets, Emojis, Shoresh — with a made-up hidden root, since
+the list hides none —, state and reload, Bulk Copy, failure, loading, an early untick, the Hebrew interface), and that
+the generator and the Flash Cards read the main list alone. Run it after any change to the list, the builder, the
+three files or the switch; a change of the rule re-trues its terms and its three names.
 
 - A new tool that fetches `data/hebrew_words.json` or `data/hebrew_emojis.json` gets the safe list by fetching it; it
   must never fetch `data/hebrew_words_adult.json` (the probe's `fetchers` cell names the three pages — a new fetcher
