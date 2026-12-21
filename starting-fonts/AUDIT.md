@@ -48,5 +48,17 @@ _The shipped license text decides (see the intake skill). A disagreement is reco
 
 _A version or date change on a staged font means the partner ships a newer archive — re-run the intake with `--force` after checking its license text._
 
-_No change._
+- **Sofer Stam Ashkenaz**: typographer: "Yoram Gnat (modified by Mordechai Shaliehsaboo)" → "Yoram Gnat (modified by Mordechai Shaliehsaboo/soferbooks.com)"; notes: "Modified with improvements by Mordechai Shaliehsaboo" → "Modified with improvements by soferbooks.com"
+- **Sofer Stam Sefarad**: typographer: "Yoram Gnat (modified by Mordechai Shaliehsaboo)" → "Yoram Gnat (modified by Mordechai Shaliehsaboo/soferbooks.com)"; notes: "Modified with improvements by Mordechai Shaliehsaboo" → "Modified with improvements by soferbooks.com"
+- **Keter Aram Sova (Aleppo Codex, 10th cen. CE)**: notes: "Modified with improvements by Mordechai Shaliehsaboo" → "Modified with improvements by soferbooks.com"
+- **Keter YG (based on Aleppo Codex, modernized)**: notes: "Modified with improvements by Mordechai Shaliehsaboo" → "Modified with improvements by soferbooks.com"
+- **Shofar**: notes: "Modified with improvements by Mordechai Shaliehsaboo" → "Modified with improvements by soferbooks.com"
+- **Taamey Ashkenaz**: notes: "Modified with improvements by Mordechai Shaliehsaboo" → "Modified with improvements by soferbooks.com"
+- **Frank Sofer**: foundry: "SoferFonts" → "SoferBooks"; typographer: "Yoram Gnat (modified by Mordechai Shaliehsaboo)" → "Yoram Gnat (modified by Mordechai Shaliehsaboo/soferbooks.com)"; notes: "TaameyFrank, modified with improvements by Mordechai Shaliehsaboo" → "TaameyFrank, modified with improvements by soferbooks.com"
+- **Vilna Sofer**: foundry: "SoferFonts" → "SoferBooks"; typographer: "Alan Hoenig/Omega Makor (modified by Mordechai Shaliehsaboo)" → "Alan Hoenig/Omega Makor (modified by Mordechai Shaliehsaboo/soferbooks.com)"; notes: "Mekorot Vilna, modified with improvements by Mordechai Shaliehsaboo" → "Mekorot Vilna, modified with improvements by soferbooks.com"
+- **Vilna Classic**: foundry: "SoferFonts" → "SoferBooks"; typographer: "Maxim Iorsh (modified by Mordechai Shaliehsaboo)" → "Maxim Iorsh (modified by Mordechai Shaliehsaboo/soferbooks.com)"; notes: "derived from the Mekorot Vilna font/Drugulin CLM" → "derived from the Mekorot Vilna font/Drugulin CLM, modified with improvements by soferbooks.com"
+- **Hadassah**: foundry: "SoferFonts" → "SoferBooks"; typographer: "Yoram Gnat (modified by Mordechai Shaliehsaboo)" → "Yoram Gnat (modified by Mordechai Shaliehsaboo/soferbooks.com)"; notes: "Hadassim, modified with improvements by Mordechai Shaliehsaboo" → "Hadassim, modified with improvements by soferbooks.com"
+- **Taamey David CLM**: notes: "Modified with improvements by Mordechai Shaliehsaboo" → "Modified with improvements by soferbooks.com"
+- **Simple CLM**: typographer: "Yoram Gnat (modified by Maxim Iorsh, Aharon Varady, and Mordechai Shaliehsaboo)" → "Yoram Gnat (modified by Maxim Iorsh, Aharon Varady, and Mordechai Shaliehsaboo/soferbooks.com)"
+- **Mekorot Rashi**: typographer: "Alan Hoenig/Omega Makor (corrections by Yoram Gnat and Mordechai Shaliehsaboo)" → "Alan Hoenig/Omega Makor (corrections by Yoram Gnat and Mordechai Shaliehsaboo/soferbooks.com)"; notes: "Modified with improvements by Mordechai Shaliehsaboo" → "Modified with improvements by <a href='soferbooks.com"
 
