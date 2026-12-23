@@ -8416,7 +8416,7 @@ function renderNameTheLetter(ws) {
   const inverse  = document.getElementById('ntlInverse').checked;
   const showAk   = document.getElementById('ntlAnswerKey').checked;
   const selfCh   = document.getElementById('ntlSelfCheck').checked;
-  const title    = esc(document.getElementById('wsTitle').value || 'Name the Letter');
+  const title    = esc(rwSheetTitle('Name the Letter'));   // the untouched "Hebrew Blends" names no letter-name sheet
   const subtitle = esc(document.getElementById('wsSubtitle').value);
   const cols     = autoCols(blends.length);
 
@@ -8506,7 +8506,7 @@ function renderNameTheLetter(ws) {
   footer.innerHTML = `<span class="ws-brand">IvritSuite.com</span><span>${blends.length} letters · Hebrew Blend Generator — Name the Letter</span>`;
   sheet.appendChild(footer);
   if (document.getElementById('qrAnswerKeyToggle')?.checked) {
-    appendQrToFooter(footer, akPayload('ntl', document.getElementById('wsTitle').value || 'Name the Letter',
+    appendQrToFooter(footer, akPayload('ntl', rwSheetTitle('Name the Letter'),
       blends.map(b => [String(b.hebrewDisplay ?? ''), String(b.combined ?? '')])));
   }
   ws.appendChild(sheet);
@@ -11453,7 +11453,7 @@ function renderTracingSheet(ws) {
     return;
   }
 
-  const title    = esc(document.getElementById('wsTitle').value || 'Hebrew Tracing');
+  const title    = esc(rwSheetTitle('Hebrew Tracing'));   // as Name the Letter
   const subtitle = esc(document.getElementById('wsSubtitle').value);
   const opts = {
     bothLines:    traceLineStyle === 'both',
@@ -12771,8 +12771,8 @@ function rwShuffle(arr) {
   return a;
 }
 
-// A Real Words sheet's own heading unless the teacher typed one: the Layout panel's Title starts as
-// "Hebrew Blends" (the blend sheets' default), which names no sheet of real words, so that value
+// A sheet's own heading (Real Words, Number Practice, Name the Letter, Tracing) unless the teacher typed one: the
+// Layout panel's Title starts as "Hebrew Blends" (the blend sheets' default), which names none of them, so that value
 // yields the sheet's own title; any other Title, and any Subtitle, is the teacher's and prints.
 function rwSheetTitle(fallback) {
   const v = (document.getElementById('wsTitle')?.value || '').trim();
