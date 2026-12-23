@@ -3103,7 +3103,8 @@ function llRenderLetterTab(L) {
     const v = L.hint.variants[L.hint.show];
     const cap = (v && v.caption) || L.hint.caption;   // a variant's own caption wins while it is the one shown
     if (v && v.svg) { const pic = el('div', 'll-hint-pic'); pic.appendChild(llSvg(v.svg, cap)); fig.appendChild(pic); }
-    fig.appendChild(el('figcaption', null, cap));   // i18n-ignore: learner content, shown verbatim
+    const fc = el('figcaption', null, cap); fc.dir = 'ltr';   // i18n-ignore: learner content, shown verbatim (English order in the Hebrew UI too: its "!" led the line)
+    fig.appendChild(fc);
     panel.appendChild(fig);
   }
   llAppendLookalikes(panel, llPairsFor(L, LETTER_PAIR_LIST));
