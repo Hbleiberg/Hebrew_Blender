@@ -8,7 +8,7 @@
 // ↓ ×3 on row 2, ↑ ×2 on row 100, a drag of row 20 down six places from mid-window, a drag held at the window's bottom
 // edge (the page scrolls under it), a drag out and back, a drag cancelled by Escape. Before each step every <tr> is
 // tagged; after it: (1) the rows outside the changed places are the same nodes and the rows inside are new (a move) —
-// the changed places read from the store before and after; (2) the rows' order, their indices and numbers equal the
+// the changed places read from the shared class roster before and after; (2) the rows' order, their indices and numbers equal the
 // store; (3) the table equals a full rebuild's (rows' markup and controls' properties, read, `ntRenderTable()`, read
 // again); (4) focus is on the moved row's grip and the announcement names its place; (5) a cancelled or put-back drag
 // leaves the order as it was.
@@ -55,7 +55,7 @@ for (const cell of CELLS) {
     await page.evaluate(() => window.I18n.ready); await page.waitForTimeout(1500);
     const b = page.locator('#ntRows tr:nth-child(3) [data-print]'); await b.scrollIntoViewIfNeeded(); await b.click(); await page.waitForTimeout(200);
   } catch (e) { out(false, tag, 'the page loads with 200 rows', { error: String(e).slice(0, 160) }); await ctx.close(); continue; }
-  const order = () => page.evaluate(() => JSON.parse(localStorage.getItem('hebrewNameTags_lists'))['Class 3B'].rows.map(r => r.en));
+  const order = () => page.evaluate(() => IvritClasses.list().find((c) => c.name === 'Class 3B').students.map(r => r.en));
   const read = () => page.evaluate(() => [...document.querySelectorAll('#ntRows tr')].map(tr => tr.outerHTML + '|' + [...tr.querySelectorAll('input,button')].map(x => [x.value, x.placeholder, x.checked, x.indeterminate, x.disabled, x.hidden, x.title].join('~')).join('#')));
   const grip = (k) => page.locator(`#ntRows tr:nth-child(${k}) [data-move]`);
   const keys = async (k, key, times) => { const g = grip(k); await g.scrollIntoViewIfNeeded(); await g.focus(); for (let i = 0; i < times; i++) { await page.keyboard.press(key); await page.waitForTimeout(120); } };
@@ -89,7 +89,7 @@ for (const cell of CELLS) {
       let lo = 0, hi = -1; for (let i = 0; i < after.length; i++) if (after[i] !== before[i]) { if (hi < 0) lo = i; hi = i; }
       r.changed = hi < 0 ? 0 : hi - lo + 1;
       const st = await page.evaluate(([lo, hi]) => {
-        const trs = [...document.querySelectorAll('#ntRows tr')], rows = JSON.parse(localStorage.getItem('hebrewNameTags_lists'))['Class 3B'].rows;
+        const trs = [...document.querySelectorAll('#ntRows tr')], rows = IvritClasses.list().find((c) => c.name === 'Class 3B').students;
         const inOrder = trs.length === rows.length && trs.every((tr, i) => tr.querySelector('input[data-f="en"]').value === rows[i].en && tr.querySelector('input[data-f="he"]').dataset.r === String(i) && tr.querySelector('[data-move]').dataset.move === String(i) && tr.querySelector('.nt-num').textContent === String(i + 1));
         const keptOut = trs.filter((tr, i) => (i < lo || i > hi) && tr.__probe).length, keptIn = trs.filter((tr, i) => i >= lo && i <= hi && tr.__probe).length;
         const a = document.activeElement, said = document.getElementById('a11yStatus').textContent;

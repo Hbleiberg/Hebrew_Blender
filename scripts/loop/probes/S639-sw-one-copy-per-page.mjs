@@ -63,7 +63,8 @@ const census = await page.evaluate(async () => {
     for (const r of await c.keys()) {
       const u = new URL(r.url);
       const n = (await (await c.match(r)).clone().arrayBuffer()).byteLength;
-      if (u.search) q.push(u.pathname + u.search + ' ' + n);
+      if (u.search && !/\.(svg|png|jpe?g|webp|ico|woff2?|ttf)$/.test(u.pathname)) q.push(   // a page or script; a versioned picture (`icon.svg?v=1`) is keyed by its version on purpose
+        u.pathname + u.search + ' ' + n);
       else if (['/torah_trainer.html', '/hebrew_blend_generator.html', '/index.html'].includes(u.pathname)) paths[u.pathname] = (paths[u.pathname] || 0) + 1;
     }
   }

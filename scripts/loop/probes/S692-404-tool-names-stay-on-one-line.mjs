@@ -3,7 +3,7 @@
 // of them broke across two lines ("Holiday / Guide", "Flash / Cards"). `.tool-links a` now keeps each name on one line.
 //
 //   node scripts/loop/probes/S692-404-tool-names-stay-on-one-line.mjs   (ROOT=<tree> runs another copy)
-//   EN / HE × light / dark × 320 / 390 / 800 / 1024 / 1280: all 14 links present (the handle), each link one client rect,
+//   EN / HE × light / dark × 320 / 390 / 800 / 1024 / 1280: at least the 14 links it was written for present (the handle; the list grows with the suite), each link one client rect,
 //   none past the viewport's edges, no horizontal page scroll, no page error. Exit 1 otherwise.
 //   Foreign origins are aborted, so the fallback UI font sets the line; `ROOT=` the tree before fails 8 of 20 cells (with the webfonts, 18 of 20).
 import pkg from '/opt/node22/lib/node_modules/playwright/index.js';
@@ -27,7 +27,7 @@ for (const lang of ['en', 'he']) for (const dark of [false, true]) for (const w 
   await page.route('**/*', r => { const u = r.request().url(); return (u.startsWith(BASE) || u.startsWith('data:') || u.startsWith('blob:')) ? r.continue() : r.abort(); });
   await page.goto(`${BASE}/404.html`, { waitUntil: 'load' }); await page.waitForTimeout(600);
   const r = await page.evaluate(() => { const as = [...document.querySelectorAll('.tool-links a')]; return { n: as.length, split: as.filter(a => a.getClientRects().length > 1).map(a => a.textContent), hs: document.documentElement.scrollWidth > innerWidth + 1, over: as.filter(a => { const b = a.getBoundingClientRect(); return b.right > innerWidth + 1 || b.left < -1; }).map(a => a.textContent) }; });
-  cells++; const bad = r.n !== 14 || r.split.length || r.hs || r.over.length || errors.length; if (bad) fail++;
+  cells++; const bad = r.n < 14 || r.split.length || r.hs || r.over.length || errors.length; if (bad) fail++;
   console.log(`${lang} ${dark ? 'dark' : 'light'} ${w}: ${bad ? 'FAIL' : 'ok'} links ${r.n}` + (r.split.length ? ` split ${r.split.join(', ')}` : '') + (r.over.length ? ` over ${r.over.join(', ')}` : '') + (r.hs ? ' hscroll' : '') + (errors.length ? ` errors ${errors.length}` : ''));
   await ctx.close();
 }

@@ -5,6 +5,7 @@
 // finger), Flash Cards up to 726px (735), the Trope Tutor up to 499px (509) — the dark toggle cut off at the edge.
 // Per page × EN / HE × mouse / touch (hasTouch + isMobile, pointer:coarse) × signed out / a 16-letter first name, at
 // 1px steps over the page's band: nothing in the header past either screen edge and no sideways document scroll.
+// The kintsugi cracks (img.kin-f, decoration drawn to run off the bar's edge and clipped there) are not read: S835.
 // "Signed in" = a stored session with the SDK request held, so the chip shows the cached name (status "loading",
 // the same avatar + first name the signed-in chip draws); the chip's label is asserted before a width counts.
 // Measured in the real UI fonts (the fallback faces are wider and invent bands): Google Fonts are fetched by curl
@@ -76,7 +77,7 @@ for (const { page: pg, from, to } of PAGES) for (const lang of ['en', 'he']) for
       const h = document.querySelector('header'), chip = document.querySelector('.ivacct-btn');
       if (!h || !chip) return r({ missing: true });
       const iw = document.documentElement.clientWidth; let o = document.documentElement.scrollWidth - iw;
-      for (const el of h.querySelectorAll('*')) { const c = el.getBoundingClientRect(); if (!c.width || el.closest('.ivacct-menu,[hidden]')) continue; o = Math.max(o, c.right - iw, -c.left); }
+      for (const el of h.querySelectorAll('*')) { const c = el.getBoundingClientRect(); if (!c.width || el.closest('.ivacct-menu,[hidden],img.kin-f')) continue; o = Math.max(o, c.right - iw, -c.left); }
       r({ o: Math.round(o), state: chip.getAttribute('data-state'), text: chip.textContent });
     })));
     if (m.missing) { missing++; break; }

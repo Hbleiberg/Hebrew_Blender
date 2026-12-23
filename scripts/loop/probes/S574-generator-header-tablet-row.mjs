@@ -5,8 +5,8 @@
 // the maintainer chose "buttons on their own row").
 //
 //   node scripts/loop/probes/S574-generator-header-tablet-row.mjs     exit 1 when, inside the band, the header is over
-//                                                                     125px, the title or tagline takes more than one
-//                                                                     line, or a control sits beside the title; or when,
+//                                                                     130px (125 before the kintsugi header's padding), the title takes more than one line or the
+//                                                                     tagline more than two (one before the logo stood beside it), or a control sits beside the title; or when,
 //                                                                     at any width 1000 → 320, the page overflows or a
 //                                                                     header control overlaps another or leaves the window
 //   ROOT=<a git archive of the tree> runs it on another copy (the control: the page before the fix fails the band);
@@ -45,7 +45,7 @@ for (const lang of ['en', 'he']) for (const touch of [false, true]) {
     await page.setViewportSize({ width: w, height: 800 });
     const r = await page.evaluate(() => {
       const hdr = document.querySelector('header');
-      const ctl = [...hdr.querySelectorAll('button, a, select, [role=button]')].filter(e => { const b = e.getBoundingClientRect(); return b.width > 2 && getComputedStyle(e).visibility !== 'hidden'; });
+      const ctl = [...hdr.querySelectorAll('button, a, select, [role=button]')].filter(e => { if (e.closest('.brand-lockup, .kin-title')) return false; const b = e.getBoundingClientRect(); return b.width > 2 && getComputedStyle(e).visibility !== 'hidden'; });
       const bx = ctl.map(e => e.getBoundingClientRect());
       let overlap = 0;
       for (let i = 0; i < bx.length; i++) for (let j = i + 1; j < bx.length; j++) { if (ctl[i].contains(ctl[j]) || ctl[j].contains(ctl[i])) continue; const a = bx[i], b = bx[j]; if (a.left < b.right - 1 && b.left < a.right - 1 && a.top < b.bottom - 1 && b.top < a.bottom - 1) overlap++; }
@@ -55,7 +55,7 @@ for (const lang of ['en', 'he']) for (const touch of [false, true]) {
         ovx: document.documentElement.scrollWidth - document.documentElement.clientWidth, overlap, out: bx.filter(b => b.left < -1 || b.right > document.documentElement.clientWidth + 1).length };
     });
     if (r.ovx > 0 || r.overlap || r.out) fails.push({ w, ...r });
-    if (w > 700 && w <= top) { maxIn = Math.max(maxIn, r.hh); if (r.hh > 125 || r.tl !== 1 || r.sl !== 1 || !r.below) fails.push({ w, ...r }); }
+    if (w > 700 && w <= top) { maxIn = Math.max(maxIn, r.hh); if (r.hh > 130 || r.tl !== 1 || r.sl > 2 || !r.below) fails.push({ w, ...r }); }
   }
   records.push({ cell: `${lang} ${touch ? 'touch' : 'mouse'}`, ok: !fails.length && !errors.length, band: `701–${top}`, maxHeaderInBand: maxIn, fails: fails.slice(0, 5), failCount: fails.length, errors });
   await ctx.close();

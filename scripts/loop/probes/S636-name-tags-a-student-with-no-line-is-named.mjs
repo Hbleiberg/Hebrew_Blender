@@ -10,8 +10,8 @@
 // counted): (1) 5 students, 2 English-only, the English name turned off: 3 tags and the two-student note; (2) one more
 // unticked: "Printing 2 of 5" + the note; (3) the English name back on: 5 tags, no note; (4) a list of 2 English-only
 // students, English off: the sample with no count, the note, a Print press the same and no print(); (5) one
-// English-only student: the singular; (6) a row holding only an extra line, the extra line off: the singular, on: no
-// note; (7) an empty list: the sample line and "Add a student…" (the control: the messages the fix keeps). 0 errors.
+// English-only student: the singular; (6) an old list's row holding only an extra line is not a student in the shared roster (a row
+// needs a name or a transliteration): one tag and no note, the extra line off or on; (7) an empty list: the sample line and "Add a student…" (the control: the messages the fix keeps). 0 errors.
 //
 //   node scripts/loop/probes/S636-name-tags-a-student-with-no-line-is-named.mjs
 //   exit 1 when a step fails or a handle is missing. ROOT=<a git archive of the tree> runs another copy (the tree
@@ -76,7 +76,7 @@ for (const cell of CELLS) for (const [scen, rows] of SCEN) {
       out(a.note.startsWith(T.one) && a.sheets === 1, tag, 'one English-only student: the singular', a);
     } else if (scen === 'extra-only') {
       const a = await st(); await toggle('ntOptExtra'); const b = await st();
-      out(a.note.startsWith(T.one) && b.note === '' && /2/.test(b.tags), tag, 'a row with only an extra line: counted while the extra line is off', { off: a, on: b });
+      out(a.note === '' && a.sheets === 1 && b.note === '' && b.sheets === 1 && !/2/.test(b.tags), tag, 'an old list\'s row with only an extra line is no student: no tag, no note', { off: a, on: b });
     } else {
       const a = await st(); await press(); const b = await st();
       out(a.tags.startsWith(T.sample) && a.note === '' && b.note.startsWith(T.empty) && b.prints === 0, tag, 'an empty list keeps the sample line and "Add a student…"', { a, b });

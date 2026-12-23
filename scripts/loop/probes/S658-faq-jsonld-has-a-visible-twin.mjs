@@ -3,7 +3,8 @@
 // questions as the JSON-LD has (the older tool pages paraphrase their twins, so the count is the check), and on
 // name_tags.html, whose twin was added in S658, and on the coloring pages hub, whose two are built from one list, each
 // question word for word. A question is shown as a fold-out's <summary> or, where a page lists its questions open (the
-// hub's "Questions and answers" section), as a definition list's <dt>. Static:
+// hub's "Questions and answers" section), as a definition list's <dt>, or as a heading keyed `*.faq.q*` (the Sefaria extension's
+// page, S835). Static:
 // reads the HTML, no browser. Inline <script> bodies are dropped first, so a template's markup never counts.
 //
 //   node scripts/loop/probes/S658-faq-jsonld-has-a-visible-twin.mjs
@@ -27,7 +28,7 @@ for (const f of fs.readdirSync(ROOT).filter((x) => x.endsWith('.html')).sort()) 
   pagesWithFaq++;
   const markup = src.replace(/<script(?![^>]*ld\+json)[^>]*>[\s\S]*?<\/script>/g, '');
   // a fold-out's heading, or a question in an open list (a <dt> whose string key is a FAQ's: any other definition list is not a question)
-  const summaries = [...markup.matchAll(/<(summary)\b[^>]*>([\s\S]*?)<\/summary>|<(dt)\b[^>]*data-i18n="[^"]*\.faq\.[^"]*"[^>]*>([\s\S]*?)<\/dt>/g)].map((m) => decode((m[2] ?? m[4]).replace(/<[^>]+>/g, '').trim()));
+  const summaries = [...markup.matchAll(/<(summary)\b[^>]*>([\s\S]*?)<\/summary>|<(dt)\b[^>]*data-i18n="[^"]*\.faq\.[^"]*"[^>]*>([\s\S]*?)<\/dt>|<(h3)\b[^>]*data-i18n="[^"]*\.faq\.q[^"]*"[^>]*>([\s\S]*?)<\/h3>/g)].map((m) => decode((m[2] ?? m[4] ?? m[6]).replace(/<[^>]+>/g, '').trim()));
   const missing = VERBATIM.has(f) ? questions.filter((q) => !summaries.includes(q)) : [];
   const ok = summaries.length >= questions.length && !missing.length;
   if (!ok) fail++;

@@ -6,14 +6,14 @@
 //   --json prints the record.
 //
 // Serves the repo root in-process (foreign origins aborted, service workers blocked). By real clicks: the General
-// starter, a roster typed into the drawer's Class tab, the mode and N set there, Make Groups pressed on the board,
+// starter, a class of the shared roster (added through IvritClasses) picked in the drawer's Class tab, the mode and N set there, Make Groups pressed on the board,
 // the names per card counted. The controls: 25 / 4, pairs from 5 and "3 groups" of 7 keep their sizes.
 import pkg from '/opt/node22/lib/node_modules/playwright/index.js';
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
 const { chromium } = pkg;
-const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..', '..', '..');
+const ROOT = process.env.ROOT || path.resolve(path.dirname(new URL(import.meta.url).pathname), '..', '..', '..');
 const JSON_OUT = process.argv.includes('--json');
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.json': 'application/json', '.webmanifest': 'application/manifest+json', '.svg': 'image/svg+xml', '.png': 'image/png', '.ttf': 'font/ttf', '.woff2': 'font/woff2', '.css': 'text/css' };
 const server = http.createServer((req, res) => {
@@ -43,7 +43,8 @@ for (const cell of [{ lang: 'en', dark: '0', w: 1280 }, { lang: 'he', dark: '1',
     await page.click('#gearBtn'); await page.waitForTimeout(250);
     await page.click('#dashTabClass');
     if (!(await page.isChecked('#showStudentPicker'))) await page.click('label.toggle:has(#showStudentPicker) .slider');
-    await page.fill('#pickerRoster', NAMES.slice(0, count).join('\n')); await page.dispatchEvent('#pickerRoster', 'change');
+    const cid = await page.evaluate(([nm, st]) => IvritClasses.addClass(nm, st.map((en) => ({ en }))), [`Class ${mode} ${count}`, NAMES.slice(0, count)]); if (!cid) throw new Error('addClass gave no class'); await page.waitForTimeout(300);
+    await page.selectOption('#pickerClassSel', cid);
     await page.click(`label[for="gm-${mode}"]`);
     await page.fill('#groupN', String(n)); await page.dispatchEvent('#groupN', 'change');
     await page.click('#settingsModal .settings-close:not(#drawerDarkBtn)'); await page.waitForTimeout(300);

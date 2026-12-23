@@ -56,7 +56,10 @@ for (const [lang, dark, w] of CELLS) {
     const rgb = (s) => { const m = s.match(/[\d.]+/g).map(Number); return m.slice(0, 3); };
     const lum = (c) => { const v = c.map(x => { x /= 255; return x <= 0.03928 ? x / 12.92 : Math.pow((x + 0.055) / 1.055, 2.4); }); return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2]; };
     const cr = (a, b) => { const la = lum(a), lb = lum(b); return (Math.max(la, lb) + 0.05) / (Math.min(la, lb) + 0.05); };
-    const bar = document.getElementById('scScoreBar'), barBg = rgb(getComputedStyle(bar).backgroundColor);
+    // the bar may be a translucent tint (S835: the dark theme's is): its colour is what it paints over what is behind it
+    const painted = (el) => { const st = []; for (let e = el; e; e = e.parentElement) { const m = getComputedStyle(e).backgroundColor.match(/[\d.]+/g).map(Number), a = m.length > 3 ? m[3] : 1; if (a) st.push([m, a]); if (a === 1) break; }
+      let c = [255, 255, 255]; for (const [m, a] of st.reverse()) c = c.map((v, i) => m[i] * a + v * (1 - a)); return c; };
+    const bar = document.getElementById('scScoreBar'), barBg = painted(bar);
     const out = {};
     const text = (sel, bg) => { const el = document.querySelector(sel); if (!el) return null; return +cr(rgb(getComputedStyle(el).color), bg || rgb(getComputedStyle(el).backgroundColor)).toFixed(2); };
     out.barCorrect = text('#scScoreBar .score-correct', barBg);
