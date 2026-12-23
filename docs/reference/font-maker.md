@@ -2517,6 +2517,17 @@ The fidelity domain (`importedMarks`, `fidelityMeasure`) is nikkud and trop only
 imported and verified by anchor reproduction through their own `hfm_read_anchors` pass (*Mark families*),
 never by shaping against Hebrew letters.
 
+### Vowel + meteg pairs (`metegPairAt`)
+A vowel and a meteg stand side by side, `metegGap()` apart, the meteg on the left (on the right for the CGJ
+spelling). `metegPairFor` / `metegPairRightFor` give the plain shifts, which assume both marks hang from the
+letter's one `below` anchor. **`metegPairAt(t, right, l)` is what every view and check reads**: on a letter
+that pins the vowel or the meteg (an import does) it lays the two out as one pair, centered where the vowel
+alone stands — its ink, not its attach point, which is how the source fonts set it — and steps it aside from a
+stem where that leaves it under its own letter (else it would run into the neighbor's marks); a vowel pinned off the meteg's row is no pair and both keep their pins. A letter that pins neither gets
+the plain answer. The export writes the plain shifts in `NIK_METEG_PAIR` and only the difference in
+`NIK_METEG_LETTER`, with the base glyph as context, so a font without such pins carries no such lookup.
+`harfbuzzGate` shapes every pinned letter against it.
+
 ### Vowel and trop on one side — the pairing modes (`font.trop.vowelPair`)
 One font-wide setting per side (`below` / `above`), read only through `vowelPairCfg(cls)` and written
 through `setVowelPairMode` / `setVowelPairDx` (`tropTune` scope). It concerns **center-column** trop only;
@@ -2535,7 +2546,8 @@ built-in vowel tops and is 0 for imported or drawn marks), and `pair(v, t, meteg
 anchors, the stage ghost (`coGhostDx`), the QA cells, `fontInkBounds`, the Spacing sample and the export's
 shaping check all read it — a new view calls it too, never its own arithmetic. With a letter the answer is
 exact for that letter: it follows the letter's pins, leaves alone a vowel pinned off the row (tucked up inside
-ך), and steps the run aside from ink that comes down into the row (ך ן ף ץ ק), the shorter way, in tens. The
+ך), and steps the run aside from ink that comes down into the row (ך ן ף ץ ק), the shorter way, in tens. Only a letter that reaches lower than the font's ordinary letter
+(`floor()`) steps aside: under a drop-shadow face every letter reaches into the row. The
 step is worked out for the widest trop of the narrower and of the wider half, so the export needs one rule per
 half; the gap is squeezed with the marks (`markWideK`).
 
@@ -2548,7 +2560,8 @@ that it keeps stacking under the vowel.
 only what a letter changes, with the base glyph as context; both call the single adjustments `NIK_TROP_n`
 (one per value) and `NIK_TROP_T` (each trop's own part of `dm`). Rules are packed into classes and `dm` is
 split in two because one rule per letter, vowel and trop overflows a GPOS subtable on a font imported with
-pins (feaLib then fails with an `OTTableWriter` error) — keep any new per-letter term groupable. The shaping
+pins — keep any new per-letter term groupable. A long rule list goes through `feaChunk` (a `subtable;`
+every 100 rules), without which feaLib stops with an `OTTableWriter` error. The shaping
 check (`harfbuzzGate`) shapes ב, ך and ק with three vowels, with and without a meteg, against every trop and
 refuses a font whose marks are not exactly where `pair()` puts them.
 

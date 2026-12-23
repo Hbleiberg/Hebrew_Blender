@@ -4172,6 +4172,33 @@ function metegPairRightFor(t) {   // the CGJ right-side form's mirror of metegPa
   const w = markWideK('nikkud');
   return { dv: Math.round(w * (-(g.W + G) / 2 - v.cx)), dm: Math.round(w * ((v.W + G) / 2 - g.cx)) };
 }
+/* The pair on ONE letter — what every view, the export's rules for that letter and the shaping gate read. metegPairFor /
+   metegPairRightFor assume both marks hang from the letter's one below anchor; an imported letter can pin the vowel and
+   the meteg to two different points, and the same two shifts then lose the gap. There the pair is laid out as one,
+   centered where the vowel alone stands (its ink, not its attach point: that is how the source fonts set it, whose
+   marks need not be drawn around their origin). A vowel that does not stand on the meteg's row (tucked up inside a final
+   kaf) is no pair: both stay on their pins. The pair then steps aside from a stem that comes down into the row, if it still fits under its own letter (step:
+   how far, already in dv and dm). A letter that pins neither gets the plain answer, unchanged.
+   l may be a synthetic base or { ...letter, anchors }. */
+function metegPairAt(t, right, l, kit) {   // kit: a tropRowKit() to reuse in a loop
+  const pr = right ? metegPairRightFor(t) : metegPairFor(t), A = l && l.anchors && l.anchors.below;
+  if (!pr || !A) return pr;
+  if (!kit) kit = tropRowKit();
+  const vcp = t === SHEVA_NA_GLYPH ? '05B0' : t, vPin = markPinFor(l, 'below', vcp), gPin = right ? null : markPinFor(l, 'below', '05BD');   // the right-side meteg is its own glyph on the class anchor
+  if (!vPin && !gPin) return pr;
+  const pv = vPin || A, pg = gPin || A;
+  if (Math.abs(pv.y - pg.y) > gxKLen(40)) {
+    const yBox = (cp, y) => { const b = polysBounds(markGlyphContoursRaw('nikkud', cp)), k = nikScale(cp); return [y + b.minY * k, y + b.maxY * k]; };
+    const V = yBox(vcp, pv.y), M = yBox('05BD', pg.y);
+    if (Math.min(V[1], M[1]) - Math.max(V[0], M[0]) < 0.25 * Math.min(V[1] - V[0], M[1] - M[0])) return { dv: 0, dm: 0 };
+  }
+  const c = pv.x + (vPin ? _metegInk(t).cx * markWideK('nikkud') : 0);
+  const dv = pr.dv + Math.round(c - pv.x), dm = pr.dm + Math.round(c - pg.x), box = (i, x, y) => ({ x0: x + i.x0, x1: x + i.x1, y0: y + i.y0, y1: y + i.y1 });
+  const boxes = [box(kit.ink(t), pv.x + dv, pv.y), box(kit.ink('05BD'), pg.x + dm, pg.y)], adv = effLetterAdvance(l), over = gxKLen(60);
+  let step = kit.stemShift(l, boxes);
+  if (step && (Math.min(...boxes.map(b => b.x0)) + step < -over || Math.max(...boxes.map(b => b.x1)) + step > adv + over)) step = 0;   // no room under this letter: stepping would run into the neighbor's marks
+  return { dv: dv + step, dm: dm + step, step };
+}
 /* ── Vowel + trop side by side (vowelPair.below.mode 'beside'). A center below-trop shares the vowel's row, visually LEFT
    of the vowel, a gap metegGap() between them, and the pair keeps the center the vowel has on its own — the meteg
    pairing above, for a trop. With a meteg the run is vowel, meteg, trop, centered as one.
@@ -4223,8 +4250,13 @@ function tropRowKit() {
     xs.forEach(([x, d]) => { if (!wind) x0 = x; wind += d; if (!wind) out.push([x0, x]); });
     m.set(y, out); return out;
   };
+  /* Only a letter that reaches lower than the font's ordinary letter has a stem to step aside from: in a face whose drop
+     shadow or outline hangs under every letter, all of them reach into the row, and no sideways step would clear that. */
+  const depth = l => { let y = Infinity; l.contours.forEach(c => c.points.forEach(p => { if (p[1] < y) y = p[1]; })); return y; };
+  let _floor = null;
+  const floor = () => { if (_floor == null) { const d = project.letters.filter(l => /^05[DE]/.test(l.codepoint) && l.contours && l.contours.length).map(depth).sort((a, b) => a - b); _floor = d.length ? d[d.length >> 1] - gxKLen(10) : Infinity; } return _floor; };
   const stemShift = (l, boxes) => {   // how far the run steps sideways to clear the letter's own ink: the shorter way, in tens
-    if (!l.contours || !l.contours.length) return 0;
+    if (!l.contours || !l.contours.length || depth(l) >= floor()) return 0;
     const c = G / 2, walls = [], step = 15;
     boxes.forEach((b, i) => { for (let y = Math.ceil(b.y0 / step) * step; y <= b.y1; y += step) inkAt(l, y).forEach(([p, q]) => walls.push([i, p - c, q + c])); });
     const go = dir => { let s = 0;
@@ -4233,7 +4265,7 @@ function tropRowKit() {
         if (need <= 0) return s; s += dir * (need + 0.01); }
       return Infinity; };
     const r = go(1), lft = go(-1), s = r <= -lft ? r : lft;
-    return Math.abs(s) > gxKLen(400) ? 0 : Math.sign(s) * Math.ceil(Math.abs(s) / 10) * 10;
+    return Math.abs(s) > gxKLen(550) ? 0 : Math.sign(s) * Math.ceil(Math.abs(s) / 10) * 10;
   };
   /* The step is worked out once for the narrower half of the trops and once for the wider, on the widest of each: what
      clears for that one clears for all, and the export needs one rule per half instead of one per trop. */
@@ -4256,21 +4288,21 @@ function tropRowKit() {
   const pair = (v, t, meteg, l) => {   // {dv, dg, dm}: what the vowel, the meteg and the trop move by (dv / dg on top of the meteg pairing), or null = no pairing
     const a = ink(v), b = ink(t), g = meteg ? ink('05BD') : null, O = { x: 0, y: 0 };
     if (!a || !b || (meteg && !g)) return null;
-    const mp = meteg ? (meteg === 'right' ? metegPairRightFor(v) : metegPairFor(v)) : null;
+    const mp = meteg ? metegPairAt(v, meteg === 'right', l, { ink, stemShift }) : null, ms = (mp && mp.step) || 0;   // ms: the pair's own step aside, taken back before the longer row takes its own
     if (meteg && !mp) return null;
     const A = l ? l.anchors.below : O, R = row(A), vcp = v === SHEVA_NA_GLYPH ? '05B0' : v;
     const pv = l ? baseAnchorPosFor(l, 'below', vcp) : O, pg = l && meteg !== 'right' ? baseAnchorPosFor(l, 'below', '05BD') : A;
     const box = (i, x, y) => ({ x0: x + i.x0, x1: x + i.x1, y0: y + i.y0, y1: y + i.y1 }), T = box(b, R.x, R.y);
     const on = (q, y) => Math.abs(y - A.y) <= gxKLen(40) || Math.min(q.y1, T.y1) - Math.max(q.y0, T.y0) >= 0.25 * Math.min(q.y1 - q.y0, T.y1 - T.y0);   // on the trop's row? at the usual below height, or level with the trop's ink
-    const V = box(a, pv.x + (mp ? mp.dv : 0), pv.y), M = g ? box(g, pg.x + mp.dm, pg.y) : null;
+    const V = box(a, pv.x + (mp ? mp.dv - ms : 0), pv.y), M = g ? box(g, pg.x + mp.dm - ms, pg.y) : null;
     const vOn = on(V, pv.y), gOn = !!M && on(M, pg.y), run = [vOn && V, gOn && M].filter(Boolean);
     if (!run.length) return l ? { dv: 0, dg: 0, dm: 0 } : null;
     const x0 = Math.min(...run.map(q => q.x0)), W = T.x1 - T.x0;
     let d = Math.round((W + G) / 2), dm = Math.round(x0 - A.x) - tropPart(t);
     if (l) { const s = step(l, [v, meteg, vOn, gOn].join(), run, R, half(t)); d += s; dm += s; }
-    return { dv: vOn ? d : 0, dg: gOn ? d : 0, dm };
+    return { dv: vOn ? d - ms : 0, dg: gOn ? d - ms : 0, dm };
   };
-  return { ink, row, drop, pair, tropPart };
+  return { ink, row, drop, pair, tropPart, stemShift };
 }
 /* The mid-hataf meteg form, <hataf, ZWJ, meteg> → uniE0B2…E0B4: the hataf with the meteg bar spliced between its
    vowel body and its sheva dots, a gap G on each side. → { contours, curves } in mark-local units (the hataf's attach
@@ -6012,7 +6044,7 @@ const HELP_CONTENT = {
     <div class="help-tip">💛 And a very special thank you to my wife, <strong>Emily</strong>, for letting me endlessly rant about kerning, Bézier curves, and software licenses.</div>
     <h4>Changelog</h4>
     <ul>
-      <li><strong>v6.3</strong> &mdash; <strong>Vowel and trop side by side.</strong> When a letter has both a vowel and a trop below it, <span class="ui">Beside</span> now puts the trop on the vowel&rsquo;s own row, just left of it, with the pair centered under the letter &mdash; the way Taamey David CLM and Taamey Ashkenaz set it. A meteg joins the row between them, and under &#1498; &#1503; &#1507; &#1509; &#1511; the pair steps aside from the long stem. It is on the trop placement step, beside <span class="ui">Stack them</span> and <span class="ui">Vowel slides</span>, and changes nothing until you pick it. The sample text in the <span class="ui">Spacing</span> tab now draws trop as well. <span style="color:var(--muted);">(December 2026)</span></li>
+      <li><strong>v6.3</strong> &mdash; <strong>Vowel and trop side by side.</strong> When a letter has both a vowel and a trop below it, <span class="ui">Beside</span> now puts the trop on the vowel&rsquo;s own row, just left of it, with the pair centered under the letter &mdash; the way Taamey David CLM and Taamey Ashkenaz set it. A meteg joins the row between them, and under &#1498; &#1503; &#1507; &#1509; &#1511; the pair steps aside from the long stem. It is on the trop placement step, beside <span class="ui">Stack them</span> and <span class="ui">Vowel slides</span>, and changes nothing until you pick it. The sample text in the <span class="ui">Spacing</span> tab now draws trop as well. Fixed: on imported fonts a vowel and the meteg beside it could overlap under many letters; they now keep their gap. <span style="color:var(--muted);">(December 2026)</span></li>
       <li><strong>v6.2</strong> &mdash; <strong>Artwork in the space between words.</strong> The <span class="ui">Punctuation</span> tab now has a Space tile. Leave it blank and nothing changes, or upload, paste, trace, draw or build artwork in it: writing lines that run through every letter can now run through the gaps between words too. Its width is the <span class="ui">Word spacing</span> setting, in the Space tile and in the <span class="ui">Spacing</span> tab alike, and artwork never changes it by itself; <span class="ui">Fit width to artwork</span> sets it to the artwork&rsquo;s width and closes the gap on both sides. The space follows <span class="ui">Scale</span>, <span class="ui">Slant</span>, Width and <span class="ui">Generate Bold</span>, is drawn in the Spacing preview, and comes in with an imported font. SVG artwork made of straight lines now keeps its exact corners, in every letter. <span style="color:var(--muted);">(December 2026)</span></li>
       <li><strong>v6.1</strong> &mdash; <strong>Tips and notes without the gold stripe.</strong> The tip boxes in <span class="ui">Help</span> and <span class="ui">About</span> and the confirm bar in <span class="ui">Auto-detect letters</span> no longer have a gold stripe down one side: they sit on a soft shadow instead. The hole warning in <span class="ui">Edit points</span> keeps its gold tint, without the stripe. Nothing about making a font has changed. <span style="color:var(--muted);">(December 2026)</span></li>
       <li><strong>v6.0</strong> &mdash; <strong>Paste artwork straight into a letter.</strong> Copy a shape in Illustrator, Inkscape, Affinity, Figma or another drawing app, open a letter here and press <span class="ui">Ctrl+V</span> (<span class="ui">&#8984;V</span> on a Mac): the shape becomes that letter&rsquo;s outline, ready for <span class="ui">Edit points</span>. You no longer have to switch on SVG uploading first. You can also drop an .svg file onto the canvas, or use the new <span class="ui">Paste SVG code&hellip;</span> button. A small window asks how to size the artwork &mdash; to the letter&rsquo;s height, down to the descender line for &#1511; and the final letters with a tail, to the x-height for Latin letters, or at its original size &mdash; and, when the letter already has an outline, whether to replace it or add to it, so a letter can be built from pieces. One <span class="ui">Ctrl+Z</span> undoes the whole paste. Only filled shapes become outlines; the window tells you how many stroke-only shapes it left out. <strong>Open a font that is already on your computer.</strong> In Chrome or Edge on a computer, a new <span class="ui">Pick an installed font&hellip;</span> button beside the font upload lists the fonts installed on your machine that have Hebrew letters, each with a sample in its own letters (untick <span class="ui">Has Hebrew</span> to see every font), so you can start from one, or repair one, without looking for its file. It imports exactly like an uploaded font file. Before the import you are shown what the font says about its own copyright and license, because many fonts that come with a computer may not be changed or shared; afterwards the project&rsquo;s license reads <span class="ui">Not chosen yet</span>, and <span class="ui">Export</span> waits until you choose one. The same button beside the reference-font upload uses an installed font as your tracing guide by name, without copying it into the project. <strong>Scale all letters.</strong> A new button in Font Details, beside <span class="ui">Generate Bold&hellip;</span>, makes every letter larger or smaller in one step, from the baseline so letters stay on the line. Spacing, kerning, the guide lines and the size of nikkud and trop can follow, each letter's nikkud points move with it, and a photo or a drawing behind a letter is resized too, so tracing it again keeps the new size. You see a before-and-after preview first, you can scale just one tab or one letter, one Undo reverts everything, and a size that would not fit in a font file is refused with a message. <strong>More in the Transform section of Edit points:</strong> size presets from 50% to 200%, separate Width % and Height % with a <span class="ui">Keep proportions</span> switch, and 30&deg; and 45&deg; rotate buttons beside the 90&deg; ones. Scaling a whole glyph, or flipping it left&ndash;right, now moves its nikkud and trop points with it. <strong>Slant letters, and export an Italic.</strong> A new <span class="ui">Slant all letters&hellip;</span> button, beside <span class="ui">Scale all letters&hellip;</span>, leans every letter by an exact angle, from the baseline so letters stay on the line and keep their width. Choose <span class="ui">Lean left</span> (the usual way for Hebrew) or <span class="ui">Lean right</span>; your choice is remembered in the project. Each letter's nikkud points move with it, nikkud and trop marks slide to the right spot and can lean too if you tick the box, and a photo or a drawing behind a letter leans as well. The same slant, with a live slider, is in the Transform section of Edit points for one letter or a selection. <strong>Style now offers Italic and Bold Italic</strong> next to Regular and Bold: each exports under its own file name, as a member of the same family, so the <span class="ui">I</span> and <span class="ui">B</span> buttons in Word and other programs switch between your files. An <span class="ui">Italic angle</span> field in Font Details shows the angle the file will declare (it follows your letters, and you can type your own), and importing a font that is italic sets the Style for you. <strong>A condensed or an extended version of your font.</strong> <span class="ui">Width&hellip;</span> in Font Details makes every letter narrower or wider &mdash; one letter, one tab or the whole font &mdash; with a slider, presets from Condensed 85% to Extended 115%, a before-and-after preview, and one Undo. With <span class="ui">Keep stem thickness</span> on, the strokes stay as thick as they were: upright stems, the sides of round letters and thin hairlines each get their own thickness back, bars and every height are left exactly alone, curves stay curves, and the percentage is how long your text becomes. Each letter&rsquo;s side spaces and nikkud points follow, kerning and word spacing can follow, and the marks themselves keep their shape unless you tick the box. A note warns you by name when an opening would close up or strokes would touch. The same thing for one letter is a box beside <span class="ui">Width&nbsp;%</span> in the Transform section of Edit points. A new <span class="ui">Width name</span> in Font Details names the font Condensed, Semi-condensed, Semi-extended or Extended inside its files, so it installs beside your normal font instead of replacing it &mdash; the Width window sets it for you. <strong>Build a letter from shapes.</strong> Edit points has a new Shapes section: Rectangle, Rounded (with a corner radius) and Ellipse, and a Hole switch that cuts the next shape out of the letter instead of adding it, like the middle of ס or ם. Pick a shape and drag on the letter — hold Shift for a square or a circle — or press Place in the middle and move it with the arrow keys; a blank letter has a Build from shapes button beside Draw with pen. Overlapping shapes join into one letter and stay joined when you move, flip or resize them. In the Contours list, the ○ / ● mark on each row is now a button that turns any contour into a hole or back into a solid, and a note appears under a hole that is not cutting — a hole only shows where it lies inside the letter. <strong>The pairs worth kerning, in one row.</strong> The Kerning section has a new <span class="ui">Common pairs</span> row: the letter pairs that turn up most in Hebrew words, with the ones that look most uneven in your font first. Each chip shows where the pair stands &mdash; plain, kerned (with its value), or ticked with <span class="ui">Fine as it is</span> when it looks right without kerning &mdash; and <span class="ui">Next unreviewed pair</span> walks you through the ones still to check. With the English tab on, a second row holds the classic Latin pairs (AV, To, T. &hellip;). <span class="ui">Suggest pairs</span> now measures English pairs the right way round, no longer proposes a pair from the letters either side of a space, and skips pairs you ticked; the sample preview always shows the kerning the exported font will use when a pair and a letter group both cover the same letters; and the Kerning buttons keep keyboard focus after each press. <strong>Shortcut keys on the buttons.</strong> The buttons that have a keyboard shortcut now show it. The key sits on the button for the drawing tools, <span class="ui">Select</span>, <span class="ui">Marquee</span>, <span class="ui">Pen</span>, <span class="ui">Copy</span>, <span class="ui">Paste</span> and <span class="ui">Select all</span>, and beside the rulers and grid checkboxes; hovering over <span class="ui">Undo</span>, <span class="ui">Redo</span> or <span class="ui">Grid</span> &mdash; or reaching them with the keyboard &mdash; shows theirs. A Mac shows &#8984; where other computers show Ctrl (the tooltips said Ctrl on a Mac before), and screen readers are told the shortcut too. Touch-only devices don't show the keys. <strong>How big is the font?</strong> The <span class="ui">Exported ✓</span> screen now says the size of the file you just downloaded, and after a build the size also shows beside the <span class="ui">Export</span> button until you change something. <strong>Esc closes only the window.</strong> Closing a window such as Help with <span class="ui">Esc</span> while you were in <span class="ui">Edit points</span> also cleared the points you had selected behind it; a key that closes a window now does nothing else. <strong>SVG uploads got the same care.</strong> Undoing an SVG upload, a letter boxed on an SVG sheet or an auto-split now brings back everything that was there before, the letter&rsquo;s photo included (it used to bring back only the outline). Shapes on a hidden layer are no longer imported, and a shape that has only a stroke is left out rather than filled in solid &mdash; the message tells you how many. And every SVG the Font Maker opens, uploaded files and sheets included, is now reduced to plain shapes before the page touches it, so a file from someone else cannot run anything. <strong>A review pass then tightened all of this:</strong> Hebrew kerning now lands on the pair it names and also works across vowels, trop and a dagesh (export a kerned font again to get it); imported vowels and trop stay on their letters when you scale, widen or slant the letters; letters widened with Keep stem thickness stay in one piece and smooth, and a letter that cannot is stretched plainly and named; and a project file from someone else can no longer put anything into the page. <span style="color:var(--muted);">(November 2026)</span></li>
@@ -17668,7 +17700,7 @@ function metegGhostDx(activeCp, ghostCp) {
   if (activeCp === '05BD' && MARK_CLASS[ghostCp] === 'below' && ghostCp !== '05BD') vowel = ghostCp;
   else if (ghostCp === '05BD' && MARK_CLASS[activeCp] === 'below' && activeCp !== '05BD') vowel = activeCp;
   else return 0;
-  const pr = metegPairFor(vowel);
+  const pr = metegPairAt(vowel, false, curLetter());
   if (!pr) return 0;
   return activeCp === '05BD' ? (pr.dv - pr.dm) : (pr.dm - pr.dv);
 }
@@ -20942,7 +20974,7 @@ function _spacingCellMarks(cell) {   // place a glyph cell's stacked nikkud toge
   const pairOff = {};
   if (cps.includes('05BD')) {
     const bv = cps.filter(m => MARK_CLASS[m] === 'below' && m !== '05BD');
-    const pr = bv.length === 1 ? (right ? metegPairRightFor(bv[0]) : metegPairFor(bv[0])) : null;
+    const pr = bv.length === 1 ? metegPairAt(bv[0], right, Object.assign({}, L, { anchors: anc })) : null;
     if (pr) { pairOff[bv[0]] = pr.dv; pairOff['05BD'] = pr.dm; }
   }
   // Trop, as the font sets it (vowelPairCfg). A Left / Right mark stands in its own column. A center one looks for a vowel
@@ -23582,13 +23614,13 @@ function qaCellLayers(L, anc, col) {
   if (col.kind === 'trop')   { const k = tropColKey(col.side, tropHalign(col.cp)); return [{ polys: qaPlace(besideTrop(col.cp) ? tropRowKit().row(anc.below) : qaAnchorFor(L, anc, k, col.cp), 'trop', col.cp, tms), color: QA_SIDE_COLOR[col.side === 'above' ? 'tropAbove' : 'tropBelow'] }]; }
   if (col.kind === 'pair') {                                            // two nikkud marks on one letter, each at its own class anchor
     // A vowel+meteg pair mirrors the exported NIK_METEG rules: the vowel draws at anchor.x + dv,
-    // the meteg at anchor.x + dm (metegPairFor — the shared math chokepoint), so the QA verdict
+    // the meteg at anchor.x + dm (metegPairAt — the shared math chokepoint), so the QA verdict
     // judges the real side-by-side pair, not the raw shared-anchor pile-up.
     const off = { [col.a]: 0, [col.cp]: 0 };
     const marks = [col.a, col.cp];
     if (marks.includes('05BD')) {
       const other = marks.find(m => m !== '05BD');
-      const pr = (other && MARK_CLASS[other] === 'below') ? metegPairFor(other) : null;
+      const pr = (other && MARK_CLASS[other] === 'below') ? metegPairAt(other, false, Object.assign({}, L, { anchors: anc })) : null;
       if (pr) { off[other] = pr.dv; off['05BD'] = pr.dm; }
     }
     return marks.map(m => { const a2 = qaAnchorFor(L, anc, MARK_CLASS[m], m);
@@ -24561,6 +24593,9 @@ function buildFontSpec() {
 /* Generate the Adobe .fea — `languagesystem hebr dflt;`, markClass, ccmp (incl. the mark-filtered
    ccmp_dagesh lookup), mark-to-base, mkmk, contextual vowel-slide lookups (vowelPair slide mode), GDEF.
    Nikkud blocks emit only when nikOn; trop blocks only when tropOn. A letters-only font skips both. */
+/* A long run of contextual rules, broken into blocks: feaLib sizes a block as one table and stops with an 'OTTableWriter'
+   error on one of a few thousand rules. The blocks are tried in order, so the first match still wins. */
+function feaChunk(rules) { const r = rules.split('\n').filter(Boolean); return r.map((x, i) => (i && i % 100 === 0 ? '  subtable;\n' : '') + x + '\n').join(''); }
 function buildFEA(baseGlyphNames, builtPrecomposed, nikOn, tropOn, builtPerLetter, builtWide, builtShinDagesh, builtYiddishPasekh, builtWideGlyphItems, builtMetegForms, builtSmr) {
   builtPerLetter = builtPerLetter || [];
   builtWide = builtWide || [];
@@ -24732,11 +24767,12 @@ function buildFEA(baseGlyphNames, builtPrecomposed, nikOn, tropOn, builtPerLette
   }
   // ── mark-to-base — nikkud + trop, per-letter base anchors (skip if none; feaLib rejects empty blocks) ──
   let markLines = '';
-  const rowKit = tropRowKit(), besideOn = tropGroups.below.center.length > 0 && vowelPairCfg('below').mode === 'beside', rowBases = [];   // rowBases: every glyph a side-by-side pair can stand under
+  const rowKit = tropRowKit(), besideOn = tropGroups.below.center.length > 0 && vowelPairCfg('below').mode === 'beside', rowBases = [], metegBases = [];   // metegBases: every glyph of a pinned letter a vowel + meteg pair can stand under; rowBases: every glyph a side-by-side pair can stand under
   const emitBaseAnchors = (nm, l, skipCls) => {   // skipCls: a class the baked-in precomposed mark already occupies (shared line AND its pin subclasses)
     if (!l) return;
     seedAnchorsIfNeeded(l);   // never ship a base with no (or a partial) mark-to-base rule, or its nikkud drops to the baseline; idempotent when complete
     if (!l.anchors) return;
+    if (skipCls !== 'below' && letterHasPins(l)) metegBases.push({ nm, l });
     ['below','above','center'].forEach(cls => {   // every base needs a line per SUBCLASS too, or that mark goes unattached on it
       if (skipCls === cls) return;
       if (nikShared[cls].length) markLines += `  pos base ${nm} <anchor ${l.anchors[cls].x} ${l.anchors[cls].y}> mark @MC_${cls.toUpperCase()};\n`;
@@ -24919,6 +24955,25 @@ function buildFEA(baseGlyphNames, builtPrecomposed, nikOn, tropOn, builtPerLette
       const filterSet = pairedVowels.concat([meteg]).concat(rightNm ? [rightNm] : []);
       f += pairDefs + `lookup NIK_METEG_PAIR {\n  lookupflag UseMarkFilteringSet [${filterSet.join(' ')}];\n${pairRules}} NIK_METEG_PAIR;\n\n` +
            'feature mark {\n  lookup NIK_METEG_PAIR;\n} mark;\n\n';
+      // NIK_METEG_LETTER, right after it: on a letter whose pins part the vowel from the meteg, the difference between
+      // that letter's own pair (metegPairAt) and the plain one, with the base glyph as context. Packed by value, then by
+      // vowels, so a fully pinned import stays well inside a subtable.
+      const own = new Map(), at = (form, i, x, vn, nm) => { if (!x) return; const k = form + '|' + i + '|' + x; if (!own.has(k)) own.set(k, new Map()); const m = own.get(k); if (!m.has(nm)) m.set(nm, []); m.get(nm).push(vn); };
+      pairGroups.forEach(g => g.names.forEach(vn => { const t = vn === SHEVA_NA_GLYPH ? vn : MARK_CPS.find(cp => gname(cp) === vn);
+        metegBases.forEach(({ nm, l }) => [false, true].forEach(right => { if (right && !rightNm) return;
+          const p = right ? metegPairRightFor(g.rep) : metegPairFor(g.rep), q = metegPairAt(t, right, l, rowKit); if (!p || !q) return;
+          at(right ? 'R' : 'L', 'v', q.dv - p.dv, vn, nm); at(right ? 'R' : 'L', 'm', q.dm - p.dm, vn, nm); })); }));
+      if (own.size) {
+        const vals = new Map(), lk = x => { if (!vals.has(x)) vals.set(x, 'NIK_METEG_X' + (vals.size + 1)); return vals.get(x); };
+        let rules = '';
+        own.forEach((bases, k) => { const [form, i, x] = k.split('|'), byV = new Map();
+          bases.forEach((vns, nm) => { const vk = vns.join(' '); if (!byV.has(vk)) byV.set(vk, []); byV.get(vk).push(nm); });
+          byV.forEach((nms, vk) => { const v = `[${vk}]` + (i === 'v' ? `' lookup ${lk(x)}` : ''), m = `[${form === 'R' ? rightNm : meteg}]` + (i === 'm' ? `' lookup ${lk(x)}` : '');
+            rules += `  pos [${nms.join(' ')}] ${form === 'R' ? m + ' ' + v : v + ' ' + m};\n`; }); });
+        vals.forEach((nm, x) => { f += `lookup ${nm} {\n  pos [${filterSet.join(' ')}] <${x} 0 0 0>;\n} ${nm};\n\n`; });
+        f += `lookup NIK_METEG_LETTER {\n  lookupflag UseMarkFilteringSet [${filterSet.join(' ')}];\n${feaChunk(rules)}} NIK_METEG_LETTER;\n\n` +
+             'feature mark {\n  lookup NIK_METEG_LETTER;\n} mark;\n\n';
+      }
     }
   }
   // ── vowel+trop side by side (NIK_TROP) — the NIK_METEG device and its ORDER-MATTERS dependency; every value is
@@ -24969,7 +25024,7 @@ function buildFEA(baseGlyphNames, builtPrecomposed, nikOn, tropOn, builtPerLette
       const flag = `  lookupflag UseMarkFilteringSet [${all.join(' ')}];\n`;
       adj.forEach((nm, x) => { f += `lookup ${nm} {\n  pos [${all.join(' ')}] <${x} 0 0 0>;\n} ${nm};\n\n`; });
       f += `lookup NIK_TROP_T {\n${trops.filter(t => rowKit.ink(t)).map(t => `  pos ${gname(t)} <${-rowKit.tropPart(t)} 0 0 0>;\n`).join('')}} NIK_TROP_T;\n\n`;
-      f += `lookup NIK_TROP_PAIR {\n${flag}${gen}} NIK_TROP_PAIR;\n\n` + (byLetter ? `lookup NIK_TROP_LETTER {\n${flag}${byLetter}} NIK_TROP_LETTER;\n\n` : '')
+      f += `lookup NIK_TROP_PAIR {\n${flag}${feaChunk(gen)}} NIK_TROP_PAIR;\n\n` + (byLetter ? `lookup NIK_TROP_LETTER {\n${flag}${feaChunk(byLetter)}} NIK_TROP_LETTER;\n\n` : '')
          + 'feature mark {\n  lookup NIK_TROP_PAIR;\n' + (byLetter ? '  lookup NIK_TROP_LETTER;\n' : '') + '} mark;\n\n';
     }
   }
@@ -27383,7 +27438,7 @@ async function harfbuzzGate(bytes) {
         const l = project.letters.find(x => x.codepoint === lcp); if (!l || !l.anchors || !l.contours) continue;
         for (const dag of lcp === '05D1' ? ['', ch('05BC')] : ['']) for (const vcp of ['05B8', '05B0', '05B2']) for (const meteg of [false, true]) for (const tcp of trops) {
           const p = kit.pair(vcp, tcp, meteg, l), gen = kit.pair(vcp, tcp, meteg); if (!p || !gen) continue;
-          const mp = meteg ? metegPairFor(vcp) : { dv: 0, dm: 0 }, base = ch(lcp) + dag;
+          const mp = meteg ? metegPairAt(vcp, false, l) : { dv: 0, dm: 0 }, base = ch(lcp) + dag;
           const v0 = markOf(shapeIt(base + ch(vcp))), t0 = markOf(shapeIt(base + ch(tcp))), g0 = meteg ? markOf(shapeIt(base + ch('05BD'))) : null;
           const r = shapeIt(base + ch(vcp) + (meteg ? ch('05BD') : '') + ch(tcp));
           if (!v0 || !t0 || (meteg && !g0) || r.length !== (meteg ? 4 : 3)) continue;   // composition differs → skip, don't guess
@@ -27403,15 +27458,20 @@ async function harfbuzzGate(bytes) {
     // The dagesh variant (בָּֽ — dagesh sits BETWEEN the pair in canonical order, ccc 18/21/22)
     // re-runs the qamats case through the composed FB3x form, proving the UseMarkFilteringSet.
     // Unexpected glyph counts skip rather than guess — same resilient philosophy as above.
+    // Bet stands for the plain rules (its own, when it is pinned); every other pinned letter is probed bare as well.
     if (project.font.nikkud.enabled) {
+      const bet = project.letters.find(x => x.codepoint === '05D1');
       const shapeIt = t => { const buf = H.createBuffer(); buf.addText(t); buf.guessSegmentProperties(); H.shape(font, buf); const r = buf.json(font); buf.destroy(); return r; };
-      const metegAlone = shapeIt('בֽ');
-      const metegG = metegAlone.length === 2 ? metegAlone.find(g => !(g.ax || 0)) : null;
-      if (metegG) {
-        for (const [vcp, withDagesh] of [['05B8', false], ['05B8', true], ['05B0', false], ['05B2', false]]) {   // qamats (bare + through dagesh), sheva, hataf patach — three width groups
-          const pr = metegPairFor(vcp);
+      const betMeteg = shapeIt('בֽ'), three = [['05B8', false], ['05B0', false], ['05B2', false]];
+      const others = project.letters.filter(l => l !== bet && /^05[DE]/.test(l.codepoint) && l.contours && l.anchors && letterHasPins(l) && !(l.markShapes && Object.keys(l.markShapes).length));
+      const probes = [['05B8', false], ['05B8', true], ['05B0', false], ['05B2', false]].map(p => [bet, ...p]).concat(...others.map(l => three.map(p => [l, ...p])));   // qamats (bet: bare + through dagesh), sheva, hataf patach — three width groups
+      if (betMeteg.length === 2 && betMeteg.some(g => !(g.ax || 0))) {
+        for (const [l, vcp, withDagesh] of probes) {
+          const pr = metegPairAt(vcp, false, l), lch = l ? String.fromCodePoint(parseInt(l.codepoint, 16)) : 'ב';
           if (!pr) continue;
-          const seq = 'ב' + (withDagesh ? String.fromCodePoint(0x05BC) : '') + String.fromCodePoint(parseInt(vcp, 16));
+          const metegAlone = l === bet ? betMeteg : shapeIt(lch + String.fromCodePoint(0x05BD)), metegG = metegAlone.length === 2 ? metegAlone.find(g => !(g.ax || 0)) : null;
+          if (!metegG) continue;
+          const seq = lch + (withDagesh ? String.fromCodePoint(0x05BC) : '') + String.fromCodePoint(parseInt(vcp, 16));
           const alone = shapeIt(seq), pair = shapeIt(seq + String.fromCodePoint(0x05BD));
           if (alone.length !== 2 || pair.length !== 3) continue;   // composition differs (e.g. no FB31 in this font) → skip, don't guess
           const vowelG = alone.find(g => !(g.ax || 0));
@@ -27430,7 +27490,7 @@ async function harfbuzzGate(bytes) {
         // baked glyph with a real offset. Both continue on unexpected counts (a form that wasn't
         // built — e.g. a custom hataf with no clean split — simply doesn't compose).
         {
-          const rr = metegPairRightFor('05B8');
+          const rr = metegPairAt('05B8', true, bet), qp = bet && markPinFor(bet, 'below', '05B8'), qx = qp ? Math.round(qp.x) - Math.round(bet.anchors.below.x) : 0;   // qx: a pinned qamats and the form on the class anchor start apart
           const qAlone = shapeIt('בָ'), qG = qAlone.length === 2 ? qAlone.find(g => !(g.ax || 0)) : null;
           if (rr && qG) {
             const rSeq = shapeIt('ב' + String.fromCodePoint(0x05BD) + String.fromCodePoint(0x034F) + String.fromCodePoint(0x05B8));
@@ -27439,9 +27499,9 @@ async function harfbuzzGate(bytes) {
               const eIn = rSeq.find(g => !(g.ax || 0) && g.g !== qG.g);
               if (qIn && eIn) {
                 const gotv = (qIn.dx || 0) - (qG.dx || 0), gotm = (eIn.dx || 0) - (qIn.dx || 0);
-                if (gotv !== rr.dv || gotm !== rr.dm - rr.dv) {
+                if (gotv !== rr.dv || gotm !== rr.dm - rr.dv - qx) {
                   font.destroy(); face.destroy(); blob.destroy();
-                  return { fail: true, msg: I18n.t('fontmaker.modals.shaping_fail_meteg_right', { vowel: gName(markName('05B8')), dv: rr.dv, dm: rr.dm - rr.dv, gotv, gotm }) };
+                  return { fail: true, msg: I18n.t('fontmaker.modals.shaping_fail_meteg_right', { vowel: gName(markName('05B8')), dv: rr.dv, dm: rr.dm - rr.dv - qx, gotv, gotm }) };
                 }
               }
             }
@@ -27460,7 +27520,7 @@ async function harfbuzzGate(bytes) {
         // skipped the meteg) while riding the vowel's dv sideways via attach-offset propagation.
         if (project.font.trop.enabled && vowelPairCfg('below').mode === 'stack') {
           const tcp = TROP_CPS.find(cp => TROP_CLASS[cp] === 'below' && tropHalign(cp) === 'center');
-          const pr = metegPairFor('05B8');
+          const pr = metegPairAt('05B8', false, bet);
           if (tcp && pr) {
             const tch = String.fromCodePoint(parseInt(tcp, 16));
             const tAlone = shapeIt('ב' + tch);
