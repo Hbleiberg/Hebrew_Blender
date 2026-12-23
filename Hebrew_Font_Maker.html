@@ -4084,12 +4084,13 @@ function tropColKey(cls, halign) {   // cls: 'above'|'below' → per-letter anch
 }
 /* Font-wide vowel+trop pairing behavior per vertical class. mode 'stack' (default; a center-halign
    trop mkmk-stacks on the vowel) | 'slide' (the vowel shifts sideways by dx font units via a
-   contextual GPOS rule; the trop attaches to the LETTER's center trop column instead). dx is
+   contextual GPOS rule; the trop attaches to the LETTER's center trop column instead) | 'beside'
+   (below only: the trop stands on the vowel's row, left of it — tropRowKit). dx is
    signed; + = visually right (GPOS xPlacement is direction-independent, so it maps 1:1 in RTL). */
 function vowelPairCfg(cls) {   // cls: 'below' | 'above'; absent/partial data ⇒ stack (old saves safe)
   const vp = (project && project.font && project.font.trop && project.font.trop.vowelPair) || null;
   const c = vp && vp[cls];
-  return { mode: (c && c.mode) === 'slide' ? 'slide' : 'stack',
+  return { mode: (c && c.mode) === 'slide' ? 'slide' : (cls === 'below' && c && c.mode === 'beside') ? 'beside' : 'stack',
            dx: (c && typeof c.dx === 'number') ? c.dx : 70 };
 }
 function vowelSlideDx(cls) { const c = vowelPairCfg(cls); return c.mode === 'slide' ? c.dx : 0; }
@@ -4170,6 +4171,106 @@ function metegPairRightFor(t) {   // the CGJ right-side form's mirror of metegPa
   const G = metegGap();
   const w = markWideK('nikkud');
   return { dv: Math.round(w * (-(g.W + G) / 2 - v.cx)), dm: Math.round(w * ((v.W + G) / 2 - g.cx)) };
+}
+/* ── Vowel + trop side by side (vowelPair.below.mode 'beside'). A center below-trop shares the vowel's row, visually LEFT
+   of the vowel, a gap metegGap() between them, and the pair keeps the center the vowel has on its own — the meteg
+   pairing above, for a trop. With a meteg the run is vowel, meteg, trop, centered as one.
+   tropRowKit().pair(v, t, meteg, l) is the ONE math chokepoint: buildFEA (NIK_TROP_*), the QA cells, the stage ghost,
+   the spacing sample and the export shaping gate all read it. v / t are row ids: a mark's code point, SHEVA_NA_GLYPH, or
+   HATAF_SPLICE + cp for the mid-hataf meteg form. meteg is false, true, or 'right' (the CGJ right-side form).
+   Without l it is the letter-independent answer. With a letter it is exact for that letter: a pinned vowel is
+   followed, a vowel that does not stand on the row (tucked up inside a final kaf) is left alone, and the whole run steps
+   aside from a stem that comes down into the row (ך ן ף ץ ק). The export writes the first as plain contextual rules and
+   the difference between the two as rules for that letter. */
+const HATAF_SPLICE = 'splice:';   // the lower dot (U+05C5) is not a trop: it keeps its own line under the vowel in every mode
+function besideTrop(cp) { return cp !== '05C5' && TROP_CLASS[cp] === 'below' && tropHalign(cp) === 'center' && vowelPairCfg('below').mode === 'beside'; }
+function dotStacksAlone() { return vowelPairCfg('below').mode === 'beside' && tropHalign('05C5') === 'center'; }   // side by side: the lower dot alone still stacks on the vowel, through a mark class of its own
+function tropRowKit() {
+  const inks = new Map(), scans = new Map(), wn = markWideK('nikkud'), G = metegGap() * wn;   // the gap is squeezed with the marks, as in metegPairFor
+  const ink = id => {   // a mark's scaled, squeezed, UPRIGHT ink box in mark-local units, or null
+    if (inks.has(id)) return inks.get(id);
+    let polys, sc = 1, w = 1;
+    if (id.startsWith(HATAF_SPLICE)) { const sx = hatafMetegSplice(id.slice(HATAF_SPLICE.length)); polys = sx ? sx.contours : []; }   // already at its final size and width
+    else if (TROP_CLASS[id]) { polys = markGlyphContoursRaw('trop', id); sc = tropScale(); w = markWideK('trop'); }
+    else if (id === SHEVA_NA_GLYPH) { polys = markGlyphContoursRaw('nikkud', '05B0'); sc = SHEVA_NA_SCALE * markScale(); w = wn; }
+    else if (MARK_CLASS[id]) { polys = markGlyphContoursRaw('nikkud', id); sc = nikScale(id); w = wn; }
+    else { polys = markGlyphContoursRaw('customMarks', id); sc = markScale(); }
+    const b = polysBounds(polys);
+    const r = b.minX > b.maxX ? null : { x0: b.minX * sc * w, x1: b.maxX * sc * w, y0: b.minY * sc, y1: b.maxY * sc };
+    inks.set(id, r); return r;
+  };
+  /* The built-in trop marks are drawn nearer the letter than the built-in vowels, so on a shared anchor they would float
+     above the row. One font-wide step brings the trop tops down to the vowel tops; a font whose marks already agree
+     (imported, or drawn: both hang from the anchor) keeps 0. */
+  const top = cps => { const ys = cps.map(ink).filter(Boolean).map(b => b.y1).sort((a, b) => a - b); return ys.length ? ys[ys.length >> 1] : null; };
+  let _drop = null;
+  const drop = () => {
+    if (_drop == null) {
+      const t = top(TROP_CPS.filter(cp => TROP_CLASS[cp] === 'below' && tropHalign(cp) === 'center' && cp !== '05C5')), v = top(MARK_CPS.filter(cp => MARK_CLASS[cp] === 'below'));
+      _drop = (t == null || v == null || Math.abs(t - v) < gxKLen(15)) ? 0 : Math.round(t - v);
+    }
+    return _drop;
+  };
+  const row = below => ({ x: below.x, y: below.y - drop() });   // where a center below-trop attaches on a letter whose below anchor this is
+  const inkAt = (l, y) => {   // x-intervals of the letter's ink at one height (nonzero winding, like every fill here)
+    let m = scans.get(l); if (!m) scans.set(l, m = new Map());
+    if (m.has(y)) return m.get(y);
+    const xs = [];
+    l.contours.forEach(c => { const P = c.points; for (let i = 0; i < P.length; i++) { const a = P[i], b = P[(i + 1) % P.length];
+      if ((a[1] <= y) !== (b[1] <= y)) xs.push([a[0] + (y - a[1]) * (b[0] - a[0]) / (b[1] - a[1]), a[1] <= y ? 1 : -1]); } });
+    xs.sort((a, b) => a[0] - b[0]);
+    const out = []; let wind = 0, x0 = 0;
+    xs.forEach(([x, d]) => { if (!wind) x0 = x; wind += d; if (!wind) out.push([x0, x]); });
+    m.set(y, out); return out;
+  };
+  const stemShift = (l, boxes) => {   // how far the run steps sideways to clear the letter's own ink: the shorter way, in tens
+    if (!l.contours || !l.contours.length) return 0;
+    const c = G / 2, walls = [], step = 15;
+    boxes.forEach((b, i) => { for (let y = Math.ceil(b.y0 / step) * step; y <= b.y1; y += step) inkAt(l, y).forEach(([p, q]) => walls.push([i, p - c, q + c])); });
+    const go = dir => { let s = 0;
+      for (let n = 0; n < 40; n++) { let need = 0;
+        walls.forEach(([i, p, q]) => { const b = boxes[i]; if (b.x0 + s < q && b.x1 + s > p) need = Math.max(need, dir > 0 ? q - b.x0 - s : b.x1 + s - p); });
+        if (need <= 0) return s; s += dir * (need + 0.01); }
+      return Infinity; };
+    const r = go(1), lft = go(-1), s = r <= -lft ? r : lft;
+    return Math.abs(s) > gxKLen(400) ? 0 : Math.sign(s) * Math.ceil(Math.abs(s) / 10) * 10;
+  };
+  /* The step is worked out once for the narrower half of the trops and once for the wider, on the widest of each: what
+     clears for that one clears for all, and the export needs one rule per half instead of one per trop. */
+  let _half = null;
+  const half = t => {
+    if (!_half) { _half = new Map(); const ts = TROP_CPS.filter(cp => besideTrop(cp) && ink(cp)), wide = cp => ink(cp).x1 - ink(cp).x0;
+      ts.sort((p, q) => wide(p) - wide(q)); const cut = ts.length >> 1;
+      [ts.slice(0, cut), ts.slice(cut)].forEach(h => { if (!h.length) return; const r = { W: wide(h[h.length - 1]), y0: Math.min(...h.map(c => ink(c).y0)), y1: Math.max(...h.map(c => ink(c).y1)) }; h.forEach(c => _half.set(c, r)); }); }
+    return _half.get(t) || { W: ink(t).x1 - ink(t).x0, y0: ink(t).y0, y1: ink(t).y1 };
+  };
+  const steps = new Map();
+  const step = (l, id, run, R, h) => {   // stemShift for the row `run` + the half's widest trop, remembered per letter
+    let m = steps.get(l); if (!m) steps.set(l, m = new Map());
+    const key = id + '|' + h.W + '|' + h.y0; if (m.has(key)) return m.get(key);
+    const d = (h.W + G) / 2, x0 = Math.min(...run.map(q => q.x0)) + d - G;
+    const s = stemShift(l, run.map(q => Object.assign({}, q, { x0: q.x0 + d, x1: q.x1 + d })).concat([{ x0: x0 - h.W, x1: x0, y0: R.y + h.y0, y1: R.y + h.y1 }]));
+    m.set(key, s); return s;
+  };
+  const tropPart = t => Math.round((ink(t).x1 - ink(t).x0 + G) / 2 + ink(t).x0);   // dm = (left edge of the run) − tropPart(t): the export writes the two parts as one lookup each
+  const pair = (v, t, meteg, l) => {   // {dv, dg, dm}: what the vowel, the meteg and the trop move by (dv / dg on top of the meteg pairing), or null = no pairing
+    const a = ink(v), b = ink(t), g = meteg ? ink('05BD') : null, O = { x: 0, y: 0 };
+    if (!a || !b || (meteg && !g)) return null;
+    const mp = meteg ? (meteg === 'right' ? metegPairRightFor(v) : metegPairFor(v)) : null;
+    if (meteg && !mp) return null;
+    const A = l ? l.anchors.below : O, R = row(A), vcp = v === SHEVA_NA_GLYPH ? '05B0' : v;
+    const pv = l ? baseAnchorPosFor(l, 'below', vcp) : O, pg = l && meteg !== 'right' ? baseAnchorPosFor(l, 'below', '05BD') : A;
+    const box = (i, x, y) => ({ x0: x + i.x0, x1: x + i.x1, y0: y + i.y0, y1: y + i.y1 }), T = box(b, R.x, R.y);
+    const on = (q, y) => Math.abs(y - A.y) <= gxKLen(40) || Math.min(q.y1, T.y1) - Math.max(q.y0, T.y0) >= 0.25 * Math.min(q.y1 - q.y0, T.y1 - T.y0);   // on the trop's row? at the usual below height, or level with the trop's ink
+    const V = box(a, pv.x + (mp ? mp.dv : 0), pv.y), M = g ? box(g, pg.x + mp.dm, pg.y) : null;
+    const vOn = on(V, pv.y), gOn = !!M && on(M, pg.y), run = [vOn && V, gOn && M].filter(Boolean);
+    if (!run.length) return l ? { dv: 0, dg: 0, dm: 0 } : null;
+    const x0 = Math.min(...run.map(q => q.x0)), W = T.x1 - T.x0;
+    let d = Math.round((W + G) / 2), dm = Math.round(x0 - A.x) - tropPart(t);
+    if (l) { const s = step(l, [v, meteg, vOn, gOn].join(), run, R, half(t)); d += s; dm += s; }
+    return { dv: vOn ? d : 0, dg: gOn ? d : 0, dm };
+  };
+  return { ink, row, drop, pair, tropPart };
 }
 /* The mid-hataf meteg form, <hataf, ZWJ, meteg> → uniE0B2…E0B4: the hataf with the meteg bar spliced between its
    vowel body and its sheva dots, a gap G on each side. → { contours, curves } in mark-local units (the hataf's attach
@@ -4435,7 +4536,7 @@ let guideDrag  = null;      // active user-guide drag: { id, dragAxis:'x'|'y', g
    (the Common pairs ticks) | {t:'metrics'} |
    {t:'guides'} | {t:'precomp',target} | {t:'tropTune'} (font-level mark tuning: side spread +
    per-mark halign + per-mark height nudges + mark/dagesh/holam/cholam/trop sizes + the Samaritan
-   mark size + vowel+trop pairing (stack | slide) + the marks' placement / lean under a slanted font)
+   mark size + vowel+trop pairing (stack | slide | beside) + the marks' placement / lean under a slanted font)
    | {t:'sheetFit'} (each letter sheet's units-per-pixel
    scale — only the glyph transform engine writes it under undo). ════════ */
 let undoStack = [], redoStack = [];
@@ -4874,7 +4975,7 @@ function wideDonorAnchors(pc, g) {
   Object.keys(donor.anchors).forEach(k => { const a = donor.anchors[k]; anchors[k] = a ? wideLandPt(tx, a, ks[k]) : a; });
   return { donor, anchors, markAnchors: mapPinsX(donor.markAnchors, tx, land) };   // pins ride the SAME ink transform as the anchors they refine
 }
-function pinKeyFor(cp) { return isSmrMark(cp) ? smrMarkKey(cp) : TROP_CLASS[cp] ? tropColKey(TROP_CLASS[cp], tropHalign(cp)) : MARK_CLASS[cp]; }   // the anchor key a mark currently reads
+function pinKeyFor(cp) { return isSmrMark(cp) ? smrMarkKey(cp) : besideTrop(cp) ? 'below' : TROP_CLASS[cp] ? tropColKey(TROP_CLASS[cp], tropHalign(cp)) : MARK_CLASS[cp]; }   // the anchor key a mark currently reads (a side-by-side trop reads the vowel's: its column pins go inert)
 function fidelityPinnedMarkCps() {
   // Mark cps with ≥1 key-current pin on any letter. At export each of these leaves its shared
   // markClass and gets its own GPOS subclass (@MC_<KEY>_<cp>) so bases can position THAT mark
@@ -4884,6 +4985,7 @@ function fidelityPinnedMarkCps() {
     const p = l.markAnchors[cp];
     if (p && p.key !== 'center' && Number.isFinite(p.x) && Number.isFinite(p.y) && p.key === pinKeyFor(cp)) s.add(cp);
   } });
+  if (dotStacksAlone()) s.add('05C5');
   return s;
 }
 function moveClassAnchor(l, key, nx, ny) {
@@ -5667,7 +5769,7 @@ const ICON_WARN_SM = '<svg class="hi hi-sm hi-warning" viewBox="0 0 24 24" width
 const ICON_PENCIL_SM = '<svg class="hi hi-sm hi-pencil" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21l1.35-5L14.95 5.35a2.6 2.6 0 0 1 3.7 3.7L8.05 19.65Z"/><path d="M12.85 7.5l3.65 3.65"/></svg>';
 const ICON_GEAR_SM = '<svg class="hi hi-sm hi-gear" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12.0 1.8 L14.0 2.0 L15.1 4.6 L16.4 5.3 L19.2 4.8 L20.5 6.3 L19.4 8.9 L19.8 10.4 L22.2 12.0 L22.0 14.0 L19.4 15.1 L18.7 16.4 L19.2 19.2 L17.7 20.5 L15.1 19.4 L13.6 19.8 L12.0 22.2 L10.0 22.0 L8.9 19.4 L7.6 18.7 L4.8 19.2 L3.5 17.7 L4.6 15.1 L4.2 13.6 L1.8 12.0 L2.0 10.0 L4.6 8.9 L5.3 7.6 L4.8 4.8 L6.3 3.5 L8.9 4.6 L10.4 4.2 Z"/><circle cx="12" cy="12" r="3.2"/></svg>';
 const ICON_PLAY_SM = '<svg class="hi hi-sm hi-play" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 5.4 19 12 8.5 18.6Z" fill="currentColor"/></svg>';
-const FONT_MAKER_VERSION = '6.2';   // bump on release; add a matching Changelog entry in the About tab
+const FONT_MAKER_VERSION = '6.3';   // bump on release; add a matching Changelog entry in the About tab
 const HELP_CONTENT = {
   start: `
     <h4>Welcome 👋</h4>
@@ -5910,6 +6012,7 @@ const HELP_CONTENT = {
     <div class="help-tip">💛 And a very special thank you to my wife, <strong>Emily</strong>, for letting me endlessly rant about kerning, Bézier curves, and software licenses.</div>
     <h4>Changelog</h4>
     <ul>
+      <li><strong>v6.3</strong> &mdash; <strong>Vowel and trop side by side.</strong> When a letter has both a vowel and a trop below it, <span class="ui">Beside</span> now puts the trop on the vowel&rsquo;s own row, just left of it, with the pair centered under the letter &mdash; the way Taamey David CLM and Taamey Ashkenaz set it. A meteg joins the row between them, and under &#1498; &#1503; &#1507; &#1509; &#1511; the pair steps aside from the long stem. It is on the trop placement step, beside <span class="ui">Stack them</span> and <span class="ui">Vowel slides</span>, and changes nothing until you pick it. The sample text in the <span class="ui">Spacing</span> tab now draws trop as well. <span style="color:var(--muted);">(December 2026)</span></li>
       <li><strong>v6.2</strong> &mdash; <strong>Artwork in the space between words.</strong> The <span class="ui">Punctuation</span> tab now has a Space tile. Leave it blank and nothing changes, or upload, paste, trace, draw or build artwork in it: writing lines that run through every letter can now run through the gaps between words too. Its width is the <span class="ui">Word spacing</span> setting, in the Space tile and in the <span class="ui">Spacing</span> tab alike, and artwork never changes it by itself; <span class="ui">Fit width to artwork</span> sets it to the artwork&rsquo;s width and closes the gap on both sides. The space follows <span class="ui">Scale</span>, <span class="ui">Slant</span>, Width and <span class="ui">Generate Bold</span>, is drawn in the Spacing preview, and comes in with an imported font. SVG artwork made of straight lines now keeps its exact corners, in every letter. <span style="color:var(--muted);">(December 2026)</span></li>
       <li><strong>v6.1</strong> &mdash; <strong>Tips and notes without the gold stripe.</strong> The tip boxes in <span class="ui">Help</span> and <span class="ui">About</span> and the confirm bar in <span class="ui">Auto-detect letters</span> no longer have a gold stripe down one side: they sit on a soft shadow instead. The hole warning in <span class="ui">Edit points</span> keeps its gold tint, without the stripe. Nothing about making a font has changed. <span style="color:var(--muted);">(December 2026)</span></li>
       <li><strong>v6.0</strong> &mdash; <strong>Paste artwork straight into a letter.</strong> Copy a shape in Illustrator, Inkscape, Affinity, Figma or another drawing app, open a letter here and press <span class="ui">Ctrl+V</span> (<span class="ui">&#8984;V</span> on a Mac): the shape becomes that letter&rsquo;s outline, ready for <span class="ui">Edit points</span>. You no longer have to switch on SVG uploading first. You can also drop an .svg file onto the canvas, or use the new <span class="ui">Paste SVG code&hellip;</span> button. A small window asks how to size the artwork &mdash; to the letter&rsquo;s height, down to the descender line for &#1511; and the final letters with a tail, to the x-height for Latin letters, or at its original size &mdash; and, when the letter already has an outline, whether to replace it or add to it, so a letter can be built from pieces. One <span class="ui">Ctrl+Z</span> undoes the whole paste. Only filled shapes become outlines; the window tells you how many stroke-only shapes it left out. <strong>Open a font that is already on your computer.</strong> In Chrome or Edge on a computer, a new <span class="ui">Pick an installed font&hellip;</span> button beside the font upload lists the fonts installed on your machine that have Hebrew letters, each with a sample in its own letters (untick <span class="ui">Has Hebrew</span> to see every font), so you can start from one, or repair one, without looking for its file. It imports exactly like an uploaded font file. Before the import you are shown what the font says about its own copyright and license, because many fonts that come with a computer may not be changed or shared; afterwards the project&rsquo;s license reads <span class="ui">Not chosen yet</span>, and <span class="ui">Export</span> waits until you choose one. The same button beside the reference-font upload uses an installed font as your tracing guide by name, without copying it into the project. <strong>Scale all letters.</strong> A new button in Font Details, beside <span class="ui">Generate Bold&hellip;</span>, makes every letter larger or smaller in one step, from the baseline so letters stay on the line. Spacing, kerning, the guide lines and the size of nikkud and trop can follow, each letter's nikkud points move with it, and a photo or a drawing behind a letter is resized too, so tracing it again keeps the new size. You see a before-and-after preview first, you can scale just one tab or one letter, one Undo reverts everything, and a size that would not fit in a font file is refused with a message. <strong>More in the Transform section of Edit points:</strong> size presets from 50% to 200%, separate Width % and Height % with a <span class="ui">Keep proportions</span> switch, and 30&deg; and 45&deg; rotate buttons beside the 90&deg; ones. Scaling a whole glyph, or flipping it left&ndash;right, now moves its nikkud and trop points with it. <strong>Slant letters, and export an Italic.</strong> A new <span class="ui">Slant all letters&hellip;</span> button, beside <span class="ui">Scale all letters&hellip;</span>, leans every letter by an exact angle, from the baseline so letters stay on the line and keep their width. Choose <span class="ui">Lean left</span> (the usual way for Hebrew) or <span class="ui">Lean right</span>; your choice is remembered in the project. Each letter's nikkud points move with it, nikkud and trop marks slide to the right spot and can lean too if you tick the box, and a photo or a drawing behind a letter leans as well. The same slant, with a live slider, is in the Transform section of Edit points for one letter or a selection. <strong>Style now offers Italic and Bold Italic</strong> next to Regular and Bold: each exports under its own file name, as a member of the same family, so the <span class="ui">I</span> and <span class="ui">B</span> buttons in Word and other programs switch between your files. An <span class="ui">Italic angle</span> field in Font Details shows the angle the file will declare (it follows your letters, and you can type your own), and importing a font that is italic sets the Style for you. <strong>A condensed or an extended version of your font.</strong> <span class="ui">Width&hellip;</span> in Font Details makes every letter narrower or wider &mdash; one letter, one tab or the whole font &mdash; with a slider, presets from Condensed 85% to Extended 115%, a before-and-after preview, and one Undo. With <span class="ui">Keep stem thickness</span> on, the strokes stay as thick as they were: upright stems, the sides of round letters and thin hairlines each get their own thickness back, bars and every height are left exactly alone, curves stay curves, and the percentage is how long your text becomes. Each letter&rsquo;s side spaces and nikkud points follow, kerning and word spacing can follow, and the marks themselves keep their shape unless you tick the box. A note warns you by name when an opening would close up or strokes would touch. The same thing for one letter is a box beside <span class="ui">Width&nbsp;%</span> in the Transform section of Edit points. A new <span class="ui">Width name</span> in Font Details names the font Condensed, Semi-condensed, Semi-extended or Extended inside its files, so it installs beside your normal font instead of replacing it &mdash; the Width window sets it for you. <strong>Build a letter from shapes.</strong> Edit points has a new Shapes section: Rectangle, Rounded (with a corner radius) and Ellipse, and a Hole switch that cuts the next shape out of the letter instead of adding it, like the middle of ס or ם. Pick a shape and drag on the letter — hold Shift for a square or a circle — or press Place in the middle and move it with the arrow keys; a blank letter has a Build from shapes button beside Draw with pen. Overlapping shapes join into one letter and stay joined when you move, flip or resize them. In the Contours list, the ○ / ● mark on each row is now a button that turns any contour into a hole or back into a solid, and a note appears under a hole that is not cutting — a hole only shows where it lies inside the letter. <strong>The pairs worth kerning, in one row.</strong> The Kerning section has a new <span class="ui">Common pairs</span> row: the letter pairs that turn up most in Hebrew words, with the ones that look most uneven in your font first. Each chip shows where the pair stands &mdash; plain, kerned (with its value), or ticked with <span class="ui">Fine as it is</span> when it looks right without kerning &mdash; and <span class="ui">Next unreviewed pair</span> walks you through the ones still to check. With the English tab on, a second row holds the classic Latin pairs (AV, To, T. &hellip;). <span class="ui">Suggest pairs</span> now measures English pairs the right way round, no longer proposes a pair from the letters either side of a space, and skips pairs you ticked; the sample preview always shows the kerning the exported font will use when a pair and a letter group both cover the same letters; and the Kerning buttons keep keyboard focus after each press. <strong>Shortcut keys on the buttons.</strong> The buttons that have a keyboard shortcut now show it. The key sits on the button for the drawing tools, <span class="ui">Select</span>, <span class="ui">Marquee</span>, <span class="ui">Pen</span>, <span class="ui">Copy</span>, <span class="ui">Paste</span> and <span class="ui">Select all</span>, and beside the rulers and grid checkboxes; hovering over <span class="ui">Undo</span>, <span class="ui">Redo</span> or <span class="ui">Grid</span> &mdash; or reaching them with the keyboard &mdash; shows theirs. A Mac shows &#8984; where other computers show Ctrl (the tooltips said Ctrl on a Mac before), and screen readers are told the shortcut too. Touch-only devices don't show the keys. <strong>How big is the font?</strong> The <span class="ui">Exported ✓</span> screen now says the size of the file you just downloaded, and after a build the size also shows beside the <span class="ui">Export</span> button until you change something. <strong>Esc closes only the window.</strong> Closing a window such as Help with <span class="ui">Esc</span> while you were in <span class="ui">Edit points</span> also cleared the points you had selected behind it; a key that closes a window now does nothing else. <strong>SVG uploads got the same care.</strong> Undoing an SVG upload, a letter boxed on an SVG sheet or an auto-split now brings back everything that was there before, the letter&rsquo;s photo included (it used to bring back only the outline). Shapes on a hidden layer are no longer imported, and a shape that has only a stroke is left out rather than filled in solid &mdash; the message tells you how many. And every SVG the Font Maker opens, uploaded files and sheets included, is now reduced to plain shapes before the page touches it, so a file from someone else cannot run anything. <strong>A review pass then tightened all of this:</strong> Hebrew kerning now lands on the pair it names and also works across vowels, trop and a dagesh (export a kerned font again to get it); imported vowels and trop stay on their letters when you scale, widen or slant the letters; letters widened with Keep stem thickness stay in one piece and smooth, and a letter that cannot is stretched plainly and named; and a project file from someone else can no longer put anything into the page. <span style="color:var(--muted);">(November 2026)</span></li>
@@ -6067,7 +6170,7 @@ function buildHelpTabs() {
 // Changelog version order (newest first) — the About tab renders one <li> per entry from the
 // fontmaker.changelog.* keys, so version history is translatable. On release, add the new key to the
 // CSV and prepend its token here (the static HELP_CONTENT.about is only the no-I18n fallback).
-const CHANGELOG_ORDER = ['v6_1','v6_0','v5_60','v5_59','v5_58','v5_57','v5_56','v5_55','v5_54','v5_53','v5_52','v5_51','v5_50','v5_49','v5_48','v5_47','v5_46','v5_45','v5_44','v5_43','v5_42','v5_41','v5_40','v5_39','v5_38','v5_37','v5_36','v5_35','v5_34','v5_33','v5_32','v5_31','v5_30','v5_29','v5_28','v5_27','v5_26','v5_25','v5_24','v5_23','v5_22','v5_21','v5_20','v5_19','v5_18','v5_17','v5_16','v5_15','v5_14','v5_13','v5_12','v5_11','v5_10','v5_9','v5_8','v5_7','v5_6','v5_5','v5_4','v5_3','v5_2','v5_1','v5_0','v4_29','v4_28','v4_27','v4_26','v4_25','v4_18','v4_17','v4_16','v4_15','v4_14','v4_12','v4_11','v4_10','v4_9','v4_8','v4_7','v4_6','v4_5','v4_4','v4_3','v4_2','v4_1','v4_0','v3_8','v3_7','v3_6','v3_5','v3_4','v3_3','v3_2','v3_1','v3_0','v2_9','v2_8','v2_7','v2_6','v2_5','v2_4','v2_3','v2_2','v2_1','v2_0','v1_9','v1_8','v1_7','v1_6','v1_5','v1_4','v1_3','v1_2','v1_1','v1_0'];
+const CHANGELOG_ORDER = ['v6_2','v6_1','v6_0','v5_60','v5_59','v5_58','v5_57','v5_56','v5_55','v5_54','v5_53','v5_52','v5_51','v5_50','v5_49','v5_48','v5_47','v5_46','v5_45','v5_44','v5_43','v5_42','v5_41','v5_40','v5_39','v5_38','v5_37','v5_36','v5_35','v5_34','v5_33','v5_32','v5_31','v5_30','v5_29','v5_28','v5_27','v5_26','v5_25','v5_24','v5_23','v5_22','v5_21','v5_20','v5_19','v5_18','v5_17','v5_16','v5_15','v5_14','v5_13','v5_12','v5_11','v5_10','v5_9','v5_8','v5_7','v5_6','v5_5','v5_4','v5_3','v5_2','v5_1','v5_0','v4_29','v4_28','v4_27','v4_26','v4_25','v4_18','v4_17','v4_16','v4_15','v4_14','v4_12','v4_11','v4_10','v4_9','v4_8','v4_7','v4_6','v4_5','v4_4','v4_3','v4_2','v4_1','v4_0','v3_8','v3_7','v3_6','v3_5','v3_4','v3_3','v3_2','v3_1','v3_0','v2_9','v2_8','v2_7','v2_6','v2_5','v2_4','v2_3','v2_2','v2_1','v2_0','v1_9','v1_8','v1_7','v1_6','v1_5','v1_4','v1_3','v1_2','v1_1','v1_0'];
 // About-tab body built from i18n keys: intro + special thanks + a translatable changelog list.
 function buildAboutBody() {
   const T = (k, p) => I18n.t(k, p);
@@ -6080,7 +6183,7 @@ function buildAboutBody() {
   // for en and THIS body for every other language, so a release written only into HELP_CONTENT.about
   // is invisible to non-English readers — which is how v5.10 and v5.11 came to be missing from the
   // Hebrew changelog while showing correctly in English.
-  const CUR_KEY = 'fontmaker.changelog.v6_2';
+  const CUR_KEY = 'fontmaker.changelog.v6_3';
   const cur = T(CUR_KEY);
   const v5li = (cur && cur !== CUR_KEY) ? '<li>' + esc(cur) + '</li>' : '';
   return '<p>' + esc(T('fontmaker.about.about_intro', { version: FONT_MAKER_VERSION })) + '</p>'
@@ -17529,12 +17632,14 @@ function activeVowelCp() {
    read/write (X-Y fields, drag, nudge, center buttons, stage preview) targets the resolved L/C/R column. */
 function activeAnchorKey() {
   if (activeAnchorClass === 'tropAbove' || activeAnchorClass === 'tropBelow')
-    return tropColKey(activeAnchorClass === 'tropAbove' ? 'above' : 'below', tropHalign(activeTropCp));
+    return (activeAnchorClass === 'tropBelow' && besideTrop(activeTropCp)) ? 'below' : tropColKey(activeAnchorClass === 'tropAbove' ? 'above' : 'below', tropHalign(activeTropCp));   // side by side: the trop stands on the vowels' anchor, so that is what the handle moves
   return activeAnchorClass;
 }
 /* The one write path for the anchor editor (drag, X/Y fields, center buttons, arrow nudge): when the
    previewed mark is pinned, edit the PIN — the drag edits what the stage shows — otherwise move the
    class anchor (which carries same-key pins along, see moveClassAnchor). */
+/* How far below its handle the active mark is drawn: a side-by-side trop hangs from the vowels' anchor, less tropRowKit's drop. */
+function activeRowDy() { return (activeAnchorClass === 'tropBelow' && besideTrop(activeTropCp)) ? -tropRowKit().drop() : 0; }
 function activePin(l) { return markPinFor(l, activeAnchorKey(), activeVowelCp()); }
 function writeActiveAnchor(l, key, nx, ny) {
   const p = markPinFor(l, key, activeVowelCp());
@@ -17548,6 +17653,7 @@ function coGhostDx() {
   const cls = activeAnchorClass === 'tropAbove' ? 'above' : 'below';
   if (tropHalign(activeTropCp) !== 'center') return 0;
   if (!coPreviewCp || MARK_CLASS[coPreviewCp] !== cls) return 0;
+  if (cls === 'below' && besideTrop(activeTropCp)) { const p = tropRowKit().pair(coPreviewCp, activeTropCp, false, curLetter()); return p ? p.dv - p.dm : 0; }   // side by side: the trop stays on its handle and the ghost vowel sits at its RELATIVE offset, like metegGhostDx
   return vowelSlideDx(cls);
 }
 /* dx the GHOST shifts when the active mark + ghost form a vowel+meteg pair: the active mark stays
@@ -17665,8 +17771,9 @@ function anchorHandlesSVG(l) {
       h += `<path d="${markPreviewPath(cp, ha.x, ha.y)}" fill="#2a86d6" fill-opacity="0.55"/>`;
     }
   }
-  h += `<path id="ancMark" d="${markPreviewPath(cp, a.x, a.y)}" fill="${col}"/>`;
-  h += markSelectRect(cp, a.x, a.y, undefined, 'anc', col, `data-cls="${key}"`);
+  const rdy = activeRowDy();
+  h += `<path id="ancMark" d="${markPreviewPath(cp, a.x, a.y + rdy)}" fill="${col}"/>`;
+  h += markSelectRect(cp, a.x, a.y + rdy, undefined, 'anc', col, `data-cls="${key}"`);
   return h;
 }
 function attachAnchorDrag(l) {
@@ -17687,7 +17794,7 @@ function attachAnchorDrag(l) {
       const a = baseAnchorPosFor(l, cls, activeVowelCp());
       // Update the mark + handle IN PLACE — a full renderStage() here would replace
       // this element and drop the pointer capture, ending the drag after one move.
-      const mark = stage().querySelector('#ancMark'); if (mark) mark.setAttribute('d', markPreviewPath(activeVowelCp(), a.x, a.y));
+      const mark = stage().querySelector('#ancMark'); if (mark) mark.setAttribute('d', markPreviewPath(activeVowelCp(), a.x, a.y + activeRowDy()));
       const mc = markCenterLocal(activeVowelCp());
       el.setAttribute('cx', fx(a.x+mc[0])); el.setAttribute('cy', fy(a.y+mc[1]));
       const rx = document.getElementById('ancX'); if (rx) rx.value = a.x;
@@ -18167,10 +18274,10 @@ function _ensureVowelPair() {
   if (!project.font.trop.vowelPair) project.font.trop.vowelPair = { below: { mode:'stack', dx:70 }, above: { mode:'stack', dx:70 } };
   return project.font.trop.vowelPair;
 }
-function setVowelPairMode(cls, choice) {   // choice: 'stack' | 'left' | 'right' — left/right pick slide mode with the dx sign; magnitude kept
+function setVowelPairMode(cls, choice) {   // choice: 'stack' | 'beside' (below only) | 'left' | 'right' — left/right pick slide mode with the dx sign; magnitude kept
   udDo([{ t:'tropTune' }], 'vowel + trop pairing', () => {   // font-level only — no per-letter data touched
     const c = _ensureVowelPair()[cls];
-    if (choice === 'stack') c.mode = 'stack';
+    if (choice === 'stack' || choice === 'beside') c.mode = choice;
     else { c.mode = 'slide'; c.dx = (choice === 'left' ? -1 : 1) * (Math.abs(c.dx) || 70); }
     renderStage(); renderControls();
   });
@@ -20824,11 +20931,13 @@ function _spacingCellMarks(cell) {   // place a glyph cell's stacked nikkud toge
   const own = m => !!(L.markShapes && L.markShapes[m]);
   const hi = L.smr ? -1 : cps.findIndex((m, i) => HATAF_METEG_CPS[m] && cps[i + 1] === '200D' && cps[i + 2] === '05BD');
   const sx = hi >= 0 && !own(cps[hi]) ? hatafMetegSplice(cps[hi]) : null;
-  if (sx) {
-    const a = anc.below;   // a glyph of its own in the below class: the letter's class anchor (a pin belongs to one mark, and this is none of them)
+  let sxOff = 0;
+  const placeSplice = () => {
+    const a = { x: anc.below.x + sxOff, y: anc.below.y };   // a glyph of its own in the below class: the letter's class anchor (a pin belongs to one mark, and this is none of them)
     (cell.marks = cell.marks || []).push(sx.contours.map(poly => poly.map(([x, y]) => [Math.round(x + a.x), Math.round(y + a.y)])));
-    cps.splice(hi, 3);   // the hataf, the joiner and the meteg are that one glyph
-  }
+  };
+  const spliced = sx ? cps[hi] : null;
+  if (sx) cps.splice(hi, 3);   // the hataf, the joiner and the meteg are that one glyph
   const right = !own('05BD') && cps.some((m, i) => m === '05BD' && cps[i + 1] === '034F');
   const pairOff = {};
   if (cps.includes('05BD')) {
@@ -20836,6 +20945,30 @@ function _spacingCellMarks(cell) {   // place a glyph cell's stacked nikkud toge
     const pr = bv.length === 1 ? (right ? metegPairRightFor(bv[0]) : metegPairFor(bv[0])) : null;
     if (pr) { pairOff[bv[0]] = pr.dv; pairOff['05BD'] = pr.dm; }
   }
+  // Trop, as the font sets it (vowelPairCfg). A Left / Right mark stands in its own column. A center one looks for a vowel
+  // of its side: it stacks on it (mkmk), slides it out of the way, or stands beside it, and those shifts join pairOff
+  // before the vowels are placed. A vowel folded into a glyph (a letter's own mark shape, וֹ) is no longer there to meet.
+  const trops = (L.smr || !project.font.trop.enabled) ? [] : cps.filter(m => TROP_CLASS[m]), tropAt = [], landed = {};
+  const bump = (m, d) => { pairOff[m] = (pairOff[m] || 0) + d; };
+  const met = new Set();
+  trops.forEach(t => {
+    const side = TROP_CLASS[t], beside = besideTrop(t), kit = beside ? tropRowKit() : null, mode = vowelPairCfg(side).mode;
+    const vs = cps.filter(m => MARK_CLASS[m] === side && !own(m) && !(vavHolamPc && m === '05B9')), vowels = vs.filter(m => m !== '05BD'), v = vowels[vowels.length - 1];
+    const baked = side === 'below' && cps.some(m => MARK_CLASS[m] === 'below' && own(m));
+    const col = tropHalign(t) !== 'center' || !beside || baked ? qaAnchorFor(L, anc, tropColKey(side, tropHalign(t)), t) : kit.row(anc.below);
+    const at = { t, x: col.x, y: col.y, on: null }; tropAt.push(at);
+    if (tropHalign(t) !== 'center' || !project.font.nikkud.enabled || met.has(side)) return;
+    if (mode === 'stack' || (t === '05C5' && dotStacksAlone())) { if (v) at.on = v; return; }
+    if (mode === 'slide') { if (vs.length) { met.add(side); vs.forEach(m => bump(m, vowelSlideDx(side))); } else if (spliced && side === 'below') { met.add(side); sxOff = vowelSlideDx(side); } return; }
+    if (baked || vowels.length > 1) return;
+    const withM = !!v && cps.includes('05BD'), id = v || (spliced ? HATAF_SPLICE + spliced : cps.includes('05BD') ? '05BD' : null);
+    const p = id && kit.pair(id, t, withM ? (right ? 'right' : true) : false) && kit.pair(id, t, withM ? (right ? 'right' : true) : false, Object.assign({}, L, { anchors: anc }));
+    if (!p) return;
+    met.add(side); at.x += p.dm;
+    if (v || id === '05BD') bump(id, p.dv); else sxOff = p.dv;
+    if (withM) bump('05BD', p.dg);
+  });
+  if (sx) placeSplice();
   cps.forEach(mcp => {
     if (isSmrMark(mcp)) {   // a Samaritan mark: its column anchor on a Samaritan letter while the family is on — else consumed at zero advance, as the exported font shows nothing for it
       if (!smrMarksOn() || !smrMarkBase(L)) return;
@@ -20849,9 +20982,14 @@ function _spacingCellMarks(cell) {   // place a glyph cell's stacked nikkud toge
       if (mcp === dotCp) { ancPt = precompAnchor(pc); scale = precompMarkScale(pc); }   // the baked dot
       else if (mcp === '05B9' || mcp === '05BA') ancPt = precompHolamAnchor(pc);         // holam → the form's holam slot
     } else if (vavHolamPc && mcp === '05B9') { ancPt = precompAnchor(vavHolamPc); scale = precompMarkScale(vavHolamPc); }   // the FB4B dot (cholamScale + any dot-position override)
-    if (mcp in pairOff) ancPt = { x: ancPt.x + pairOff[mcp], y: ancPt.y };   // vowel+meteg spread (never mutate the shared anchor object)
+    if (mcp in pairOff) ancPt = { x: ancPt.x + pairOff[mcp], y: ancPt.y };   // vowel+meteg / vowel+trop spread (never mutate the shared anchor object)
+    landed[mcp] = ancPt;
     const polys = qaPlace(ancPt, 'nikkud', mcp, scale, L);
     if (polys && polys.length) (cell.marks = cell.marks || []).push(polys);
+  });
+  tropAt.forEach(q => {
+    const polys = q.on && landed[q.on] ? qaPlaceStackTrop(landed[q.on], q.on, q.t) : qaPlace(q, 'trop', q.t, tropScale());
+    if (polys.length) (cell.marks = cell.marks || []).push(polys);
   });
 }
 function spacingPreviewLayout() {   // shared by the big preview and the waterfall — cells, kern gaps, line metrics
@@ -20859,7 +20997,7 @@ function spacingPreviewLayout() {   // shared by the big preview and the waterfa
   // Frame by the LARGER of the editor's design box and the exported line box, so an imported font with a
   // tighter sTypo box cannot clip the preview; the line HEIGHT is the exported box, which is the number
   // this panel exists to judge.
-  const ascender = Math.max(em.lamedAscender + 100, nb.asc), descender = Math.min(em.descender - 50, nb.desc);
+  let ascender = Math.max(em.lamedAscender + 100, nb.asc), descender = Math.min(em.descender - 50, nb.desc);
   const lineH = (nb.asc - nb.desc) + sp.lineSpacing;
   // Combining marks (U+0591–U+05C7, the Samaritan marks, plus custom marks) have zero advance, so they don't affect the RTL
   // spacing layout — but instead of stripping them we attach each nikkud to its preceding base letter and
@@ -20879,7 +21017,7 @@ function spacingPreviewLayout() {   // shared by the big preview and the waterfa
     if (isMarkCp(c)) {                                   // nikkud → stack on the current base letter (zero advance)
       if (!base || !base.contours) continue;            // no traced base to sit on → skip (preview uses your traced letters)
       const mcp = c.toString(16).toUpperCase().padStart(4,'0');
-      if (!MARK_CLASS[mcp] && !isSmrMark(mcp)) continue;   // nikkud and the Samaritan marks; trop/custom marks have no MARK_CLASS → no layout effect
+      if (!MARK_CLASS[mcp] && !TROP_CLASS[mcp] && !isSmrMark(mcp)) continue;   // nikkud, trop and the Samaritan marks; custom marks have no class table → no layout effect
       (base._markCps = base._markCps || []).push(mcp);  // collect; placed together once the cell's marks are known,
       continue;                                          // so a precomposed shin/sin + holam composes like the font in any typed order
     }
@@ -20895,6 +21033,7 @@ function spacingPreviewLayout() {   // shared by the big preview and the waterfa
     cells.push(cell); base = cell;
   }
   cells.forEach(c => { if (c.type === 'glyph' && c._markCps) _spacingCellMarks(c); });   // place stacked marks (precomposed-aware, src-aware — a substituted cell also updates its own w)
+  cells.forEach(c => { if (c.marks && (c._markCps || []).some(m => TROP_CLASS[m])) { const b = polysBounds(c.marks.flat()); ascender = Math.max(ascender, b.maxY); descender = Math.min(descender, b.minY); } });   // a stacked trop can reach past the line box: the frame grows to show it, the line height stays the font's
   total = cells.reduce((a, c) => a + c.w, 0);   // a src substitution changes the cell's advance, so re-sum after the mark pass
   // pair kerning between adjacent glyphs (reading order) — matches the exported `kern` feature & the kern-panel preview
   const gaps = cells.map((c, i) => { const n = cells[i+1]; return (c.type === 'glyph' && n && n.type === 'glyph') ? kernPreviewValue(c.cp, n.cp) : 0; });
@@ -22438,10 +22577,11 @@ function renderAnchorLeft(L, l) {
       <div class="ws-side-title">${I18n.t('fontmaker.panels.pair_title')}</div>
       <div class="ctl-row" style="margin-top:6px;justify-content:center;gap:5px;flex-wrap:wrap;">${
         (pcfg => {
-          const sel = pcfg.mode === 'slide' ? (pcfg.dx < 0 ? 'left' : 'right') : 'stack';
+          const sel = pcfg.mode === 'slide' ? (pcfg.dx < 0 ? 'left' : 'right') : pcfg.mode;
           const btn = (id, lblKey, titleKey) =>
             `<button class="ctl-btn ${sel === id ? 'primary' : ''}" title="${esc(I18n.t(titleKey))}" onclick="setVowelPairMode('${want}','${id}')">${I18n.t(lblKey)}</button>`;
           return btn('stack', 'fontmaker.panels.pair_stack',       'fontmaker.panels.pair_stack_title')
+               + (want === 'below' ? btn('beside', 'fontmaker.panels.pair_beside', 'fontmaker.panels.pair_beside_title') : '')
                + btn('left',  'fontmaker.panels.pair_slide_left',  'fontmaker.panels.pair_slide_left_title')
                + btn('right', 'fontmaker.panels.pair_slide_right', 'fontmaker.panels.pair_slide_right_title')
                + (pcfg.mode === 'slide' ? `
@@ -22454,7 +22594,7 @@ function renderAnchorLeft(L, l) {
       </div>
       <div class="hint" style="font-size:0.7rem;text-align:center;">${I18n.t('fontmaker.panels.pair_hint')}</div>`;
   }
-  const xyWhat = cls === 'below' ? _pT('xy_what_below', 'all under-vowels') : cls === 'above' ? _pT('xy_what_above', 'the above mark') : cls === 'center' ? _pT('xy_what_center', 'the dagesh') : _pT('xy_what_trop', "this mark's column");
+  const xyWhat = (cls === 'below' || (cls === 'tropBelow' && besideTrop(activeTropCp))) ? _pT('xy_what_below', 'all under-vowels') : cls === 'above' ? _pT('xy_what_above', 'the above mark') : cls === 'center' ? _pT('xy_what_center', 'the dagesh') : _pT('xy_what_trop', "this mark's column");
   const xy = _anchorXYBlockHTML(l, cls, a, xyWhat);
   let coRow = '';
   if (l.anchors) {   // "Check stacking" — preview a 2nd (nikkud) mark on this letter + warn on overlap (Babylonian all-above / two-vowel letters; on trop classes: trop-vs-vowel clashes like holam under a Left-above mark)
@@ -22467,7 +22607,7 @@ function renderAnchorLeft(L, l) {
       // ש + dot ghost: the exported FB2A/FB2B attach EVERY above-class mark (holam, rafe) at the
       // form's holam slot — so measure the active mark there, matching buildFEA's anchor relocation.
       const aboveOnForm = !!gp && precompTakesHolam(gp.pc) && !isTrop && MARK_CLASS[acp] === 'above';
-      const pa = isTrop ? qaPlace(baseAnchorPosFor(l, activeAnchorKey(), acp), 'trop', acp, tropScale(), l)
+      const pa = isTrop ? qaPlace((q => ({ x: q.x, y: q.y + activeRowDy() }))(baseAnchorPosFor(l, activeAnchorKey(), acp)), 'trop', acp, tropScale(), l)
                         : qaPlace(aboveOnForm ? precompHolamAnchor(gp.pc) : baseAnchorPosFor(l, activeAnchorKey(), acp), 'nikkud', acp, nikScale(acp), l);
       const gAnc = gp || baseAnchorPosFor(l, MARK_CLASS[co], co), gdx = gp ? 0 : coGhostDx() + metegGhostDx(acp, co);   // slide mode: the ghost vowel is checked at its slid position; vowel+meteg pair: at its relative pair offset (matches the stage ghost + the FEA — pair overlap is translation-invariant)
       const pg = qaPlace({ x: gAnc.x + gdx, y: gAnc.y }, 'nikkud', co, gp ? gp.scale : nikScale(co), l);
@@ -23355,6 +23495,10 @@ function qaReasons(L, meta, markPolys, side, positional) {
    worst case to stack for the Stacked tab + the metric bounds. */
 function qaWorstTrop(side) {
   if (!project.font.trop.enabled) return null;
+  if (side === 'below' && vowelPairCfg('below').mode === 'beside') {   // side by side the widest trop is the worst case, not the lowest
+    const kit = tropRowKit(), wide = cp => { const i = kit.ink(cp); return i ? i.x1 - i.x0 : -1; };
+    return TROP_CPS.filter(besideTrop).sort((a, b) => wide(b) - wide(a))[0] || null;
+  }
   const tms = tropScale(); let best = null, ext = side === 'above' ? -1e9 : 1e9;
   TROP_CPS.forEach(cp => {
     if (TROP_CLASS[cp] !== side || tropHalign(cp) !== 'center') return;   // only center trop stacks on a vowel
@@ -23435,7 +23579,7 @@ function qaCellLayers(L, anc, col) {
     return [{ polys: qaPlace(qaAnchorFor(L, anc, col.side, col.cp), 'nikkud', col.cp, nikScale(col.cp), L), color: QA_SIDE_COLOR[col.side] }];
   }
   if (col.kind === 'customMarks') return [{ polys: qaPlace(anc[col.side], 'customMarks', col.cp, col.side === 'center' ? ds : ms, L), color: QA_SIDE_COLOR[col.side] }];   // scale mirrors the export bake (center = dagesh scale); custom marks are never pinned
-  if (col.kind === 'trop')   { const k = tropColKey(col.side, tropHalign(col.cp)); return [{ polys: qaPlace(qaAnchorFor(L, anc, k, col.cp), 'trop', col.cp, tms), color: QA_SIDE_COLOR[col.side === 'above' ? 'tropAbove' : 'tropBelow'] }]; }
+  if (col.kind === 'trop')   { const k = tropColKey(col.side, tropHalign(col.cp)); return [{ polys: qaPlace(besideTrop(col.cp) ? tropRowKit().row(anc.below) : qaAnchorFor(L, anc, k, col.cp), 'trop', col.cp, tms), color: QA_SIDE_COLOR[col.side === 'above' ? 'tropAbove' : 'tropBelow'] }]; }
   if (col.kind === 'pair') {                                            // two nikkud marks on one letter, each at its own class anchor
     // A vowel+meteg pair mirrors the exported NIK_METEG rules: the vowel draws at anchor.x + dv,
     // the meteg at anchor.x + dm (metegPairFor — the shared math chokepoint), so the QA verdict
@@ -23470,6 +23614,11 @@ function qaCellLayers(L, anc, col) {
   if (pairCfg.mode === 'slide')   // slide mode mirrors the FEA: vowel shifts dx; trop attaches to the LETTER's center trop column
     return [ { polys: qaPlace({ x: nikAnc.x + pairCfg.dx, y: nikAnc.y }, 'nikkud', col.cp, ms, L), color: QA_SIDE_COLOR[col.side] },
              { polys: qaPlace(qaAnchorFor(L, anc, tropColKey(col.side, 'center'), col.trop), 'trop', col.trop, tms), color: QA_SIDE_COLOR[col.side === 'above' ? 'tropAbove' : 'tropBelow'] } ];
+  if (pairCfg.mode === 'beside') {   // side by side mirrors the FEA: both marks on the vowel's row, placed for this very letter
+    const kit = tropRowKit(), p = kit.pair(col.cp, col.trop, false, Object.assign({}, L, { anchors: anc })) || { dv: 0, dm: 0 }, r = kit.row(anc.below);
+    return [ { polys: qaPlace({ x: nikAnc.x + p.dv, y: nikAnc.y }, 'nikkud', col.cp, ms, L), color: QA_SIDE_COLOR[col.side] },
+             { polys: qaPlace({ x: r.x + p.dm, y: r.y }, 'trop', col.trop, tms), color: QA_SIDE_COLOR.tropBelow } ];
+  }
   return [ { polys: qaPlace(nikAnc, 'nikkud', col.cp, ms, L), color: QA_SIDE_COLOR[col.side] },
            { polys: qaPlaceStackTrop(nikAnc, col.cp, col.trop), color: QA_SIDE_COLOR[col.side === 'above' ? 'tropAbove' : 'tropBelow'] } ];
 }
@@ -23538,6 +23687,7 @@ function fontInkBounds() {
   (project.letters || []).forEach(l => {
     if (l.wideGlyph && wideGlyphShips(l.codepoint)) upd(polysBounds(l.contours.map(c => c.points)));
   });
+  const rowKit = tropRowKit();
   let tropTop = null, tropBot = null;   // worst-case trop extents for the stack contribution
   if (tropOn) TROP_CPS.forEach(cp => {
     const b = polysBounds(markGlyphContours('trop', cp).map(poly => poly.map(([x,y]) => [x*tms, y*tms])));
@@ -23550,13 +23700,13 @@ function fontInkBounds() {
     if (nikOn) MARK_CPS.forEach(cp => {
       const cls = MARK_CLASS[cp], anc = baseAnchorPosFor(L, cls, cp); if (!anc) return;
       upd(polysBounds(qaPlace(anc, 'nikkud', cp, nikScale(cp), L)));
-      if (tropOn && cls !== 'center' && cp !== '05BD' && vowelPairCfg(cls).mode !== 'slide') { const a = markMkmkAnchor(cp);   // slide mode: no mkmk stack — the letter-attached trop extents (below) already cover it; meteg carries no trop (mkmk skips it)
+      if (tropOn && cls !== 'center' && cp !== '05BD' && vowelPairCfg(cls).mode === 'stack') { const a = markMkmkAnchor(cp);   // slide mode: no mkmk stack — the letter-attached trop extents (below) already cover it; meteg carries no trop (mkmk skips it)
         if (cls === 'above' && tropTop != null) updTop(anc.y + a.above.y + tropTop);
         if (cls === 'below' && tropBot != null) updBot(anc.y + a.below.y + tropBot);
-      }
+      } else if (tropOn && cls === 'below' && cp !== '05BD' && dotStacksAlone()) { const d = rowKit.ink('05C5'); if (d) updBot(anc.y + markMkmkAnchor(cp).below.y + d.y0); }
     });
     if (tropOn) TROP_CPS.forEach(cp => {
-      const anc = baseAnchorPosFor(L, TROP_CLASS[cp] === 'above' ? 'tropAbove' : 'tropBelow', cp); if (!anc) return;
+      const anc = besideTrop(cp) ? rowKit.row(L.anchors.below) : baseAnchorPosFor(L, TROP_CLASS[cp] === 'above' ? 'tropAbove' : 'tropBelow', cp); if (!anc) return;
       upd(polysBounds(qaPlace(anc, 'trop', cp, tms)));
     });
   });
@@ -24582,6 +24732,7 @@ function buildFEA(baseGlyphNames, builtPrecomposed, nikOn, tropOn, builtPerLette
   }
   // ── mark-to-base — nikkud + trop, per-letter base anchors (skip if none; feaLib rejects empty blocks) ──
   let markLines = '';
+  const rowKit = tropRowKit(), besideOn = tropGroups.below.center.length > 0 && vowelPairCfg('below').mode === 'beside', rowBases = [];   // rowBases: every glyph a side-by-side pair can stand under
   const emitBaseAnchors = (nm, l, skipCls) => {   // skipCls: a class the baked-in precomposed mark already occupies (shared line AND its pin subclasses)
     if (!l) return;
     seedAnchorsIfNeeded(l);   // never ship a base with no (or a partial) mark-to-base rule, or its nikkud drops to the baseline; idempotent when complete
@@ -24597,7 +24748,9 @@ function buildFEA(baseGlyphNames, builtPrecomposed, nikOn, tropOn, builtPerLette
       ['above','below'].forEach(cls => HALIGNS.forEach(h => {               // one base-anchor line per non-empty L/C/R column (horizontal now lives in the per-letter anchor)
         const key = tropColKey(cls, h);
         if (tropShared[cls][h].length) {
-          const a = l.anchors[key];
+          const onRow = key === 'tropBelow' && besideOn && skipCls !== 'below';   // side by side: the trop stands on the vowel's row — except under a glyph with its below vowel baked in
+          if (onRow) rowBases.push({ nm, l });
+          const a = onRow ? rowKit.row(l.anchors.below) : l.anchors[key];
           markLines += `  pos base ${nm} <anchor ${a.x} ${a.y}> mark @${TROP_MC[cls]}${HALIGN_SUFFIX[h]};\n`;
         }
         tropSolo[cls][h].forEach(cp => { const p = baseAnchorPosFor(l, key, cp);
@@ -24648,7 +24801,7 @@ function buildFEA(baseGlyphNames, builtPrecomposed, nikOn, tropOn, builtPerLette
   // donor is the logically-LAST base (drawn leftmost, offset 0), since the mark follows the digraph char.
   builtWide.forEach(bw => {
     const m = wideDonorAnchors(bw.pc, bw.g); if (!m) return;
-    emitBaseAnchors(gname(bw.pc.target), Object.assign({}, m.donor, { anchors: m.anchors, markAnchors: m.markAnchors }));   // no skipCls — wide forms carry no baked mark
+    emitBaseAnchors(gname(bw.pc.target), Object.assign({}, m.donor, { contours: bw.g.contours.map(p => p.points ? p : { points: p }), anchors: m.anchors, markAnchors: m.markAnchors }));   // no skipCls — wide forms carry no baked mark
   });
   // Converted wide letterforms are real items with their OWN anchors (seeded from the donor mapping
   // at conversion, maker-adjustable since) — emit them directly so vowels/trop attach to the EDITED
@@ -24768,11 +24921,63 @@ function buildFEA(baseGlyphNames, builtPrecomposed, nikOn, tropOn, builtPerLette
            'feature mark {\n  lookup NIK_METEG_PAIR;\n} mark;\n\n';
     }
   }
+  // ── vowel+trop side by side (NIK_TROP) — the NIK_METEG device and its ORDER-MATTERS dependency; every value is
+  //    tropRowKit().pair()'s. Two contextual lookups: NIK_TROP_PAIR holds the letter-independent answer, and
+  //    NIK_TROP_LETTER adds the difference for the letters whose own answer is another one (a pinned vowel, a vowel off
+  //    the row, a stem in the way), with the base glyph as context — a base is never in a mark filtering set's way.
+  //    Three-mark rules come first in each lookup. ──
+  if (nikOn && besideOn) {
+    const mt = gname('05BD'), rm = builtMetegForms.right, hasM = byClass.below.includes(mt);
+    const vows = MARK_CPS.filter(cp => MARK_CLASS[cp] === 'below').map(cp => [cp, gname(cp)]);
+    if (shevaNaOn) vows.push([SHEVA_NA_GLYPH, SHEVA_NA_GLYPH]);
+    builtMetegForms.hataf.forEach(h => vows.push([HATAF_SPLICE + h.cp, h.name]));
+    Object.keys(cgMarkStore).forEach(cp => { if (((cgMarkStore[cp] || {}).cls || 'below') === 'below' && byClass.below.includes(gname(cp))) vows.push([cp, gname(cp)]); });
+    const trops = TROP_CPS.filter(besideTrop);
+    const letters = [];   // one entry per letter shape: a composed form shares its letter's anchors, pins and outline
+    rowBases.forEach(({ nm, l }) => { const e = letters.find(x => x.l.anchors.below.x === l.anchors.below.x && x.l.anchors.below.y === l.anchors.below.y && x.l.contours === l.contours && x.l.markAnchors === l.markAnchors); if (e) e.nms.push(nm); else letters.push({ l, nms: [nm] }); });
+    const cls = ns => ns.length > 1 ? `[${ns.join(' ')}]` : ns[0];
+    const adj = new Map();   // value → its single-adjustment lookup; every mark of the row is in each, the context picks the one that moves
+    const all = [...new Set(vows.map(x => x[1]).concat(rm ? [rm] : [], trops.map(gname)))];
+    const lk = v => { if (!adj.has(v)) adj.set(v, 'NIK_TROP_' + (adj.size + 1)); return adj.get(v); };
+    const MODES = [true, 'right', false];
+    const marksOf = (mode, vn, tn) => mode === true ? [vn, mt, tn] : mode === 'right' ? [rm, vn, tn] : [vn, tn];
+    const valsOf = (mode, p) => mode === true ? [p.dv, p.dg, p.dm] : mode === 'right' ? [p.dg, p.dv, p.dm] : [p.dv, p.dm];
+    const pack = trips => {   // [base, vowel, trop] name triples → as few class rules as the plain grouping gives: [bases, vowels, trops]
+      const by = (list, key, val) => { const m = new Map(); list.forEach(x => { const k = key(x); if (!m.has(k)) m.set(k, [k, []]); m.get(k)[1].push(val(x)); }); return [...m.values()]; };
+      const a = by(trips, x => x[0] + '|' + x[1], x => x[2]);                                                  // base|vowel → trops
+      const b = by(a, x => x[0].split('|')[0] + '|' + x[1].join(' '), x => x[0].split('|')[1]);                // base|trops → vowels
+      return by(b, x => x[1].join(' ') + '|' + x[0].split('|')[1], x => x[0].split('|')[0])                    // vowels|trops → bases
+        .map(([k, bases]) => [bases.join(' ').split(' '), k.split('|')[0].split(' '), k.split('|')[1].split(' ')]);
+    };
+    const rule = (mode, i, x, vs, ts, base, extra) => '  pos ' + (base ? cls(base) + ' ' : '') + marksOf(mode, cls(vs), cls(ts)).map((n, j) => j === i ? `${n}'${x ? ' lookup ' + lk(x) : ''}${extra || ''}` : n).join(' ') + ';\n';
+    let gen = '', byLetter = '';
+    MODES.forEach(mode => {
+      if (mode && (!hasM || (mode === 'right' && !rm))) return;
+      const general = new Map(), own = new Map(), add = (m, k, x) => { if (!m.has(k)) m.set(k, []); m.get(k).push(x); };
+      vows.forEach(([v, vn]) => { if (mode && v === '05BD') return;
+        trops.forEach(t => {
+          const p = rowKit.pair(v, t, mode); if (!p) return;
+          const gv = valsOf(mode, p), last = gv.length - 1, tn = gname(t);
+          gv.forEach((x, i) => { if (i === last) add(general, i + '|' + (x + rowKit.tropPart(t)), ['', vn, tn]); else if (x) add(general, i + '|' + x, ['', vn, tn]); });
+          letters.forEach(({ l, nms }) => { const q = rowKit.pair(v, t, mode, l); if (q) valsOf(mode, q).forEach((x, i) => { if (x !== gv[i]) add(own, i + '|' + (x - gv[i]), [nms.join(' '), vn, tn]); }); });
+        }); });
+      const n = marksOf(mode).length - 1;
+      general.forEach((trips, k) => { const [i, x] = k.split('|').map(Number); pack(trips).forEach(([, vs, ts]) => { gen += rule(mode, i, x, vs, ts, null, i === n ? ' lookup NIK_TROP_T' : ''); }); });
+      own.forEach((trips, k) => { const [i, x] = k.split('|').map(Number); pack(trips).forEach(([bases, vs, ts]) => { byLetter += rule(mode, i, x, vs, ts, bases); }); });
+    });
+    if (gen) {
+      const flag = `  lookupflag UseMarkFilteringSet [${all.join(' ')}];\n`;
+      adj.forEach((nm, x) => { f += `lookup ${nm} {\n  pos [${all.join(' ')}] <${x} 0 0 0>;\n} ${nm};\n\n`; });
+      f += `lookup NIK_TROP_T {\n${trops.filter(t => rowKit.ink(t)).map(t => `  pos ${gname(t)} <${-rowKit.tropPart(t)} 0 0 0>;\n`).join('')}} NIK_TROP_T;\n\n`;
+      f += `lookup NIK_TROP_PAIR {\n${flag}${gen}} NIK_TROP_PAIR;\n\n` + (byLetter ? `lookup NIK_TROP_LETTER {\n${flag}${byLetter}} NIK_TROP_LETTER;\n\n` : '')
+         + 'feature mark {\n  lookup NIK_TROP_PAIR;\n' + (byLetter ? '  lookup NIK_TROP_LETTER;\n' : '') + '} mark;\n\n';
+    }
+  }
   // ── mark-to-mark — stack trop above/below a nikkud vowel (only when both categories are on;
-  //    a class in vowelPair slide mode is skipped — its trop attaches to the letter instead) ──
+  //    a class in vowelPair slide or beside mode is skipped — its trop attaches to the letter instead) ──
   if (nikOn && tropMarks.length) {
-    const stackAbove = vowelPairCfg('above').mode !== 'slide';
-    const stackBelow = vowelPairCfg('below').mode !== 'slide';
+    const stackAbove = vowelPairCfg('above').mode === 'stack';
+    const dotOnly = dotStacksAlone(), stackBelow = vowelPairCfg('below').mode === 'stack' || dotOnly;   // side by side: only the lower dot stacks
     const mkmkLines = { below: '', above: '' };
     MARK_CPS.forEach(cp => {
       // Meteg carries no trop: the trop stacks on the VOWEL, looking back past the meteg via the
@@ -24788,9 +24993,10 @@ function buildFEA(baseGlyphNames, builtPrecomposed, nikOn, tropOn, builtPerLette
       const stack = cls === 'above' ? stackAbove : cls === 'below' ? stackBelow : false;
       if (!stack || !tropGroups[cls] || !tropGroups[cls].center.length) return;
       const anc = cls === 'above' ? a.above : a.below;
-      if (tropShared[cls].center.length)
+      const only = cls === 'below' && dotOnly;
+      if (tropShared[cls].center.length && !only)
         mkmkLines[cls] += `  pos mark ${nm} <anchor ${anc.x} ${anc.y}> mark @${TROP_MC[cls]};\n`;
-      tropSolo[cls].center.forEach(tcp =>
+      tropSolo[cls].center.filter(tcp => !only || tcp === '05C5').forEach(tcp =>
         mkmkLines[cls] += `  pos mark ${nm} <anchor ${anc.x} ${anc.y}> mark @${TROP_MC[cls]}_${tcp};\n`);
     });
     // Per-class UseMarkFilteringSet (a mid-feature flag change = a second lookup; the flag does not
@@ -24800,7 +25006,7 @@ function buildFEA(baseGlyphNames, builtPrecomposed, nikOn, tropOn, builtPerLette
     // tropGroups arrays as NIK_SLIDE so the two devices can't drift. Accepted consequence: a
     // stacked trop follows its vowel's pair shift dv via attach-offset propagation.
     const mkmkSet = {
-      below: byClass.below.filter(n => n !== gname('05BD')).concat(tropGroups.below.center),
+      below: byClass.below.filter(n => n !== gname('05BD')).concat(dotOnly ? [gname('05C5')] : tropGroups.below.center),
       above: byClass.above.concat(tropGroups.above.center)
     };
     let mkmkOut = '';
@@ -24917,7 +25123,7 @@ function buildUfoAnchors(spec) {
     if (nikOn) { if (a.below) push(nm, 'below', a.below.x, a.below.y);
                  if (a.above) push(nm, 'above', a.above.x, a.above.y);
                  if (a.center) push(nm, 'center', a.center.x, a.center.y); }
-    if (tropOn) ['tropAbove','tropAboveL','tropAboveR','tropBelow','tropBelowL','tropBelowR'].forEach(k => { if (a[k]) push(nm, k, a[k].x, a[k].y); });
+    if (tropOn) ['tropAbove','tropAboveL','tropAboveR','tropBelow','tropBelowL','tropBelowR'].forEach(k => { const q = (k === 'tropBelow' && a.below && vowelPairCfg('below').mode === 'beside') ? tropRowKit().row(a.below) : a[k]; if (q) push(nm, k, q.x, q.y); });   // side by side: the trop's own anchor name, on the vowels' row, as in the FEA
     pinned.forEach(cp => {
       if (isSmrMark(cp)) return;   // a file-borne Samaritan pin on a Hebrew letter names no anchor there
       if (TROP_CLASS[cp] ? !tropOn : !nikOn) return;
@@ -24928,12 +25134,12 @@ function buildUfoAnchors(spec) {
   if (nikOn) MARK_CPS.forEach(cp => {
     const nm = gname(cp), cls = MARK_CLASS[cp];
     push(nm, '_' + cls + (pinned.has(cp) ? '_' + cp : ''), 0, 0);
-    if (tropOn && cls !== 'center' && cp !== '05BD' && vowelPairCfg(cls).mode !== 'slide') { const a = markMkmkAnchor(cp);   // slide mode emits no mkmk, so the UFO source carries no stack attach point either; meteg carries no trop (mkmk skips it)
+    if (tropOn && cls !== 'center' && cp !== '05BD' && (vowelPairCfg(cls).mode === 'stack' || (cls === 'below' && dotStacksAlone()))) { const a = markMkmkAnchor(cp), dot = vowelPairCfg(cls).mode !== 'stack';   // slide mode emits no mkmk, so the UFO source carries no stack attach point either; meteg carries no trop (mkmk skips it)
       const mkKey = cls === 'above' ? 'tropAbove' : 'tropBelow', pt = cls === 'above' ? a.above : a.below;
-      push(nm, mkKey, pt.x, pt.y);
+      if (!dot) push(nm, mkKey, pt.x, pt.y);
       // A pinned CENTER trop left the shared class, so buildFEA emits it its own mkmk line — mirror that
       // here or a UFO consumer rebuilding GPOS from the named anchors loses stacking for exactly those.
-      pinned.forEach(tcp => { if (TROP_CLASS[tcp] === cls && tropHalign(tcp) === 'center') push(nm, mkKey + '_' + tcp, pt.x, pt.y); });
+      pinned.forEach(tcp => { if (TROP_CLASS[tcp] === cls && tropHalign(tcp) === 'center' && (!dot || tcp === '05C5')) push(nm, mkKey + '_' + tcp, pt.x, pt.y); });
     }
   });
   if (tropOn) TROP_CPS.forEach(cp => push(gname(cp), '_' + tropColKey(TROP_CLASS[cp], tropHalign(cp)) + (pinned.has(cp) ? '_' + cp : ''), 0, 0));
@@ -27166,6 +27372,30 @@ async function harfbuzzGate(bytes) {
         }
       }
     }
+    // Side-by-side probe (vowelPair.below 'beside'): from "letter+vowel" / "letter+trop" to "letter+vowel(+meteg)+trop" the
+    // vowel must move by exactly dv, the meteg by dg and the trop by dm — tropRowKit().pair for that very letter, on top of
+    // the meteg pairing. Bet for the plain rules (bare and through the dagesh form), ך and ק for the per-letter ones.
+    if (project.font.nikkud.enabled && project.font.trop.enabled && vowelPairCfg('below').mode === 'beside') {
+      const shapeIt = t => { const buf = H.createBuffer(); buf.addText(t); buf.guessSegmentProperties(); H.shape(font, buf); const r = buf.json(font); buf.destroy(); return r; };
+      const ch = cp => String.fromCodePoint(parseInt(cp, 16)), kit = tropRowKit(), trops = TROP_CPS.filter(besideTrop);
+      const markOf = r => r.length === 2 ? r.find(g => !(g.ax || 0)) : null;
+      for (const lcp of ['05D1', '05DA', '05E7']) {
+        const l = project.letters.find(x => x.codepoint === lcp); if (!l || !l.anchors || !l.contours) continue;
+        for (const dag of lcp === '05D1' ? ['', ch('05BC')] : ['']) for (const vcp of ['05B8', '05B0', '05B2']) for (const meteg of [false, true]) for (const tcp of trops) {
+          const p = kit.pair(vcp, tcp, meteg, l), gen = kit.pair(vcp, tcp, meteg); if (!p || !gen) continue;
+          const mp = meteg ? metegPairFor(vcp) : { dv: 0, dm: 0 }, base = ch(lcp) + dag;
+          const v0 = markOf(shapeIt(base + ch(vcp))), t0 = markOf(shapeIt(base + ch(tcp))), g0 = meteg ? markOf(shapeIt(base + ch('05BD'))) : null;
+          const r = shapeIt(base + ch(vcp) + (meteg ? ch('05BD') : '') + ch(tcp));
+          if (!v0 || !t0 || (meteg && !g0) || r.length !== (meteg ? 4 : 3)) continue;   // composition differs → skip, don't guess
+          const got = m => { const q = r.find(g => g.g === m.g); return q ? (q.dx || 0) - (m.dx || 0) : NaN; };
+          const gotv = got(v0), gotm = got(t0), dv = mp.dv + p.dv;
+          if (gotv !== dv || gotm !== p.dm || (meteg && got(g0) !== mp.dm + p.dg)) {
+            font.destroy(); face.destroy(); blob.destroy();
+            return { fail: true, msg: I18n.t('fontmaker.modals.shaping_fail_trop_beside', { vowel: gName(markName(vcp)), trop: gName(markName(tcp)), dv, dm: p.dm, gotv, gotm }) };
+          }
+        }
+      }
+    }
     // Vowel+meteg pairing probe: between "letter+vowel" / "letter+meteg" and "letter+vowel+meteg"
     // the vowel's x_offset must grow by exactly dv and the meteg's by exactly dm — computed from
     // metegPairFor, the same chokepoint the FEA emission used. Marks identified by GLYPH ID from
@@ -27228,7 +27458,7 @@ async function harfbuzzGate(bytes) {
         // Stack-mode mkmk guard: with a center below-trop on the cluster, the trop must keep the
         // exact dy it has WITHOUT the meteg (it stacked on the VOWEL — the mkmk filtering set
         // skipped the meteg) while riding the vowel's dv sideways via attach-offset propagation.
-        if (project.font.trop.enabled && vowelPairCfg('below').mode !== 'slide') {
+        if (project.font.trop.enabled && vowelPairCfg('below').mode === 'stack') {
           const tcp = TROP_CPS.find(cp => TROP_CLASS[cp] === 'below' && tropHalign(cp) === 'center');
           const pr = metegPairFor('05B8');
           if (tcp && pr) {
@@ -29439,10 +29669,10 @@ function migrateProject(data) {
     if (!_isObj(data.font.trop.combinedImage)) data.font.trop.combinedImage = { dataUrl: null };
     if (!_isObj(data.font.trop.halign)) data.font.trop.halign = {};   // per-mark Left/Center/Right (back-filled; L/R anchor columns added lazily by ensureTropAnchors)
     for (const cp in data.font.trop.halign) if (!['left', 'center', 'right'].includes(data.font.trop.halign[cp])) delete data.font.trop.halign[cp];   // only the page's own three values: any other made every export throw in buildFEA's trop groups (a missing one is the mark's default)
-    if (!_isObj(data.font.trop.vowelPair)) data.font.trop.vowelPair = {};   // vowel+trop pairing (stack | slide) per vertical class
+    if (!_isObj(data.font.trop.vowelPair)) data.font.trop.vowelPair = {};   // vowel+trop pairing (stack | slide | beside, the last below only) per vertical class
     ['below','above'].forEach(c => {
       const v = data.font.trop.vowelPair[c] || (data.font.trop.vowelPair[c] = {});
-      if (v.mode !== 'slide') v.mode = 'stack';
+      if (v.mode !== 'slide' && !(c === 'below' && v.mode === 'beside')) v.mode = 'stack';
       if (typeof v.dx !== 'number') v.dx = 70;
     });
     // Meteg trop→nikkud reclass (v5.35): a custom/uploaded/imported meteg drawn under the old model

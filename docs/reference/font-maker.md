@@ -2517,6 +2517,44 @@ The fidelity domain (`importedMarks`, `fidelityMeasure`) is nikkud and trop only
 imported and verified by anchor reproduction through their own `hfm_read_anchors` pass (*Mark families*),
 never by shaping against Hebrew letters.
 
+### Vowel and trop on one side — the pairing modes (`font.trop.vowelPair`)
+One font-wide setting per side (`below` / `above`), read only through `vowelPairCfg(cls)` and written
+through `setVowelPairMode` / `setVowelPairDx` (`tropTune` scope). It concerns **center-column** trop only;
+an edge column (Left / Right) never pairs.
+- **`stack`** (the default, and what a missing or unknown value reads as): the trop attaches to the vowel
+  (`mkmk`, `markMkmkAnchor`).
+- **`slide`**: the trop keeps the letter's own center column and the vowel moves by `dx` (`NIK_SLIDE_*`).
+- **`beside`** (below only; `migrateProject` drops it anywhere else): the trop stands on the vowel's row,
+  a `metegGap()` to its left, and the run — vowel, trop, or vowel, meteg, trop — keeps the center the vowel
+  has alone.
+
+**`tropRowKit()` is the one source of every side-by-side position.** `row(below)` is where the trop attaches
+(the letter's *below* anchor, less `drop()`, a font-wide step that brings the built-in trop tops down to the
+built-in vowel tops and is 0 for imported or drawn marks), and `pair(v, t, meteg, l)` gives what the vowel
+(`dv`), the meteg (`dg`, both on top of the meteg pairing) and the trop (`dm`) move by. The export, the UFO
+anchors, the stage ghost (`coGhostDx`), the QA cells, `fontInkBounds`, the Spacing sample and the export's
+shaping check all read it — a new view calls it too, never its own arithmetic. With a letter the answer is
+exact for that letter: it follows the letter's pins, leaves alone a vowel pinned off the row (tucked up inside
+ך), and steps the run aside from ink that comes down into the row (ך ן ף ץ ק), the shorter way, in tens. The
+step is worked out for the widest trop of the narrower and of the wider half, so the export needs one rule per
+half; the gap is squeezed with the marks (`markWideK`).
+
+**In this mode a below center trop reads the `below` anchor** (`pinKeyFor`, `activeAnchorKey`): its own
+column anchor and column pins stay stored but inert, and dragging it moves the vowels' anchor. **The lower dot
+(U+05C5) is not a trop:** `besideTrop` refuses it, and `dotStacksAlone()` gives it a mark class of its own so
+that it keeps stacking under the vowel.
+
+**The export's lookups.** `NIK_TROP_PAIR` holds the letter-independent rules and `NIK_TROP_LETTER`, after it,
+only what a letter changes, with the base glyph as context; both call the single adjustments `NIK_TROP_n`
+(one per value) and `NIK_TROP_T` (each trop's own part of `dm`). Rules are packed into classes and `dm` is
+split in two because one rule per letter, vowel and trop overflows a GPOS subtable on a font imported with
+pins (feaLib then fails with an `OTTableWriter` error) — keep any new per-letter term groupable. The shaping
+check (`harfbuzzGate`) shapes ב, ך and ק with three vowels, with and without a meteg, against every trop and
+refuses a font whose marks are not exactly where `pair()` puts them.
+
+**The Spacing sample draws trop** in every mode (`_spacingCellMarks`), to the same positions as the exported
+font, and its frame grows to hold them only when the text has some.
+
 ### Mark families (`MARK_FAMILY`)
 A second script's combining marks are a *mark family*, never rows in `MARK_CLASS` / `MARK_CPS` /
 `NIKKUD_MARKS` — those tables drive the Hebrew export, QA and chart loops, and the PUA meteg forms stay
