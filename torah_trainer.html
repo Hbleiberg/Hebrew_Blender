@@ -7570,16 +7570,18 @@ function setupVerseObserver() {
   const root = document.getElementById('ttReading');
   const verseEls = root ? root.querySelectorAll('[data-vk]') : [];
   if (!verseEls.length) return;
-  const visible = new Map();   // label -> boundingClientRect.top
+  const visible = new Map();   // label -> its verse element
   _verseObserver = new IntersectionObserver(entries => {
     if (document.hidden) return;
     for (const e of entries) {
       const vk = e.target.dataset.vk;
-      if (e.isIntersecting) visible.set(vk, e.boundingClientRect.top);
+      if (e.isIntersecting) visible.set(vk, e.target);
       else visible.delete(vk);
     }
     let best = null, bestTop = Infinity;
-    visible.forEach((top, vk) => { if (top < bestTop) { bestTop = top; best = vk; } });
+    // Tops are read now, for every verse in the band: one kept from the moment a verse entered goes stale as a smooth
+    // jump moves on, and the verse after the aliyah's first then looked higher than it (the readout said 5:26 for 5:25).
+    visible.forEach((el, vk) => { const top = el.getBoundingClientRect().top; if (top < bestTop) { bestTop = top; best = vk; } });
     // An empty band with the first verse still below it means the reader is above the reading: at load (the
     // reading starts under the controls) and after a jump back to the top. "You are here" is then the first
     // verse, not a blank readout or the last verse the band saw (S422).
