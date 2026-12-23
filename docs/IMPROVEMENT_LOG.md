@@ -14,10 +14,6 @@ printed/exported artifact a student receives, (3) dual-audience (Hebrew + secula
 
 - [ ] P2 (**S567 P; S573 P root-caused — a shared module, not small**) | js/ivrit-saves.js | **A page write made after a hydration planned its uploads, before it ends, is not sent, and the tab's next sync downloads the account's copy over it**: the hook is not armed yet, and step 4's `snapshotNames` takes the post-write hash as the tab's seen view, so `actionFor` reads it as another tab's write. …[full text: IMPROVEMENT_ARCHIVE.md]
 
-- [ ] P3 (**NEW S834 H — pattern `translated-text-in-a-pinned-ltr-box`**) | hebrew_blend_generator.html | **In the Hebrew UI the Self-Check hint line (`.sc-tap-sub`) puts its full stop before its first word.** | found S834
-
-- [ ] P3 (**NEW S834 — paper, `h834/pc.mjs`**) | hebrew_blend_generator.html | **A ten-row Inverse sheet (50, 60, 80 or 100 items) runs onto a second page while the count under Print says 1.** | found S834
-
 - [ ] P3 (**NEW S688 N — D-shaped, the FM at the cap**) | Hebrew_Font_Maker.html | **On a phone the whole-font Width / Scale / Slant dialog freezes ~1.9 s after each settle**: `scaleAllScan` walks every glyph as one task 130 ms after the last input (1,917 / 1,951 ms @4× on FreeSans, iPhone 13 / Pixel 7); a second drag waits it out. | found S688
 
 - [ ] P3 (**NEW S676 G — not small**) | tefillah_trainer.html | **Side by side with a translation leaves a sheet up to 47% blank before a long line**: the print grid keeps a `data-long` row whole (Chrome splits a grid row only past a full sheet; Hallel Sefard on Letter). | found S676
@@ -74,6 +70,10 @@ printed/exported artifact a student receives, (3) dual-audience (Hebrew + secula
 
 - [ ] P3 (**NEW 2026-09-26**) | torah_trainer.html | **The karaoke highlight likely runs a word off in the 19 TIMING_SLIPS stretches** (Shemini 6 from Leviticus 11:8 on), where a timing file slips while its count still matches. | found 2026-09-26
 
+- [ ] P4 (**NEW S836 — what `6a1ce6e4` leaves**) | hebrew_blend_generator.html | **A 3-Letter Inverse sheet of 100 items still runs past the paper's side** (71px, was 127: ten long sounds are wider than ten columns): fewer columns make a second page, smaller sounds are gate 3. | found S836
+
+- [ ] P4 (**NEW S836 C — the shared header-icons block, every page**) | every page's footer | **At 800px one 22.7px footer link sits 0.6px too near the wrapped link above it for WCAG 2.5.8's spacing** ("Jewish holiday coloring pages", "Hebrew classroom dis…", "Hebrew word lookup"; English only). | found S836
+
 - [ ] P4 (**NEW S834 H**) | hebrew_blend_generator.html | **Under Name the Letter the count below the letters multiplies by the hidden vowels** ("45 possible combinations" for five letters). | found S834
 
 - [ ] P4 (**NEW S833 review — gate 2 for the sentence**) | hebrew_blend_generator.html | **Class Set names with "Name / Date line" off: the note still says "on the Name line" (the name then stands as the version label), and an English name there, as on an answer key, is drawn in capitals** (`.ws-version-label`). | found S833
@@ -81,8 +81,6 @@ printed/exported artifact a student receives, (3) dual-audience (Hebrew + secula
 - [ ] P4 (**NEW S831 G — gate 2: a default size per layout**) | name_tags.html | **At 30 a page the extra line prints at 3–5pt by default** (its 10% share of a 0.6–0.7in tag; plain Letter and Avery 5160 alike), the Hebrew one smallest; the slider fixes it by hand. | found S831
 
 - [ ] P4 (**NEW S830 G**) | letter_learner.html | **On a portrait coloring sheet the "Main picture" slider does nothing above about 85%** at the default text sizes: the letter already has all the room the words leave (34 of 40cqmin). | found S830
-
-- [ ] P4 (**S829 M; the five field rows FIXED S831 `250b5f6c`**) | classroom_dashboard.html | **The Volume row's reset button sits 1px above the Repeat toggle in the row after it.** | found S829
 
 - [ ] P4 (**S684 G, re-found S813 — not small**) | torah_trainer.html | **A printed reading can end on a sheet holding only the credits strip** (34 verses in Line by line on Letter, 36 on A4; Page view 36–40: the credits add a sheet in 5 of 40 fixture cells; findings S813): flattening `main`, `.tt-page` and `#ttReading` with the footer's `break-before:avoid` saved 4, cost 2 others and widened the …[full text: IMPROVEMENT_ARCHIVE.md]
 
@@ -348,6 +346,14 @@ _(none)_
 
 ## Done
 
+- [x] 2026-12-23 | (S836 close-out) | branch/deploy note | **S836 = C on `letter_learner.html` + `parsha_emojis.html` (S774 → S836), then `hebrew_dictionary.html` + `name_tags.html` (S786 → S836): FOUND 2; 4 fixes.** Branch `claude/happy-meitner-wallfq`, draft PR #456 (open, no comments). sw v1726. Gates: none asked. No live action.
+
+- [x] 2026-12-23 | 6a1ce6e4 | hebrew_blend_generator.html, its probe | **P3 (S834) An Inverse sheet of 50, 60, 80 or 100 items prints on one page, its tenth column inside the paper** (print only, from 46 items; write boxes full size). | probe 31 / 31 (before 12 / 31), Letter + A4, Class Set PDFs
+
+- [x] 2026-12-23 | 6dff73fb | hebrew_blend_generator.html, its probe | **P3 (S834 H, `translated-text-in-a-pinned-ltr-box`) The Self-Check hint's full stop closes its sentence in the Hebrew UI.** | probe 24 / 24 (before 16 / 24)
+
+- [x] 2026-12-23 | 56f0fec3 | hebrew_dictionary.html, its probe | **P3 (NEW S836 C, `button-group-label-not-programmatic`) Every letter grid, the vowel grid and the colour-mode row is a group named by its heading.** | probe 17 / 17 (before 4 / 17)
+
 - [x] 2026-12-23 | (S835 close-out) | branch/deploy note | **S835 = M on `letter_learner.html` + `parsha_emojis.html` (S773 → S835): FOUND 1; 4 fixes.** Branch `claude/happy-meitner-wallfq`, on draft PR #456 beside Font Maker 6.2 (the space glyph, a maintainer request outside the loop). Gates: the PR to use → #456; gate 2, Name the Letter / Tracing headings → their own name. No live action.
 
 - [x] 2026-12-23 | 9b4bd1f3 | torah_trainer.html | **P2 (S834 arm R) After an aliyah jump the "you are here" label names the first verse in view** (it compared tops stored at different moments of a smooth scroll). | S803 34 / 34 (failed 2 of 2 before), S810 44 / 44, S802, S691
@@ -400,21 +406,13 @@ _(none)_
 
 - [x] 2026-12-18 | (S833, gate 2 answered: keep them off worksheets) | source-data/adult-words.json, data/hebrew_words*.json, hebrew_dictionary.html | **The 41 adult words the dictionary shows live in a file only it fetches (12,995 in the list every tool reads); its two bulk picks leave them out**; answers S585; words ?v=13, sw v1717 …[full text: IMPROVEMENT_ARCHIVE.md]
 
-- [x] 2026-12-16 | 516ac561 | name_tags.html | **P4 (S831) the Tags-per-page 30 tile spans its row instead of standing alone under two rows of three** | `p833/per.mjs` EN light 1280 / HE dark 800 / EN dark 390 × plain / Avery: the last tile = the grid's width, 0 overflow, 0 errors; control (the old file) one column wide; picture viewed
-
 - [x] 2026-12-16 | 1a1ea7bb (outside the loop, verified S833) | classroom_dashboard.html | **P4 (S769) the Group Maker's "Groups of N" keeps one line** — fixed by the S831 branch without a ledger entry; struck here | `p833/gm.mjs` EN 1280 / HE 800: both labels 1 line, `nowrap`
 
 - [x] 2026-12-15 | (S832 close-out) | branch/deploy note | **S832 = D on `flash_cards.html` + `letter_learner.html` (S771 → S832), + `parsha_emojis.html` (S780 → S832): FOUND 0 on all three; + two queued fixes and the compactor's per-session window.** Continued on `claude/stoic-thompson-1lb1jr` (draft PR #450 open, unmerged). Drift: sw v1695 → v1699 (the branch's own S831 bumps; nothing outside …[full text: IMPROVEMENT_ARCHIVE.md]
 
-- [x] 2026-12-15 | (S831 close-out) | branch/deploy note | **S831 = G on `parsha_emojis.html` + `name_tags.html` (S770 / S779 → S831): FOUND 0 on both; 2 P4 queued; + four queued fixes.** Fresh branch `claude/stoic-thompson-1lb1jr` off `origin/main` (PR #447 merged). Drift: main 6e0e0f8 → a67875c, sw v1693 → v1695 (outside the loop: Name Tags' Avery 5160, three dashboard countdown holidays — G …[full text: IMPROVEMENT_ARCHIVE.md]
-
-- [x] 2026-12-15 | 2119d626 | reading_assignments.html | **P3 (NEW S831) the Class view's filter no longer pushes a phone page sideways** (a toolbar menu sized to a 70-character name: 478px, the page 509 at 320–390; `max-inline-size: 100%`) | `g831/raw.mjs` EN / HE × 320–1280: before 509 at both phones, after 320 / 390, 800 and 1280 unchanged; smoke-assignments `--sdk` 150 / 150
-
 ## Metrics
 
 ### Per-session log (one line per session)
-
-- 2026-12-04 | **S815** | iters: 2 | tools: tefillah_trainer | patterns fixed: none | pass run: M (tefillah + atlas; FOUND 1 + 0, FIXED 1) | gates: none
 
 - 2026-12-04 | **S816** | iters: 2 | tools: torah_trainer | patterns fixed: none | pass run: H (torah; FOUND 1, FIXED 1) | gates: none
 
@@ -454,9 +452,11 @@ _(none)_
 
 - 2026-12-23 | **S835** | iters: 5 | tools: letter_learner, hebrew_blend_generator, torah_trainer, scripts/loop | patterns fixed: pinned-english-prose-in-rtl-paragraph | pass run: M (letter_learner + parsha_emojis; FOUND 1) | gates: PR → #456; gate 2 → own headings
 
+- 2026-12-23 | **S836** | iters: 5 | tools: hebrew_dictionary, hebrew_blend_generator ×2, classroom_dashboard | patterns fixed: button-group-label-not-programmatic, translated-text-in-a-pinned-ltr-box | pass run: C (letter_learner + parsha_emojis + dictionary + name_tags; FOUND 2) | gates: none
+
 ### Tool coverage (last-touched date per tool)
 
-- **Snapshot S835 (2026-12-23):** letter_learner, hebrew_blend_generator, torah_trainer, scripts/loop (pass M on letter_learner + parsha_emojis: FOUND 1) · S834: hebrew_blend_generator ×2, tefillah_trainer, scripts/loop (pass H on hebrew_blend_generator: FOUND 7 + 1 seed) · S833: name_tags, the holiday-icons block (classroom_dashboard, holiday_guide, parsha_emojis, torah_trainer, holidays/) (pass P on sefaria_enhancement_suite + parsha_emojis + name_tags: FOUND 0) · S832: hebrew_dictionary, trope_review, scripts/compact-ledger.mjs · S831: …[full text: IMPROVEMENT_ARCHIVE.md]
+- **Snapshot S836 (2026-12-23):** hebrew_dictionary, hebrew_blend_generator ×2, classroom_dashboard (pass C on letter_learner + parsha_emojis + dictionary + name_tags: FOUND 2) · S835: letter_learner, hebrew_blend_generator, torah_trainer, scripts/loop (pass M on letter_learner + parsha_emojis: FOUND 1) · S834: hebrew_blend_generator ×2, tefillah_trainer, scripts/loop (pass H on hebrew_blend_generator: FOUND 7 + 1 seed) · S833: name_tags, the holiday-icons block (classroom_dashboard, holiday_guide, parsha_emojis, torah_trainer, holidays/) …[full text: IMPROVEMENT_ARCHIVE.md]
 
 ### Pattern health (one status line per pattern — shape, owner, detection and record: docs/reference/loop-patterns.md)
 
@@ -478,7 +478,7 @@ _(none)_
 
 - `reading-named-in-english-in-the-hebrew-ui` | ACTIVE | owner K | det: recipe | last S776 | streak 0 | hits 2
 
-- `translated-text-in-a-pinned-ltr-box` | ACTIVE | owner M | det: recipe | last S834 | streak 0 | hits 4
+- `translated-text-in-a-pinned-ltr-box` | ACTIVE | owner M | det: recipe | last S836 | streak 0 | hits 4
 
 - `stray-text-in-a-style-block` | ACTIVE | owner E | det: scripts/loop/detect-stray-text-in-a-style-block.mjs | last S680 | streak 0 | hits 1
 
@@ -644,7 +644,7 @@ _(none)_
 
 - `author-display-defeats-the-hidden-attribute` | ACTIVE | owner F | det: recipe | last S601 | streak 0 | hits 1
 
-- `button-group-label-not-programmatic` | ACTIVE | owner C | det: recipe | last S413 | streak 0
+- `button-group-label-not-programmatic` | ACTIVE | owner C | det: recipe | last S836 | streak 0 | hits 2
 
 - `settings-lost-across-a-load` | ACTIVE | owner H | det: recipe | last S551 | streak 1
 
@@ -860,7 +860,7 @@ _(none)_
 
 - K i18n / localization audit: 2026-11-30 (**S776 — 39th K, `0b0632a6..50cfc4cc` (88 commits, 9 CSV lines)**: `check-i18n` A–E clean (A's 17 baselined; the one C warning by design since S623); the 9 new keys referenced, in Hebrew with `{name}` filled; the blind arm over the added lines 0 (the Real Words titles are paper); `k776/live.mjs` 25 pages × cold EN light 1280 / HE dark 800 + a switch the …[full text: IMPROVEMENT_ARCHIVE.md]
 
-- C accessibility (one tool): 2026-12-10 (**S824 — the chrome bundle (index, resources, contact, privacy, terms, 404, account; S764 → S824) + `Hebrew_Font_Maker.html` (S764 → S824)**: `c824/` × EN light 1280 / HE dark 800 / EN dark 390 / HE light 1280. **Chrome:** 0 nameless, 0 click-only, 0 small targets, 0 low contrast, text spacing clean, Tab walks 18–92 stops clean, the What's-new card and …[full text: IMPROVEMENT_ARCHIVE.md]
+- C accessibility (one tool): 2026-12-23 (**S836 — `letter_learner.html` (S774 → S836) + `parsha_emojis.html` (S774 → S836) + `hebrew_dictionary.html` (S786 → S836) + `name_tags.html` (S786 → S836)**: `c836/` × EN light 1280 / HE dark 800 / EN dark 800 / HE light 1280, and 320×256; the coloring popups with a class's names, the class editor. **FOUND 2** (1 fixed `56f0fec3`, 1 P4 queued). Control …[full text: IMPROVEMENT_ARCHIVE.md]
 
 - A recurring-pattern sweep: 2026-12-03 (**S806 — 45th A, `b5774d1a..c7680346` (S746 → S805: 94 commits, 52 files, nearly all loop fixes), so the four ACTIVE recipe patterns never swept, suite-wide**: `a806/ax.mjs` the AX census, 25 pages × EN light 1280 / HE dark 800 — `symbol-only accessible name` 0 (the FM's disabled separator option exempt; the static arm's 42 sites named or hidden), …[full text: IMPROVEMENT_ARCHIVE.md]
 
@@ -884,4 +884,4 @@ _(none)_
 
 - F cross-tool consistency: 2026-12-01 (**S783 — 43rd F, share buttons and their links (S717's F-next)**: 6 carriers — the generator `#shareBtn`, the dictionary `#dictShareBtn`, Flash Cards `#copyShareLinkBtn` (+ the results' `#shareDeckBtn`, the same writer), the Torah and Tefillah Trainers' `#ttShareBtn`, `letter_discrimination.html` `#ldLinkBtn`; `f783/share.mjs` by real clicks × clipboard …[full text: IMPROVEMENT_ARCHIVE.md]
 
-**Next session (S836):** **Branch `claude/happy-meitner-wallfq` (Font Maker 6.2 + S835, draft PR #456): open → continue; merged → fresh branch off `origin/main`.** `sw.js` **v1725**, FM **6.2**, corpus ?v=**13** (emoji ?v=3, adult file ?v=2, dictionary-only file ?v=1), catalog ?v=**9**. ⚑ drift: main=378c92f sw=v1725 fm=6.2 migration=0014_saves_tool_tefillah_trainer.sql live=yes functions=eb3e7ad sdk=2.116.0 config=58edf33 keepalive=aed4e7b ⚑ Landed outside the loop, unaudited by it: Font Maker 6.2's space glyph, the sign-in code step and its e-mail template, the Dashboard's Schedule Sync through a sign-out (#455). ⚑ Stalest next (coverage): C letter_learner + parsha_emojis (S774); the oldest suite pass is E (S775); H trope + letter_learner (S777). ⚑ Background `node scripts/loop/regress.mjs` at session start; the ten stale probes are corrected. ⚑ A fresh clone is shallow: `git fetch --unshallow origin` first. ⚑ Queue: the generator's S834 leftovers (the Self-Check hint's full stop, the ten-row Inverse sheet, the Name the Letter count), the S823 P3, the S829 Volume-row 1px (measure with the drawer open), the S830 P4. ⚑ Awaiting: S834 (gate 2), S831, S827, S681, S662, S653, S652.
+**Next session (S837):** **Branch `claude/happy-meitner-wallfq` (Font Maker 6.2 + S835 + S836, draft PR #456): open → continue; merged → fresh branch off `origin/main`.** `sw.js` **v1726**, FM **6.2**, corpus ?v=**13** (emoji ?v=3, adult file ?v=2, dictionary-only file ?v=1), catalog ?v=**9**. ⚑ drift: main=378c92f sw=v1726 fm=6.2 migration=0014_saves_tool_tefillah_trainer.sql live=yes functions=eb3e7ad sdk=2.116.0 config=58edf33 keepalive=aed4e7b ⚑ Landed outside the loop, unaudited by it: Font Maker 6.2's space glyph, the sign-in code step and its e-mail template, the Dashboard's Schedule Sync through a sign-out (#455). ⚑ Stalest next (coverage): the oldest suite pass is E (S775), then K (S776); H trope + letter_learner (S777). ⚑ Background `node scripts/loop/regress.mjs` at session start. ⚑ A fresh clone is shallow: `git fetch --unshallow origin` first. ⚑ Queue: the generator's Name the Letter count (S834 P4), the S823 P3, the S830 P4, the footer link's 0.6px (S836 P4, a shared block). ⚑ Awaiting: S834 (gate 2), S831, S827, S681, S662, S653, S652.

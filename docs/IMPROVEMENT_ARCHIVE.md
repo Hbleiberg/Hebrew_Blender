@@ -103207,3 +103207,41 @@ _(prior)_ **Next session (S835):** **Branch `claude/zealous-thompson-fzlyrt` (S8
 ### from Tool coverage (last-touched date per tool)
 
 - **Snapshot S835 (2026-12-23):** letter_learner, hebrew_blend_generator, torah_trainer, scripts/loop (pass M on letter_learner + parsha_emojis: FOUND 1) · S834: hebrew_blend_generator ×2, tefillah_trainer, scripts/loop (pass H on hebrew_blend_generator: FOUND 7 + 1 seed) · S833: name_tags, the holiday-icons block (classroom_dashboard, holiday_guide, parsha_emojis, torah_trainer, holidays/) (pass P on sefaria_enhancement_suite + parsha_emojis + name_tags: FOUND 0) · S832: hebrew_dictionary, trope_review, scripts/compact-ledger.mjs · S831: classroom_dashboard, reading_assignments · S830: letter_learner, classroom_dashboard · S829: js/ivrit-classes.js, …[full text: IMPROVEMENT_ARCHIVE.md]
+
+_(resolved S836)_ (was) P3 (**NEW S836 C — pattern `button-group-label-not-programmatic`**) | hebrew_dictionary.html | **The letter, vowel and mode button rows are groups by sight only**: every place in the word, *Any letter* and *Letters taught so far* hold a tile named "Alef" with nothing to say which filter it sets. | found S836
+
+_(resolved S836)_ (was) P3 (**NEW S834 H — pattern `translated-text-in-a-pinned-ltr-box`**) | hebrew_blend_generator.html | **In the Hebrew UI the Self-Check hint line (`.sc-tap-sub`) puts its full stop before its first word.** | found S834
+
+_(resolved S836)_ (was) P3 (**NEW S834 — paper, `h834/pc.mjs`**) | hebrew_blend_generator.html | **A ten-row Inverse sheet (50, 60, 80 or 100 items) runs onto a second page while the count under Print says 1.** | found S834
+
+_(resolved S836)_ (was) P4 (**S829 M; the five field rows FIXED S831 `250b5f6c`**) | classroom_dashboard.html | **The Volume row's reset button sits 1px above the Repeat toggle in the row after it.** | found S829
+
+_(prior)_ C accessibility (one tool): 2026-12-10 (**S824 — the chrome bundle (index, resources, contact, privacy, terms, 404, account; S764 → S824) + `Hebrew_Font_Maker.html` (S764 → S824)**: `c824/` × EN light 1280 / HE dark 800 / EN dark 390 / HE light 1280. **Chrome:** 0 nameless, 0 click-only, 0 small targets, 0 low contrast, text spacing clean, Tab walks 18–92 stops clean, the What's-new card and …[full text: IMPROVEMENT_ARCHIVE.md]
+
+_(prior)_ **Next session (S836):** **Branch `claude/happy-meitner-wallfq` (Font Maker 6.2 + S835, draft PR #456): open → continue; merged → fresh branch off `origin/main`.** `sw.js` **v1725**, FM **6.2**, corpus ?v=**13** (emoji ?v=3, adult file ?v=2, dictionary-only file ?v=1), catalog ?v=**9**. ⚑ drift: main=378c92f sw=v1725 fm=6.2 migration=0014_saves_tool_tefillah_trainer.sql live=yes functions=eb3e7ad sdk=2.116.0 config=58edf33 keepalive=aed4e7b ⚑ Landed outside the loop, unaudited by it: Font Maker 6.2's space glyph, the sign-in code step and its e-mail template, the Dashboard's Schedule Sync through a sign-out (#455). ⚑ Stalest next (coverage): C letter_learner + parsha_emojis (S774); the oldest suite pass is E (S775); H trope + letter_learner (S777). ⚑ Background `node scripts/loop/regress.mjs` at session start; the ten stale probes are corrected. ⚑ A fresh clone is shallow: `git fetch --unshallow origin` first. ⚑ Queue: the generator's S834 leftovers (the Self-Check hint's full stop, the ten-row Inverse sheet, the Name the Letter count), the S823 P3, the S829 Volume-row 1px (measure with the drawer open), the S830 P4. ⚑ Awaiting: S834 (gate 2), S831, S827, S681, S662, S653, S652.
+
+
+<!-- archived by compact-ledger at the S837 boundary, 2026-12-23 -->
+## Compaction (S837, 2026-12-23) — moved verbatim from the live ledger
+
+### from Done
+
+- [x] 2026-12-23 | e1f7de4c | classroom_dashboard.html | **P4 (S829 M) The timer's Volume row keeps the drawer's 10px gap above Repeat until dismissed** (0 before). | `c836/vol.mjs` EN light 1280 / HE dark 800, drawer open, before / after
+
+- [x] 2026-12-16 | 516ac561 | name_tags.html | **P4 (S831) the Tags-per-page 30 tile spans its row instead of standing alone under two rows of three** | `p833/per.mjs` EN light 1280 / HE dark 800 / EN dark 390 × plain / Avery: the last tile = the grid's width, 0 overflow, 0 errors; control (the old file) one column wide; picture viewed
+
+- [x] 2026-12-15 | (S831 close-out) | branch/deploy note | **S831 = G on `parsha_emojis.html` + `name_tags.html` (S770 / S779 → S831): FOUND 0 on both; 2 P4 queued; + four queued fixes.** Fresh branch `claude/stoic-thompson-1lb1jr` off `origin/main` (PR #447 merged). Drift: main 6e0e0f8 → a67875c, sw v1693 → v1695 (outside the loop: Name Tags' Avery 5160, three dashboard countdown holidays — G …[full text: IMPROVEMENT_ARCHIVE.md]
+
+- [x] 2026-12-15 | 2119d626 | reading_assignments.html | **P3 (NEW S831) the Class view's filter no longer pushes a phone page sideways** (a toolbar menu sized to a 70-character name: 478px, the page 509 at 320–390; `max-inline-size: 100%`) | `g831/raw.mjs` EN / HE × 320–1280: before 509 at both phones, after 320 / 390, 800 and 1280 unchanged; smoke-assignments `--sdk` 150 / 150
+
+### from Per-session log (one line per session)
+
+- 2026-12-04 | **S815** | iters: 2 | tools: tefillah_trainer | patterns fixed: none | pass run: M (tefillah + atlas; FOUND 1 + 0, FIXED 1) | gates: none
+
+### from Tool coverage (last-touched date per tool)
+
+- **Snapshot S836 (2026-12-23):** hebrew_dictionary, hebrew_blend_generator ×2, classroom_dashboard (pass C on letter_learner + parsha_emojis + dictionary + name_tags: FOUND 2) · S835: letter_learner, hebrew_blend_generator, torah_trainer, scripts/loop (pass M on letter_learner + parsha_emojis: FOUND 1) · S834: hebrew_blend_generator ×2, tefillah_trainer, scripts/loop (pass H on hebrew_blend_generator: FOUND 7 + 1 seed) · S833: name_tags, the holiday-icons block (classroom_dashboard, holiday_guide, parsha_emojis, torah_trainer, holidays/) (pass P on sefaria_enhancement_suite + parsha_emojis + name_tags: FOUND 0) · S832: hebrew_dictionary, trope_review, scripts/compact-ledger.mjs · S831: …[full text: IMPROVEMENT_ARCHIVE.md]
+
+### from Discovery-pass rotation (run one per session, stalest first)
+
+- C accessibility (one tool): 2026-12-23 (**S836 — `letter_learner.html` (S774 → S836) + `parsha_emojis.html` (S774 → S836) + `hebrew_dictionary.html` (S786 → S836) + `name_tags.html` (S786 → S836)**: `c836/` × EN light 1280 / HE dark 800 / EN dark 800 / HE light 1280, and 320×256; the coloring popups with a class's names, the class editor. **FOUND 2** (1 fixed `56f0fec3`, 1 P4 queued). Control fired. **C-next:** flash + atlas (S805).)

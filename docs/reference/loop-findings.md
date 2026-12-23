@@ -5,6 +5,16 @@
 > by `scripts/compact-ledger.mjs`; they are records, not open work. Full history: `docs/IMPROVEMENT_ARCHIVE.md`.
 
 
+## S836 (2026-12-23) — pass C on `letter_learner.html` + `parsha_emojis.html` + `hebrew_dictionary.html` + `name_tags.html`: FOUND 2; + 3 fixes from the queue
+
+- [ ] P4 (**NEW S836 Pass C — receipts, so the next C on these pages extends them**) | letter_learner.html, parsha_emojis.html, hebrew_dictionary.html, name_tags.html |
+  - **Harness `c836/` (scratchpad), real UI fonts, 4 cells (EN light 1280, HE dark 800, EN dark 800, HE light 1280):** contrast of every text run, nameless controls in the AX tree, 2.5.8 with its spacing exception, a Tab walk that asks for a ring and an unobscured centre. Letter Learner and Parsha Emojis: the page, the coloring popup with *Fill in names?* on, no class and then a class of three, every tab of a Shin, a cursive Mem and a Kamatz card; 320×256 with a long class name. 0 low contrast, 0 nameless, 0 stops outside a dialog, Escape back to the opener. The Holiday Guide, the coloring hub, `parsha/bereshit` and `holidays/chanukah` got the page cells too: 0. Control: 60 of 60 rings lost, 7 targets, 2 contrasts.
+  - **Dictionary:** every panel and letter section open, *Hide adult words* unticked, 172 stops; Name Tags and its class editor (35 stops): 0. High contrast shows a chosen *Letters taught so far* tile. `a.skip-results` 1.81:1 in dark is the standing false positive (trap 356); a splitter taller than the window reads as "obscured by nothing".
+  - **Seen, not filed:** with focus on *Which name* and its class deleted in another tab, focus falls to the body (Escape still closes the popup and returns to its opener).
+  - **The footer near-miss (queued P4):** at 800px, English, one 22.7px link's circle overlaps the two-line link above by 0.6px.
+- [ ] P4 (**NEW S836 — the Inverse sheet on paper**) | hebrew_blend_generator.html |
+  - Ten rows stood 1,071px on a Letter page's 989; 931 now. The width was wrong too, unseen by S834: ten columns of 68px (the 52px write box, its borders and 6px sides) want 752px, a Letter page has 749 and A4 726, so the last column was cut. 3px sides give 62. `:has(> .blend-cell-inv:nth-child(46))` is what picks nine rows and up (`autoCols`); 40 items keep their cells. A 3-Letter sheet of 100 still runs 71px over (127 before): queued. Landscape × 100 is two pages, as before.
+
 ## S835 (2026-12-23) — pass M on `letter_learner.html` + `parsha_emojis.html` (S773 → S835): FOUND 1, FIXED 1; the stale probes corrected
 
 - [ ] P4 (**NEW S835 Pass M — receipts**) | letter_learner.html, parsha_emojis.html |

@@ -392,6 +392,10 @@ ten where they fit and fewer where they do not (the floor is `--bg-floor`, or 46
 Inverse sheet shows and exports seven whole columns rather than ten with the last one past the sheet's edge. A new
 blend grid whose cells have a hard minimum width calls `blendGridFit`.
 
+On paper an Inverse sheet of 46 items or more (nine or ten rows) takes tighter cells in the print block, chosen by
+`:has(> .blend-cell-inv:nth-child(46))`: ten rows then fit the one page the count under Print promises, and ten columns
+fit its width. The write box keeps its size — it is where the student writes.
+
 **Two builders draw a blend sheet, and both read the drill.** `appendStandardBlendSheets` draws 2-Letter and 3-Letter
 (and each Class Set version); the `oneLetter || nikudOnly` branch of `renderWorksheet` draws 1-Letter and Vowels Only.
 Reading, Fill Vowels and Inverse are offered under all four practice types, so each builder picks the cell
