@@ -2683,6 +2683,10 @@ label:has(.vh-file:focus-visible) { outline:2px solid var(--focus-ring); outline
     .ws-header { margin-bottom: 10px; padding-bottom: 8px; }
     .blends-grid { gap: 4px 8px; }
     .blend-cell { min-height: 46px; }
+    /* An Inverse sheet of nine or ten rows (46 items and up): tighter cells, the write box its full size, so the last row
+       and the footer stay on the page the count under Print promises (ten rows were 80px too tall for a Letter page), and ten columns of
+       write boxes stay inside it (the last column ran 30px off an A4 page). */
+    .blends-grid:has(> .blend-cell-inv:nth-child(46)) > .blend-cell-inv { padding: 3px; gap: 2px; }
     body { background: white; margin: 0; }
     .btn { display: none; }
     .blend-answer.hidden { visibility: hidden; }
