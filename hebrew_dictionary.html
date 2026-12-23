@@ -1509,10 +1509,10 @@ html[lang="he"] .beta-tag { letter-spacing: normal; text-transform: none; }   /*
 
     <!-- Filter by Vowel -->
     <div class="panel collapsed word-mode-panel shoresh-hide" id="panelVowel">
-      <div class="panel-title" onclick="this.closest('.panel').classList.toggle('collapsed')" data-i18n="dictionary.filters.vowel_panel_title">Filter by Vowel</div>
+      <div class="panel-title" onclick="this.closest('.panel').classList.toggle('collapsed')" id="vowelPanelTitle" data-i18n="dictionary.filters.vowel_panel_title">Filter by Vowel</div>
       <div class="panel-body">
         <div class="filter-note" style="margin-bottom:6px;" data-i18n="dictionary.filters.vowel_note">Show only words whose vowels are all in the selected set.</div>
-        <div class="vowel-grid" id="vowelFilterGrid"></div>
+        <div class="vowel-grid" id="vowelFilterGrid" role="group" aria-labelledby="vowelPanelTitle"></div>
         <hr style="border:none;border-top:1px solid var(--border);margin:10px 0;">
         <label class="cb-label"><input type="checkbox" id="hideNoVowelsCb" onchange="hideNoVowels=this.checked;onFilter()"> <span data-i18n="dictionary.filters.hide_no_vowels">Hide words with no vowels</span></label>
         <!-- This week's vowel: a word must contain it (the grid above only limits which vowels may appear). -->
@@ -1553,14 +1553,14 @@ html[lang="he"] .beta-tag { letter-spacing: normal; text-transform: none; }   /*
 
         <!-- Color Code Nikkud -->
         <div class="adv-section collapsed">
-          <div class="adv-section-title" onclick="this.closest('.adv-section').classList.toggle('collapsed')" data-i18n="dictionary.advanced.color_head">Color Code Nikkud</div>
+          <div class="adv-section-title" onclick="this.closest('.adv-section').classList.toggle('collapsed')" id="colorCodeTitle" data-i18n="dictionary.advanced.color_head">Color Code Nikkud</div>
           <div class="adv-section-body" style="display:flex;flex-direction:column;gap:6px;">
             <label class="cb-label" style="font-size:0.78rem;">
               <input type="checkbox" id="colorCodingToggle" style="accent-color:var(--gold);" onchange="toggleColorCoding(this.checked)">
               <span data-i18n="dictionary.advanced.color_enable">Enable color coding</span>
             </label>
             <div id="colorCodingOptions" style="display:none;flex-direction:column;gap:8px;">
-              <div style="display:flex;border:1px solid var(--border);border-radius:4px;overflow:hidden;">
+              <div role="group" aria-labelledby="colorCodeTitle" style="display:flex;border:1px solid var(--border);border-radius:4px;overflow:hidden;">
                 <button id="colorModeLetter"    class="color-mode-btn active" aria-pressed="true"  onclick="setColorMode('letter')" data-i18n="dictionary.advanced.color_mode_letter">Letter</button>
                 <button id="colorModeHighlight" class="color-mode-btn"        aria-pressed="false" onclick="setColorMode('highlight')" data-i18n="dictionary.advanced.color_mode_highlight">Highlight</button>
                 <button id="colorModeUnderline" class="color-mode-btn"        aria-pressed="false" onclick="setColorMode('underline')" data-i18n="dictionary.advanced.color_mode_underline">Underline</button>
@@ -3744,7 +3744,7 @@ function initPosFilters() {
         <span class="pos-arrow" aria-hidden="true">▾</span>
       </div>
       <div class="pos-sec-body">
-        <div class="letter-pos-grid" id="pg${i}"></div>
+        <div class="letter-pos-grid" id="pg${i}" role="group" aria-labelledby="pl${i}"></div>
       </div>`;
     body.appendChild(sec);
     bindHdrA11y(sec.querySelector('.pos-sec-hdr'));
@@ -3770,7 +3770,7 @@ function initPosFilters() {
       <label class="cb-label" style="margin-bottom:6px;">
         <input type="checkbox" id="anyLetterOnlyCb" ${anyLetterOnly ? 'checked' : ''} onchange="setAnyLetterOnly(this.checked)" style="accent-color:var(--gold);"> ${esc(I18n.t('dictionary.filters.any_no_others'))}
       </label>
-      <div class="letter-pos-grid" id="pgAny"></div>
+      <div class="letter-pos-grid" id="pgAny" role="group" aria-labelledby="plAny"></div>
     </div>`;
   body.appendChild(anySec);
   bindHdrA11y(anySec.querySelector('.pos-sec-hdr'));
@@ -3790,7 +3790,7 @@ function initPosFilters() {
     </div>
     <div class="pos-sec-body">
       <p class="taught-note">${esc(I18n.t('dictionary.filters.taught_note'))}</p>
-      <div class="letter-pos-grid" id="pgTaught"></div>
+      <div class="letter-pos-grid" id="pgTaught" role="group" aria-labelledby="plTaught"></div>
     </div>`;
   body.appendChild(taughtSec);
   bindHdrA11y(taughtSec.querySelector('.pos-sec-hdr'));
