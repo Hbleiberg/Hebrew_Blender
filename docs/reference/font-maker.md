@@ -2422,7 +2422,10 @@ folds near-constant per-class deltas into `markAttach` so marks in losing classe
 meteg, hataf classes) still land exactly; non-constant deltas become `notes[]` residuals. After a
 GPOS-bearing import, `runImportFidelityCheck` shapes every imported-mark × covered-letter pair
 against the ORIGINAL bytes with harfbuzzjs and reports measured max/mean (status line + a details
-modal listing >3-unit combos). Fail-soft: no harfbuzz ⇒ the import stands and the status says the
+modal listing >3-unit combos). The text is shaped untagged, except for a font whose Hebrew script has rules
+for the Hebrew language and no default ones (`hfm_read_anchors` → `lang`): untagged, such a font places
+nothing and the autofix would write 0 over every anchor it had read correctly. Never tag every font — some
+place their marks only in untagged text. Fail-soft: no harfbuzz ⇒ the import stands and the status says the
 check was unavailable. Word-edge-halign trop columns are a deliberate app convention, skipped (and
 counted) rather than flagged. A hand-set `pc.anchor` is user truth and is never touched.
 
