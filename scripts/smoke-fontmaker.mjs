@@ -39,6 +39,12 @@
  *  16. Recent lives in IndexedDB with no cap: an old localStorage list moves over whole (then the key goes),
  *      eleven projects stay listed, a save still lands with localStorage full, the 🗑 removes only its row,
  *      and a row opens its own project.
+ *  17. The space: blank by default and finished (its tile and step ticks say so, the exported spec is the empty glyph at
+ *      Word spacing), three-bar SVG artwork keeps its heights and never moves the width, Fit width to artwork
+ *      sets Word spacing and x = 0 in one undo step (and refuses a width Word spacing cannot hold), one number behind
+ *      both width controls, one glyph for U+0020 and U+00A0, ink in the Spacing preview but no kerning, no custom
+ *      glyph at either code point, scale / width / slant / bold keep its lines meeting the letters', and
+ *      the artwork survives a project file, the browser autosave and the account; an old project opens blank.
  *
  * Run from the repo root:  node scripts/smoke-fontmaker.mjs --sdk path/to/supabase.js [--port 8082]
  */
@@ -709,6 +715,91 @@ try {
     const opened = await page.evaluate(() => project.font.familyName);
     check("16: the trash button removed only 'Old Two'; clicking 'Old Three' opened that project", r11b.length === 11 && !r11b.includes('Old Two') && r11b.includes('Old One') && opened === 'Old Three', JSON.stringify({ r11b, opened }));
     check('16: 0 pageerrors', errors.length === 0, errors.join(' | '));
+    await ctx.close();
+  }
+  // ---- 17. the space between words ----
+  {
+    const cloud17 = new FakeCloud();
+    const ctx = await openContext(browser, cloud17, seedFor(true));
+    const { page, errors } = await openPage(ctx, { signedIn: true });
+    await page.evaluate(() => {
+      const bar = (x0, x1, y0, y1) => ({ points: [[x0, y0], [x0, y1], [x1, y1], [x1, y0]], winding: 1 });
+      window.__sp = {
+        svg: '<svg xmlns="http://www.w3.org/2000/svg" width="50" height="116" viewBox="0 0 50 116"><path d="M0 0H50V3H0Z M12.5 56.5H37.5V59.5H12.5Z M0 113H50V116H0Z"/></svg>',
+        box: (l) => { if (!l.contours) return null; const b = polysBounds(l.contours.map(c => c.points)); return [b.minX, b.maxX, b.minY, b.maxY]; },
+        bars: () => spaceItem().contours.map(c => { const b = polysBounds([c.points]); return [b.minX, b.maxX, b.minY, b.maxY]; }).sort((a, b) => a[2] - b[2]),
+        fresh: () => { newProject(); project.font.familyName = project.font.reservedFontName = 'Lines'; project.letters.forEach(l => { if (l.codepoint >= '05D0' && l.codepoint <= '05EA') { l.contours = [bar(0, 400, 0, 16), bar(100, 300, 292, 308), bar(0, 400, 584, 600)]; l.advance = 400; seedAnchors(l); } }); },
+        art: () => { __sp.fresh(); spaceItem().contours = [bar(0, 259, 0, 16), bar(65, 194, 292, 308), bar(0, 259, 584, 600)]; writeWordSpacing(259); selectItem('letter', '0020'); },
+        closeAll: () => document.querySelectorAll('.overlay.open').forEach(o => o.classList.remove('open')),
+        meet: () => { const s = spaceItem(), a = project.letters.find(l => l.codepoint === '05D0'), sb = __sp.bars()[0], ab = polysBounds([a.contours[0].points]), t = Math.tan((s.slant || 0) * Math.PI / 180); const upright = Math.round((sb[1] - sb[0]) - Math.abs(t) * (sb[3] - sb[2])); return Math.abs(upright - wordAdvance()) <= 1 && Math.abs(sb[3] - ab.maxY) <= 1 && Math.abs(sb[2] - ab.minY) <= 1 && s.advance == null; }
+      };
+    });
+    const blank = await page.evaluate(() => {
+      __sp.fresh(); selectItem('letter', '0020'); renderGrids(); renderControls();
+      const sp = buildFontSpec(), tiles = [...document.querySelectorAll('#punctGrid .ltile')], tile = tiles.find(t => /Space/.test(t.textContent)), heads = [...document.querySelectorAll('#punctGrid > *')].filter(e => !e.classList.contains('ltile')).map(e => e.textContent);
+      return { glyph: JSON.stringify(sp.glyphs.space), order: sp.glyphOrder.slice(0, 2), cmap: [sp.cmap[32], sp.cmap[160]], tab: catTab, heads: heads.length === new Set(heads).size, order2: tabDrawCps('punct').join() === tiles.map((t, i) => punctRows()[i].cp).join() && tiles.length === punctRows().length, tile: tile.getAttribute('aria-label'),
+        ticks: ['tabAlign', 'tabTrace'].map(i => document.getElementById(i).dataset.tick), stats: /Space/.test(JSON.stringify(coreLetterStats())), inLetters: LETTER_ORDER.includes('0020'),
+        next: (() => { drawAdvance(); return curCp; })(), queue: _multiUploadTargets(50, new Set()).includes('0020') };
+    });
+    check('17: an untouched space exports the empty glyph at Word spacing, second in the order, for U+0020 and U+00A0', blank.glyph === '{"contours":[],"advance":260}' && blank.order.join() === '.notdef,space' && blank.cmap.join() === 'space,space', JSON.stringify(blank));
+    check('17: blank is finished: its tile, ticks, counts, Save & next and a photo batch never ask for it', blank.tab === 'punct' && blank.heads && blank.order2 && /Space — blank, nothing to do/.test(blank.tile) && blank.ticks.join() === 'na,na' && !blank.stats && !blank.inLetters && blank.next !== '0020' && !blank.queue, JSON.stringify(blank));
+    const art = await page.evaluate(async () => {
+      const o = {}; selectItem('letter', '0020');
+      await uploadSvgForCurrent(new File([__sp.svg], 'space.svg', { type: 'image/svg+xml' }));
+      o.bars = __sp.bars(); o.ws = wordAdvance(); o.own = spaceItem().advance; o.anchors = spaceItem().anchors;
+      setWorkMode('align'); renderControls(); fitLetterMargins(); o.fit = __sp.bars(); o.fitWs = wordAdvance(); o.field = document.getElementById('mAdv').value;
+      undo(); o.undo = [__sp.box(spaceItem()), wordAdvance()]; redo(); o.redo = [__sp.box(spaceItem()), wordAdvance()];
+      const g = buildFontSpec().glyphs.space; o.spec = [g.contours.length, g.advance];
+      project.font.spacing.letterSpacing = 40; o.ls = buildFontSpec().glyphs.space.advance; project.font.spacing.letterSpacing = 0;
+      const cells = spacingPreviewLayout('שלום עולם').cells, c = cells.find(x => x.type === 'space'); o.cell = [cells.filter(x => x.type === 'space').length, c.w, c.contours.length]; o.kern = [kernPairDir('0020', '05D0'), kernCpTraced('0020')];
+      setLetterMetric('advance', '300'); udBurstCommit(); o.byField = [project.font.spacing.wordSpacing, __sp.box(spaceItem())]; undo();
+      setWordSpacing('320'); udBurstCommit(); renderControls(); o.bySlider = document.getElementById('mAdv').value; undo();
+      const st = { cp: '0020', code: false, parsed: svgPasteParse(__sp.svg), err: '', built: null }; svgPasteOpenDialog(st); svgPasteCommit(); o.paste = [__sp.box(spaceItem()), wordAdvance()];
+      const keep = spaceItem().contours; spaceItem().contours = [{ points: [[0, 0], [0, 16], [900, 16], [900, 0]], winding: 1 }]; renderControls(); fitLetterMargins(); const n = document.getElementById('spaceFitNote'); o.wide = [wordAdvance(), n.hidden, n.textContent]; spaceItem().contours = keep;
+      return o;
+    });
+    const near = (got, want) => JSON.stringify(got.map(b => b.slice(2))) === JSON.stringify(want.map(b => b.slice(2))) && got.every((b, i) => Math.abs(b[0] - want[i][0]) <= 1 && Math.abs(b[1] - want[i][1]) <= 1);
+    check('17: three-bar SVG artwork keeps its heights and distances and leaves the width alone', near(art.bars, [[1, 260, 0, 16], [66, 195, 292, 308], [1, 260, 584, 600]]) && art.ws === 260 && art.own == null && art.anchors == null, JSON.stringify(art.bars));
+    check('17: Fit width to artwork: ink from 0 to the full width, one undo step', near(art.fit, [[0, 259, 0, 16], [65, 194, 292, 308], [0, 259, 584, 600]]) && art.fit[0][0] === 0 && art.fitWs === 259 && art.fit[0][1] === 259 && art.field === '259' && art.undo[1] === 260 && art.redo[1] === 259 && art.redo[0][0] === 0, JSON.stringify(art));
+    check('17: the artwork is in the exported spec, letter spacing never added, and an artwork too wide for Word spacing changes nothing and says so', art.spec.join() === '3,259' && art.ls === 259 && art.wide[0] === 259 && art.wide[1] === false && /900/.test(art.wide[2]), JSON.stringify(art));
+    check('17: the Width field and the Word spacing slider are one number, and neither moves the artwork', art.byField[0] === 300 && art.byField[1][1] === 259 && art.bySlider === '320', JSON.stringify([art.byField, art.bySlider]));
+    check('17: pasted artwork lands the same way', art.paste[0].join() === '0,259,0,600' && art.paste[1] === 259, JSON.stringify(art.paste));
+    check('17: the Spacing preview draws its ink on a cell that is still a space, never kerned', art.cell.join() === '1,259,3' && art.kern[0] === null && art.kern[1] === false, JSON.stringify([art.cell, art.kern]));
+    const tf = await page.evaluate(() => {
+      const o = {}, all = { scope: 'all' }, sig = () => JSON.stringify([project.letters.map(l => [l.contours, l.advance, l.slant || null]), wordAdvance()]);
+      const run = (name, fn) => { __sp.art(); const b = sig(); fn(); o[name] = [__sp.meet(), __sp.box(spaceItem()).join(), wordAdvance()]; undo(); o[name].push(b === sig()); };
+      run('scale', () => gxCommit(gxPlan(gxScaleOp(80, { scope: 'all', spacing: true }), all)));
+      run('scaleKeep', () => gxCommit(gxPlan(gxScaleOp(80, { scope: 'all', spacing: false }), all)));
+      run('width', () => gxCommit(gxWidthPlan(80, { scope: 'all', spacing: true, stems: true }, all).plan));
+      run('slant', () => gxCommit(gxPlan(gxSlantOp(12, { scope: 'all' }), all)));
+      run('bold', () => { boldGenOpen(); bgState.v = 30; bgState.keepHeight = true; boldGenApply(); __sp.closeAll(); });
+      return o;
+    });
+    for (const k of Object.keys(tf)) check('17: ' + k + ': the space follows, its lines still meet the letters\', one undo brings all back', tf[k][0] && tf[k][3], JSON.stringify(tf[k]));
+    const rest = await page.evaluate(async () => {
+      const o = {}; __sp.art();
+      for (const c of ['0020', '00A0']) {
+        selectItem('letter', '05D0'); let i = document.getElementById('cgCp'); if (!i) { i = document.createElement('input'); i.id = 'cgCp'; document.body.append(i); }
+        i.value = c; const n = project.letters.length; addCustomGlyph(); o[c] = [project.letters.length === n, /Space/.test(document.getElementById('askBody').textContent)]; document.querySelector('#askBtns button').click(); o[c].push(curCp); __sp.closeAll();
+      }
+      const file = JSON.parse(JSON.stringify(project)), old = JSON.parse(JSON.stringify(project)); old.letters = old.letters.filter(l => l.codepoint !== '0020');
+      await applyProjectData(file); o.file = [__sp.box(spaceItem()).join(), wordAdvance(), project.letters.filter(isSpaceItem).length];
+      let rec = null; for (let i = 0; i < 50 && !(rec && rec.gz); i++) { await autosaveNow(); rec = await autosaveGet(); if (!(rec && rec.gz)) await new Promise(r => setTimeout(r, 100)); }   // an autosave already running takes the next turn
+      const snap = JSON.parse(await gunzipText(rec.gz)); o.auto = snap.letters.find(l => l.codepoint === '0020').contours.length;
+      o.cloud = await fmCloudWrite('new');
+      await applyProjectData(old); o.old = [spaceItem().contours, JSON.stringify(buildFontSpec().glyphs.space)];
+      return o;
+    });
+    check('17: a custom glyph at U+0020 or U+00A0 is refused and the dialog opens the Space tile', rest['0020'].join() === 'true,true,0020' && rest['00A0'].join() === 'true,true,0020', JSON.stringify(rest));
+    check('17: a project file and the browser autosave keep the artwork and the width', rest.file.join('|') === '0,259,0,600|259|1' && rest.auto === 3, JSON.stringify(rest));
+    check('17: a project from before the tile opens with a blank space', rest.old[0] == null && rest.old[1] === '{"contours":[],"advance":259}', JSON.stringify(rest.old));
+    const id17 = cloud17.tables.font_projects[0] && cloud17.tables.font_projects[0].id, packed17 = id17 && gunzipJson(folderObjects(cloud17, 'font-projects', id17)[0].obj.bytes);
+    const sp17 = packed17 && packed17.letters.find(l => l.codepoint === '0020');
+    const back = sp17 && await page.evaluate(async (d) => { await applyProjectData(d); return [__sp.box(spaceItem()).join(), wordAdvance()].join('|'); }, packed17);
+    check('17: the account copy carries the artwork and opens with it', rest.cloud === true && !!sp17 && sp17.contours.length === 3 && back === '0,259,0,600|259', JSON.stringify([rest.cloud, back]));
+    await page.evaluate(() => { __sp.closeAll(); selectItem('letter', '0020'); setWorkMode('align'); });
+    await page.screenshot({ path: path.join(SHOTS, '17-space.png') });
+    check('17: 0 pageerrors', errors.length === 0, errors.join(' | '));
     await ctx.close();
   }
 } finally {

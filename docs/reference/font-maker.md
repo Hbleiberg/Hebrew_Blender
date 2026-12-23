@@ -1099,6 +1099,57 @@ no code page for either block. `normalizeCp()` still gates
 Adding another set — LTR or RTL, or a tab of composed forms — is the recipe in `newglyphset.md`, with the
 Cyrillic set as its LTR reference implementation and the Phoenician and Imperial Aramaic sets as its RTL ones.
 
+### The space glyph (U+0020, shared by U+00A0)
+
+The gap between words is a glyph a teacher can put artwork in (writing lines that run on from letter to
+letter). It is **one item in `project.letters`** at `SPACE_CP`, described by `SPACE_META` and found with
+`spaceItem()`; `spaceInk()` is the same item only when it carries an outline.
+
+- **It is not a `LETTERS` row, on purpose.** Blank is its finished state, so nothing that counts, checks,
+  prints or templates the letters may see it. `letterMeta()` answers for it, which gives it the
+  Punctuation tab, the two-step editor and no marks. `punctRows()` is the tab's one row list (grid, Save
+  letter & next order, *Clear all existing glyphs*): the space opens the Basic band. Code that looks for
+  the next *unfinished* glyph skips it (`drawAdvance`, `_multiUploadTargets`), and `updateStepTicks` gives a
+  blank one "not needed".
+- **Its width is Word spacing and nothing else.** `letterAdvance`, `effLetterAdvance` and `dispAdvance`
+  return `wordAdvance()` for it; `l.advance` stays `null`, and every site that writes an advance skips it
+  (`isSpaceItem`). `writeWordSpacing()` is the one writer behind the Spacing slider, the tile's Width field
+  and the stage's width dot; all three open the `{t:'spacing'}` undo scope. Letter spacing is never added.
+- **Artwork is seated like a letter's** (same vertical fit, all pieces scaled together) and centred in the
+  present width. **Fit width to artwork** (`fitSpaceWidth`) moves the ink to x = 0 and sets Word spacing to
+  its width in one undo step; outside `WORD_SPACE_MIN`–`WORD_SPACE_MAX` it changes nothing and says so in
+  `#spaceFitNote`. A leaning space is measured upright, as every margin is.
+- **Export:** `buildFontSpec` writes the same empty glyph as ever, second in the order, for both code
+  points; an outline (with its fitted curves) joins that glyph. It stays out of `baseGlyphNames`, so it has
+  no anchors and no mark class, and it ships whatever *Include digits & punctuation* says.
+  `fontInkBounds` counts its ink; `fontSlantInfo` does not count its lean.
+- **No kerning:** `kernPairDir` and `kernCpTraced` refuse it and both kern readers drop it. `seedAnchors`
+  gives it nothing.
+- **Preview:** a Spacing preview cell of type `space` may carry `contours` / `curves`, drawn by
+  `spacingLineSVG`. The type is what line order, bidi and kerning read — never turn it into a `glyph` cell.
+- **Custom glyphs** at U+0020 and U+00A0 are refused and the dialog opens the tile. A custom U+00A0 an
+  older project already holds still loads and still wins its code point.
+- **Loading:** `migrateProject` gives every project one (blank when the file has none), strips every other
+  kind flag from it and clears `advance` and anchors. Font import brings a source space's outline in with the
+  letters' outlines (`importLetterOutline`); its width only comes with *Kerning & spacing*.
+- **Whole-font transforms:** the space follows the letters' height, lean and weight, and keeps filling its
+  width. An op says how in `space(l, r)` (`gxSpaceT`; *r* = new ÷ old Word spacing); without that rule it is
+  treated as a letter (the slant). Generate Bold refits it between its old left and right edges.
+
+| Operation | The space |
+|---|---|
+| Scale all | height as the letters; width by Word spacing's own factor (1 when spacing is not included) |
+| Width | width by Word spacing's own factor; never the stem step, never measured as a stem |
+| Slant | same shear; width unchanged |
+| Generate Bold | thicker, between the same left and right edges |
+| One tab | Scale: height only; Width: untouched (Word spacing belongs to the whole font) |
+| This glyph only | the artwork changes, Word spacing does not |
+| Copy outline | source or target; *Also copy width* never writes Word spacing |
+
+**Straight SVG artwork keeps its corners.** `svgLinearPoints` returns a subpath made only of `M L H V Z` as its own
+points; anything with a curve is still sampled by `elementToLoops`. Sampling lands on a corner only by
+chance, which cut the ends off thin bars and left notches where two glyphs' lines should meet.
+
 ### Vertical metrics — the band model
 
 `glyphBand(cp)` is the single answer to *how tall is this glyph meant to be*. Every guide line, every

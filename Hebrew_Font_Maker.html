@@ -3264,6 +3264,21 @@ const LETTERS = [
   { cp:'2219', name:'Bullet Operator',      cat:'punct' },
 ];
 const LETTER_ORDER = LETTERS.map(l => l.cp);
+/* The space (U+0020, which U+00A0 shares) — one item in project.letters, deliberately NOT a LETTERS row:
+   blank is its finished state, so nothing that counts, checks or prints the letters may see it. Its
+   width is the Word spacing setting and nothing else (letterAdvance): l.advance stays null, every writer
+   of an advance skips it, letter spacing is never added. It takes no marks, no anchors and no kerning. */
+const SPACE_CP = '0020', SPACE_META = { cp: SPACE_CP, name: 'Space', cat: 'punct' };
+const WORD_SPACE_MIN = 80, WORD_SPACE_MAX = 600;
+function isSpaceItem(l) { return !!l && l.codepoint === SPACE_CP; }
+function spaceItem() { return ((project && project.letters) || []).find(isSpaceItem) || null; }
+function spaceInk() { const l = spaceItem(); return (l && l.contours && l.contours.length) ? l : null; }   // the item when it carries artwork, else null
+function glyphShown(cp) { return cp === SPACE_CP ? '\u2423' : String.fromCodePoint(parseInt(cp, 16)); }   // the character a tile or a label prints: an open box stands in for the invisible space
+function punctRows() {   // the Punctuation tab, in grid order: the space opens the Basic band (punctGroup), where its code point belongs
+  const rows = LETTERS.filter(L => L.cat === 'punct');
+  rows.splice(rows.findIndex(L => parseInt(L.cp, 16) < 0x80), 0, SPACE_META);
+  return rows;
+}
 
 /* Nikkud → mark class. below = under the letter; above = holam; center = dagesh.
    Meteg (05BD) is a NIKKUD below mark, not a trop: it sits on the vowel row beside its vowel
@@ -4296,8 +4311,8 @@ function itemFlattenOn(l) { return l.flattenLighting !== false; }   // absent = 
 function itemThresholdUserSet(l) { return l.thresholdUserSet == null ? l.binThreshold !== 128 : !!l.thresholdUserSet; }   // legacy non-default threshold ⇒ treat as hand-set
 /* Spacing — single source of truth so the live preview matches the exported font exactly */
 function fontSpacing() { return (project && project.font && project.font.spacing) || { letterSpacing:0, wordSpacing:260, lineSpacing:0, sample:'שלום עולם', kernTarget:40 }; }
-function effLetterAdvance(l) { return Math.max(50, letterAdvance(l) + fontSpacing().letterSpacing); }   // letterAdvance's default is effMetrics().letterTop × 0.7 — the value the Width field and the stage's width guide show, so the export never ships an advance the teacher did not see (the old LETTER_TOP constant disagreed with them the moment the letter top was edited)
-function wordAdvance() { return Math.max(80, fontSpacing().wordSpacing); }   // floor matches the slider/setter min — a stored 0 must never emit a zero-width space glyph
+function effLetterAdvance(l) { if (isSpaceItem(l)) return wordAdvance(); return Math.max(50, letterAdvance(l) + fontSpacing().letterSpacing); }   // letterAdvance's default is effMetrics().letterTop × 0.7 — the value the Width field and the stage's width guide show, so the export never ships an advance the teacher did not see (the old LETTER_TOP constant disagreed with them the moment the letter top was edited)
+function wordAdvance() { return Math.max(WORD_SPACE_MIN, fontSpacing().wordSpacing); }   // floor matches the slider/setter min — a stored 0 must never emit a zero-width space glyph
 function fontKerning() { return (project && project.font && Array.isArray(project.font.kerning)) ? project.font.kerning : []; }
 function kernCheckedList() { return (project && project.font && Array.isArray(project.font.kernChecked)) ? project.font.kernChecked : []; }
 function kernIsChecked(firstCp, secondCp) { return kernCheckedList().includes(firstCp + '|' + secondCp); }   // ticked "fine without kerning" in Common pairs
@@ -4374,12 +4389,12 @@ function glyphBand(cp) {
   if (meta.desc) lines.push([m.descender, 'descender']);
   return { top, bottom: meta.desc ? m.descender : m.baseline, lines, cased: meta.case || null, desc: !!meta.desc };
 }
-function letterAdvance(l) { return (l && l.advance != null) ? l.advance : Math.round(effMetrics().letterTop * 0.7); }
-function letterInkLeft(l) { if (l && l.contours) { let mn=1e9; l.contours.forEach(c=>c.points.forEach(p=>{ if(p[0]<mn) mn=p[0]; })); if (mn<1e9) return Math.round(mn); } return effMetrics().defaultLSB; }   // ink left edge (min x)
+function letterAdvance(l) { if (isSpaceItem(l)) return wordAdvance(); return (l && l.advance != null) ? l.advance : Math.round(effMetrics().letterTop * 0.7); }
+function letterInkLeft(l) { if (isSpaceItem(l) && !l.contours) return 0; if (l && l.contours) { let mn=1e9; l.contours.forEach(c=>c.points.forEach(p=>{ if(p[0]<mn) mn=p[0]; })); if (mn<1e9) return Math.round(mn); } return effMetrics().defaultLSB; }   // ink left edge (min x)
 function letterLSB(l)     { return (l && l.lsb != null) ? l.lsb : letterInkLeft(l); }   // explicit override, else the real ink left edge (so the left margin guide tracks the ink, like the right one)
-function letterInkRight(l){ if (l && l.contours) { let mx=-1e9; l.contours.forEach(c=>c.points.forEach(p=>{ if(p[0]>mx) mx=p[0]; })); if (mx>-1e9) return Math.round(mx); } return Math.max(0, letterAdvance(l) - effMetrics().defaultRSB); }
+function letterInkRight(l){ if (isSpaceItem(l) && !l.contours) return wordAdvance(); if (l && l.contours) { let mx=-1e9; l.contours.forEach(c=>c.points.forEach(p=>{ if(p[0]>mx) mx=p[0]; })); if (mx>-1e9) return Math.round(mx); } return Math.max(0, letterAdvance(l) - effMetrics().defaultRSB); }
 function letterRSB(l)     { return (l && l.rsb != null) ? l.rsb : Math.max(0, letterAdvance(l) - letterInkRight(l)); }   // explicit right margin, else derived (gap after the ink)
-function dispAdvance(l)   { if (l && l.advance != null) return l.advance; if (!(l && l.contours) && _tplFit && _tplFit.advance) return _tplFit.advance; return Math.round(effMetrics().letterTop * 0.7); }   // advance the on-canvas guides + dots use: a user-set Width wins (so the dot drags), else frame the reference glyph while untraced, else the default
+function dispAdvance(l)   { if (isSpaceItem(l)) return wordAdvance(); if (l && l.advance != null) return l.advance; if (!(l && l.contours) && _tplFit && _tplFit.advance) return _tplFit.advance; return Math.round(effMetrics().letterTop * 0.7); }   // advance the on-canvas guides + dots use: a user-set Width wins (so the dot drags), else frame the reference glyph while untraced, else the default
 function translateLetterX(l, dx) {   // rigid horizontal slide of the glyph by dx font-units (shape & advance unchanged)
   dx = Math.round(dx); if (!dx || !l) return;
   (l.contours||[]).forEach(c => c.points.forEach(p => { p[0] += dx; }));
@@ -4659,7 +4674,7 @@ function newProject() {
     guides: { show: true, items: [] },   // project-wide drawing guides that persist across every letter: { id, axis:'h'|'v', pos (font units), color }
     inputMode: 'single',
     combinedSheets: [], combinedIndex: 0,
-    letters: LETTERS.map(blankLetter),
+    letters: LETTERS.concat(SPACE_META).map(blankLetter),
     precomposed: PRECOMPOSED.map(p => ({ target: p.target, base: p.base, mark: p.mark, anchor: null, holam: null }))
   };
   udClear();                 // fresh project → drop any prior undo history / open bursts
@@ -4680,7 +4695,7 @@ function curItem() {
   return customMark(curKind, curCp);
 }
 function curLetter() { return curItem(); }
-function letterMeta(cp) { return LETTERS.find(l => l.cp === cp) || engMeta(cp) || cyrMeta(cp) || phnMeta(cp) || aramMeta(cp) || smrMeta(cp); }
+function letterMeta(cp) { return LETTERS.find(l => l.cp === cp) || (cp === SPACE_CP ? SPACE_META : null) || engMeta(cp) || cyrMeta(cp) || phnMeta(cp) || aramMeta(cp) || smrMeta(cp); }
 function curMeta() { return curKind === 'letter' ? letterMeta(curCp) : null; }
 function markName(cp) { return (SMR_MARK_BY_CP[cp] && SMR_MARK_BY_CP[cp].name) || (LATIN_ACCENTS[cp] && LATIN_ACCENTS[cp].name) || MARK_NAMES[cp] || TROP_NAMES[cp] || cp; }
 // kind 'accent' must resolve through LATIN_ACCENTS: MARK_CLASS has no entry, so cedilla would fall to
@@ -5428,7 +5443,7 @@ function _a11yDecorateTile(tile) {
   const name = (nameEl ? nameEl.textContent : tile.textContent || '').trim();
   tile.setAttribute('role', 'button');
   if (!tile.hasAttribute('tabindex')) tile.tabIndex = tile.classList.contains('locked') ? -1 : 0;
-  tile.setAttribute('aria-label', (name || 'item') + ' — ' + ltStatusWord(status));
+  tile.setAttribute('aria-label', (name || 'item') + ' — ' + ((!status && tile.dataset.blankOk) ? I18n.t('fontmaker.status.lt_blank_ok') : ltStatusWord(status)));
   // `.sel` is the only cue for "this is the glyph the whole workspace is editing", and it is purely
   // visual (navy plate + white text). Without this every tile in the grid announces identically.
   // Synced here rather than at the seven build sites so the class and the ARIA cannot drift apart.
@@ -5652,7 +5667,7 @@ const ICON_WARN_SM = '<svg class="hi hi-sm hi-warning" viewBox="0 0 24 24" width
 const ICON_PENCIL_SM = '<svg class="hi hi-sm hi-pencil" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21l1.35-5L14.95 5.35a2.6 2.6 0 0 1 3.7 3.7L8.05 19.65Z"/><path d="M12.85 7.5l3.65 3.65"/></svg>';
 const ICON_GEAR_SM = '<svg class="hi hi-sm hi-gear" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12.0 1.8 L14.0 2.0 L15.1 4.6 L16.4 5.3 L19.2 4.8 L20.5 6.3 L19.4 8.9 L19.8 10.4 L22.2 12.0 L22.0 14.0 L19.4 15.1 L18.7 16.4 L19.2 19.2 L17.7 20.5 L15.1 19.4 L13.6 19.8 L12.0 22.2 L10.0 22.0 L8.9 19.4 L7.6 18.7 L4.8 19.2 L3.5 17.7 L4.6 15.1 L4.2 13.6 L1.8 12.0 L2.0 10.0 L4.6 8.9 L5.3 7.6 L4.8 4.8 L6.3 3.5 L8.9 4.6 L10.4 4.2 Z"/><circle cx="12" cy="12" r="3.2"/></svg>';
 const ICON_PLAY_SM = '<svg class="hi hi-sm hi-play" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 5.4 19 12 8.5 18.6Z" fill="currentColor"/></svg>';
-const FONT_MAKER_VERSION = '6.1';   // bump on release; add a matching Changelog entry in the About tab
+const FONT_MAKER_VERSION = '6.2';   // bump on release; add a matching Changelog entry in the About tab
 const HELP_CONTENT = {
   start: `
     <h4>Welcome 👋</h4>
@@ -5895,6 +5910,7 @@ const HELP_CONTENT = {
     <div class="help-tip">💛 And a very special thank you to my wife, <strong>Emily</strong>, for letting me endlessly rant about kerning, Bézier curves, and software licenses.</div>
     <h4>Changelog</h4>
     <ul>
+      <li><strong>v6.2</strong> &mdash; <strong>Artwork in the space between words.</strong> The <span class="ui">Punctuation</span> tab now has a Space tile. Leave it blank and nothing changes, or upload, paste, trace, draw or build artwork in it: writing lines that run through every letter can now run through the gaps between words too. Its width is the <span class="ui">Word spacing</span> setting, in the Space tile and in the <span class="ui">Spacing</span> tab alike, and artwork never changes it by itself; <span class="ui">Fit width to artwork</span> sets it to the artwork&rsquo;s width and closes the gap on both sides. The space follows <span class="ui">Scale</span>, <span class="ui">Slant</span>, Width and <span class="ui">Generate Bold</span>, is drawn in the Spacing preview, and comes in with an imported font. SVG artwork made of straight lines now keeps its exact corners, in every letter. <span style="color:var(--muted);">(December 2026)</span></li>
       <li><strong>v6.1</strong> &mdash; <strong>Tips and notes without the gold stripe.</strong> The tip boxes in <span class="ui">Help</span> and <span class="ui">About</span> and the confirm bar in <span class="ui">Auto-detect letters</span> no longer have a gold stripe down one side: they sit on a soft shadow instead. The hole warning in <span class="ui">Edit points</span> keeps its gold tint, without the stripe. Nothing about making a font has changed. <span style="color:var(--muted);">(December 2026)</span></li>
       <li><strong>v6.0</strong> &mdash; <strong>Paste artwork straight into a letter.</strong> Copy a shape in Illustrator, Inkscape, Affinity, Figma or another drawing app, open a letter here and press <span class="ui">Ctrl+V</span> (<span class="ui">&#8984;V</span> on a Mac): the shape becomes that letter&rsquo;s outline, ready for <span class="ui">Edit points</span>. You no longer have to switch on SVG uploading first. You can also drop an .svg file onto the canvas, or use the new <span class="ui">Paste SVG code&hellip;</span> button. A small window asks how to size the artwork &mdash; to the letter&rsquo;s height, down to the descender line for &#1511; and the final letters with a tail, to the x-height for Latin letters, or at its original size &mdash; and, when the letter already has an outline, whether to replace it or add to it, so a letter can be built from pieces. One <span class="ui">Ctrl+Z</span> undoes the whole paste. Only filled shapes become outlines; the window tells you how many stroke-only shapes it left out. <strong>Open a font that is already on your computer.</strong> In Chrome or Edge on a computer, a new <span class="ui">Pick an installed font&hellip;</span> button beside the font upload lists the fonts installed on your machine that have Hebrew letters, each with a sample in its own letters (untick <span class="ui">Has Hebrew</span> to see every font), so you can start from one, or repair one, without looking for its file. It imports exactly like an uploaded font file. Before the import you are shown what the font says about its own copyright and license, because many fonts that come with a computer may not be changed or shared; afterwards the project&rsquo;s license reads <span class="ui">Not chosen yet</span>, and <span class="ui">Export</span> waits until you choose one. The same button beside the reference-font upload uses an installed font as your tracing guide by name, without copying it into the project. <strong>Scale all letters.</strong> A new button in Font Details, beside <span class="ui">Generate Bold&hellip;</span>, makes every letter larger or smaller in one step, from the baseline so letters stay on the line. Spacing, kerning, the guide lines and the size of nikkud and trop can follow, each letter's nikkud points move with it, and a photo or a drawing behind a letter is resized too, so tracing it again keeps the new size. You see a before-and-after preview first, you can scale just one tab or one letter, one Undo reverts everything, and a size that would not fit in a font file is refused with a message. <strong>More in the Transform section of Edit points:</strong> size presets from 50% to 200%, separate Width % and Height % with a <span class="ui">Keep proportions</span> switch, and 30&deg; and 45&deg; rotate buttons beside the 90&deg; ones. Scaling a whole glyph, or flipping it left&ndash;right, now moves its nikkud and trop points with it. <strong>Slant letters, and export an Italic.</strong> A new <span class="ui">Slant all letters&hellip;</span> button, beside <span class="ui">Scale all letters&hellip;</span>, leans every letter by an exact angle, from the baseline so letters stay on the line and keep their width. Choose <span class="ui">Lean left</span> (the usual way for Hebrew) or <span class="ui">Lean right</span>; your choice is remembered in the project. Each letter's nikkud points move with it, nikkud and trop marks slide to the right spot and can lean too if you tick the box, and a photo or a drawing behind a letter leans as well. The same slant, with a live slider, is in the Transform section of Edit points for one letter or a selection. <strong>Style now offers Italic and Bold Italic</strong> next to Regular and Bold: each exports under its own file name, as a member of the same family, so the <span class="ui">I</span> and <span class="ui">B</span> buttons in Word and other programs switch between your files. An <span class="ui">Italic angle</span> field in Font Details shows the angle the file will declare (it follows your letters, and you can type your own), and importing a font that is italic sets the Style for you. <strong>A condensed or an extended version of your font.</strong> <span class="ui">Width&hellip;</span> in Font Details makes every letter narrower or wider &mdash; one letter, one tab or the whole font &mdash; with a slider, presets from Condensed 85% to Extended 115%, a before-and-after preview, and one Undo. With <span class="ui">Keep stem thickness</span> on, the strokes stay as thick as they were: upright stems, the sides of round letters and thin hairlines each get their own thickness back, bars and every height are left exactly alone, curves stay curves, and the percentage is how long your text becomes. Each letter&rsquo;s side spaces and nikkud points follow, kerning and word spacing can follow, and the marks themselves keep their shape unless you tick the box. A note warns you by name when an opening would close up or strokes would touch. The same thing for one letter is a box beside <span class="ui">Width&nbsp;%</span> in the Transform section of Edit points. A new <span class="ui">Width name</span> in Font Details names the font Condensed, Semi-condensed, Semi-extended or Extended inside its files, so it installs beside your normal font instead of replacing it &mdash; the Width window sets it for you. <strong>Build a letter from shapes.</strong> Edit points has a new Shapes section: Rectangle, Rounded (with a corner radius) and Ellipse, and a Hole switch that cuts the next shape out of the letter instead of adding it, like the middle of ס or ם. Pick a shape and drag on the letter — hold Shift for a square or a circle — or press Place in the middle and move it with the arrow keys; a blank letter has a Build from shapes button beside Draw with pen. Overlapping shapes join into one letter and stay joined when you move, flip or resize them. In the Contours list, the ○ / ● mark on each row is now a button that turns any contour into a hole or back into a solid, and a note appears under a hole that is not cutting — a hole only shows where it lies inside the letter. <strong>The pairs worth kerning, in one row.</strong> The Kerning section has a new <span class="ui">Common pairs</span> row: the letter pairs that turn up most in Hebrew words, with the ones that look most uneven in your font first. Each chip shows where the pair stands &mdash; plain, kerned (with its value), or ticked with <span class="ui">Fine as it is</span> when it looks right without kerning &mdash; and <span class="ui">Next unreviewed pair</span> walks you through the ones still to check. With the English tab on, a second row holds the classic Latin pairs (AV, To, T. &hellip;). <span class="ui">Suggest pairs</span> now measures English pairs the right way round, no longer proposes a pair from the letters either side of a space, and skips pairs you ticked; the sample preview always shows the kerning the exported font will use when a pair and a letter group both cover the same letters; and the Kerning buttons keep keyboard focus after each press. <strong>Shortcut keys on the buttons.</strong> The buttons that have a keyboard shortcut now show it. The key sits on the button for the drawing tools, <span class="ui">Select</span>, <span class="ui">Marquee</span>, <span class="ui">Pen</span>, <span class="ui">Copy</span>, <span class="ui">Paste</span> and <span class="ui">Select all</span>, and beside the rulers and grid checkboxes; hovering over <span class="ui">Undo</span>, <span class="ui">Redo</span> or <span class="ui">Grid</span> &mdash; or reaching them with the keyboard &mdash; shows theirs. A Mac shows &#8984; where other computers show Ctrl (the tooltips said Ctrl on a Mac before), and screen readers are told the shortcut too. Touch-only devices don't show the keys. <strong>How big is the font?</strong> The <span class="ui">Exported ✓</span> screen now says the size of the file you just downloaded, and after a build the size also shows beside the <span class="ui">Export</span> button until you change something. <strong>Esc closes only the window.</strong> Closing a window such as Help with <span class="ui">Esc</span> while you were in <span class="ui">Edit points</span> also cleared the points you had selected behind it; a key that closes a window now does nothing else. <strong>SVG uploads got the same care.</strong> Undoing an SVG upload, a letter boxed on an SVG sheet or an auto-split now brings back everything that was there before, the letter&rsquo;s photo included (it used to bring back only the outline). Shapes on a hidden layer are no longer imported, and a shape that has only a stroke is left out rather than filled in solid &mdash; the message tells you how many. And every SVG the Font Maker opens, uploaded files and sheets included, is now reduced to plain shapes before the page touches it, so a file from someone else cannot run anything. <strong>A review pass then tightened all of this:</strong> Hebrew kerning now lands on the pair it names and also works across vowels, trop and a dagesh (export a kerned font again to get it); imported vowels and trop stay on their letters when you scale, widen or slant the letters; letters widened with Keep stem thickness stay in one piece and smooth, and a letter that cannot is stretched plainly and named; and a project file from someone else can no longer put anything into the page. <span style="color:var(--muted);">(November 2026)</span></li>
       <li><strong>v5.60</strong> &mdash; <strong>A new look for the top and bottom bars.</strong> The strip under the workspace is navy now, like the footer on every IvritSuite page, and it is still one slim row. On a wide screen, thin gold lines run through the header in the space between the title and the buttons. Nothing about making a font has changed. <span style="color:var(--muted);">(November 2026)</span></li>
@@ -6051,7 +6067,7 @@ function buildHelpTabs() {
 // Changelog version order (newest first) — the About tab renders one <li> per entry from the
 // fontmaker.changelog.* keys, so version history is translatable. On release, add the new key to the
 // CSV and prepend its token here (the static HELP_CONTENT.about is only the no-I18n fallback).
-const CHANGELOG_ORDER = ['v6_0','v5_60','v5_59','v5_58','v5_57','v5_56','v5_55','v5_54','v5_53','v5_52','v5_51','v5_50','v5_49','v5_48','v5_47','v5_46','v5_45','v5_44','v5_43','v5_42','v5_41','v5_40','v5_39','v5_38','v5_37','v5_36','v5_35','v5_34','v5_33','v5_32','v5_31','v5_30','v5_29','v5_28','v5_27','v5_26','v5_25','v5_24','v5_23','v5_22','v5_21','v5_20','v5_19','v5_18','v5_17','v5_16','v5_15','v5_14','v5_13','v5_12','v5_11','v5_10','v5_9','v5_8','v5_7','v5_6','v5_5','v5_4','v5_3','v5_2','v5_1','v5_0','v4_29','v4_28','v4_27','v4_26','v4_25','v4_18','v4_17','v4_16','v4_15','v4_14','v4_12','v4_11','v4_10','v4_9','v4_8','v4_7','v4_6','v4_5','v4_4','v4_3','v4_2','v4_1','v4_0','v3_8','v3_7','v3_6','v3_5','v3_4','v3_3','v3_2','v3_1','v3_0','v2_9','v2_8','v2_7','v2_6','v2_5','v2_4','v2_3','v2_2','v2_1','v2_0','v1_9','v1_8','v1_7','v1_6','v1_5','v1_4','v1_3','v1_2','v1_1','v1_0'];
+const CHANGELOG_ORDER = ['v6_1','v6_0','v5_60','v5_59','v5_58','v5_57','v5_56','v5_55','v5_54','v5_53','v5_52','v5_51','v5_50','v5_49','v5_48','v5_47','v5_46','v5_45','v5_44','v5_43','v5_42','v5_41','v5_40','v5_39','v5_38','v5_37','v5_36','v5_35','v5_34','v5_33','v5_32','v5_31','v5_30','v5_29','v5_28','v5_27','v5_26','v5_25','v5_24','v5_23','v5_22','v5_21','v5_20','v5_19','v5_18','v5_17','v5_16','v5_15','v5_14','v5_13','v5_12','v5_11','v5_10','v5_9','v5_8','v5_7','v5_6','v5_5','v5_4','v5_3','v5_2','v5_1','v5_0','v4_29','v4_28','v4_27','v4_26','v4_25','v4_18','v4_17','v4_16','v4_15','v4_14','v4_12','v4_11','v4_10','v4_9','v4_8','v4_7','v4_6','v4_5','v4_4','v4_3','v4_2','v4_1','v4_0','v3_8','v3_7','v3_6','v3_5','v3_4','v3_3','v3_2','v3_1','v3_0','v2_9','v2_8','v2_7','v2_6','v2_5','v2_4','v2_3','v2_2','v2_1','v2_0','v1_9','v1_8','v1_7','v1_6','v1_5','v1_4','v1_3','v1_2','v1_1','v1_0'];
 // About-tab body built from i18n keys: intro + special thanks + a translatable changelog list.
 function buildAboutBody() {
   const T = (k, p) => I18n.t(k, p);
@@ -6064,7 +6080,7 @@ function buildAboutBody() {
   // for en and THIS body for every other language, so a release written only into HELP_CONTENT.about
   // is invisible to non-English readers — which is how v5.10 and v5.11 came to be missing from the
   // Hebrew changelog while showing correctly in English.
-  const CUR_KEY = 'fontmaker.changelog.v6_1';
+  const CUR_KEY = 'fontmaker.changelog.v6_2';
   const cur = T(CUR_KEY);
   const v5li = (cur && cur !== CUR_KEY) ? '<li>' + esc(cur) + '</li>' : '';
   return '<p>' + esc(T('fontmaker.about.about_intro', { version: FONT_MAKER_VERSION })) + '</p>'
@@ -6762,9 +6778,10 @@ function nominalBox() {
            desc: m.typoDescent != null ? m.typoDescent : m.descender - gxKLen(50) };
 }
 function setLetterMetric(key, v, noRender) {       // per-letter — Width sets the advance (keeping the right-margin LINE put; the gap absorbs it); Right margin sets its gap; Left margin SLIDES the whole letter (so it also shifts the right gap when that's auto)
-  if (!noRender) udBurstBegin([itemScope()], 'metric — ' + key);
+  if (!noRender) { if (key==='advance' && isSpaceItem(curLetter())) udBurstBegin([{t:'spacing'}], 'word spacing'); else udBurstBegin([itemScope()], 'metric — ' + key); }
   const l = curLetter(); const n = _clampMetric(key, +v); if (n==null) return;
-  if (key==='advance') {
+  if (key==='advance' && isSpaceItem(l)) writeWordSpacing(n);   // the space's width IS Word spacing
+  else if (key==='advance') {
     // keep the right-margin LINE where it is; the gap (rsb) absorbs the width change
     if (l.rsb != null) {                          // explicit margin: shift the gap so the line stays put
       const lineX = letterAdvance(l) - l.rsb;
@@ -6799,7 +6816,8 @@ function resetMetrics() {                          // restore template-font defa
                              descender: DESCENDER, capHeight: CAP_HEIGHT, xHeight: X_HEIGHT,
                              ascender: ASCENDER, defaultLSB: DEF_LSB, defaultRSB: DEF_RSB };
     const l = curLetter(); l.lsb = null; l.rsb = null;
-    if (l.contours) {
+    if (isSpaceItem(l)) { /* its width is Word spacing, which this button does not touch */ }
+    else if (l.contours) {
       const { minX, maxX } = uprightExtent(l);
       if (isFinite(minX)) l.advance = Math.round(maxX + DEF_RSB + Math.max(0, DEF_LSB - minX));
     } else { const fit = computeTemplateFit(l); if (fit) l.advance = fit.advance; }
@@ -6810,6 +6828,7 @@ function fitLetterMargins() {   // per-letter: give the drawn outline the font's
   if (curKind !== 'letter') return;
   const l = curLetter();
   if (!l || !l.contours || !l.contours.length) return;
+  if (isSpaceItem(l)) { fitSpaceWidth(); return; }
   udDo([itemScope()], 'fit margins — ' + l.name, () => {
     const em = effMetrics();
     const { minX, maxX } = uprightExtent(l);                 // un-leaned, so a slanted letter gets the margins its upright shape would
@@ -6821,8 +6840,34 @@ function fitLetterMargins() {   // per-letter: give the drawn outline the font's
     renderStage(); renderControls();
   });
 }
+/* The space's own fit: its ink to x = 0 and Word spacing to the ink's width, so a line drawn across the
+   space meets the letters on both sides. One undo step. A width Word spacing cannot hold changes nothing
+   and says so under the button. A leaning space is measured upright, as every letter's margins are. */
+function fitSpaceWidth() {
+  const l = curLetter(); if (!isSpaceItem(l) || !l.contours || !l.contours.length) return;
+  udFlushPending();
+  const { minX, maxX } = uprightExtent(l), x0 = Math.round(minX), w = Math.round(maxX) - x0;
+  if (w < WORD_SPACE_MIN || w > WORD_SPACE_MAX) {
+    const n = document.getElementById('spaceFitNote');
+    if (n) { n.textContent = I18n.t('fontmaker.panels.space_fit_range', { width: w, min: WORD_SPACE_MIN, max: WORD_SPACE_MAX }); n.hidden = false; }
+    return;
+  }
+  udDo([itemScope(), { t: 'spacing' }], 'fit width to artwork — ' + l.name, () => {
+    l.lsb = null; l.rsb = null;
+    translateLetterX(l, -x0);
+    writeWordSpacing(w);
+    if (workMode === 'nodes') { nodeModel = null; nodeSel.clear(); }
+    renderStage(); renderControls();
+  });
+  status(I18n.t('fontmaker.status.space_fitted', { width: w }));
+}
+function spaceWidthCommit() {   // the Width field shows what was stored: a number outside the range was held to it while typing
+  udBurstCommit();
+  const e = document.getElementById('mAdv'); if (e) e.value = wordAdvance();
+}
 function metricsPanel() {
   const m = effMetrics(), l = curLetter(), meta = curMeta();
+  const sp = curKind === 'letter' && isSpaceItem(l), inked = !!(l && l.contours && l.contours.length);
   const f = (id,label,val,fn,key) =>
     `<label class="fld metric-fld">${label}
        <input type="number" id="${id}" class="metric-num" value="${esc(val)}" step="10" oninput="${fn}('${key}', this.value)" onchange="udBurstCommit()"></label>`;
@@ -6853,16 +6898,19 @@ function metricsPanel() {
       </div>
       <div class="metric-col">
         <div class="metric-sub">${I18n.t('fontmaker.panels.metric_this_letter', {name: l ? esc(gName(l.name)) : ''})}</div>
-        ${f('mAdv',I18n.t('fontmaker.panels.metric_width'),        letterAdvance(l), 'setLetterMetric','advance')}
-        ${f('mLsb',I18n.t('fontmaker.panels.metric_left_margin'),  letterLSB(l),     'setLetterMetric','lsb')}
-        ${f('mRsb',I18n.t('fontmaker.panels.metric_right_margin'), letterRSB(l),     'setLetterMetric','rsb')}
+        ${sp ? `<label class="fld metric-fld">${I18n.t('fontmaker.panels.space_width')}
+       <input type="number" id="mAdv" class="metric-num" value="${esc(letterAdvance(l))}" step="1" min="${WORD_SPACE_MIN}" max="${WORD_SPACE_MAX}" oninput="if (this.value !== '') setLetterMetric('advance', this.value)" onchange="spaceWidthCommit()"></label>`
+          : f('mAdv',I18n.t('fontmaker.panels.metric_width'),        letterAdvance(l), 'setLetterMetric','advance')}
+        ${sp && !inked ? '' : f('mLsb',I18n.t('fontmaker.panels.metric_left_margin'),  letterLSB(l),     'setLetterMetric','lsb')}
+        ${sp ? '' : f('mRsb',I18n.t('fontmaker.panels.metric_right_margin'), letterRSB(l),     'setLetterMetric','rsb')}
       </div>
     </div>
     <div class="metric-actions">
       <label class="ctl-btn metric-toggle" id="metAdj" style="display:flex;align-items:center;gap:7px;cursor:pointer;user-select:none;"><input type="checkbox" ${metricAdjust?'checked':''} onchange="toggleMetricAdjust()" style="accent-color:var(--gold);width:14px;height:14px;cursor:pointer;flex-shrink:0;margin:0;">${I18n.t('fontmaker.panels.metric_adjust')}</label>
-      <button class="ctl-btn" type="button" onclick="fitLetterMargins()" ${(curKind === 'letter' && l && l.contours && l.contours.length) ? '' : 'disabled'} title="${esc(I18n.t('fontmaker.panels.metric_fit_title'))}">${I18n.t('fontmaker.panels.metric_fit')}</button>
+      <button class="ctl-btn" type="button" onclick="fitLetterMargins()" ${(curKind === 'letter' && l && l.contours && l.contours.length) ? '' : 'disabled'} title="${esc(I18n.t(sp ? 'fontmaker.panels.space_fit_title' : 'fontmaker.panels.metric_fit_title'))}">${I18n.t(sp ? 'fontmaker.panels.space_fit' : 'fontmaker.panels.metric_fit')}</button>
       <button class="ctl-btn" type="button" onclick="resetMetrics()">${I18n.t('fontmaker.panels.metric_reset')}</button>
-      <div class="hint" style="line-height:1.3;">${_pT('metric_hint', "Check <b>Adjust margins manually?</b> to show draggable dots: drag the <b>left</b> dot to slide the whole letter, the <b>right</b> dot to set the right margin, and <b>width</b> to set the advance. <b>Fit margins</b> gives a redrawn letter the font's default side margins. (The reference image stays draggable either way.)")}</div>
+      ${sp ? `<div class="hint" id="spaceFitNote" role="status" aria-live="polite" hidden></div>` : ''}
+      <div class="hint" style="line-height:1.3;">${sp ? I18n.t('fontmaker.panels.space_hint') : _pT('metric_hint', "Check <b>Adjust margins manually?</b> to show draggable dots: drag the <b>left</b> dot to slide the whole letter, the <b>right</b> dot to set the right margin, and <b>width</b> to set the advance. <b>Fit margins</b> gives a redrawn letter the font's default side margins. (The reference image stays draggable either way.)")}</div>
     </div>
   </div>`;
 }
@@ -6885,8 +6933,9 @@ function metricHandlesSVG() {
   (band ? band.lines : [[m.letterTop, 'letterTop']]).forEach(([v, key]) =>
     { h += dot(key, 'y', 488, fy(v), key === 'descender' ? C.desc : C.top, '', DRAG_T[key]()); });
   h += dot('advance','x', fx(adv), vy1+12, C.margin, _pT('metric_label_width', 'width'), _pT('metric_width_drag', 'Letter width (advance) — drag'));   // sits on the "letter width" line
+  if (isSpaceItem(L) && !(L.contours && L.contours.length)) return h;   // a blank space has a width and nothing to slide
   h += dot('lsb','x', fx(letterLSB(L)), mid, C.margin, _pT('metric_label_left', 'left'), _pT('metric_lsb_drag', 'Left margin — drag to slide the whole letter'));   // slides the glyph (ink) horizontally
-  h += dot('rsb','x', fx(adv - letterRSB(L)), mid, C.margin, _pT('metric_label_right', 'right'), _pT('metric_rsb_drag', 'Right margin — drag'));        // inner edge of the right zone (same advance as the zone)
+  if (!isSpaceItem(L)) h += dot('rsb','x', fx(adv - letterRSB(L)), mid, C.margin, _pT('metric_label_right', 'right'), _pT('metric_rsb_drag', 'Right margin — drag'));        // inner edge of the right zone (same advance as the zone)
   return h;
 }
 function attachMetricDrag() {
@@ -6895,7 +6944,7 @@ function attachMetricDrag() {
     el.addEventListener('pointerdown', e => {
       const key = el.dataset.metric, axis = el.dataset.axis;
       const [fxp,fyp] = clientToFont(e);
-      const mScope = (key==='advance'||key==='lsb'||key==='rsb') ? itemScope() : { t:'metrics' };
+      const mScope = (key==='advance' && isSpaceItem(curLetter())) ? { t:'spacing' } : (key==='advance'||key==='lsb'||key==='rsb') ? itemScope() : { t:'metrics' };
       metricDrag = { key, axis, grab: curMetricVal(key) - (axis==='y' ? fyp : fxp), ud: udCapture([mScope], 'metric — ' + key) };
       sv.setPointerCapture(e.pointerId); e.stopPropagation(); e.preventDefault();
     });
@@ -7670,8 +7719,8 @@ function renderPunctPanel() {
   const el = document.getElementById('punctPanelBody'); if (!el) return;
   el.innerHTML = `<label class="chk"><input type="checkbox" ${on?'checked':''} onchange="setIncludePunct(this.checked)"> ${_pT('punct_include', "Include digits &amp; punctuation in my font")}</label>
     <div class="hint" style="margin:6px 0 9px;">${ on
-      ? _pT('punct_on_hint', 'Included in the exported font &amp; the Punctuation practice template. Trace or draw each one like a letter — digits start blank; punctuation comes pre-shaped, and drawing over a built-in shape replaces it. Clear all existing glyphs to start every one blank.')
-      : _pT('punct_off_hint', 'Currently <strong>off</strong>: these glyphs are skipped on export and have no practice page. Turn it on to include them.') }</div>
+      ? _pT('punct_on_hint', 'Included in the exported font &amp; the Punctuation practice template. Trace or draw each one like a letter — digits start blank; punctuation comes pre-shaped, and drawing over a built-in shape replaces it. Clear all existing glyphs to start every one blank. The Space tile is the gap between words: it can stay blank, or carry artwork such as writing lines.')
+      : _pT('punct_off_hint', 'Currently <strong>off</strong>: these glyphs are skipped on export and have no practice page. Turn it on to include them. The space is always exported, with its artwork if it has any.') }</div>
     <div class="ctl-row" style="margin:0 0 9px;"><button class="ctl-btn" id="punctClearAllBtn" title="${esc(_pT('punct_clear_all_title', 'Remove every outline, drawing and photo on this tab — the built-in shapes too — so each glyph starts blank. Asks first; one ' + khTitle('undo') + ' restores everything.', { keys: khTitle('undo') }))}">${_pT('punct_clear_all', 'Clear all existing glyphs…')}</button>${drawSaveAllBtnHTML('punct')}${traceAllBtnHTML('punct')}</div>
     <div class="letter-grid" id="punctGrid"></div>`;
   // Wired here rather than as an inline handler (the renderFormPanel rule): nothing is interpolated into JS.
@@ -7681,7 +7730,7 @@ function renderPunctPanel() {
 }
 /* Every Punctuation-tab item beside its LETTERS row, and the subset with anything to clear. */
 function punctItems() {
-  return LETTERS.filter(L => L.cat === 'punct').map(L => ({ L, l: (project.letters || []).find(x => x.codepoint === L.cp) })).filter(p => p.l);
+  return punctRows().map(L => ({ L, l: (project.letters || []).find(x => x.codepoint === L.cp) })).filter(p => p.l);
 }
 function punctClearable() {
   return punctItems().filter(({ l }) => l.contours || (l.draw && l.draw.strokes.length) || (l.source && l.source.dataUrl));
@@ -7731,7 +7780,7 @@ function renderPunctGrid() {
   const grid = document.getElementById('punctGrid'); if (!grid) return;
   grid.innerHTML = '';
   let grp = null;
-  LETTERS.filter(L => L.cat === 'punct').forEach(L => {
+  punctRows().forEach(L => {
     const g = punctGroup(L.cp);
     if (g !== grp) {   // 102 undifferentiated tiles is a wall; one full-width label per band makes it scannable
       grp = g;
@@ -7742,15 +7791,16 @@ function renderPunctGrid() {
       h.textContent = window.I18n ? I18n.t(k) : g;   // renderGrids can run before the deferred i18n runtime lands
       grid.appendChild(h);
     }
-    const l = project.letters.find(x => x.codepoint === L.cp);
+    const l = project.letters.find(x => x.codepoint === L.cp); if (!l) return;
     const st = letterStatus(l);
     const tile = document.createElement('div');
     tile.className = 'ltile' + (curKind === 'letter' && L.cp === curCp ? ' sel' : '');
+    if (L.cp === SPACE_CP) tile.dataset.blankOk = '1';   // an empty space is finished, not "not started"
     // Only the five Hebrew punctuation marks are Hebrew content. Tagging ASCII lang="he" misreads it to a
     // screen reader, and leaving it bidi-neutral makes ( [ { mirror in the Hebrew UI — so pin those LTR.
     const heb = punctGroup(L.cp) === 'hebrew';   // the same band test as the headers: the Hebrew block plus its presentation forms, and nothing else (U+2014 em dash is above 0x0590 but is not Hebrew)
     tile.innerHTML = `<span class="lt-dot ${st}"></span>
-      <span class="lt-heb"${heb ? ' lang="he"' : ''} style="font-family:${esc(project.template.font)};${heb ? '' : 'direction:ltr;'}">${String.fromCodePoint(parseInt(L.cp,16))}</span>
+      <span class="lt-heb"${heb ? ' lang="he"' : ''} style="font-family:${esc(project.template.font)};${heb ? '' : 'direction:ltr;'}">${glyphShown(L.cp)}</span>
       <span class="lt-name">${gName(L.name)}</span>`;
     tile.onclick = () => selectItem('letter', L.cp);
     grid.appendChild(tile);
@@ -7842,7 +7892,7 @@ function whoHasCp(cp) {            // label of the existing glyph occupying cp, 
   if (PRECOMPOSED.some(p => p.target === cp)) return I18n.t('fontmaker.whohas.precomposed');
   const xf = EXTRA_FORMS.find(f => f.target === cp);           // Specialized / Yiddish / Ladino composed forms (incl. their PUA slots)
   if (xf) return I18n.t('fontmaker.whohas.optional_form', { name: gName(xf.name) });
-  if (cp === '0020') return I18n.t('fontmaker.whohas.space');
+  if (cp === SPACE_CP) return I18n.t('fontmaker.whohas.space');
   if (cp === 'E0B0') return I18n.t('fontmaker.whohas.shevana');
   if (cp === 'E0B1') return I18n.t('fontmaker.whohas.meteg_right');           // v5.36 PUA bakes (see METEG_RIGHT_CP / HATAF_METEG_CPS)
   if (cp === 'E0B2' || cp === 'E0B3' || cp === 'E0B4') return I18n.t('fontmaker.whohas.hataf_meteg');
@@ -8245,6 +8295,13 @@ function addCustomGlyph() {
   // A converted wide letterform also owns its cp as a real project.letters item — two items at one
   // code point would break every find-by-cp (and migrateProject's byCp map keeps only one).
   if (wideGlyphItemFor(cp)) { askModal(I18n.t('fontmaker.modals.glyph_exists_title'), I18n.t('fontmaker.modals.wide_owns_cp_body', {cp: esc(cp)}), [{label:I18n.t('fontmaker.modals.ok')}]); return; }
+  // The space has a tile of its own, and U+00A0 is the same glyph: a custom glyph at either would ship a second
+  // space whose width is not Word spacing. (One an older project already holds at 00A0 still loads and still wins.)
+  if (cp === SPACE_CP || cp === '00A0') {
+    askModal(I18n.t('fontmaker.modals.glyph_exists_title'), I18n.t('fontmaker.modals.space_owns_cp_body', { cp: esc(cp) }),
+      [{ label: I18n.t('fontmaker.modals.open_space'), onClick: () => selectItem('letter', SPACE_CP) }, { label: I18n.t('fontmaker.modals.ok'), cls: 'ghost' }]);
+    return;
+  }
   // A code point the font already owns as a tile is refused, not "replaced" — see alphabetOwnerOf.
   const owner = alphabetOwnerOf(cp);
   if (owner) { askModal(I18n.t('fontmaker.modals.glyph_exists_title'), I18n.t('fontmaker.modals.set_owns_cp_body', {cp: esc(cp), name: esc(owner)}), [{label:I18n.t('fontmaker.modals.ok')}]); return; }
@@ -8698,7 +8755,7 @@ function _multiUploadTargets(n, claimed) {   // → [cp] of length ≤ n: curren
   const i = here ? order.indexOf(here) : -1;
   for (let k = 1; out.length < n && k <= order.length; k++) {
     const cp = order[(i + k + order.length) % order.length];
-    if (claimed.has(cp) || out.indexOf(cp) >= 0) continue;
+    if (cp === SPACE_CP || claimed.has(cp) || out.indexOf(cp) >= 0) continue;   // blank is a finished space: a photo reaches it only when it is open or named for it
     if (_letterIsEmpty(project.letters.find(x => x.codepoint === cp))) out.push(cp);
   }
   return out;
@@ -8857,7 +8914,7 @@ function cropSelectSVG(l) {
     h += `<path d="M${V.x} ${V.y}H${V.x+V.w}V${V.y+V.h}H${V.x}Z M${box.x} ${box.y}v${box.h}h${box.w}v${-box.h}Z" fill="rgba(13,18,32,0.45)" fill-rule="evenodd" pointer-events="none"/>`;
     h += `<rect x="${box.x}" y="${box.y}" width="${box.w}" height="${box.h}" fill="none" stroke="var(--gold)" stroke-width="2" pointer-events="none"/>`;
   }
-  const heb = (curKind === 'letter' ? '' : String.fromCodePoint(0x25CC)) + String.fromCodePoint(parseInt(l.codepoint,16));
+  const heb = (curKind === 'letter' ? '' : String.fromCodePoint(0x25CC)) + glyphShown(l.codepoint);
   h += `<text id="cropCaption" x="300" y="${cropCaptionY()}" text-anchor="middle" font-size="13" font-weight="700" fill="var(--navy)" style="paint-order:stroke;stroke:#fff;stroke-width:4px;" pointer-events="none">${esc(_pT('crop_select_caption', `Select area for ${l.name} ${heb} — drag a box around it`, { name: gName(l.name), glyph: heb }))}</text>`;
   return h;
 }
@@ -9755,7 +9812,7 @@ function importLetterOutline(l, font, scale) {
   l.contours = o.contours; l.curves = o.curves; l.handEdited = false;   // font's own Beziers preserved; a fresh import resets any prior hand-edits
   let adv = Math.round((glyph.advanceWidth || 0) * scale);
   if (!adv) { const em=effMetrics(); let mx=0, mn=1e9; o.contours.forEach(c=>c.points.forEach(p=>{mx=Math.max(mx,p[0]);mn=Math.min(mn,p[0]);})); adv = Math.round(mx + em.defaultRSB + Math.max(0, em.defaultLSB - mn)); }
-  l.advance = adv;
+  if (!isSpaceItem(l)) l.advance = adv;   // the space's width comes in as Word spacing, with the kerning and spacing
   return true;
 }
 /* How much of A-Z/a-z the source font actually covers. A Hebrew face carrying a stray Latin glyph or
@@ -10022,6 +10079,8 @@ async function applyFontImport(file, font, bytes, opts) {
       if (opts.outlines) impBareNote(bareSeeds, l, Object.keys(l.anchors || {}).filter(k => !(r && r.given.has(k))));   // fresh ink: every point the font did not give
       else if (r) impBareNote(bareSeeds, l, r.bare);
     });
+    // The space last, on its own: its outline comes with the letters', an ordinary blank one leaves it blank.
+    if (opts.outlines) { const sp = spaceItem(); if (sp) { delete sp.markAnchors; if (importLetterOutline(sp, font, scale)) { sp.lsb = null; sp.rsb = null; } else delete sp.slant; } }
     // English (Latin) letters — A-Z/a-z live in project.letters flagged .eng, deliberately kept out of
     // LETTERS (which is Hebrew-specific), so the pass above never reaches them. Without this the English
     // tab stays blank after an import and all 52 have to be drawn by hand — while OS/2 already advertises
@@ -10262,7 +10321,7 @@ async function applyFontImport(file, font, bytes, opts) {
         if (opts.kernSpacing) {
           const spGlyph = font.charToGlyph(' ');
           if (spGlyph && spGlyph.index !== 0 && Number.isFinite(spGlyph.advanceWidth) && spGlyph.advanceWidth > 0) {
-            fontSpacing().wordSpacing = Math.max(80, Math.min(600, Math.round(spGlyph.advanceWidth * scale)));
+            fontSpacing().wordSpacing = Math.max(WORD_SPACE_MIN, Math.min(WORD_SPACE_MAX, Math.round(spGlyph.advanceWidth * scale)));
           }
         }
       } catch (e) {}
@@ -10291,7 +10350,7 @@ async function applyFontImport(file, font, bytes, opts) {
         const kr = JSON.parse(pyodide.runPython('hfm_read_kern(hfm_anchor_b64, ' + KERN_IMPORT_CAP + ')'));
         if (kr.error) console.warn(kr.error);
         else if (kr.pairs && kr.pairs.length) {
-          const known = new Set(project.letters.map(l => l.codepoint));
+          const known = new Set(project.letters.map(l => l.codepoint).filter(c => c !== SPACE_CP));   // the space is never kerned
           const out = [];
           for (const p of kr.pairs) {
             const L = (p.left || []).filter(c => known.has(c)), R = (p.right || []).filter(c => known.has(c));
@@ -10308,7 +10367,7 @@ async function applyFontImport(file, font, bytes, opts) {
       try {
         const kp = font.kerningPairs || {}, keys = Object.keys(kp);
         if (keys.length) {
-          const known = new Set(project.letters.map(l => l.codepoint)), cpOf = {};
+          const known = new Set(project.letters.map(l => l.codepoint).filter(c => c !== SPACE_CP)), cpOf = {};
           for (let i = 0; i < font.glyphs.length; i++) {
             const g = font.glyphs.get(i);
             if (!g || !Number.isFinite(g.unicode)) continue;
@@ -10602,6 +10661,31 @@ function svgPathEnd(s) {                     // where a run of path data leaves 
   }
   return [x, y];
 }
+/* A subpath made only of straight lines, as its own corners — or null: one with a curve in it, or anything
+   this reading is not sure of, is measured by sampling as before. Sampling walks the perimeter in even
+   steps and lands on a corner only by chance, so a bar came in with its ends cut: up to a step (about 13
+   font units on a small drawing) short of the edge where it should meet the next letter's line. */
+function svgLinearPoints(d) {
+  const NUM = /[\s,]*([-+]?(?:\d*\.\d+|\d+\.?)(?:[eE][-+]?\d+)?)/y, CMD = /[\s,]*([MmLlHhVvZz])/y, pts = [];
+  let i = 0, cmd = '', x = 0, y = 0;
+  const take = re => { re.lastIndex = i; const r = re.exec(d); if (r) i = re.lastIndex; return r ? r[1] : null; };
+  for (;;) {
+    const c = take(CMD);
+    if (c) { if ((c === 'M' || c === 'm') !== !pts.length) return null; cmd = c; }
+    else if (/^[\s,]*$/.test(d.slice(i))) break;                          // the end
+    else if (!cmd) return null;
+    const k = cmd.toLowerCase(), rel = cmd === k;
+    if (k === 'z') { if (!/^[\s,]*$/.test(d.slice(i))) return null; break; }
+    const a = take(NUM), b = (k === 'h' || k === 'v') ? '0' : take(NUM); if (a == null || b == null) return null;
+    if (k === 'h') x = (rel ? x : 0) + +a; else if (k === 'v') y = (rel ? y : 0) + +a; else { x = (rel ? x : 0) + +a; y = (rel ? y : 0) + +b; }
+    if (k === 'm') cmd = rel ? 'l' : 'L';                                  // more pairs after a moveto are lines
+    const p = pts[pts.length - 1];
+    if (!p || p[0] !== x || p[1] !== y) pts.push([x, y]);
+    if (pts.length > 600) return null;                                     // the sampler's own ceiling
+  }
+  while (pts.length > 1 && pts[0][0] === pts[pts.length - 1][0] && pts[0][1] === pts[pts.length - 1][1]) pts.pop();
+  return pts.length >= 3 ? pts : null;
+}
 function rectToD(el) {
   const x = +el.getAttribute('x') || 0, y = +el.getAttribute('y') || 0, w = +el.getAttribute('width') || 0, h = +el.getAttribute('height') || 0;
   if (w <= 0 || h <= 0) return '';
@@ -10648,6 +10732,8 @@ function elementToLoops(el, rootScreenCTM, opts) {      // one renderable elemen
   dList.forEach(d => {
     if (!d) return;
     svgBudgetCheck(opts);
+    const line = svgLinearPoints(d);                                    // straight lines only → their exact corners
+    if (line) { loops.push(line.map(([x, y]) => ctm ? [ctm.a * x + ctm.c * y + ctm.e, ctm.b * x + ctm.d * y + ctm.f] : [x, y])); return; }
     const p = document.createElementNS(SVG_NS, 'path'); p.setAttribute('d', d);
     parent.appendChild(p);
     try {
@@ -10845,7 +10931,10 @@ function assignSvgContours(it, kind, contours, sheetId, cropRect) {
   delete it.slant;                                                // artwork from outside is as upright as it was drawn
   if (kind === 'letter') {
     const em = effMetrics(); let mx = 0; contours.forEach(c => c.points.forEach(p => { if (p[0] > mx) mx = p[0]; }));
-    it.advance = Math.round(mx + em.defaultRSB);
+    if (isSpaceItem(it)) {                                        // the width stays Word spacing's: the artwork goes to its middle
+      let mn = Infinity; contours.forEach(c => c.points.forEach(p => { if (p[0] < mn) mn = p[0]; }));
+      translateLetterX(it, (wordAdvance() - (mn + mx)) / 2);
+    } else it.advance = Math.round(mx + em.defaultRSB);
     it.lsb = null; it.rsb = null;                                 // a margin set by hand measured the old ink
     delete it.markAnchors;                                        // per-mark pins (the font import drops them with the outline too)
     it.anchors = null; seedAnchors(it);
@@ -10868,13 +10957,14 @@ async function uploadSvgForCurrent(file) {  // single-letter / per-mark SVG uplo
   udDo([Object.assign(itemScope(), { withSource: true, withDraw: true })], 'import SVG — ' + it.name, () => { assignSvgContours(it, kind, contours, null, null); });
   renderGrids(); renderStage(); renderControls();
   if (kind === 'letter') setWorkMode('anchors');   // land on Nikkud, bypassing Align/Trace
-  status(I18n.t('fontmaker.status.imported_svg', {name: gName(it.name)}) + (parsed.skipped ? ' ' + svgSkippedNote(parsed.skipped) : ''));
+  status(I18n.t('fontmaker.status.imported_svg', {name: gName(it.name)}) + (parsed.skipped ? ' ' + svgSkippedNote(parsed.skipped) : '') + spaceWidthNote(it));
 }
+function spaceWidthNote(it) { return isSpaceItem(it) ? ' ' + I18n.t('fontmaker.status.space_width_kept', { width: wordAdvance() }) : ''; }   // after artwork went into the space: its width did not move, and what does move it
 /* Auto-split a single combined SVG by element id / inkscape:label → glyph. */
 function buildSvgNameMap() {
   const map = {};
   const add = (key, cp) => { if (key) { const k = String(key).toLowerCase().trim(); if (k && !(k in map)) map[k] = cp; } };
-  LETTERS.forEach(L => {
+  LETTERS.concat(SPACE_META).forEach(L => {
     add('uni' + L.cp, L.cp); add('u' + L.cp, L.cp); add('glyph' + L.cp, L.cp); add('char' + L.cp, L.cp);
     add(String.fromCodePoint(parseInt(L.cp, 16)), L.cp);
     add(L.name.replace(/\s+/g, ''), L.cp); add(L.name.replace(/\s+/g, '-'), L.cp); add(L.name.replace(/\s+/g, '_'), L.cp);
@@ -10886,7 +10976,7 @@ function matchSvgEntryToCp(entry, nameMap) {
     const k = String(raw).toLowerCase().trim();
     if (nameMap[k]) return nameMap[k];
     const hex = k.match(/^(?:uni|u|glyph|char|cp|0x|u\+)?([0-9a-f]{4,6})$/);
-    if (hex) { const cp = hex[1].toUpperCase().padStart(4, '0'); if (LETTER_ORDER.includes(cp)) return cp; }
+    if (hex) { const cp = hex[1].toUpperCase().padStart(4, '0'); if (LETTER_ORDER.includes(cp) || cp === SPACE_CP) return cp; }
   }
   return null;
 }
@@ -11018,7 +11108,7 @@ function svgPasteBuild(st, fit, mode) {      // → { contours, inkL, inkR, tooB
   const inkW = bb.w * (span.top - span.bottom) / bb.h;
   // Centred: a replacement gets an advance of its own (ink + both default margins, the ink in the
   // middle); an added piece goes to the middle of the advance the letter already has.
-  const lsb = mode === 'add' ? Math.round((letterAdvance(l) - inkW) / 2) : Math.round((m.defaultLSB + m.defaultRSB) / 2);
+  const lsb = (mode === 'add' || isSpaceItem(l)) ? Math.round((letterAdvance(l) - inkW) / 2) : Math.round((m.defaultLSB + m.defaultRSB) / 2);
   const contours = svgLoopsToContours(st.parsed.loops, { span, lsb, shapeOf: mode === 'add' ? st.parsed.shapeOf : null });   // Add reads the artwork shape by shape (svgWindByShape); a replacement as the plain import does
   if (!contours) return null;
   let inkL = Infinity, inkR = -Infinity, far = 0;
@@ -11036,7 +11126,7 @@ function svgPasteDrawPreview(st) {           // a small picture of the result. N
   const n = v => Math.round(+v) || 0;
   const m = effMetrics(), band = glyphBand(st.cp), mode = svgPasteMode(), b = st.built;
   const old = (mode === 'add' && l.contours) ? l.contours : null;
-  const adv = n((b && mode !== 'add') ? b.inkL + b.inkR : letterAdvance(l));
+  const adv = n((b && mode !== 'add' && !isSpaceItem(l)) ? b.inkL + b.inkR : letterAdvance(l));
   let x0 = 0, x1 = adv, y0 = Math.min(n(m.descender), n(m.baseline)), y1 = Math.max(n(band.top), n(m.letterTop));
   const grow = cs => cs.forEach(c => c.points.forEach(p => { const x = n(p[0]), y = n(p[1]); if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }));
   if (b) grow(b.contours); if (old) grow(old);
@@ -11165,12 +11255,12 @@ function svgPasteCommit() {
 function svgPasteReplace(l, built) {          // ONE undo step that brings back the old outline, its photo or drawing, its anchors and its pins
   udDo([{ t: 'item', kind: 'letter', cp: l.codepoint, withSource: true, withDraw: true }], 'paste SVG — ' + l.name, () => {
     assignSvgContours(l, 'letter', built.contours, null, null);   // source.kind = 'svg', anchors re-seeded, and everything that described the old outline cleared — exactly as an SVG upload
-    l.advance = Math.round(built.inkL + built.inkR);              // the ink's left gap again on its right: centred
+    if (!isSpaceItem(l)) l.advance = Math.round(built.inkL + built.inkR);              // the ink's left gap again on its right: centred
   });
   _rawTrace = null;
   _setWorkMode('align');                      // Width & margins, with the "Imported from SVG" hint and Next: Nikkud. The unguarded form: there is no placement left to offer to save
   renderGrids();
-  status(I18n.t('fontmaker.status.svgpaste_done', { name: gName(l.name) }));
+  status(I18n.t('fontmaker.status.svgpaste_done', { name: gName(l.name) }) + spaceWidthNote(l));
 }
 /* Adding is a UNION: ink is only ever added. Fonts, and every stage here, fill by the nonzero rule.
    Each group is wound to one side: the letter's winding is zero or more everywhere (solids
@@ -12002,6 +12092,7 @@ function updateStepTicks() {
   const l = curLetter();
   setTick('tabAlign', isVectorGlyph(l) ? (l.contours ? 'done' : 'na') : (l.source && l.source.dataUrl ? 'done' : 'todo'));   // vector glyphs skip raster alignment, but the step still hosts Width/margins → 'done' once vectorized
   setTick('tabTrace', l.contours ? 'done' : 'todo');
+  if (isSpaceItem(l) && _letterIsEmpty(l)) { setTick('tabAlign', 'na'); setTick('tabTrace', 'na'); }   // a blank space owes nothing
   // Placement: the CONFIRMED flag is the done signal (carried-over + unconfirmed read as not-done).
   // English accents have no confirm flow → no tick; Cyrillic has no placement step at all.
   const placeState = (isEng(l.codepoint) || isCyr(l.codepoint) || isPhn(l.codepoint) || isAram(l.codepoint) || (isSmr(l.codepoint) && !(smrMarkBase(l) && smrMarksOn()))) ? null : (l.placementSaved ? 'done' : 'todo');   // a Samaritan letter's step counts while its family is on
@@ -12184,7 +12275,7 @@ function computeTemplateFit(l) {
   const fs = famFs != null ? famFs
     : Math.max(40, Math.min(1400, (fy(em.baseline) - fy(glyphBand(l.codepoint).top)) / (m.capRatio || 0.7)));   // per character, in its own band
   const inkWidthFont = (m.widthRatio * fs) / SC;                 // glyph ink width in font units
-  const advance = l.contours ? l.advance : Math.round(em.defaultLSB + inkWidthFont + em.defaultRSB);
+  const advance = (l.contours || isSpaceItem(l)) ? letterAdvance(l) : Math.round(em.defaultLSB + inkWidthFont + em.defaultRSB);
   const cx = fx(em.defaultLSB) - m.leftRatio * fs;              // seat the ink-left edge at the margin (x = LSB)
   return { fs, cx, advance };
 }
@@ -12352,7 +12443,7 @@ async function renderStage() {
       if (!metricAdjust) h += transformHandlesSVG(l);
     } else if (l.contours) {
       // vector glyph (font file OR imported SVG): outline already loaded, nothing to align
-      const cap = (l.source && l.source.kind === 'svg')
+      const cap = isSpaceItem(l) ? '' : (l.source && l.source.kind === 'svg')   // the space has no step 3
         ? _pT('align_imported_svg', 'Imported from SVG — set nikkud in step 3.')
         : _pT('align_loaded_font', 'Loaded from font — set nikkud in step 3.');
       h += `<path d="${contoursToPath(l.contours, l.curves)}" fill="${stageColors().ink}" fill-rule="nonzero"/>`;
@@ -14035,7 +14126,7 @@ function tabDrawCps(cat) {   // the ordered drawable code points of one picker t
   if (cat === 'samaritan') return SAMARITAN_CPS.filter(cp => (project.letters || []).some(x => x.codepoint === cp && x.smr));   // the 22 letters, then the three vowel letters, then the fifteen punctuation marks
   if (cat === 'wideforms') return mine(x => x.wideGlyph);
   if (cat === 'customglyphs') return mine(x => x.custom);
-  if (cat === 'punct') return LETTER_ORDER.filter(isP);
+  if (cat === 'punct') return punctRows().map(L => L.cp).filter(cp => cp !== SPACE_CP || spaceItem());
   return LETTER_ORDER.filter(cp => !isP(cp));   // 'letter'
 }
 function _drawCatOf(cp) {   // the tab a drawable code point cycles in — _selectItem's precedence, minus the detail of which tab surfaces a wide form
@@ -14055,7 +14146,7 @@ function drawAdvance() {   // next glyph in THIS tab still to draw
   const order = _drawCycleCps(); if (!order.length) return;
   const i = order.indexOf(curCp);
   for (let k = 1; k <= order.length; k++) {
-    const cp = order[(i + k + order.length) % order.length];
+    const cp = order[(i + k + order.length) % order.length]; if (cp === SPACE_CP) continue;   // blank is finished: Save & next never stops there by itself
     const t = project.letters.find(x => x.codepoint === cp);
     if (t && (!t.contours || isStockOutline(t))) { selectItem('letter', cp); return; }
   }
@@ -15993,7 +16084,7 @@ function renderNodeChrome() {   // pure sync — safe to call from any render pa
   if (curCp !== _nsGlyphKey) { _nsGlyphKey = curCp; nodeStatusCoords(null); }
   const g = document.getElementById('nsGlyph');
   const _noGlyphChar = isCustomCp(curCp) || !!wideGlyphItemFor(curCp);   // custom / converted-wide PUA codepoints render tofu
-  g.textContent = _noGlyphChar ? '' : String.fromCodePoint(parseInt(curCp, 16));
+  g.textContent = _noGlyphChar ? '' : glyphShown(curCp);
   g.style.fontFamily = project.template.font;
   document.getElementById('nsName').textContent = l ? (_noGlyphChar ? '' : ' · ') + l.name : '';
   document.getElementById('nsCp').textContent = _noGlyphChar ? '' : ' · U+' + String(curCp).toUpperCase();
@@ -16243,7 +16334,7 @@ function shapeInsert(box) {                      // one undo step: the letter be
   if (Math.max(Math.abs(box.x0), Math.abs(box.x1), Math.abs(box.y0), Math.abs(box.y1)) > GX_COORD_MAX) { status(I18n.t('fontmaker.status.shape_too_far')); return false; }
   const ct = { winding: hole ? 'ccw' : 'cw', dirSet: true, nodes: shapeNodes(kind, box.x0, box.y0, box.x1, box.y1, _shapeRadius) };
   if (hole) reverseNodeContour(ct);
-  const adv0 = (!l.contours && l.advance == null) ? Math.round(dispAdvance(l)) : null;   // a blank letter shows the reference glyph's width; keep it, or the width line jumps when the first shape lands
+  const adv0 = (!l.contours && l.advance == null && !isSpaceItem(l)) ? Math.round(dispAdvance(l)) : null;   // a blank letter shows the reference glyph's width; keep it, or the width line jumps when the first shape lands
   udDo([itemScope()], (hole ? 'add hole' : kind === 'rect' ? 'add rectangle' : kind === 'round' ? 'add rounded rectangle' : 'add ellipse') + ' — ' + l.name, () => {
     nodeKeepAll();                               // before the push: the letter's own direction is read without the shape (a big one would otherwise pass for its largest contour)
     nodeModel.contours.push(ct);
@@ -16969,7 +17060,7 @@ function nodeEditPanelHTML(l) {
   const segWhy = cnt >= 2 ? '' : ' ' + I18n.t('fontmaker.node_editor.seg_why');
   // glyph preview in the header — same guard as updateCurrentGlyphLabel (custom / converted-wide PUA codepoints render tofu)
   const glyph = (isCustomCp(curCp) || wideGlyphItemFor(curCp)) ? '' :
-    `<span class="npnl-glyph" style="font-family:${esc(project.template.font)};">${String.fromCodePoint(parseInt(curCp, 16))}</span> — `;
+    `<span class="npnl-glyph" style="font-family:${esc(project.template.font)};">${glyphShown(curCp)}</span> — `;
   const tip = _penMode
     ? I18n.t('fontmaker.node_editor.tip_pen')
     : _shapeTool
@@ -17130,7 +17221,7 @@ function finalizeFromRaw(l, rawLoops) {
     let { minX, maxX } = uprightExtent(l);   // un-leaned: a slanted letter traced again must keep its width, not gain its overhang
     const em = effMetrics();
     if (!isFinite(minX)) { minX = 0; maxX = em.letterTop*0.6; }
-    l.advance = Math.round(maxX + em.defaultRSB + Math.max(0, em.defaultLSB - minX));
+    if (!isSpaceItem(l)) l.advance = Math.round(maxX + em.defaultRSB + Math.max(0, em.defaultLSB - minX));
     if (!l.anchors && curKind === 'letter') seedAnchors(l);   // marks attach at origin, no base anchors
   } else {
     l.curves = null;                                            // no ink → drop any stale curves (mirror l.contours)
@@ -17159,7 +17250,7 @@ function finalizeWithOutline(l, outerRaw, ras) {
 }
 function updateTraceInfo(l) {
   const ti = document.getElementById('traceInfo');
-  if (ti) ti.textContent = l.contours ? _pT('trace_info', `${l.contours.length} contour(s) · adv ${l.advance}`, {count: l.contours.length, adv: l.advance}) : _pT('trace_info_no_ink', 'no ink detected');
+  if (ti) ti.textContent = l.contours ? _pT('trace_info', `${l.contours.length} contour(s) · adv ${letterAdvance(l)}`, {count: l.contours.length, adv: letterAdvance(l)}) : _pT('trace_info_no_ink', 'no ink detected');
 }
 function traceCurrent() {   // warn-first wraps udDo (never nests an async confirm inside it)
   if (curItem().handEdited) { askModal(I18n.t('fontmaker.modals.retrace_title'), I18n.t('fontmaker.modals.retrace_body', { keys: khTitle('undo') }), [{ label:I18n.t('fontmaker.modals.retrace'), onClick: _traceCurrentNow }, { label:I18n.t('fontmaker.modals.cancel'), cls:'ghost' }]); return; }
@@ -17314,6 +17405,7 @@ function glyphBBox(contours, topBandOnly, meta) {
   return { midX:(minX+maxX)/2, minY, maxY };
 }
 function seedAnchors(l, bare) {   // bare: the font import's own seed (markLandSeed)
+  if (isSpaceItem(l)) { l.anchors = null; return; }   // the space takes no marks
   const meta = letterMeta(l.codepoint);
   const lk = letterLeanK(l);   // a slanted letter is seeded on its upright shape, then the points are leaned with it
   // works even before tracing (so nikkud can be previewed on the reference glyph)
@@ -18601,10 +18693,14 @@ function boldGenLetter(l, d, keepHeight, land) {
     points: bgDedupe(r.pts.map(([x, y]) => [Math.round(x + dx), Math.round(mapY(y))])) }))
     .filter(c => c.points.length >= 3 && Math.abs(signedArea(c.points)) >= BG_MIN_AREA);
   if (!newContours.length) return { ok: false, warn: true, hadCurves: false };
+  if (isSpaceItem(l)) {   // thicker lines, but the same left and right edges: its width is Word spacing's, and ink grown past it would lie over the letters
+    const q = polysBounds(newContours.map(c => c.points)), f = q.maxX > q.minX ? preW / (q.maxX - q.minX) : 1;
+    newContours.forEach(c => { c.points = bgDedupe(c.points.map(([x, y]) => [Math.round(pre.minX + (x - q.minX) * f), y])); });
+  }
   l.contours = newContours;
   warn = warn || newContours.some(c => c.points.length <= 400 && contourSelfIntersects(c.points));
   const fin = polysBounds(newContours.map(c => c.points));
-  l.advance = Math.round(letterAdvance(l) + ((fin.maxX - fin.minX) - preW));
+  if (!isSpaceItem(l)) l.advance = Math.round(letterAdvance(l) + ((fin.maxX - fin.minX) - preW));
   l.lsb = null;                                               // position lives in the contours (as translateLetterX)
   // The points move by where their marks LAND (land — boldGenApply's markLandTable before and after the marks
   // are thickened, { keys: { key: [c, c2] }, pins: { cp: [c, c2] } }): a' = M(a + c) − c2, M this bbox remap —
@@ -18659,7 +18755,7 @@ function boldGenMarkCps() {
   if (project.font.trop.enabled) TROP_MARKS.forEach(t => out.push(['trop', t.cp]));
   return out;
 }
-function bgIsPunct(cp) { const L = LETTERS.find(x => x.cp === cp); return !!(L && L.cat === 'punct'); }
+function bgIsPunct(cp) { const L = cp === SPACE_CP ? SPACE_META : LETTERS.find(x => x.cp === cp); return !!(L && L.cat === 'punct'); }
 function boldGenPinLand(t, l) {   // { cp: [c, c] } — each pin's own mark's landing offset (t: markLandTable)
   const out = {};
   if (l.markAnchors) for (const cp in l.markAnchors) { const p = l.markAnchors[cp]; if (p) out[cp] = t.mark(l, catOfCp(cp), cp, p.key); }
@@ -18901,7 +18997,7 @@ function gxLetterPatch(l, spec, ctx) {   // PURE: one letter's new field values 
       out.off = gxTraceOff(l, e);
     }
   }
-  if (l.advance != null || (spec.setAdvance && spec.advance != null)) { const v = Math.max(0, spec.advance != null ? spec.advance : Math.round(l.advance * a)); out.set.advance = v; see(v); }   // setAdvance: a letter still on the default width gets its new one written
+  if (!isSpaceItem(l) && (l.advance != null || (spec.setAdvance && spec.advance != null))) { const v = Math.max(0, spec.advance != null ? spec.advance : Math.round(l.advance * a)); out.set.advance = v; see(v); }   // setAdvance: a letter still on the default width gets its new one written
   if (l.lsb != null && !spec.keepLsb) out.set.lsb = Math.max(0, Math.round(a * l.lsb + T[4]));
   if (l.rsb != null && !spec.keepRsb) out.set.rsb = Math.max(0, Math.round(l.rsb * a));
   // An anchor moves with where its marks LAND (ctx.land — gxPlan's markLandTable): a' = M(a + c) − c2, which
@@ -18972,8 +19068,15 @@ function gxLetterSet(set) {
   if (set.scope === 'tab') { const cps = new Set(tabDrawCps(set.cat)); return project.letters.filter(l => cps.has(l.codepoint)); }
   return project.letters.slice();   // every glyph set, shown or not — as Generate Bold: a tab turned on later must not be the old size
 }
-function gxSpec(op, l) {   // op.affine normalised → { T, advance, keepRsb } | null | 'mirror'
-  let s = op.affine(l);
+/* The space follows the letters' height and lean, but its WIDTH is Word spacing's: r = the new Word spacing ÷
+   the old one, so artwork that filled the space still fills it — whether or not the operation scales the
+   spacing — and its lines still meet the letters'. sy: the vertical factor. lk: what the letters' lean is
+   multiplied by per unit of the OLD height (a uniform resize: sy; a width change: its k), so a leaning
+   space keeps leaning exactly as the letters beside it do. An operation without a `space` rule (the slant)
+   treats it like any letter; one glyph changed on its own takes the plain map, and Word spacing stays. */
+function gxSpaceT(l, r, sy, lk) { const t = letterLeanK(l) * (lk - r), b = effMetrics().baseline; return { T: [r, t, 0, sy, -t * b, b * (1 - sy)] }; }
+function gxSpec(op, l, wr) {   // op.affine normalised → { T, advance, keepRsb } | null | 'mirror' (wr: the factor Word spacing takes, for the space)
+  let s = (op.space && isSpaceItem(l)) ? op.space(l, wr != null ? wr : 1) : op.affine(l);
   if (!s) return null;
   if (Array.isArray(s)) s = { T: s };
   if (!s.T || s.T.length !== 6 || !s.T.every(Number.isFinite)) return null;
@@ -19117,8 +19220,9 @@ function gxPlan(op, set) {
     lean: tn.markLean ? (tn.markLean[kind] || null) : undefined }));
   /* ── letters ── */
   const specs = {}, bare = new Set();
+  const wr = (plan.font.spacing && Number.isFinite(plan.font.spacing.wordSpacing)) ? plan.font.spacing.wordSpacing / wordAdvance() : 1;
   gxLetterSet(set).forEach(l => {
-    const spec = gxSpec(op, l);
+    const spec = gxSpec(op, l, wr);
     if (spec === 'mirror') { plan.refuse.mirror = true; return; }
     if (!spec) return;
     specs[l.codepoint] = spec;
@@ -19139,7 +19243,7 @@ function gxPlan(op, set) {
     const it = { l, set: r.set };
     // An operation may stamp a record on every letter it changes (the slant keeps each letter's lean):
     // a value is assigned, null removes the key — still nothing but assignments and deletes at commit.
-    const st = op.stamp ? op.stamp(l) : null;
+    const st = spec.stamp ? spec.stamp : op.stamp ? op.stamp(l) : null;
     if (st) Object.keys(st).forEach(key => { if (st[key] == null) { if (key in l) (it.del = it.del || []).push(key); } else r.set[key] = st[key]; });
     plan.items.push(it);
     if (r.set.contours) plan.count++;
@@ -19257,6 +19361,7 @@ function gxScaleOp(pct, o) {   // o: { scope, spacing, marks, name }
   const s = pct / 100, b = effMetrics().baseline, all = o.scope === 'all';
   return {
     label: o.scope === 'letter' ? 'scale letter to ' + pct + '% — ' + o.name : 'scale letters to ' + pct + '%',
+    space: (l, r) => o.scope === 'letter' ? gxSpaceT(l, s, s, s) : gxSpaceT(l, r, s, s),
     // From the baseline, so letters stay on the line. With spacing: from the glyph origin too, so the side
     // bearings scale with the ink. Without: the ink keeps its left edge and both bearings keep their width.
     affine(l) {
@@ -19379,7 +19484,7 @@ function gxwStem(rings) {
 function gxwCensus() {   // every drawn letter's own stem, each alphabet tab's median and the font's → { by: Map(letter → t | null), med: { tab: t }, all }
   const by = new Map(), tabs = {}, every = [];
   project.letters.forEach(l => {
-    if (!(l.contours && l.contours.length)) return;
+    if (isSpaceItem(l) || !(l.contours && l.contours.length)) return;
     const t = gxwStem(uprightContours(l).map(c => c.points)); by.set(l, t);
     if (t != null) { const cat = _drawCatOf(l.codepoint) || '?'; (tabs[cat] = tabs[cat] || []).push(t); every.push(t); }
   });
@@ -20235,6 +20340,14 @@ function gxWidthOp(pct, o) {
   };
   return {
     label: o.scope === 'letter' ? 'width ' + pct + '% — ' + o.name : 'letter width ' + pct + '%',
+    space(l, r) {   // never the stem step: a guideline is no stem. One tab leaves Word spacing alone, so it leaves the space alone
+      if (o.scope === 'tab') return null;
+      const f = o.scope === 'letter' ? s : r, lk = o.scope === 'letter' ? s : k;
+      if (f === 1 && !letterSlant(l)) return null;
+      const st = { slant: slantDegOf(slantTan(letterSlant(l)) * lk) || null };
+      if (l.photoSlant != null) st.photoSlant = slantDegOf(slantTan(photoLean(l)) * lk);
+      return Object.assign(gxSpaceT(l, f, 1, lk), { stamp: st });
+    },
     refuse: (stems && !(k >= 0.2)) ? 'narrow' : null,   // no upper bound: a factor above 2 is a letter whose ink is nearly all stem being widened — only its side spaces grow (a result out of range is the plan's own refusal)
     affine(l) {
       const has = !!(l.contours && l.contours.length), st = (stems && has) ? step(l) : null;
@@ -20268,7 +20381,7 @@ function gxWidthOp(pct, o) {
 }
 function gxwFirstK(set, s, cen) {   // the shapes' factor, first estimate: each letter gets about one stem's worth of width back per unit of squeeze
   let A = 0, G = 0;
-  gxLetterSet(set).forEach(l => { if (!(l.contours && l.contours.length)) return; A += letterAdvance(l); const t = gxwStemFor(cen, l); if (t != null) G += t; });
+  gxLetterSet(set).forEach(l => { if (isSpaceItem(l) || !(l.contours && l.contours.length)) return; A += letterAdvance(l); const t = gxwStemFor(cen, l); if (t != null) G += t; });
   return (A - G > 0) ? (s * A - G) / (A - G) : s;
 }
 /* The plan for a width change. With stems kept the shapes' factor k is not the typed one: restoring
@@ -20411,7 +20524,8 @@ function gxRowSVG(row, svgEl, box, lines) {   // one RTL pen-walk row — boldGe
 function saStrips() {   // the Before / After rows for the current choices — reads only
   const st = saState, cfg = SA_TOOLS[st.tool], scale = st.tool === 'scale', valid = st.val != null, val = valid ? st.val : cfg.neutral;
   const [op, set] = scaleAllArgs(), em = effMetrics(), s = scale ? val / 100 : 1, moved = scale && st.scope === 'all' && st.opt[0];
-  const pool = gxLetterSet(set).filter(l => l.contours && l.contours.length);
+  const inked = gxLetterSet(set).filter(l => l.contours && l.contours.length), noSpace = inked.filter(l => !isSpaceItem(l));
+  const pool = noSpace.length ? noSpace : inked;   // the space's lines beside five letters would only confuse the picture; on its own it is what is changing
   let pick = pool.filter(l => BG_PREVIEW_CPS.includes(l.codepoint));
   pool.forEach(l => { if (pick.length < 5 && !pick.includes(l) && !bgIsPunct(l.codepoint)) pick.push(l); });
   pool.forEach(l => { if (pick.length < 5 && !pick.includes(l)) pick.push(l); });
@@ -20534,7 +20648,7 @@ function renderSpacingPanelNow() {
     <div class="ctl-label" style="margin-bottom:6px;">${I18n.t('fontmaker.panels.spacing_title')}</div>
     <div class="sp-sliders">
     <div class="inline">${I18n.t('fontmaker.panels.letter_spacing')} <input type="range" min="-40" max="200" step="5" value="${esc(sp.letterSpacing)}" oninput="setLetterSpacing(this.value)" onchange="udBurstCommit();renderKernCommon()" aria-label="${esc(I18n.t('fontmaker.panels.letter_spacing'))}"> <span id="lsV" class="readout">${esc(sp.letterSpacing)}</span></div>
-    <div class="inline">${I18n.t('fontmaker.panels.word_spacing')} <input type="range" min="80" max="600" step="10" value="${esc(sp.wordSpacing)}" oninput="setWordSpacing(this.value)" onchange="udBurstCommit()" aria-label="${esc(I18n.t('fontmaker.panels.word_spacing'))}"> <span id="wsV" class="readout">${esc(sp.wordSpacing)}</span></div>
+    <div class="inline">${I18n.t('fontmaker.panels.word_spacing')} <input type="range" min="${WORD_SPACE_MIN}" max="${WORD_SPACE_MAX}" step="1" value="${esc(sp.wordSpacing)}" oninput="setWordSpacing(this.value)" onchange="udBurstCommit()" aria-label="${esc(I18n.t('fontmaker.panels.word_spacing'))}"> <span id="wsV" class="readout">${esc(sp.wordSpacing)}</span></div>
     <div class="hint" style="margin-top:-4px;">${I18n.t('fontmaker.panels.word_spacing_hint')}</div>
     <div class="inline">${I18n.t('fontmaker.panels.line_spacing')} <input type="range" min="0" max="500" step="10" value="${esc(sp.lineSpacing)}" oninput="setLineSpacing(this.value)" onchange="udBurstCommit()" aria-label="${esc(I18n.t('fontmaker.panels.line_spacing'))}"> <span id="lnV" class="readout">${esc(sp.lineSpacing)}</span></div>
     </div>
@@ -20560,7 +20674,12 @@ function renderSpacingPanelNow() {
   mountSamplePhrases();
 }
 function setLetterSpacing(v) { udBurstBegin([{t:'spacing'}], 'letter spacing'); fontSpacing().letterSpacing = Math.max(-40, Math.min(200, +v||0)); const s = document.getElementById('lsV'); if (s) s.textContent = fontSpacing().letterSpacing; renderSpacingPreview(); }
-function setWordSpacing(v)   { udBurstBegin([{t:'spacing'}], 'word spacing'); fontSpacing().wordSpacing   = Math.max(80,  Math.min(600, +v||0)); const s = document.getElementById('wsV'); if (s) s.textContent = fontSpacing().wordSpacing;   renderSpacingPreview(); }
+function setWordSpacing(v)   { udBurstBegin([{t:'spacing'}], 'word spacing'); writeWordSpacing(v); }
+function writeWordSpacing(v) {   // the ONE writer of the space's width: this slider, the Space tile's Width field and dot, and Fit width to artwork
+  fontSpacing().wordSpacing = Math.max(WORD_SPACE_MIN, Math.min(WORD_SPACE_MAX, Math.round(+v || 0)));
+  const s = document.getElementById('wsV'); if (s) s.textContent = fontSpacing().wordSpacing;
+  renderSpacingPreview();
+}
 function setLineSpacing(v)   { udBurstBegin([{t:'spacing'}], 'line spacing'); fontSpacing().lineSpacing   = Math.max(0,   Math.min(500, +v||0)); const s = document.getElementById('lnV'); if (s) s.textContent = fontSpacing().lineSpacing;   renderSpacingPreview(); }
 function setSpacingSample(v) { udBurstBegin([{t:'spacing'}], 'sample text'); fontSpacing().sample = v; renderSpacingPreview(); }   // preview-only re-render → caret stays put
 function insertSampleGlyph(cp) {   // append a custom glyph's char to the sample — PUA chars have no keyboard key
@@ -20764,7 +20883,10 @@ function spacingPreviewLayout() {   // shared by the big preview and the waterfa
       (base._markCps = base._markCps || []).push(mcp);  // collect; placed together once the cell's marks are known,
       continue;                                          // so a precomposed shin/sin + holam composes like the font in any typed order
     }
-    if (ch === ' ') { const w = wordAdvance(); total += w; cells.push({ type:'space', w }); base = null; continue; }
+    if (ch === ' ' || (c === 0xA0 && !(project.font.addCustomGlyphs && customBaseLetters().some(x => x.codepoint === '00A0')))) {   // U+00A0 is the same glyph in the font
+      const w = wordAdvance(), sp = spaceInk(); total += w;
+      cells.push({ type:'space', w, contours: sp && sp.contours, curves: sp && sp.curves }); base = null; continue;   // its ink is drawn; to the line order and the kerning it stays a space
+    }
     const cp = c.toString(16).toUpperCase().padStart(4,'0');
     const l = project.letters.find(x => x.codepoint === cp);
     const w = l ? effLetterAdvance(l) : effLetterAdvance(null);
@@ -20888,6 +21010,7 @@ function spacingLineSVG(L, yo) {
       }
       else body += `<rect x="${(pen+40).toFixed(0)}" y="${(yo-L.ascender+60).toFixed(0)}" width="${Math.max(20,c.w-80).toFixed(0)}" height="${(L.ascender-60).toFixed(0)}" rx="10" fill="none" stroke="currentColor" stroke-dasharray="7 6" opacity="0.3"/>`;
     }
+    else if (c.type === 'space' && c.contours) body += `<path d="${glyphPathAt(c.contours, pen, yo, c.curves)}" fill="currentColor"/>`;
     pen += c.w;
     const nx = order[vi+1];
     if (nx !== undefined && Math.abs(nx - ci) === 1) pen += L.gaps[Math.min(nx, ci)];   // open/close the kern before the next glyph (− tightens, + loosens)
@@ -20984,7 +21107,7 @@ function kernPairIndex(left, right) {
   const real = hits.filter(i => rows[i].value), last = left.length === 1 && right.length === 1;
   return last ? (real.length ? real[real.length - 1] : hits[hits.length - 1]) : (real.length ? real[0] : hits[0]);
 }
-function kernCpTraced(cp){ const l = project.letters.find(x => x.codepoint === cp); return !!(l && l.contours && l.contours.length); }
+function kernCpTraced(cp){ if (cp === SPACE_CP) return false; const l = project.letters.find(x => x.codepoint === cp); return !!(l && l.contours && l.contours.length); }
 function kernSideBuilt(cps){ return (cps||[]).some(kernCpTraced); }                 // ≥1 member traced (mirrors the export filter)
 function kernPairReason(k){                                                         // '' = will export; else why it won't
   if (!k || !k.value) return 'set a gap';
@@ -21393,6 +21516,7 @@ function kernOpticalGap(la, lb) {
    separate runs and applies nothing — a known limit, as are the Roman numerals (U+2160…) and the
    unassigned right-to-left code points, which Chromium never kerns at all. */
 function kernPairDir(aCp, bCp) {
+  if (aCp === SPACE_CP || bCp === SPACE_CP) return null;   // the space is never kerned
   const side = cp => { const k = cpBidiClass(cp); return k === BIDI_R ? 'rtl' : (k === BIDI_L || k === BIDI_EN) ? 'ltr' : ''; };
   const a = side(aCp), b = side(bCp);
   if (a && b && a !== b) return null;
@@ -21556,7 +21680,7 @@ function updateCurrentGlyphLabel() {   // persistent "Editing: <glyph> — <name
   // Only real letters get a glyph preview: a custom Private-Use codepoint renders a tofu box, and a
   // lone combining mark (nikkud/trop) renders as a floating diacritic — show the name only for those.
   if (curKind !== 'letter' || isCustomCp(curCp) || wideGlyphItemFor(curCp)) { el.innerHTML = window.I18n ? I18n.t('fontmaker.workspace.editing', {name: name}) : ('Editing: ' + name); return; }
-  const glyph = `<span class="wc-glyph" style="font-family:${esc(project.template.font)};">${String.fromCodePoint(parseInt(curCp,16))}</span>`;
+  const glyph = `<span class="wc-glyph" style="font-family:${esc(project.template.font)};">${glyphShown(curCp)}</span>`;
   el.innerHTML = window.I18n ? I18n.t('fontmaker.workspace.editing_glyph', {glyph: glyph, name: name}) : ('Editing: ' + glyph + ' — ' + name);
 }
 function updateNodeEditToggle() {   // one persistent Edit points ⇄ Done editing toggle in the work-tabs header (same spot in both modes)
@@ -21832,7 +21956,7 @@ function renderTraceLeft(L, l) {
         <button class="ctl-btn" data-fk="tr:clear" onclick="clearTrace()">${I18n.t('fontmaker.panels.clear')}</button>
         <button class="ctl-btn hi-btn" data-fk="cp:outline" onclick="openCopyOutline()" title="${esc(I18n.t('fontmaker.panels.copy_outline_title'))}">${ICON_COPY_SM}${I18n.t('fontmaker.panels.copy_outline')}</button>
       <button class="ctl-btn" data-fk="svg:code" onclick="openSvgPasteCode()" title="${esc(I18n.t('fontmaker.panels.paste_svg_code_title', {keys: khTitle('paste')}))}">${I18n.t('fontmaker.panels.paste_svg_code')}</button>
-        <span id="traceInfo" class="readout">${ l.contours ? _pT('trace_info', `${l.contours.length} contour(s) · adv ${esc(l.advance)}`, {count: l.contours.length, adv: esc(l.advance)}) : _pT('trace_info_no_ink', 'no ink detected') }</span>
+        <span id="traceInfo" class="readout">${ l.contours ? _pT('trace_info', `${l.contours.length} contour(s) · adv ${esc(letterAdvance(l))}`, {count: l.contours.length, adv: esc(letterAdvance(l))}) : _pT('trace_info_no_ink', 'no ink detected') }</span>
       </div>`;
     return;
   }
@@ -21858,7 +21982,7 @@ function renderTraceLeft(L, l) {
       ${ l.contours ? '' : `<button class="ctl-btn hi-btn" onclick="drawWithPen()" title="${esc(I18n.t('fontmaker.panels.draw_pen_title2'))}">${ICON_PENCIL_SM}${I18n.t('fontmaker.panels.draw_pen')}</button><button class="ctl-btn" onclick="buildWithShapes(event)" title="${esc(I18n.t('fontmaker.panels.build_shapes_title'))}">${I18n.t('fontmaker.panels.build_shapes')}</button>` }
       <button class="ctl-btn hi-btn" data-fk="cp:outline" onclick="openCopyOutline()" title="${esc(I18n.t('fontmaker.panels.copy_outline_title'))}">${ICON_COPY_SM}${I18n.t('fontmaker.panels.copy_outline')}</button>
       <button class="ctl-btn" data-fk="svg:code" onclick="openSvgPasteCode()" title="${esc(I18n.t('fontmaker.panels.paste_svg_code_title', {keys: khTitle('paste')}))}">${I18n.t('fontmaker.panels.paste_svg_code')}</button>
-      <span id="traceInfo" class="readout">${ l.contours ? _pT('trace_info', `${l.contours.length} contour(s) · adv ${esc(l.advance)}`, {count: l.contours.length, adv: esc(l.advance)}) : _pT('trace_info_no_ink', 'no ink detected') }</span>
+      <span id="traceInfo" class="readout">${ l.contours ? _pT('trace_info', `${l.contours.length} contour(s) · adv ${esc(letterAdvance(l))}`, {count: l.contours.length, adv: esc(letterAdvance(l))}) : _pT('trace_info_no_ink', 'no ink detected') }</span>
     </div>
     <div class="hint">${_pT('trace_hint', 'Lower <b>threshold</b> captures lighter ink; higher <b>detail</b> hugs the ink more closely (more nodes). <b>Corners</b> sets how sharp a turn must be to stay a crisp corner — slide right to round more of them into smooth curves. Counters (ס, ם, ע) punch out automatically. Turn on <b>Outline only</b> for hollow “bubble” letters — <b>line weight</b> sets the ring thickness.')}</div>`;
 }
@@ -23405,6 +23529,7 @@ function fontInkBounds() {
     const l = project.letters.find(x => x.codepoint === M.cp);
     if (letterShips(M, l)) upd(polysBounds(l.contours.map(c => c.points)));
   });
+  { const sp = spaceInk(); if (sp) upd(polysBounds(sp.contours.map(c => c.points))); }   // the space's artwork ships whatever the switches say
   if (project.font.addCustomGlyphs) customBaseLetters().forEach(l => {
     if (l.contours && l.contours.length) upd(polysBounds(l.contours.map(c => c.points)));
   });
@@ -23747,7 +23872,7 @@ function slantDegOf(t) { const d = Math.round(Math.atan(t) * 1800 / Math.PI) / 1
 function slantCompose(a, b) { return slantDegOf(slantTan(a) + slantTan(b)); }   // two shears in a row add their tangents, not their angles
 function fontSlantInfo() {   // → { lean, n (drawn letters), differ (how many do not have that lean) }
   const tally = new Map(); let n = 0;
-  ((project && project.letters) || []).forEach(l => { if (!(l.contours && l.contours.length)) return; n++; const v = letterSlant(l); tally.set(v, (tally.get(v) || 0) + 1); });
+  ((project && project.letters) || []).forEach(l => { if (isSpaceItem(l) || !(l.contours && l.contours.length)) return; n++; const v = letterSlant(l); tally.set(v, (tally.get(v) || 0) + 1); });
   let lean = 0, best = 0;
   tally.forEach((c, v) => { if (c > best || (c === best && Math.abs(v) > Math.abs(lean))) { best = c; lean = v; } });
   return { lean, n, differ: n - best };
@@ -23828,8 +23953,13 @@ function buildFontSpec() {
 
   // .notdef: simple box
   glyphs['.notdef'] = { contours: [ rectPts(60,0,460,700) ], advance: 540 };
-  // space (U+0020) — without a real space glyph, words render with no gaps
+  // space (U+0020) — without a real space glyph, words render with no gaps. Its width is Word spacing;
+  // blank unless the Space tile carries artwork, and then the outline joins this same glyph (never a
+  // second one, never kerned or given anchors: it stays out of baseGlyphNames).
   glyphs['space'] = { contours: [], advance: wordAdvance() };
+  { const sp = spaceInk(); if (sp) {
+      Object.assign(glyphs['space'], { contours: sp.contours.map(c => c.points), lsb: (sp.lsb != null ? sp.lsb : null) });
+      if (sp.curves && sp.curves.length === sp.contours.length) glyphs['space'].curves = sp.curves; } }
   glyphOrder.push('space'); cmap[0x20] = 'space';
   cmap[0xA0] = 'space';   // NBSP — word processors insert it constantly, and a font without it falls back to another face mid-line; same width as space (many-to-one cmap is fine in TTF and UFO alike)
 
@@ -26038,7 +26168,8 @@ async function doExport(fmt) {
     if (res.error) { status(''); _setVersion(_prevVersion); askModal(I18n.t('fontmaker.modals.build_fail_title'), '<span class="warn">'+res.error+'</span>', [{label:I18n.t('fontmaker.modals.ok')}]); return; }
     // Glyphs whose curves couldn't convert to quadratics shipped faceted (straight edges) — map their
     // internal names to the visible Hebrew characters via the spec cmap so the success screen can warn.
-    const _n2c = {}; for (const cp in spec.cmap) _n2c[spec.cmap[cp]] = String.fromCodePoint(+cp);   // many-to-one entries (space/NBSP) keep the last codepoint — harmless: an empty-contour glyph can never fall back
+    const _n2c = {}; for (const cp in spec.cmap) _n2c[spec.cmap[cp]] = String.fromCodePoint(+cp);   // of many-to-one entries the last code point wins
+    _n2c['space'] = gName(SPACE_META.name);   // the space can carry curves, so it can fall back too — and its own character would be an invisible name
     window._lastFellBack = (res.fellBack || []).map(n => _n2c[n] || n);
     const bytes = b64ToBytes(res.ttf_b64);
     fmBuildKeep(bytes, _gen);
@@ -29103,6 +29234,10 @@ function migrateProject(data) {
   Object.keys(byCp).forEach(cp => {
     const l = byCp[cp]; if (!l.custom) return;
     const meta = letterMeta(cp); if (!meta) return;                                   // a free code point: stays a custom glyph
+    if (cp === SPACE_CP && l.contours && l.contours.length && l.advance != null && _isObj(data.font) && data.font.addCustomGlyphs) {   // a custom glyph once added at the space: its exported width becomes Word spacing
+      if (!_isObj(data.font.spacing)) data.font.spacing = {};
+      data.font.spacing.wordSpacing = Math.max(WORD_SPACE_MIN, Math.min(WORD_SPACE_MAX, Math.round(l.advance + (+data.font.spacing.letterSpacing || 0))));
+    }
     delete l.custom; l.name = meta.name;
     const f = isEng(cp) ? 'eng' : isCyr(cp) ? 'cyr' : isPhn(cp) ? 'phn' : isAram(cp) ? 'aram' : isSmr(cp) ? 'smr' : null;
     if (f) { l[f] = true; if (meta.case) l.case = meta.case; else delete l.case; }   // a set's item carries its flag (and case)
@@ -29140,9 +29275,13 @@ function migrateProject(data) {
   // above, so preserve any beyond the standard 27.
   // .eng used to be dropped here and re-seeded BLANK by ensureEnglishSeeded below, which silently
   // destroyed traced/imported Latin on every save→reload and autosave restore.
+  // The space comes through the same pass: every project has one (a file from before the tile gets a blank one).
   { const stdCps = new Set(LETTERS.map(L => L.cp));
+    const sp = byCp[SPACE_CP] || (byCp[SPACE_CP] = blankLetter(SPACE_META));
+    ['custom', 'eng', 'cyr', 'phn', 'aram', 'smr', 'wideGlyph', 'case', 'markAnchors', 'space'].forEach(k => delete sp[k]);
+    Object.assign(sp, { name: SPACE_META.name, advance: null, anchors: null, savedAnchors: null, placementSaved: false, placementInherited: false, markShapes: {} });
     Object.values(byCp).forEach(l => {
-      if (!l || !(l.custom || l.eng || l.cyr || l.phn || l.aram || l.smr || l.wideGlyph) || stdCps.has(l.codepoint)) return;
+      if (!l || !(isSpaceItem(l) || l.custom || l.eng || l.cyr || l.phn || l.aram || l.smr || l.wideGlyph) || stdCps.has(l.codepoint)) return;
       if (l.custom && !customCpOk(l.codepoint)) return;   // a custom glyph at a code point addCustomGlyph could not have made: its cp reaches markup
       l.source = l.source || { kind: data.inputMode || 'single', dataUrl: null, cropRect: null, sheetId: null };
       if (l.source.sheetId === undefined) l.source.sheetId = null;
@@ -30149,7 +30288,7 @@ function openCopyOutline(){
   let first = true;
   sources.forEach(L => {
     const lab = document.createElement('label'); lab.className = 'chk'; lab.style.cssText = 'font-size:0.84rem;';
-    lab.innerHTML = `<input type="radio" name="copyOutlineSrc" class="co-cp" value="${esc(L.codepoint)}"${first?' checked':''}> <span style="font-family:${esc(project.template.font)};font-size:1.1rem;">${String.fromCodePoint(parseInt(L.codepoint,16))}</span> ${esc(gName(L.name))}`;
+    lab.innerHTML = `<input type="radio" name="copyOutlineSrc" class="co-cp" value="${esc(L.codepoint)}"${first?' checked':''}> <span style="font-family:${esc(project.template.font)};font-size:1.1rem;">${glyphShown(L.codepoint)}</span> ${esc(gName(L.name))}`;
     host.appendChild(lab); first = false;
   });
   const w = document.getElementById('copyOutlineWidth'); if (w) w.checked = false;
@@ -30179,7 +30318,7 @@ function copyOutlineDo(){
       t.transform = src.transform.slice();
       t.flattenLighting = false; t.binThreshold = 128; t.thresholdUserSet = true; t.invert = false;   // same synthetic-raster settings as a draw commit
     }
-    if (alsoWidth) { t.advance = src.advance; t.lsb = src.lsb; t.rsb = src.rsb; }   // otherwise keep the target's own metrics
+    if (alsoWidth && !isSpaceItem(t)) { t.advance = isSpaceItem(src) ? letterAdvance(src) : src.advance; t.lsb = src.lsb; t.rsb = src.rsb; }   // otherwise keep the target's own metrics
     if (!t.anchors) seedAnchors(t);                // keep existing placement if any; else seed from the new shape
     renderGrids(); renderStage(); renderControls();
   });
