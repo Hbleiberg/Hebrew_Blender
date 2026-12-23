@@ -5,6 +5,15 @@
 > by `scripts/compact-ledger.mjs`; they are records, not open work. Full history: `docs/IMPROVEMENT_ARCHIVE.md`.
 
 
+## S835 (2026-12-23) — pass M on `letter_learner.html` + `parsha_emojis.html` (S773 → S835): FOUND 1, FIXED 1; the stale probes corrected
+
+- [ ] P4 (**NEW S835 Pass M — receipts**) | letter_learner.html, parsha_emojis.html |
+  - **Harness `m835/m.mjs` (scratchpad):** 6 cells a page (1280 EN light, 1280 HE light, 800 HE dark, 800 EN dark, iPhone 13 EN light and HE dark), real UI fonts, 138 shots: 0 page errors, 0 sideways overflow, 0 clipped controls. Census of 3 letter + 3 vowel cards in Hebrew: only the FIGCAPTION took the wrong direction; the bracketed transliterations are right.
+  - **Seen, not filed (older, P4 at most):** unticked native checkboxes and radios are bright white in dark mode; Parsha Emojis' phone header puts the Dark button on a row of its own.
+  - **S659 is not a page fault:** at 430–447px under touch the one item past the edge is the decorative crack `.kin-hp2` (6px, clipped; the document does not scroll). In the fallback fonts alone EN at 461px runs 4.8px over; the real fonts decide.
+  - **S803's cause:** at 800 HE dark the stored tops were 225 (5:25) and 222 (5:26) while the live ones were 78 and 210: an IntersectionObserver entry's rectangle is as old as its last callback, so tops from two callbacks are never comparable during a scroll.
+  - **The ten stale probes, what had moved:** S565 / S624 / S631 / S635 / S636 read the lists from before the shared class roster (a student's Print choice now follows the student through a corrected name; a row with only an extra line is no student; the copy-a-class box is gone); S573 ignored a translucent bar's alpha; S574 counted the logo as a control, and the tagline now takes two lines beside it (header up to 130px); S639 counted a versioned picture; S658 missed open `<h3>` questions; S692 fixed the count at 14.
+
 ## S834 (2026-12-18) — pass H on `hebrew_blend_generator.html` (S772 → S834): FOUND 7 + 1 seed, 4 fixes; standing arm R's runner and its first full run (227 probes: 12 fail — 2 look like the page, 10 are stale)
 
 - [ ] P4 (**NEW S834 Pass H — the lesson and its receipts, so the next generator H walks something else**) | hebrew_blend_generator.html |

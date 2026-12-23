@@ -103171,3 +103171,39 @@ _(prior)_ **Next session (S833):** **Branch `claude/stoic-thompson-1lb1jr` (S831
 ### from Done
 
 - [x] 2026-12-11 | e00b7ecc | letter_learner.html, scripts/loop/probes/S830-letter-learner-portrait-sheet-keeps-its-letter.mjs | **P2 (NEW S830 G) a portrait coloring sheet keeps its letter with the sizes turned up** (the middle row got nothing at 150%: the sheet printed without its letter) | probe 62 / 0 (before 50 / 12); 7,936 layouts: 7,412 identical, letter under 18cqmin 492 → 0
+
+_(resolved S835)_ (was) P2 (**NEW S834 arm R — probe S659, the same on main**) | index.html | **On a touch device 440–447px wide the header reaches 6px past the screen** (EN and HE, signed out and in). | found S834
+
+_(resolved S835)_ (was) P2 (**NEW S834 arm R — probe S803, the same on main**) | torah_trainer.html | **At 800px in Hebrew, with motion, an aliyah chip's jump lights chip 7 but the reading label says 5:26.** | found S834
+
+_(resolved S835)_ (was) P3 (**NEW S834 arm R — loop-findings S834**) | scripts/loop/probes | **Ten fix probes are stale, their pages moved on: S692, S658, S639, S574, S573, S565, S631, S624, S635, S636** — re-true or retire each, first asking whether what it guarded still holds. | found S834
+
+_(resolved S835)_ (was) P3 (**NEW S834 H — as S779's `rwSheetTitle`**) | hebrew_blend_generator.html | **A Name the Letter sheet is headed "Hebrew Blends"** (its own title shows only with the Title box emptied; Tracing likewise). | found S834
+
+_(prior)_ M aesthetics (one tool): 2026-12-11 (**S829 — `classroom_dashboard.html` (S769 → S829)**: `m829/shots.mjs` × 6 cells, 303 shots; 0 page errors, 0 sideways overflow. **FOUND 8, FIXED 3**; 3 P4 queued. S818: …[full text: IMPROVEMENT_ARCHIVE.md]
+
+_(prior)_ **Next session (S835):** **Branch `claude/zealous-thompson-fzlyrt` (S833 + S834, draft PR): open → continue; merged → fresh branch off `origin/main`.** `sw.js` **v1720**, FM **6.1**, corpus ?v=**13** (emoji ?v=3, adult file ?v=2, dictionary-only file ?v=1), catalog ?v=**9**. ⚑ drift: main=c9e5177 sw=v1720 fm=6.1 migration=0014_saves_tool_tefillah_trainer.sql live=yes functions=eb3e7ad sdk=2.116.0 config=58edf33 keepalive=aed4e7b ⚑ Stalest next (coverage): M letter_learner + parsha_emojis (S773); C the same two (S774); the oldest suite pass is E (S775). ⚑ Background `node scripts/loop/regress.mjs` at session start (2 min). Its first full run left two P2s that outrank the pass (probes S659 and S803) and ten stale probes (one P3). ⚑ A fresh clone is shallow: `git fetch --unshallow origin` first. ⚑ Queue after those: the generator's four S834 leftovers, the S823 P3, the S829 Volume-row 1px (measure with the drawer open), the S830 P4. ⚑ Awaiting: S834 (gate 2), S831, S827, S681, S662, S653, S652.
+
+
+<!-- archived by compact-ledger at the S836 boundary, 2026-12-23 -->
+## Compaction (S836, 2026-12-23) — moved verbatim from the live ledger
+
+### from Done
+
+- [x] 2026-12-23 | 7665b1c2 | scripts/loop/probes (11 files) | **P2 S659 + P3 the ten stale probes of S834: corrected; every guarded behaviour still holds.** S659 was the clipped decorative crack (`.kin-hp2`), not a page fault. | each passes and fails on a planted fault (S639 by its `--control`)
+
+- [x] 2026-12-23 | 29993cd3 | Hebrew_Font_Maker.html | **(maintainer-asked, outside the loop) Font Maker 6.2: the space glyph can carry artwork.** | smoke-fontmaker
+
+- [x] 2026-12-18 | (maintainer-asked fix) | js/ivrit-account.js, scripts/check-email-dns.mjs | **Sign-in code step: the address, *Use a different email*, *Send again* after 60 s, a spam / school-IT hint, a send-failure message, no code length named; a DNS check for Resend; the SMTP / DNS switch is the maintainer's (README step 4).** | smoke-account 134 / 134
+
+- [x] 2026-12-11 | (S830 close-out) | branch/deploy note | **S830 = G on `letter_learner.html` (S770 → S830): FOUND 2, FIXED 2; + two queued dashboard P4s.** PR #447 continued. Drift: nothing moved. `sw.js` v1689 → v1693. Gates: none. Close-out clean. Maintainer: merge PR #447, confirm the Pages run.
+
+- [x] 2026-12-11 | 423c1084 | letter_learner.html, scripts/loop/probes/S830-letter-learner-card-prints-on-one-sheet.mjs | **P3 (NEW S830 G) a cursive Final Mem / Final Nun card prints on one sheet of Letter paper** (990px of 979 → 950) | probe 18 / 0 (before 16 / 2); 2,144 PDFs: 0 multi-page, dark = light
+
+### from Per-session log (one line per session)
+
+- 2026-12-03 | **S814** | iters: 1 | tools: none | patterns fixed: none | pass run: D (tefillah, then chrome; FOUND 0 + 0) | gates: none
+
+### from Tool coverage (last-touched date per tool)
+
+- **Snapshot S835 (2026-12-23):** letter_learner, hebrew_blend_generator, torah_trainer, scripts/loop (pass M on letter_learner + parsha_emojis: FOUND 1) · S834: hebrew_blend_generator ×2, tefillah_trainer, scripts/loop (pass H on hebrew_blend_generator: FOUND 7 + 1 seed) · S833: name_tags, the holiday-icons block (classroom_dashboard, holiday_guide, parsha_emojis, torah_trainer, holidays/) (pass P on sefaria_enhancement_suite + parsha_emojis + name_tags: FOUND 0) · S832: hebrew_dictionary, trope_review, scripts/compact-ledger.mjs · S831: classroom_dashboard, reading_assignments · S830: letter_learner, classroom_dashboard · S829: js/ivrit-classes.js, …[full text: IMPROVEMENT_ARCHIVE.md]

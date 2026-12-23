@@ -305,6 +305,10 @@ setting travels as `showNameDate` (getSettings → presets, the remembered setup
 cloud row) and is a `LIVE_PRESENTATION_KEYS` member (same items, no reshuffle); a blob without the key
 leaves the line on.
 
+**The sheet's heading** (`rwSheetTitle(fallback)`): while the Title box still holds its default ("Hebrew Blends"), a
+Real Words, Name the Letter or Tracing sheet prints its own name instead, on the student sheet, the answer key and the
+QR key alike; a title the teacher typed prints as typed, and a blend sheet keeps the default.
+
 ---
 
 ## Word source — the imported list and "⭑ Save as Word List"

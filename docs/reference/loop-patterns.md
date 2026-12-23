@@ -1112,7 +1112,8 @@
 - **Record (S554):** NEW — found by M's RTL-prose arm on the Font Maker's Hebrew help (5 of the 37 mixed Hebrew-and-Latin blocks across its 14 tabs); the static sweep then found 4 more in 3 other tools; all 9 FIXED, 0 open; the plant fires; the runtime arm reads 0 of 37 blocks after the fix.
 
 ## `pinned-english-prose-in-rtl-paragraph`
-- **Status:** ACTIVE · **Owner:** M · **Consequence:** normal · **Last:** S584 · **Streak:** 7 · **Detector:** recipe
+- **Status:** ACTIVE · **Owner:** M · **Consequence:** normal · **Last:** S835 · **Streak:** 0 · **Detector:** recipe
+- **Record (S835):** letter_learner FIXED `521d5d52`: a card's English memory sentence is a script-built `<figcaption>` with no direction, so it took the Hebrew page's ("!from the sky"; 15 of 31 letter cards). S773's M missed it: read the cards one by one, not the first. parsha_emojis clean.
 - **Record (S584):** atlas clean: HE × Grid/Stacked × light/dark — 0 pinned English phrases ending their RTL block (the sources list is its own LTR block).
 - **Record (S574):** generator clean: HE × 9 views (top, panels, both tour ends, Quick start, the footer, Self-Check, bingo, Real Words): 887 mixed blocks, 0 stranded periods; a pinned `roster.csv.` plant fired in every view (`m574/rtl.mjs`).
 - **Record (S568):** torah clean: HE × 17 views (the drawer's 7 tabs, 7 tour steps, the emojis dialog, the footer): the one hit is the footer's licence list ending a Hebrew sentence (its period is the sentence's); a planted English sentence in an RTL paragraph fired.
