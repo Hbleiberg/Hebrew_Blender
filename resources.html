@@ -148,7 +148,7 @@ html[lang="he"] footer [style*="letter-spacing:0.08em"] { letter-spacing: normal
   header{flex-wrap:wrap;row-gap:8px;}
   header > .brand-lockup + *{flex-basis:calc(100% - var(--bl-row));}
 }
-/* ═══ header-icons CSS ═══ shared block, byte-identical on: index, hebrew_blend_generator, hebrew_dictionary, classroom_dashboard, flash_cards, torah_trainer, trope_tutor, Hebrew_Font_Maker, resources, contact, privacy, terms, account, 404, letter_learner, parsha_emojis, name_tags, trope_atlas, letter_discrimination, reading_assignments, holiday_guide, tefillah_trainer, sefaria_enhancement_suite, tzviscript_family, the generated parsha/ pages (copied from parsha_emojis by scripts/build-parsha-pages.mjs), the generated holidays/ pages (copied from holiday_guide by scripts/build-holiday-pages.mjs) and the generated jewish-coloring-pages (copied from parsha_emojis by scripts/build-coloring-hub.mjs) (docs/reference/shared-components.md → Header icons).
+/* ═══ header-icons CSS ═══ shared block, byte-identical on: index, hebrew_blend_generator, hebrew_dictionary, classroom_dashboard, flash_cards, torah_trainer, trope_tutor, Hebrew_Font_Maker, resources, contact, privacy, terms, account, 404, letter_learner, parsha_emojis, name_tags, trope_atlas, letter_discrimination, reading_assignments, holiday_guide, tefillah_trainer, sefaria_enhancement_suite, tzviscript_family, akoderf_family, the generated parsha/ pages (copied from parsha_emojis by scripts/build-parsha-pages.mjs), the generated holidays/ pages (copied from holiday_guide by scripts/build-holiday-pages.mjs) and the generated jewish-coloring-pages (copied from parsha_emojis by scripts/build-coloring-hub.mjs) (docs/reference/shared-components.md → Header icons).
    The header controls and the in-page control buttons (play, pause, stop, reset, retry, loop, sound) carry inline
    SVGs from one shared set (.hi-*); ink is currentColor, so each button's own colour applies. .hi-sm is the 13px
    size the tiny settings buttons take, .hi-btn lines an icon up with its label inside a button.
@@ -598,7 +598,7 @@ body.dark .fp-no{color:#e06b5b;}
 
 /* The family card: every variant drawn, on two columns of the grid where there are two. */
 .family-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px;}
-@media(min-width:700px){.family-card{grid-column:span 2;}.family-grid{grid-template-columns:repeat(4,minmax(0,1fr));}}
+@media(min-width:700px){.family-wide{grid-column:span 2;}.family-wide .family-grid{grid-template-columns:repeat(4,minmax(0,1fr));}}
 .family-item{display:flex;flex-direction:column;align-items:center;}
 .family-sample{font-size:2rem;line-height:1.6;white-space:nowrap;}
 .family-label{font-size:0.74rem;color:var(--muted);}
@@ -1879,11 +1879,11 @@ function initTestPhrases() {
    Download ships a .zip bundling the font + a LICENSE.txt generated from the
    entry's `license` (CC0 fully supported); add `madeWithIvritSuite:true` to
    include the "Made with IvritSuite.com" attribution line in that notice. ── */
-/* An entry with `href` is a family with a page of its own: one wide card that draws every variant and links there
+/* An entry with `href` is a family with a page of its own: one card that draws every variant (a wide one past two) and links there
    instead of opening the preview (so the preview's stepper skips it: previewableFonts). */
 const FONTS = [
   {
-    name: 'TzviScript Family (Block)', nameKey: 'tzviscript.name', href: 'tzviscript_family.html',
+    name: 'TzviScript Family (Block)', nameKey: 'tzviscript.name', openKey: 'tzviscript.card.open', href: 'tzviscript_family.html',
     author: 'Harrison Bleiberg', type: 'block', nikkud: true, trop: true, license: 'OFL',
     variants: [
       { label: 'Solid',             family: 'TzviBlock Solid',        file: 'fonts/tzviscript-block/TzviScript-Block-Solid.woff2' },
@@ -1910,16 +1910,12 @@ const FONTS = [
     madeWithIvritSuite: true
   },
   {
-    name: 'Akoderf', family: 'Akoderf',
-    author: 'Cantor Yakov Hadash', authorUrl: 'https://cantoryakov.com/',
-    type: 'block', nikkud: true, trop: false, license: 'OFL',
-    file: 'fonts/Akoderf-Regular.ttf', licenseFile: 'fonts/Akoderf-LICENSE.txt'
-  },
-  {
-    name: 'Akoderf Bold', family: 'Akoderf Bold',
-    author: 'Cantor Yakov Hadash', authorUrl: 'https://cantoryakov.com/',
-    type: 'block', nikkud: true, trop: false, license: 'OFL',
-    file: 'fonts/Akoderf-Bold.ttf', licenseFile: 'fonts/Akoderf-LICENSE.txt'
+    name: 'Akoderf Family', nameKey: 'akoderf.name', openKey: 'akoderf.card.open', href: 'akoderf_family.html',
+    author: 'Cantor Yakov Hadash', type: 'block', nikkud: true, trop: false, license: 'OFL',
+    variants: [
+      { label: 'Regular', family: 'Akoderf',      file: 'fonts/Akoderf-Regular.ttf' },
+      { label: 'Bold',    family: 'Akoderf Bold', file: 'fonts/Akoderf-Bold.ttf' }
+    ]
   }
 ];
 const FONT_SAMPLE = 'שָׁלוֹם עוֹלָם';
@@ -2004,18 +2000,18 @@ function previewableFonts() { return filteredFonts().filter(f => !f.href); }   /
 
 function familyCardHtml(f) {
   f.variants.forEach(ensureGalleryFont);
-  const yes = '<span class="fp-yes">✓</span>';
-  return '<a class="resource-card font-card family-card" href="' + esc(f.href) + '">' +
+  const mark = on => on ? '<span class="fp-yes">✓</span>' : '<span class="fp-no">✗</span>';
+  return '<a class="resource-card font-card family-card' + (f.variants.length > 2 ? ' family-wide' : '') + '" href="' + esc(f.href) + '">' +
     '<span class="card-top"><span class="card-title">' + esc(I18n.t(f.nameKey)) + '</span>' +
     '<span class="card-cat-badge">' + esc(I18n.t('resources.fonts.type_' + f.type)) + '</span></span>' +
     '<span class="family-grid">' + f.variants.map(v =>
       '<span class="family-item"><span class="family-sample" dir="rtl" lang="he" style="font-family:\'' + esc(v.family) + '\',serif;">שָׁלוֹם</span>' +
       '<span class="family-label" dir="ltr" lang="en">' + esc(v.label) + '</span></span>').join('') + '</span>' +
     '<span class="font-by">' + I18n.t('resources.fonts.by_prefix', {author: esc(f.author)}) + '</span>' +
-    '<span class="font-meta-row"><span>' + esc(I18n.t('resources.fonts.nikkud_label')) + ' ' + yes + '</span>' +
-    '<span>' + esc(I18n.t('resources.fonts.trop_label')) + ' ' + yes + '</span>' +
+    '<span class="font-meta-row"><span>' + esc(I18n.t('resources.fonts.nikkud_label')) + ' ' + mark(f.nikkud) + '</span>' +
+    '<span>' + esc(I18n.t('resources.fonts.trop_label')) + ' ' + mark(f.trop) + '</span>' +
     '<span class="font-badge">' + esc(f.license) + '</span></span>' +
-    '<span class="card-link">' + esc(I18n.t('tzviscript.card.open')) + '</span></a>';
+    '<span class="card-link">' + esc(I18n.t(f.openKey)) + '</span></a>';
 }
 
 function renderFonts() {

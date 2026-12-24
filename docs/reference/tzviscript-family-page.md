@@ -18,3 +18,17 @@ precached: the service worker keeps it once it has been opened.
   Fonts keeps ten, so past that it asks before the oldest are dropped, as the Resources gallery does.
 - **The Resources card** is a `FONTS` entry with `href`: `renderFonts` draws it with `familyCardHtml`, and the preview's
   stepper skips it (`previewableFonts`).
+
+## The Akoderf family page
+
+`akoderf_family.html` is the same page for Akoderf, Cantor Yakov Hadash's font (Regular and Bold): the same tabs,
+downloads and "Use in IvritSuite", so a fix to one page's script belongs in the other. It also differs:
+
+- **No `.woff2`.** Its license reserves the name Akoderf, and a converted file is a modified one, so the previews use
+  the `.ttf` downloads in `fonts/`.
+- **English too.** The fonts have Latin letters and digits: each font's tab charts them, with a chart of the vowels,
+  and the typing box and the samples take their direction from the text (`dir="auto"`). There are no trope marks.
+- **Names.** Installed, the two are one font, Akoderf, and its bold; in My Fonts they are "Akoderf" and "Akoderf Bold",
+  the names the gallery's own cards saved them under.
+- **Strings.** Its own are `akoderf.*`; the ones that say the same thing on both pages are the `tzviscript.*` keys.
+- **Its Resources card** is one column wide (`family-wide` is for a family of more than two).

@@ -8911,3 +8911,18 @@ tzviscript.desc.guide_trace,"Dotted letters to trace, with stroke order arrows."
 tzviscript.desc.solid_lined_trace,"Dotted letters to trace, on writing lines.","אותיות בקו מקווקו למעבר בעיפרון, על שורות כתיבה.",font description,HE REVIEW
 tzviscript.desc.guide_lined_trace,"Dotted letters to trace, with stroke order arrows, on writing lines.","אותיות בקו מקווקו למעבר בעיפרון, עם חיצים לסדר הכתיבה, על שורות כתיבה.",font description,HE REVIEW
 tzviscript.card.open,Preview and download all 8 fonts,תצוגה מקדימה והורדה של כל 8 הגופנים,link line of the Resources card,HE REVIEW
+akoderf.name,Akoderf Family,משפחת Akoderf,page title and Resources card title,HE REVIEW
+akoderf.header.tagline,A rounded Hebrew font in two weights,גופן עברי מעוגל בשני משקלים,header subtitle,HE REVIEW
+akoderf.lead,"A rounded, friendly Hebrew font by Cantor Yakov Hadash, in Regular and Bold. Both have vowels and matching English letters and numbers. They do not have trope marks.","גופן עברי מעוגל וידידותי מאת Cantor Yakov Hadash, במשקל רגיל ובמשקל מודגש. בשניהם יש ניקוד, אותיות באנגלית וספרות באותו סגנון. אין בהם טעמים.",lead paragraph,HE REVIEW
+akoderf.input_label,Type Hebrew or English to see it in the fonts:,הקלידו עברית או אנגלית כדי לראות אותה בגופנים:,input label,HE REVIEW
+akoderf.download_all,Download both fonts (.zip),הורדת שני הגופנים (‎.zip),button,HE REVIEW
+akoderf.all_note,"One zip file with Regular, Bold and their license.","קובץ zip אחד עם Regular, ‏Bold והרישיון שלהם.",beside the download-all button,HE REVIEW
+akoderf.install,"To install: unzip the download, open each .ttf file and choose Install. In Word and other programs both show up as one font, Akoderf. For the Bold, choose Akoderf and turn on bold.","להתקנה: חלצו את קובץ ה-zip, פתחו כל קובץ ttf ובחרו בהתקנה. ב-Word ובתוכנות אחרות שניהם מופיעים כגופן אחד, Akoderf. כדי לקבל את Bold, בחרו Akoderf והפעילו הדגשה.",note under the previews,HE REVIEW
+akoderf.license,"Made by <a href=""https://cantoryakov.com/"" target=""_blank"" rel=""noopener"">Cantor Yakov Hadash</a>, remixed from Fredoka by Milena Brandão and Ben Nathan. Free under the <a href=""fonts/Akoderf-LICENSE.txt"">SIL Open Font License 1.1</a>.","נוצר בידי <a href=""https://cantoryakov.com/"" target=""_blank"" rel=""noopener"">Cantor Yakov Hadash</a>, עיבוד של Fredoka מאת Milena Brandão ו-Ben Nathan. חינם לפי <a href=""fonts/Akoderf-LICENSE.txt"">SIL Open Font License 1.1</a>.",note under the previews; html,HE REVIEW
+akoderf.vowels,Vowels,ניקוד,heading on a font tab,HE REVIEW
+akoderf.english,English letters and numbers,אותיות באנגלית וספרות,heading on a font tab,HE REVIEW
+akoderf.desc.regular,Rounded letters for reading and worksheets.,אותיות מעוגלות לקריאה ולדפי עבודה.,font description,HE REVIEW
+akoderf.desc.bold,"Heavy rounded letters for titles, signs and flash cards.","אותיות מעוגלות ועבות לכותרות, לשלטים ולכרטיסיות.",font description,HE REVIEW
+akoderf.menu.regular,In your font list it is called Akoderf.,ברשימת הגופנים הוא נקרא Akoderf.,font tab,HE REVIEW
+akoderf.menu.bold,"In your font list, choose Akoderf and turn on bold.",ברשימת הגופנים בחרו Akoderf והפעילו הדגשה.,font tab,HE REVIEW
+akoderf.card.open,Preview and download both fonts,תצוגה מקדימה והורדה של שני הגופנים,link line of the Resources card,HE REVIEW
