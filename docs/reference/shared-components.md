@@ -17,11 +17,11 @@ The store + helpers are delivered as one copy-identical block (like the `.ivrit`
   `saveUserFont(name, bytes, family)` (upsert; auto-prunes to the newest 10); `deleteUserFont(name)`;
   `loadUserFont(name)` → registers the stored bytes as a CSS-usable `FontFace` named exactly `name`.
 
-Present (verbatim — sha-verify when you touch it) in **12 files**: `letter_discrimination.html` (the unlisted research beta: a checklist of study fonts, not a picker grid), `index.html`, `Hebrew_Font_Maker.html`, the eight
+Present (verbatim — sha-verify when you touch it) in **13 files**: `letter_discrimination.html` (the unlisted research beta: a checklist of study fonts, not a picker grid), `index.html`, `Hebrew_Font_Maker.html`, the eight
 font-selector tools (generator, flash cards, dashboard, dictionary, torah trainer, trope tutor, letter learner, name tags), and
-`resources.html` (a store *consumer* — its font gallery reads `listUserFonts` but has no picker/uploader; its
+`tzviscript_family.html` and `resources.html` (a store *consumer* — its font gallery reads `listUserFonts` but has no picker/uploader; its
 "Use in IvritSuite" writes through `saveUserFont`, and when that would evict, it first asks with the fonts it would
-remove, the same slice the block takes — `resources.fonts.full_confirm`, or `_many` past the cap).
+remove, the same slice the block takes — `resources.fonts.full_confirm`, or `_many` past the cap; `tzviscript_family.html` does the same for its eight fonts).
 
 ### Consumer pattern (in the picker)
 Each font-selector tool keeps the block plus: `let MY_FONTS = []` + `const _loadedUserFonts = new Set()`,
@@ -436,7 +436,7 @@ buttons was overlooked); its Holiday Torah Readings (calendar) and Share (link) 
 drawer, so the calendar glyph is the Calendar tab's and the link glyph the Share tab's (and its Copy link's).
 Carriers: `index`, `hebrew_blend_generator`, `hebrew_dictionary`, `classroom_dashboard`, `flash_cards`,
 `torah_trainer`, `trope_tutor`, `Hebrew_Font_Maker`, `resources`, `contact`, `privacy`, `terms`,
-`account`, `404`, `letter_learner`, `parsha_emojis`, `name_tags`, `trope_atlas`, `reading_assignments`, `letter_discrimination`, `holiday_guide`, `tefillah_trainer`, `sefaria_enhancement_suite`, and the generated `parsha/` and `holidays/` pages and `jewish-coloring-pages` (their copies are taken
+`account`, `404`, `letter_learner`, `parsha_emojis`, `name_tags`, `trope_atlas`, `reading_assignments`, `letter_discrimination`, `holiday_guide`, `tefillah_trainer`, `sefaria_enhancement_suite`, `tzviscript_family`, and the generated `parsha/` and `holidays/` pages and `jewish-coloring-pages` (their copies are taken
 from `parsha_emojis` by `scripts/build-parsha-pages.mjs` and `scripts/build-coloring-hub.mjs`, and from `holiday_guide` by `scripts/build-holiday-pages.mjs`, so they cannot drift); the chip's glyph lives in `js/ivrit-account.js` (`ICON_USER`).
 
 ### The two byte-identical parts

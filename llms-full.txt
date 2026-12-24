@@ -650,6 +650,7 @@ Yes. The Fonts view is a gallery of free Hebrew fonts. You can preview any of th
 
 ## Other pages
 
+- [TzviScript Block Hebrew Handwriting Fonts](https://ivritsuite.com/tzviscript_family.html): IvritSuite's TzviScript Block family: eight free Hebrew handwriting fonts, solid or for tracing, with stroke order arrows and writing lines. Preview and download.
 - [Sefaria Enhancement Suite — Free Browser Extension](https://ivritsuite.com/sefaria_enhancement_suite.html): IvritSuite's free browser extension for Sefaria: dark mode, Hebrew fonts, color-coded vowels, transliteration and Torah chant-along, on Sefaria's own pages.
 - [Privacy Policy](https://ivritsuite.com/privacy.html): IvritSuite privacy policy: what the site stores on your own device, what it never collects, and FERPA compliance information for schools and educators.
 - [Terms of Use](https://ivritsuite.com/terms.html): IvritSuite terms of use: who owns the worksheets and fonts you make, third-party licenses, acceptable classroom use, and the warranty disclaimer.
