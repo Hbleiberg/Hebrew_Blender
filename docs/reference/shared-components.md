@@ -436,7 +436,7 @@ buttons was overlooked); its Holiday Torah Readings (calendar) and Share (link) 
 drawer, so the calendar glyph is the Calendar tab's and the link glyph the Share tab's (and its Copy link's).
 Carriers: `index`, `hebrew_blend_generator`, `hebrew_dictionary`, `classroom_dashboard`, `flash_cards`,
 `torah_trainer`, `trope_tutor`, `Hebrew_Font_Maker`, `resources`, `contact`, `privacy`, `terms`,
-`account`, `404`, `letter_learner`, `parsha_emojis`, `name_tags`, `trope_atlas`, `reading_assignments`, `letter_discrimination`, `holiday_guide`, `tefillah_trainer`, `sefaria_enhancement_suite`, and the generated `parsha/` and `holidays/` pages and `jewish-coloring-pages` (their copies are taken
+`account`, `404`, `letter_learner`, `parsha_emojis`, `name_tags`, `trope_atlas`, `reading_assignments`, `letter_discrimination`, `holiday_guide`, `tefillah_trainer`, `sefaria_enhancement_suite`, `tzviscript_family`, and the generated `parsha/` and `holidays/` pages and `jewish-coloring-pages` (their copies are taken
 from `parsha_emojis` by `scripts/build-parsha-pages.mjs` and `scripts/build-coloring-hub.mjs`, and from `holiday_guide` by `scripts/build-holiday-pages.mjs`, so they cannot drift); the chip's glyph lives in `js/ivrit-account.js` (`ICON_USER`).
 
 ### The two byte-identical parts

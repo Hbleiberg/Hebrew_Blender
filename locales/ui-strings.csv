@@ -8880,3 +8880,33 @@ ses.shots.alt.chant,"A verse of Genesis 1 on Sefaria being chanted, with the wor
 ses.independent,"Sefaria Enhancement Suite is an independent project. It is not affiliated with, endorsed by, or produced by Sefaria.","Sefaria Enhancement Suite הוא מיזם עצמאי. הוא אינו קשור ל־Sefaria, אינו נתמך על ידה ואינו מופק על ידה.",the independence statement,
 shared.trope.big_letters,Larger letters with trope marks,אותיות גדולות יותר עם טעמים,"settings label: Torah Trainer, Tefillah Trainer, Trope Tutor",HE REVIEW
 shared.trope.big_letters_tip,"A letter that carries a trope mark is drawn a little larger than the letters beside it, so it stands out. Turn off to keep every letter the same size. Applies to fonts with no trope marks of their own, such as Frank Ruhl Libre.","אות שיש עליה טעם מוצגת מעט גדולה מהאותיות שלצידה, כדי שתבלוט. כבו כדי שכל האותיות יהיו באותו גודל. חל על גופנים שאין להם טעמים משלהם, כגון Frank Ruhl Libre.",tooltip,HE REVIEW
+tzviscript.a11y.skip,Skip to the fonts,דילוג לגופנים,Skip-link (a11y),HE REVIEW
+tzviscript.name,TzviScript Family (Block),משפחת TzviScript (דפוס),page title and Resources card title,HE REVIEW
+tzviscript.header.tagline,Eight Hebrew handwriting fonts,שמונה גופנים ללימוד כתיבה בעברית,header subtitle,HE REVIEW
+tzviscript.header.back_link,Back,חזרה,header back button (to the Fonts gallery),HE REVIEW
+tzviscript.lead,"Eight matching block-print fonts for teaching Hebrew handwriting. Pick solid letters or letters to trace, with or without stroke order arrows and writing lines. All eight have vowels and trope marks.","שמונה גופני דפוס תואמים להוראת כתיבה בעברית. בחרו אותיות מלאות או אותיות למעבר בעיפרון, עם חיצים לסדר הכתיבה ושורות כתיבה או בלעדיהם. בכל השמונה יש ניקוד וטעמים.",lead paragraph,HE REVIEW
+tzviscript.tabs_label,Fonts in the family,הגופנים במשפחה,tab list name (a11y),HE REVIEW
+tzviscript.tab_home,Home Preview,תצוגת הבית,first tab: all eight fonts,HE REVIEW
+tzviscript.input_label,Type Hebrew to see it in the fonts:,הקלידו עברית כדי לראות אותה בגופנים:,input label,HE REVIEW
+tzviscript.download_all,Download all 8 fonts (.zip),הורדת כל 8 הגופנים (‎.zip),button,HE REVIEW
+tzviscript.all_note,One zip file with every font in the family and its license.,קובץ zip אחד עם כל הגופנים במשפחה והרישיון שלהם.,beside the download-all button,HE REVIEW
+tzviscript.download_one,Download this font (.zip),הורדת הגופן הזה (‎.zip),button on a font tab,HE REVIEW
+tzviscript.preview_aria,Preview {name},תצוגה מקדימה של {name},card button name (a11y),HE REVIEW
+tzviscript.download_aria,Download {name},הורדת {name},card button name (a11y),HE REVIEW
+tzviscript.menu_name,In your font list it is called {name}.,ברשימת הגופנים הוא נקרא {name}.,font tab; {name} is html,HE REVIEW
+tzviscript.letters,All the letters,כל האותיות,heading on a font tab,HE REVIEW
+tzviscript.sizes,At different sizes,בגדלים שונים,heading on a font tab,HE REVIEW
+tzviscript.install,"To install: unzip the download, open the .ttf file and choose Install. The font then shows up in Word and other programs on that computer.","להתקנה: חלצו את קובץ ה-zip, פתחו את קובץ ה-ttf ובחרו בהתקנה. הגופן יופיע אז ב-Word ובתוכנות אחרות באותו מחשב.",note under the previews,HE REVIEW
+tzviscript.license,"Made by Harrison Bleiberg with the <a href=""Hebrew_Font_Maker.html"">Hebrew Font Maker</a>. Free under the <a href=""fonts/tzviscript-block/LICENSE.txt"">SIL Open Font License 1.1</a>.","נוצר בידי Harrison Bleiberg באמצעות <a href=""Hebrew_Font_Maker.html"">יוצר הגופנים העבריים</a>. חינם לפי <a href=""fonts/tzviscript-block/LICENSE.txt"">SIL Open Font License 1.1</a>.",note under the previews; html,HE REVIEW
+tzviscript.status.preparing,Preparing your download…,מכין את ההורדה…,download status,HE REVIEW
+tzviscript.status.done,Downloaded {file}.,הקובץ {file} ירד.,download status,HE REVIEW
+tzviscript.status.error,The download did not go through. Check your connection and try again.,ההורדה לא הצליחה. בדקו את החיבור ונסו שוב.,download status,HE REVIEW
+tzviscript.desc.solid,Plain solid letters for reading and worksheets.,אותיות מלאות ופשוטות לקריאה ולדפי עבודה.,font description,HE REVIEW
+tzviscript.desc.stroke_guide,Solid letters with numbered arrows that show how to write each one.,אותיות מלאות עם חיצים ממוספרים שמראים איך לכתוב כל אות.,font description,HE REVIEW
+tzviscript.desc.solid_lined,Solid letters on writing lines.,אותיות מלאות על שורות כתיבה.,font description,HE REVIEW
+tzviscript.desc.guide_lined,"Solid letters with stroke order arrows, on writing lines.","אותיות מלאות עם חיצים לסדר הכתיבה, על שורות כתיבה.",font description,HE REVIEW
+tzviscript.desc.solid_trace,Light dotted letters to trace over.,אותיות בהירות בקו מקווקו למעבר בעיפרון.,font description,HE REVIEW
+tzviscript.desc.guide_trace,"Dotted letters to trace, with stroke order arrows.","אותיות בקו מקווקו למעבר בעיפרון, עם חיצים לסדר הכתיבה.",font description,HE REVIEW
+tzviscript.desc.solid_lined_trace,"Dotted letters to trace, on writing lines.","אותיות בקו מקווקו למעבר בעיפרון, על שורות כתיבה.",font description,HE REVIEW
+tzviscript.desc.guide_lined_trace,"Dotted letters to trace, with stroke order arrows, on writing lines.","אותיות בקו מקווקו למעבר בעיפרון, עם חיצים לסדר הכתיבה, על שורות כתיבה.",font description,HE REVIEW
+tzviscript.card.open,Preview and download all 8 fonts,תצוגה מקדימה והורדה של כל 8 הגופנים,link line of the Resources card,HE REVIEW
