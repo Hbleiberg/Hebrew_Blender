@@ -8893,6 +8893,7 @@ tzviscript.all_note,One zip file with every font in the family and its license.,
 tzviscript.download_one,Download this font (.zip),הורדת הגופן הזה (‎.zip),button on a font tab,HE REVIEW
 tzviscript.preview_aria,Preview {name},תצוגה מקדימה של {name},card button name (a11y),HE REVIEW
 tzviscript.download_aria,Download {name},הורדת {name},card button name (a11y),HE REVIEW
+tzviscript.use_aria,Use {name} in IvritSuite,שימוש ב-{name} ב-IvritSuite,card button name (a11y),HE REVIEW
 tzviscript.menu_name,In your font list it is called {name}.,ברשימת הגופנים הוא נקרא {name}.,font tab; {name} is html,HE REVIEW
 tzviscript.letters,All the letters,כל האותיות,heading on a font tab,HE REVIEW
 tzviscript.sizes,At different sizes,בגדלים שונים,heading on a font tab,HE REVIEW

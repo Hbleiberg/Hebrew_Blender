@@ -14,5 +14,7 @@ precached: the service worker keeps it once it has been opened.
 - **Tabs.** Home shows all eight and the zip of the family; each font's tab is in the address (`?font=solid-trace`).
 - **Downloads** are zips built in the browser from the `.ttf` files and the license. One file that fails to load fails
   the whole download, with a message.
+- **Use in IvritSuite** saves a font to My Fonts under its installed name, with the shared `ivritsuite-fonts` block. My
+  Fonts keeps ten, so past that it asks before the oldest are dropped, as the Resources gallery does.
 - **The Resources card** is a `FONTS` entry with `href`: `renderFonts` draws it with `familyCardHtml`, and the preview's
   stepper skips it (`previewableFonts`).

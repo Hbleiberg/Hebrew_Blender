@@ -17,11 +17,11 @@ The store + helpers are delivered as one copy-identical block (like the `.ivrit`
   `saveUserFont(name, bytes, family)` (upsert; auto-prunes to the newest 10); `deleteUserFont(name)`;
   `loadUserFont(name)` → registers the stored bytes as a CSS-usable `FontFace` named exactly `name`.
 
-Present (verbatim — sha-verify when you touch it) in **12 files**: `letter_discrimination.html` (the unlisted research beta: a checklist of study fonts, not a picker grid), `index.html`, `Hebrew_Font_Maker.html`, the eight
+Present (verbatim — sha-verify when you touch it) in **13 files**: `letter_discrimination.html` (the unlisted research beta: a checklist of study fonts, not a picker grid), `index.html`, `Hebrew_Font_Maker.html`, the eight
 font-selector tools (generator, flash cards, dashboard, dictionary, torah trainer, trope tutor, letter learner, name tags), and
-`resources.html` (a store *consumer* — its font gallery reads `listUserFonts` but has no picker/uploader; its
+`tzviscript_family.html` and `resources.html` (a store *consumer* — its font gallery reads `listUserFonts` but has no picker/uploader; its
 "Use in IvritSuite" writes through `saveUserFont`, and when that would evict, it first asks with the fonts it would
-remove, the same slice the block takes — `resources.fonts.full_confirm`, or `_many` past the cap).
+remove, the same slice the block takes — `resources.fonts.full_confirm`, or `_many` past the cap; `tzviscript_family.html` does the same for its eight fonts).
 
 ### Consumer pattern (in the picker)
 Each font-selector tool keeps the block plus: `let MY_FONTS = []` + `const _loadedUserFonts = new Set()`,

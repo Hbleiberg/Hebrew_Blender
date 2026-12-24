@@ -165,10 +165,14 @@ body.dark .tz-tab[aria-selected="true"]{background:#2a3f6a;border-color:#4a6aaa;
 .tz-btn:hover{background:#24345c;}
 body.dark .tz-btn{background:var(--gold);border-color:var(--gold);color:#1a2744;}
 body.dark .tz-btn:hover{background:var(--gold-light);}
+.tz-btn2,body.dark .tz-btn2{background:var(--white);border-color:var(--border);color:var(--text);}
+.tz-btn2:hover,body.dark .tz-btn2:hover{background:var(--white);border-color:var(--gold);color:var(--gold-text);}
 .tz-btn[aria-disabled="true"]{opacity:0.6;cursor:default;}
 .tz-all{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-bottom:22px;padding:18px 20px;background:var(--white);border:1px solid var(--border);border-radius:12px;}
 .tz-all p{flex:1 1 300px;font-size:0.92rem;color:var(--muted);}
-.tz-status{min-height:1.5em;font-size:0.88rem;color:var(--muted);margin-bottom:8px;}
+#tzStatus{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:11px 20px;border-radius:8px;font-size:0.86rem;box-shadow:0 6px 24px rgba(0,0,0,0.32);z-index:300;opacity:0;pointer-events:none;transition:opacity 0.25s;max-width:90vw;width:max-content;text-align:center;}   /* width: a fixed box at left:50% otherwise stops at half the viewport */
+#tzStatus.show{opacity:1;}
+body.dark #tzStatus{background:#2a4070;}
 
 .tz-grid{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:18px;}
 .tz-card{display:flex;flex-direction:column;gap:8px;background:var(--white);border:1.5px solid var(--border);border-radius:12px;padding:16px 20px;}
@@ -182,7 +186,8 @@ body.dark .tz-btn:hover{background:var(--gold-light);}
 .tz-links button:hover{text-decoration:underline;}
 
 .tz-top{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:14px 28px;margin-bottom:18px;}
-.tz-top > div{flex:1 1 320px;}
+.tz-top > div:first-child{flex:1 1 320px;}
+.tz-acts{display:flex;flex-wrap:wrap;gap:10px;}
 .tz-meta{font-size:0.88rem;color:var(--muted);}
 .tz-box{background:var(--white);border:1px solid var(--border);border-radius:12px;padding:18px 20px;margin-bottom:18px;}
 .tz-box h3{font-size:0.88rem;font-weight:700;color:var(--muted);margin-bottom:8px;}
@@ -219,7 +224,7 @@ footer a { display: inline-block; padding-block: 5px; }
     --warm-gray:#e8e0d0;--text:#1a2744;--muted:#6b6050;--border:#c8bfa8;--white:#fff;--gold-text:#7f5a13;--gold-text-hover:#5c4010;
     background:#fff !important; color:#1a2744 !important;
   }
-  header .hright, .tz-tabs, .tz-try, .tz-all, .tz-status, .tz-links, .tz-btn { display: none !important; }
+  header .hright, .tz-tabs, .tz-try, .tz-all, #tzStatus, .tz-links, .tz-btn { display: none !important; }
   header, body.dark header { background:#fff !important; color:#1a2744; }
   header p { color:#6b6050; }
   .tz-card, .tz-box { break-inside: avoid; }
@@ -461,7 +466,6 @@ header{--kin-pt:22px;--kin-pb:22px;--kin-gap:16px;}   /* this header's block pad
     <label for="tzInput" data-i18n="tzviscript.input_label">Type Hebrew to see it in the fonts:</label>
     <input type="text" id="tzInput" dir="rtl" lang="he" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" maxlength="120" value="שָׁלוֹם עוֹלָם">
   </div>
-  <p class="tz-status" id="tzStatus" role="status" aria-live="polite"></p>
 
   <div id="tzHome" role="tabpanel" aria-labelledby="tzTab-home" tabindex="0">
     <div class="tz-all">
@@ -478,6 +482,9 @@ header{--kin-pt:22px;--kin-pb:22px;--kin-gap:16px;}   /* this header's block pad
     <p data-i18n-html="tzviscript.license">Made by Harrison Bleiberg with the <a href="Hebrew_Font_Maker.html">Hebrew Font Maker</a>. Free under the <a href="fonts/tzviscript-block/LICENSE.txt">SIL Open Font License 1.1</a>.</p>
   </div>
 </main>
+
+<!-- What a download or "Use in IvritSuite" did: a note at the foot of the window, so it is seen from any card. -->
+<div id="tzStatus" role="status" aria-live="polite"></div>
 
 <footer class="site-footer">
   <div class="sf-bar">
@@ -539,7 +546,7 @@ const VARIANTS = [
 ];
 const SAMPLE = 'שָׁלוֹם עוֹלָם';
 const LETTERS = 'א ב ג ד ה ו ז ח ט י כ ך ל מ ם נ ן ס ע פ ף צ ץ ק ר ש ת'.split(' ');
-const ICON_DL = '<svg class="hi hi-sm hi-download" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.4v11.2"/><path d="M7.6 10.4 12 14.8l4.4-4.4"/><path d="M4.5 16.6v1.9a2.1 2.1 0 0 0 2.1 2.1h10.8a2.1 2.1 0 0 0 2.1-2.1v-1.9"/></svg>', ICON_VIEW = '<svg class="hi hi-sm hi-search" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.6" cy="10.6" r="6.4"/><path d="M15.4 15.4l4.6 4.6"/></svg>';
+const ICON_DL = '<svg class="hi hi-sm hi-download" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.4v11.2"/><path d="M7.6 10.4 12 14.8l4.4-4.4"/><path d="M4.5 16.6v1.9a2.1 2.1 0 0 0 2.1 2.1h10.8a2.1 2.1 0 0 0 2.1-2.1v-1.9"/></svg>', ICON_USE = '<svg class="hi hi-sm hi-bookmark" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 4.4h11a1 1 0 0 1 1 1v14.2l-6.5-4-6.5 4V5.4a1 1 0 0 1 1-1Z"/></svg>', ICON_VIEW = '<svg class="hi hi-sm hi-search" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.6" cy="10.6" r="6.4"/><path d="M15.4 15.4l4.6 4.6"/></svg>';
 const $ = id => document.getElementById(id);
 const nameHtml = s => '<span dir="ltr" lang="en">' + esc(s) + '</span>';   // a font's name is content: English in both languages
 const descKey = v => 'tzviscript.desc.' + v.id.replace(/-/g, '_');
@@ -558,6 +565,7 @@ function render() {
     '<p>' + esc(I18n.t(descKey(v))) + '</p><div class="tz-links">' +
     '<button type="button" data-open="' + v.id + '" aria-label="' + esc(I18n.t('tzviscript.preview_aria', { name: v.label })) + '">' + ICON_VIEW + esc(I18n.t('resources.fonts.preview_action')) + '</button>' +
     '<button type="button" data-dl="' + v.id + '" aria-label="' + esc(I18n.t('tzviscript.download_aria', { name: v.label })) + '">' + ICON_DL + esc(I18n.t('resources.fonts.download_action')) + '</button>' +
+    '<button type="button" data-use="' + v.id + '" aria-label="' + esc(I18n.t('tzviscript.use_aria', { name: v.label })) + '">' + ICON_USE + esc(I18n.t('resources.fonts.use_action')) + '</button>' +
     '</div></li>').join('');
   renderFont();
 }
@@ -570,7 +578,8 @@ function renderFont() {
     $('tzFont').innerHTML =
       '<div class="tz-top"><div><h2>' + nameHtml(v.label) + '</h2><p>' + esc(I18n.t(descKey(v))) + '</p>' +
       '<p class="tz-meta">' + I18n.t('tzviscript.menu_name', { name: nameHtml(v.font) }) + '</p></div>' +
-      '<button type="button" class="tz-btn" data-dl="' + v.id + '">' + ICON_DL + '<span>' + esc(I18n.t('tzviscript.download_one')) + '</span></button></div>' +
+      '<div class="tz-acts"><button type="button" class="tz-btn" data-dl="' + v.id + '">' + ICON_DL + '<span>' + esc(I18n.t('tzviscript.download_one')) + '</span></button>' +
+      '<button type="button" class="tz-btn tz-btn2" data-use="' + v.id + '">' + ICON_USE + '<span>' + esc(I18n.t('resources.fonts.use_action')) + '</span></button></div></div>' +
       '<div class="tz-box"><div class="tz-big" data-sample dir="rtl" lang="he" style="' + face(v) + '"></div></div>' +
       '<div class="tz-box"><h3>' + esc(I18n.t('tzviscript.letters')) + '</h3><div class="tz-letters" dir="rtl" lang="he" style="' + face(v) + '">' + LETTERS.map(l => '<span>' + l + '</span>').join('') + '</div></div>' +
       '<div class="tz-box tz-sizes"><h3>' + esc(I18n.t('tzviscript.sizes')) + '</h3>' +
@@ -590,7 +599,6 @@ function openTab(id, focus) {
     b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1;
     if (on && focus) b.focus();
   });
-  $('tzStatus').textContent = '';
   renderFont();
   try {
     const u = new URL(location.href);
@@ -654,18 +662,96 @@ async function fetchBytes(url) {
   if (!r.ok) throw new Error(url + ' ' + r.status);
   return new Uint8Array(await r.arrayBuffer());
 }
+let _toastT;
+function toast(msg) {
+  const t = $('tzStatus');
+  t.textContent = msg; t.classList.add('show');
+  clearTimeout(_toastT); _toastT = setTimeout(() => t.classList.remove('show'), 4500);
+}
 let busy = false;
 async function downloadFonts(list, zipName, btn) {
   if (busy) return;
   busy = true; btn.setAttribute('aria-disabled', 'true');
-  $('tzStatus').textContent = I18n.t('tzviscript.status.preparing');
+  toast(I18n.t('tzviscript.status.preparing'));
   try {
     const names = list.map(v => v.file).concat('LICENSE.txt');
     const files = await Promise.all(names.map(async name => ({ name, bytes: await fetchBytes(DIR + name) })));
     _saveBlob(new Blob([makeZip(files)], { type: 'application/zip' }), zipName);
-    $('tzStatus').textContent = I18n.t('tzviscript.status.done', { file: zipName });
+    toast(I18n.t('tzviscript.status.done', { file: zipName }));
   } catch (e) {
-    $('tzStatus').textContent = I18n.t('tzviscript.status.error');
+    toast(I18n.t('tzviscript.status.error'));
+  }
+  busy = false; btn.removeAttribute('aria-disabled');
+}
+
+/* ═══ shared: ivritsuite-fonts ═══════════════════════════════════════════════
+   User-made fonts: saved here by Hebrew_Font_Maker, consumed by Torah Trainer
+   (and, later, other IvritSuite tools). TTFs are too big for localStorage, so
+   they live in IndexedDB. This works ACROSS tools because every IvritSuite page
+   is served from the same origin (ivritsuite.com) and IndexedDB is partitioned
+   per-origin — so one DB ("ivritsuite-fonts") is automatically shared by all of
+   them. Keep this block byte-identical in every consuming page. No library is
+   needed (indexedDB + FontFace are built in), so it loads nothing at page load. */
+const IV_FONTS_DB = 'ivritsuite-fonts', IV_FONTS_STORE = 'fonts', IV_FONTS_CAP = 10;
+function _ivOpenFontsDB() {
+  return new Promise((resolve, reject) => {
+    const req = indexedDB.open(IV_FONTS_DB, 1);
+    req.onupgradeneeded = () => { const db = req.result;
+      if (!db.objectStoreNames.contains(IV_FONTS_STORE)) db.createObjectStore(IV_FONTS_STORE, { keyPath: 'name' }); };
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error);
+  });
+}
+function _ivTx(mode, fn) {
+  return _ivOpenFontsDB().then(db => new Promise((resolve, reject) => {
+    const tx = db.transaction(IV_FONTS_STORE, mode), req = fn(tx.objectStore(IV_FONTS_STORE));
+    tx.oncomplete = () => resolve(req && req.result);
+    tx.onerror = () => reject(tx.error); tx.onabort = () => reject(tx.error);
+  }));
+}
+function listUserFonts() {   // → [{name, family, created, size}] newest-first; no bytes
+  return _ivTx('readonly', os => os.getAll()).then(rows => (rows || [])
+    .map(r => ({ name: r.name, family: r.family, created: r.created || 0, size: (r.bytes && r.bytes.byteLength) || 0 }))
+    .sort((a, b) => b.created - a.created));
+}
+function getUserFont(name) { return _ivTx('readonly', os => os.get(name)); }
+function deleteUserFont(name) { return _ivTx('readwrite', os => os.delete(name)); }
+function saveUserFont(name, bytes, family) {   // bytes: Uint8Array | ArrayBuffer
+  const buf = bytes.buffer ? bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength) : bytes;
+  return listUserFonts().then(list => {
+    const stale = list.filter(f => f.name !== name).slice(IV_FONTS_CAP - 1);   // keep newest CAP-1 others + this one
+    return Promise.all(stale.map(f => deleteUserFont(f.name)))
+      .then(() => _ivTx('readwrite', os => os.put({ name: name, family: family || name, bytes: buf, created: Date.now() })));
+  });
+}
+function loadUserFont(name) {   // register the stored TTF as a CSS-usable FontFace named `name`
+  return getUserFont(name).then(rec => {
+    if (!rec) throw new Error('Font not found: ' + name);
+    return new FontFace(name, rec.bytes).load().then(f => { document.fonts.add(f); return f; });
+  });
+}
+/* ═══ end shared: ivritsuite-fonts ═══════════════════════════════════════════ */
+
+/* Saves the font to My Fonts, where every tool's font picker finds it (as the Resources gallery's own button does).
+   My Fonts keeps IV_FONTS_CAP fonts and saveUserFont drops the oldest, maybe one the teacher made: name them and ask first. */
+async function useInSuite(v, btn) {
+  if (busy) return;
+  if (!window.indexedDB || !window.FontFace) { toast(I18n.t('resources.fonts.toast_no_storage')); return; }
+  busy = true; btn.setAttribute('aria-disabled', 'true');
+  try {
+    const mine = await listUserFonts();
+    const evict = mine.filter(m => m.name !== v.font).slice(IV_FONTS_CAP - 1);
+    const ok = !evict.length || confirm(evict.length === 1
+      ? I18n.t('resources.fonts.full_confirm', { cap: IV_FONTS_CAP, name: v.font, oldest: evict[0].name })
+      : I18n.t('resources.fonts.full_confirm_many', { n: mine.length, cap: IV_FONTS_CAP, name: v.font, count: evict.length,
+          oldest: evict.map(m => '“' + m.name + '”').join(', ') }));
+    if (ok) {
+      toast(I18n.t('resources.fonts.toast_adding', { name: v.font }));
+      await saveUserFont(v.font, await fetchBytes(DIR + v.file), v.font);
+      toast(I18n.t('resources.fonts.toast_added', { name: v.font }));
+    }
+  } catch (e) {
+    toast(I18n.t('resources.fonts.toast_add_error'));
   }
   busy = false; btn.removeAttribute('aria-disabled');
 }
@@ -673,9 +759,10 @@ async function downloadFonts(list, zipName, btn) {
 $('tzInput').addEventListener('input', fillSamples);
 $('tzAll').addEventListener('click', e => downloadFonts(VARIANTS, 'TzviScript-Block-Fonts.zip', e.currentTarget));
 $('mainContent').addEventListener('click', e => {
-  const tab = e.target.closest('[data-tab]'), open = e.target.closest('[data-open]'), dl = e.target.closest('[data-dl]');
+  const tab = e.target.closest('[data-tab]'), open = e.target.closest('[data-open]'), dl = e.target.closest('[data-dl]'), use = e.target.closest('[data-use]');
   if (tab) openTab(tab.dataset.tab);
   else if (open) { openTab(open.dataset.open, true); $('tzTabs').scrollIntoView({ block: 'start' }); }
+  else if (use) useInSuite(VARIANTS.find(x => x.id === use.dataset.use), use);
   else if (dl) { const v = VARIANTS.find(x => x.id === dl.dataset.dl); downloadFonts([v], v.file.replace(/\.ttf$/, '.zip'), dl); }
 });
 /* Arrow keys follow what is on screen, so they swap in the Hebrew interface. */
