@@ -2,7 +2,8 @@
 
 `tzviscript_family.html` previews the eight TzviScript Block fonts and offers them for download. It is reached from
 the family card, first in the Resources font gallery (`resources.html?view=fonts`), and is in the sitemap. It is not
-precached: the service worker keeps it once it has been opened.
+precached: the service worker keeps it once it has been opened. What every family page shares, and how to add one:
+`fontfamily.md`.
 
 - **Files.** `fonts/tzviscript-block/` holds each font as `.ttf` (the download) and `.woff2` (the preview, made from
   the same `.ttf` with fonttools), and one `LICENSE.txt` that names all eight. When a font changes, replace its `.ttf`, make its
@@ -12,6 +13,8 @@ precached: the service worker keeps it once it has been opened.
 - **Names.** The tab labels are proper names, in English in both languages. `font` is the name the installed font
   shows in Word, which differs ("Ln" for Lined).
 - **Tabs.** Home shows all eight and the zip of the family; each font's tab is in the address (`?font=solid-trace`).
+- **Typing box.** The sample buttons and the on-screen Hebrew keyboard fill it (`fontfamily.md`). The *Mixed* sample is
+  hidden: the fonts have no digits or Latin letters.
 - **Downloads** are zips built in the browser from the `.ttf` files and the license. One file that fails to load fails
   the whole download, with a message.
 - **Use in IvritSuite** saves a font to My Fonts under its installed name, with the shared `ivritsuite-fonts` block. My
@@ -27,7 +30,8 @@ downloads and "Use in IvritSuite", so a fix to one page's script belongs in the 
 - **No `.woff2`.** Its license reserves the name Akoderf, and a converted file is a modified one, so the previews use
   the `.ttf` downloads in `fonts/`.
 - **English too.** The fonts have Latin letters and digits: each font's tab charts them, with a chart of the vowels,
-  and the typing box and the samples take their direction from the text (`dir="auto"`). There are no trope marks.
+  and the typing box and the samples take their direction from the text (`dir="auto"`). There are no trope marks, so the *Trop*
+  sample is hidden and the keyboard's Trop tab says so.
 - **Names.** Installed, the two are one font, Akoderf, and its bold; in My Fonts they are "Akoderf" and "Akoderf Bold",
   the names the gallery's own cards saved them under.
 - **Strings.** Its own are `akoderf.*`; the ones that say the same thing on both pages are the `tzviscript.*` keys.

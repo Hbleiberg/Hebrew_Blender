@@ -614,7 +614,8 @@ body.dark .fp-no{color:#e06b5b;}
    On-screen Hebrew keyboard styles. Copy this block verbatim alongside the
    matching JS block (keep byte-identical across carriers; carriers:
    resources.html, hebrew_dictionary.html, Hebrew_Font_Maker.html,
-   classroom_dashboard.html, name_tags.html). Colors
+   classroom_dashboard.html, name_tags.html, tzviscript_family.html,
+   akoderf_family.html). Colors
    ride the suite tokens (with fallbacks), plus one dark rule for the selected states;
    the reduced-motion tail is self-contained so the block stays portable to
    pages without a universal neutralizer. ═══════════════════════════════════ */
@@ -664,7 +665,8 @@ html[lang="he"] .hk-subhead{letter-spacing:normal;text-transform:none;}
 /* ═══ shared: test-phrases CSS ═══════════════════════════════════════════════
    Ready-made Hebrew sample phrases for a font-preview field. Copy this block
    verbatim alongside the matching JS block (keep byte-identical across
-   carriers; carriers: resources.html, Hebrew_Font_Maker.html). Colors ride the
+   carriers; carriers: resources.html, Hebrew_Font_Maker.html,
+   tzviscript_family.html, akoderf_family.html). Colors ride the
    suite tokens (with fallbacks), so dark mode needs no extra rules; the
    reduced-motion tail is self-contained so the block stays portable to pages
    without a universal neutralizer. ═══════════════════════════════════════ */
@@ -1546,7 +1548,8 @@ function loadUserFont(name) {   // register the stored TTF as a CSS-usable FontF
    text input. Copy this block verbatim, together with the matching
    `shared: hebrew-keyboard CSS` block (keep both byte-identical across
    carriers; carriers: resources.html, hebrew_dictionary.html,
-   Hebrew_Font_Maker.html, classroom_dashboard.html, name_tags.html), then mount per page:
+   Hebrew_Font_Maker.html, classroom_dashboard.html, name_tags.html,
+   tzviscript_family.html, akoderf_family.html), then mount per page:
 
      kbd = mountHebrewKeyboard({ container, toggleBtn, getInput, onChange, getFontFlags });
 
@@ -1783,7 +1786,8 @@ function mountHebrewKeyboard(cfg) {
    One-click Hebrew sample phrases for a font-preview field. Copy this block
    verbatim, together with the matching `shared: test-phrases CSS` block (keep
    both byte-identical across carriers; carriers: resources.html,
-   Hebrew_Font_Maker.html), then mount per page:
+   Hebrew_Font_Maker.html, tzviscript_family.html, akoderf_family.html),
+   then mount per page:
 
      tp = mountTestPhrases({ container, getInput, onChange });
 
