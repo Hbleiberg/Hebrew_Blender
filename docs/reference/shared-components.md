@@ -97,12 +97,13 @@ shared component so any tool can adopt it.
   `resources.html` (font-preview modal), `hebrew_dictionary.html` (search box),
   `Hebrew_Font_Maker.html` (the Spacing tab's sample-text field),
   `classroom_dashboard.html` (the student-picker roster textarea — the field whose
-  own placeholder is already Hebrew names), and `name_tags.html` (the class list's Hebrew-name
-  cells: `getInput` resolves the cell last focused, afresh on every key). When a page adopts
+  own placeholder is already Hebrew names), `name_tags.html` (the class list's Hebrew-name
+  cells: `getInput` resolves the cell last focused, afresh on every key), and the font family pages
+  `tzviscript_family.html` and `akoderf_family.html` (the typing box, `fontfamily.md`). When a page adopts
   the keyboard, re-true the carrier list in the marker comments of **all** carriers (same rule as
   the app-toast block) — and re-verify byte-identity by sha, don't eyeball it.
-  **⚑ Use a multi-line anchor when you re-true it.** `resources.html` and `Hebrew_Font_Maker.html`
-  each carry the **test-phrases** block too, whose header repeats the same
+  **⚑ Use a multi-line anchor when you re-true it.** `resources.html`, `Hebrew_Font_Maker.html` and the
+  font family pages each carry the **test-phrases** block too, whose header repeats the same
   "…byte-identical across carriers; carriers: …), then mount per page:" sentence with a *different*
   carrier set — so a one-line search-and-replace silently edits the wrong block's list (measured:
   2 matches per file). Anchor on the carrier line **plus** its predecessor, and sha-verify
@@ -210,12 +211,13 @@ which part of a font a problem is in — letters vs. vowels vs. cantillation vs.
 instead of squinting at one sentence that mixes them. Modeled on the OpenSiddur catalogue's
 "Test your text in every font" popup.
 
-### Rule: add these ONLY when asked
+### Rule: add these ONLY when asked (a font family page always has them)
 They belong on pages *about fonts*, where the field feeds a type specimen. A search box, a worksheet
 title or a video URL has no specimen to show, and a row of chips there is noise — so this is not a
 pattern new tools adopt by default, unlike the `.ivrit` engine or panel-collapse memory. Current
-carriers: **`Hebrew_Font_Maker.html`** (the Spacing tab's sample-text field) and **`resources.html`**
-(the font-download page's preview modal). Deliberately **not** on `hebrew_dictionary.html`, which
+carriers: **`Hebrew_Font_Maker.html`** (the Spacing tab's sample-text field), **`resources.html`**
+(the font-download page's preview modal), and **`tzviscript_family.html`** and **`akoderf_family.html`**
+(the typing box; each hides the sample its fonts cannot draw, `fontfamily.md`). Deliberately **not** on `hebrew_dictionary.html`, which
 carries the on-screen keyboard on its search box but has nothing to specimen.
 
 ### The two shared blocks (byte-identical, like the keyboard)
