@@ -148,7 +148,7 @@ html[lang="he"] footer [style*="letter-spacing:0.08em"] { letter-spacing: normal
   header{flex-wrap:wrap;row-gap:8px;}
   header > .brand-lockup + *{flex-basis:calc(100% - var(--bl-row));}
 }
-/* ═══ header-icons CSS ═══ shared block, byte-identical on: index, hebrew_blend_generator, hebrew_dictionary, classroom_dashboard, flash_cards, torah_trainer, trope_tutor, Hebrew_Font_Maker, resources, contact, privacy, terms, account, 404, letter_learner, parsha_emojis, name_tags, trope_atlas, letter_discrimination, reading_assignments, holiday_guide, tefillah_trainer, sefaria_enhancement_suite, tzviscript_family, akoderf_family, the generated parsha/ pages (copied from parsha_emojis by scripts/build-parsha-pages.mjs), the generated holidays/ pages (copied from holiday_guide by scripts/build-holiday-pages.mjs) and the generated jewish-coloring-pages (copied from parsha_emojis by scripts/build-coloring-hub.mjs) (docs/reference/shared-components.md → Header icons).
+/* ═══ header-icons CSS ═══ shared block, byte-identical on: index, hebrew_blend_generator, hebrew_dictionary, classroom_dashboard, flash_cards, torah_trainer, trope_tutor, Hebrew_Font_Maker, resources, contact, privacy, terms, account, 404, letter_learner, parsha_emojis, name_tags, trope_atlas, letter_discrimination, reading_assignments, holiday_guide, tefillah_trainer, sefaria_enhancement_suite, tzviscript_family, akoderf_family, tzviscript_cursive_family, the generated parsha/ pages (copied from parsha_emojis by scripts/build-parsha-pages.mjs), the generated holidays/ pages (copied from holiday_guide by scripts/build-holiday-pages.mjs) and the generated jewish-coloring-pages (copied from parsha_emojis by scripts/build-coloring-hub.mjs) (docs/reference/shared-components.md → Header icons).
    The header controls and the in-page control buttons (play, pause, stop, reset, retry, loop, sound) carry inline
    SVGs from one shared set (.hi-*); ink is currentColor, so each button's own colour applies. .hi-sm is the 13px
    size the tiny settings buttons take, .hi-btn lines an icon up with its label inside a button.
@@ -598,6 +598,7 @@ body.dark .fp-no{color:#e06b5b;}
 
 /* The family card: every variant drawn, on two columns of the grid where there are two. */
 .family-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px;}
+#fontGrid{grid-auto-flow:row dense;}   /* a small card fills the space left beside a wide one */
 @media(min-width:700px){.family-wide{grid-column:span 2;}.family-wide .family-grid{grid-template-columns:repeat(4,minmax(0,1fr));}}
 .family-item{display:flex;flex-direction:column;align-items:center;}
 .family-sample{font-size:2rem;line-height:1.6;white-space:nowrap;}
@@ -615,7 +616,7 @@ body.dark .fp-no{color:#e06b5b;}
    matching JS block (keep byte-identical across carriers; carriers:
    resources.html, hebrew_dictionary.html, Hebrew_Font_Maker.html,
    classroom_dashboard.html, name_tags.html, tzviscript_family.html,
-   akoderf_family.html). Colors
+   akoderf_family.html, tzviscript_cursive_family.html). Colors
    ride the suite tokens (with fallbacks), plus one dark rule for the selected states;
    the reduced-motion tail is self-contained so the block stays portable to
    pages without a universal neutralizer. ═══════════════════════════════════ */
@@ -666,7 +667,8 @@ html[lang="he"] .hk-subhead{letter-spacing:normal;text-transform:none;}
    Ready-made Hebrew sample phrases for a font-preview field. Copy this block
    verbatim alongside the matching JS block (keep byte-identical across
    carriers; carriers: resources.html, Hebrew_Font_Maker.html,
-   tzviscript_family.html, akoderf_family.html). Colors ride the
+   tzviscript_family.html, akoderf_family.html,
+   tzviscript_cursive_family.html). Colors ride the
    suite tokens (with fallbacks), so dark mode needs no extra rules; the
    reduced-motion tail is self-contained so the block stays portable to pages
    without a universal neutralizer. ═══════════════════════════════════════ */
@@ -1549,7 +1551,8 @@ function loadUserFont(name) {   // register the stored TTF as a CSS-usable FontF
    `shared: hebrew-keyboard CSS` block (keep both byte-identical across
    carriers; carriers: resources.html, hebrew_dictionary.html,
    Hebrew_Font_Maker.html, classroom_dashboard.html, name_tags.html,
-   tzviscript_family.html, akoderf_family.html), then mount per page:
+   tzviscript_family.html, akoderf_family.html,
+   tzviscript_cursive_family.html), then mount per page:
 
      kbd = mountHebrewKeyboard({ container, toggleBtn, getInput, onChange, getFontFlags });
 
@@ -1786,7 +1789,8 @@ function mountHebrewKeyboard(cfg) {
    One-click Hebrew sample phrases for a font-preview field. Copy this block
    verbatim, together with the matching `shared: test-phrases CSS` block (keep
    both byte-identical across carriers; carriers: resources.html,
-   Hebrew_Font_Maker.html, tzviscript_family.html, akoderf_family.html),
+   Hebrew_Font_Maker.html, tzviscript_family.html, akoderf_family.html,
+   tzviscript_cursive_family.html),
    then mount per page:
 
      tp = mountTestPhrases({ container, getInput, onChange });
@@ -1898,6 +1902,20 @@ const FONTS = [
       { label: 'Guide Trace',       family: 'TzviBlock GuideTrace',   file: 'fonts/tzviscript-block/TzviScriptBlockGuideTrace.woff2' },
       { label: 'Solid Lined Trace', family: 'TzviBlock SolidLnTrace', file: 'fonts/tzviscript-block/TzviScriptBlockSolidLnTrace.woff2' },
       { label: 'Guide Lined Trace', family: 'TzviBlock GuideLnTrace', file: 'fonts/tzviscript-block/TzviScriptBlockGuideLnTrace.woff2' }
+    ]
+  },
+  {
+    name: 'TzviScript Family (Cursive)', nameKey: 'tzviscript_cursive.name', openKey: 'tzviscript.card.open', href: 'tzviscript_cursive_family.html',
+    author: 'Harrison Bleiberg', type: 'cursive', nikkud: true, trop: true, license: 'OFL',
+    variants: [
+      { label: 'Solid',             family: 'TzviCursive Solid',        file: 'fonts/tzviscript-cursive/TzviScript-Cursive-Solid.woff2' },
+      { label: 'Stroke Guide',      family: 'TzviCursive StrokeGuide',  file: 'fonts/tzviscript-cursive/TzviScript-Cursive-StrokeGuide.woff2' },
+      { label: 'Solid Lined',       family: 'TzviCursive SolidLined',   file: 'fonts/tzviscript-cursive/TzviScriptCursiveSolidLined.woff2' },
+      { label: 'Guide Lined',       family: 'TzviCursive GuideLined',   file: 'fonts/tzviscript-cursive/TzviScriptCursiveGuideLined.woff2' },
+      { label: 'Solid Trace',       family: 'TzviCursive SolidTrace',   file: 'fonts/tzviscript-cursive/TzviScriptCursiveSolidTrace.woff2' },
+      { label: 'Guide Trace',       family: 'TzviCursive GuideTrace',   file: 'fonts/tzviscript-cursive/TzviScriptCursiveGuideTrace.woff2' },
+      { label: 'Solid Lined Trace', family: 'TzviCursive SolidLnTrace', file: 'fonts/tzviscript-cursive/TzviScriptCursiveSolidLnTrace.woff2' },
+      { label: 'Guide Lined Trace', family: 'TzviCursive GuideLnTrace', file: 'fonts/tzviscript-cursive/TzviScriptCursiveGuideLnTrace.woff2' }
     ]
   },
   {

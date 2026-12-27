@@ -57,7 +57,7 @@ function initTyping() {
 - **Leave out a sample that the fonts cannot draw.** The browser would draw the missing characters in another font, and
   a teacher would take them for this one. Check the fonts' character maps (fontTools `getBestCmap()`), then hide the
   button in the page's own CSS, below the block's end marker, never by editing the block:
-  `#tzPhrases [data-tp="trop"]{display:none;}`. Now hidden: *Mixed* on TzviScript (no digits or Latin letters), *Trop* on
+  `#tzPhrases [data-tp="trop"]{display:none;}`. Now hidden: *Mixed* on both TzviScript pages (no digits or Latin letters), *Trop* on
   Akoderf (no trope marks).
 - **A new sample** goes in `TP_PHRASES` in every carrier at once, with its two `shared.phrases.*` strings, and is then
   checked against the fonts of every family page.
