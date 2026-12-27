@@ -22,6 +22,17 @@ precached: the service worker keeps it once it has been opened. What every famil
 - **The Resources card** is a `FONTS` entry with `href`: `renderFonts` draws it with `familyCardHtml`, and the preview's
   stepper skips it (`previewableFonts`).
 
+## The TzviScript Cursive family page
+
+`tzviscript_cursive_family.html` is the same page for the eight TzviScript Cursive fonts, the script-letter twins of
+the Block ones: the same eight tabs and ids, so a fix to one page belongs in the other. What differs:
+
+- **Files** are in `fonts/tzviscript-cursive/`, with their own `LICENSE.txt`, and the zip is `TzviScript-Cursive-Fonts.zip`.
+- **Names.** Installed, the two lined trace fonts are "TzviScript Cursive SolidLnTrace" and "TzviScript Cursive
+  GuideLnTrace", written without the spaces their Block twins have.
+- **Strings.** Its own are `tzviscript_cursive.*` (name, tagline, lead, license); the rest are the `tzviscript.*` keys.
+- **Its Resources card** comes right after the Block one, with `type: 'cursive'`, so the gallery's Cursive filter finds it.
+
 ## The Akoderf family page
 
 `akoderf_family.html` is the same page for Akoderf, Cantor Yakov Hadash's font (Regular and Bold): the same tabs,

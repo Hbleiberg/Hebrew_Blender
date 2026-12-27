@@ -17,11 +17,11 @@ The store + helpers are delivered as one copy-identical block (like the `.ivrit`
   `saveUserFont(name, bytes, family)` (upsert; auto-prunes to the newest 10); `deleteUserFont(name)`;
   `loadUserFont(name)` → registers the stored bytes as a CSS-usable `FontFace` named exactly `name`.
 
-Present (verbatim — sha-verify when you touch it) in **14 files**: `letter_discrimination.html` (the unlisted research beta: a checklist of study fonts, not a picker grid), `index.html`, `Hebrew_Font_Maker.html`, the eight
+Present (verbatim — sha-verify when you touch it) in **15 files**: `letter_discrimination.html` (the unlisted research beta: a checklist of study fonts, not a picker grid), `index.html`, `Hebrew_Font_Maker.html`, the eight
 font-selector tools (generator, flash cards, dashboard, dictionary, torah trainer, trope tutor, letter learner, name tags), and
-`tzviscript_family.html`, `akoderf_family.html` and `resources.html` (a store *consumer* — its font gallery reads `listUserFonts` but has no picker/uploader; its
+`tzviscript_family.html`, `tzviscript_cursive_family.html`, `akoderf_family.html` and `resources.html` (a store *consumer* — its font gallery reads `listUserFonts` but has no picker/uploader; its
 "Use in IvritSuite" writes through `saveUserFont`, and when that would evict, it first asks with the fonts it would
-remove, the same slice the block takes — `resources.fonts.full_confirm`, or `_many` past the cap; `tzviscript_family.html` and `akoderf_family.html` do the same for their fonts).
+remove, the same slice the block takes — `resources.fonts.full_confirm`, or `_many` past the cap; the family pages do the same for their fonts).
 
 ### Consumer pattern (in the picker)
 Each font-selector tool keeps the block plus: `let MY_FONTS = []` + `const _loadedUserFonts = new Set()`,
@@ -99,7 +99,7 @@ shared component so any tool can adopt it.
   `classroom_dashboard.html` (the student-picker roster textarea — the field whose
   own placeholder is already Hebrew names), `name_tags.html` (the class list's Hebrew-name
   cells: `getInput` resolves the cell last focused, afresh on every key), and the font family pages
-  `tzviscript_family.html` and `akoderf_family.html` (the typing box, `fontfamily.md`). When a page adopts
+  `tzviscript_family.html`, `tzviscript_cursive_family.html` and `akoderf_family.html` (the typing box, `fontfamily.md`). When a page adopts
   the keyboard, re-true the carrier list in the marker comments of **all** carriers (same rule as
   the app-toast block) — and re-verify byte-identity by sha, don't eyeball it.
   **⚑ Use a multi-line anchor when you re-true it.** `resources.html`, `Hebrew_Font_Maker.html` and the
@@ -216,7 +216,7 @@ They belong on pages *about fonts*, where the field feeds a type specimen. A sea
 title or a video URL has no specimen to show, and a row of chips there is noise — so this is not a
 pattern new tools adopt by default, unlike the `.ivrit` engine or panel-collapse memory. Current
 carriers: **`Hebrew_Font_Maker.html`** (the Spacing tab's sample-text field), **`resources.html`**
-(the font-download page's preview modal), and **`tzviscript_family.html`** and **`akoderf_family.html`**
+(the font-download page's preview modal), and **`tzviscript_family.html`**, **`tzviscript_cursive_family.html`** and **`akoderf_family.html`**
 (the typing box; each hides the sample its fonts cannot draw, `fontfamily.md`). Deliberately **not** on `hebrew_dictionary.html`, which
 carries the on-screen keyboard on its search box but has nothing to specimen.
 
@@ -438,7 +438,7 @@ buttons was overlooked); its Holiday Torah Readings (calendar) and Share (link) 
 drawer, so the calendar glyph is the Calendar tab's and the link glyph the Share tab's (and its Copy link's).
 Carriers: `index`, `hebrew_blend_generator`, `hebrew_dictionary`, `classroom_dashboard`, `flash_cards`,
 `torah_trainer`, `trope_tutor`, `Hebrew_Font_Maker`, `resources`, `contact`, `privacy`, `terms`,
-`account`, `404`, `letter_learner`, `parsha_emojis`, `name_tags`, `trope_atlas`, `reading_assignments`, `letter_discrimination`, `holiday_guide`, `tefillah_trainer`, `sefaria_enhancement_suite`, `tzviscript_family`, `akoderf_family`, and the generated `parsha/` and `holidays/` pages and `jewish-coloring-pages` (their copies are taken
+`account`, `404`, `letter_learner`, `parsha_emojis`, `name_tags`, `trope_atlas`, `reading_assignments`, `letter_discrimination`, `holiday_guide`, `tefillah_trainer`, `sefaria_enhancement_suite`, `tzviscript_family`, `akoderf_family`, `tzviscript_cursive_family`, and the generated `parsha/` and `holidays/` pages and `jewish-coloring-pages` (their copies are taken
 from `parsha_emojis` by `scripts/build-parsha-pages.mjs` and `scripts/build-coloring-hub.mjs`, and from `holiday_guide` by `scripts/build-holiday-pages.mjs`, so they cannot drift); the chip's glyph lives in `js/ivrit-account.js` (`ICON_USER`).
 
 ### The two byte-identical parts
