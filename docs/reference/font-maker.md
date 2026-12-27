@@ -525,7 +525,7 @@ load, cleared again when a library is missing.
 **Never mutate `project` directly.** Route every mutation through `udDo(scopes, label, fn)`
 (scopes: `{t:'item',kind,cp}`, `'spacing'`, `'kerning'`, `'kernClasses'`, `'kernChecked'` (the Common
 pairs ticks), `'metrics'`, `'guides'`,
-`{t:'precomp',target}`, `'tropTune'` — the font-level mark tuning: spread, pairing, meteg gap, mark
+`{t:'precomp',target}`, `'tropTune'` — the font-level mark tuning: spread, pairing, meteg gap and hold, mark
 nudges, the six mark sizes, the marks' placement / lean under a slanted font (`markLean`) and their
 width factor (`markWide`) — and
 `'sheetFit'`, each letter sheet's units-per-pixel scale, which
@@ -2530,6 +2530,11 @@ stem where that leaves it under its own letter (else it would run into the neigh
 the plain answer. The export writes the plain shifts in `NIK_METEG_PAIR` and only the difference in
 `NIK_METEG_LETTER`, with the base glyph as context, so a font without such pins carries no such lookup.
 `harfbuzzGate` shapes every pinned letter against it.
+
+**Keep the vowel in place** (`font.nikkud.metegHold`, off by default, read through `metegHold()`, undone with
+`'tropTune'`) makes the vowel's shift 0 in all three functions: the meteg alone moves, `metegGap()` from the
+vowel's ink, and nothing steps aside from a stem. The export then writes no rule for the vowel. Off, a font
+builds as it did before the setting existed.
 
 ### Vowel and trop on one side — the pairing modes (`font.trop.vowelPair`)
 One font-wide setting per side (`below` / `above`), read only through `vowelPairCfg(cls)` and written
