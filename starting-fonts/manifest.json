@@ -3559,6 +3559,33 @@
       "obligations": [
         "copyleft"
       ]
+    },
+    {
+      "id": "sofer-stam-sefarad-classic",
+      "file": "sofer-stam-sefarad-classic/SoferStamSefaradClassic.ttf",
+      "displayName": "Sofer Stam Sefarad Classic",
+      "partner": "opensiddur",
+      "partnerName": "the Open Siddur Project",
+      "partnerUrl": "https://opensiddur.org/help/fonts/",
+      "upstream": "https://github.com/aharonium/opensiddur.org/blob/master/fonts/SoferStamSefaradClassic/SoferStamSefaradClassic.zip",
+      "licenseId": "GPL-with-font-exception",
+      "licenseName": "GNU GPL v2 with font exception",
+      "licenseUrl": "https://www.gnu.org/licenses/old-licenses/gpl-2.0.html",
+      "licenseFile": "sofer-stam-sefarad-classic/LICENSE.txt",
+      "copyright": "Copyright (c) 2021, Ben Denckla (<bdenckla@alum.mit.edu>), with Reserved Font Name 'Taamey D'.\nHebrew glyphs (letters, vowels, & cantillation marks) copyright (c) 2009-2010, Yoram Gnat (<yoram.gnat@gmail.com>).\nLatin glyphs (letters and part of punctuation) taken from Century Schoolbook L font, copyright (c) 1999 by (URW)++ Design & Development.",
+      "reservedFontNames": [
+        "Taamey D"
+      ],
+      "designer": "Yoram Gnat (modified by Mordechai Shaliehsaboo/soferbooks.com)",
+      "originalVersion": "0.931",
+      "hasNikkud": true,
+      "hasTrop": true,
+      "sha256": "c05291876d970449633e927855e20b5992cbb898033afab55e6243d9ced2b4a4",
+      "added": "2026-12-28",
+      "obligations": [
+        "copyleft",
+        "changes"
+      ]
     }
   ]
 }
