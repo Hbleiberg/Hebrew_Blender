@@ -12638,7 +12638,27 @@ async function goToCurrentParshah() {
    INIT
    ══════════════════════════════════════════════════════ */
 let _staticDataFailed = false;   // the corpus register's third state: fetched-and-failed (vs never/loaded)
+// A slow connection shows empty menus while this list is on its way: say so in the status line after half a second (the
+// Dictionary's and the Atlas's "Loading…" lines). Returns the function that takes the line away again; a line somebody else
+// wrote meanwhile stays.
+function sayListLoading(loadingKey, failedKey) {
+  let done = false;
+  setTimeout(() => {
+    const show = () => {
+      const el = document.getElementById('ttStatus');
+      if (done || !el || (el.textContent && el.dataset.i18nKey !== failedKey)) return;
+      setStatus(I18n.t(loadingKey), false, loadingKey);
+    };
+    if (window.I18n) I18n.ready.then(show);
+  }, 500);
+  return () => {
+    done = true;
+    const el = document.getElementById('ttStatus');
+    if (el && el.dataset.i18nKey === loadingKey) setStatus('', false);
+  };
+}
 async function loadStaticData() {   // extracted from init so the empty card's ↻ can re-run it (converged retry model)
+  const landed = sayListLoading('torah.status.data_loading', 'torah.status.data_load_failed');
   try {
     const [pj, mj, aj] = await Promise.all([
       fetch('data/parshiyot.json?v=1').then(r => r.json()),
@@ -12649,9 +12669,11 @@ async function loadStaticData() {   // extracted from init so the empty card's �
     manifestData = mj;
     aliyahData = aj;
     _staticDataFailed = false;
+    landed();
     return true;
   } catch (e) {
     console.error('Failed to load data files', e);
+    landed();
     _staticDataFailed = true;
     setStatus(I18n.t('torah.status.data_load_failed'), true, 'torah.status.data_load_failed');
     return false;

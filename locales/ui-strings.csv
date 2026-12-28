@@ -4746,6 +4746,7 @@ torah.status.audio_basename_missing,Audio basename missing in manifest.,שם ק�
 torah.status.audio_load_failed,Couldn't load the chanting audio. Check your connection — some school networks block it.,לא ניתן היה לטעון את שמע הקריאה. בדקו את החיבור — רשתות בית ספר חוסמות אותו לעיתים.,karaoke status + toast when the MP3 fails to load,
 torah.status.cant_determine_parsha,Could not determine the current parsha (Sefaria API unreachable).,לא ניתן לקבוע את הפרשה הנוכחית (ה-API של Sefaria לא נגיש).,status,
 torah.status.chant_unavailable,Chanting isn't available for this reading.,שירה אינה זמינה לקריאה זו.,status,
+torah.status.data_loading,Loading the Torah readings…,טוען את קריאות התורה…,status line while the page's own list is still loading,
 torah.status.data_load_failed,"Couldn't load the Torah readings. Check your internet connection, or ask your school's IT to allow ivritsuite.com — then try again.","לא ניתן לטעון את קריאות התורה. בדקו את חיבור האינטרנט, או בקשו מצוות המחשוב של בית הספר לאפשר גישה ל-ivritsuite.com — ואז נסו שוב.",status,REVIEW: HE recombines the reviewed dictionary.loading.failed sentence — confirm
 torah.status.failed_load,Failed to load {label}: {error}.,טעינת {label} נכשלה: {error}.,status,do-not-translate {label}/{error}
 torah.status.failed_timings,Failed to load timings: {error}.,טעינת התזמונים נכשלה: {error}.,karaoke status,do-not-translate {error}
@@ -8521,6 +8522,7 @@ tefillah.share.with_settings,Your display settings are included.,הגדרות ה
 tefillah.share.with_settings_no_font,"Your display settings are included, but not your own font ""{font}"" — a link can't carry it, so the reading opens in the standard font.","הגדרות התצוגה שלכם כלולות בקישור, אבל לא הגופן האישי ""{font}"" — קישור לא יכול להעביר אותו, ולכן הקריאה תיפתח בגופן הרגיל.",second toast line when the chosen font is a My Font (stored on this device only),do-not-translate {font}
 tefillah.shem.chip_label,שם ה׳,שם ה׳,chip in the reading header when a divine name is detected,pinned Hebrew in both languages by design
 tefillah.shem.chip_tip,This prayer contains God's name. A printed page traditionally requires geniza (respectful disposal) rather than the trash.,התפילה כוללת את שם ה׳. דף מודפס נהוג להביא לגניזה ולא להשליך לאשפה.,accessible tooltip on the שם ה׳ chip,
+tefillah.status.data_loading,Loading the list of prayers…,טוען את רשימת התפילות…,status line while the page's own list is still loading,
 tefillah.status.data_load_failed,"Couldn't load the list of prayers. Check your internet connection, then try again.",לא ניתן היה לטעון את רשימת התפילות. בדקו את החיבור לאינטרנט ונסו שוב.,status,REVIEW: HE recombines the reviewed dictionary.loading.failed sentence — confirm
 tefillah.status.loading_label,Loading {label}…,טוען {label}…,status,do-not-translate {label}
 tefillah.status.net_hint,Sefaria API may be unreachable.,ייתכן שה-API של Sefaria אינו נגיש.,status fragment (appended),
