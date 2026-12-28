@@ -5,6 +5,22 @@
 > by `scripts/compact-ledger.mjs`; they are records, not open work. Full history: `docs/IMPROVEMENT_ARCHIVE.md`.
 
 
+## S841 (2026-12-28) — pass D on `name_tags.html` (S780 → S841) + `torah_trainer.html` (S794 → S841); FOUND 0
+
+- [ ] P4 (**NEW S841 Pass D — measurements**) | name_tags.html, torah_trainer.html |
+  - **Harness `d841/` (scratchpad):** `perf.mjs` (200 students, the class limit, 22 arms, EN light 1280 / HE dark 800 × 1× / 4×), `tt.mjs` (`?parsha=Vayeshev` with Sefaria from a curl cache, every toggle on the page).
+  - **Name Tags, 200 students (8,415 nodes, 25 pages):** @1× the paste 103–114, a font 96–130, the interface language 117–121, all else under 70. @4× the paste 416–534, a font 404–420, the language 612–624, six keys at most 113, the rest at most 212. S780's 30 students never passed 96.
+  - **Torah Trainer (6,672 nodes, 1,559 words):** FCP 104–116 @1×, 284–340 @4×; 28 toggles @1× none over 150; @4× EN Translit 197, Translation 208, trope marks 216, the language 272. The @4× HE dark arms ran out of the probe's time and were not measured.
+  - **Not measured:** a library transliteration style (the open S570 P3).
+
+## S840 (2026-12-28) — pass G on `hebrew_blend_generator.html` (S779 → S840); FOUND 3, FIXED 2
+
+- [ ] P4 (**NEW S840 Pass G — receipts**) | hebrew_blend_generator.html |
+  - **Harness `g840/` (scratchpad):** `lib.mjs` (the S839 device with Google Fonts and cdnjs answered from a curl cache), `m.mjs` (116 mode cells: units against PDF pages, text a page, overflow at the paper's width), `m2.mjs` (Real Words, Bingo grids, Class Sets), `r.mjs` (pages and sheet height by item count), `x.mjs` (13 real Export PDFs).
+  - **Receipts:** 0 page errors, 0 dialogs, 0 overflow in 160 cells. Letter holds 989px: a ten-row Reading sheet was 1,019 in Frank Ruhl Libre and 953 in the fallback face; now 923, its key 952, a Class Set's key 973, Inverse 931 / 960 / 981.
+  - **Trap (815):** a print probe with the fonts blocked measures rows about 7px shorter than a teacher's: S836's one-page check passed while Inverse with its key (996) and every ten-row Reading sheet took a second Letter page. Page-fit checks need the web fonts.
+  - **Trap (816):** driving one page through many modes found what single-mode cells cannot: the leftover Name the Letter flag showed only as three identical Export PDFs.
+
 ## S839 (2026-12-28) — pass H on `trope_tutor.html` (S777 → S839) + `letter_learner.html` (S777 → S839); FOUND 2, FIXED 2
 
 - [ ] P4 (**NEW S839 Pass H — receipts, so the next H on either page walks something else**) | trope_tutor.html, letter_learner.html |
