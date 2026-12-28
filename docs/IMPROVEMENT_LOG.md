@@ -346,6 +346,10 @@ _(none)_
 
 ## Done
 
+- [x] 2026-12-28 | (S843 close-out) | branch/deploy note | **S843 = F, loading states across the suite (S783's F-next): FOUND 1 (P3); fixed on both carriers.** Same branch, draft PR #465. sw v1740. Gates: none asked; no micro-feature (gate 1 not put). No live action.
+
+- [x] 2026-12-28 | 531794d8 | torah_trainer.html, tefillah_trainer.html, locales, the S843 probe | **P3 (NEW S843 F) On a slow connection the two Trainers say their list is loading**: their menus stood empty with no word until the data came (the Dictionary, the Atlas, the Tutor and the Parsha Emojis say so). | probe 32 / 32 (before 24 / 32)
+
 - [x] 2026-12-28 | (S842 close-out) | branch/deploy note | **S842 = I, the whole suite (S781 → S842): FOUND 1 (P4), copy; fixed.** Same branch, draft PR #465. sw v1739. Gates: none asked (small copy fixes); no micro-feature (gate 1 not put). No live action.
 
 - [x] 2026-12-28 | 9d8d06f8 | locales (parsha_emojis, trope_atlas, torah_trainer, trope_tutor) | **P4 (NEW S842 I) A failed load says what the button beside it does**: the Parsha Emojis line asked for a page reload over a Try again button, the Atlas's Hebrew line and two retry buttons used other words than the suite's, and the Tutor's cards said "index not loaded". | the data-refused arm on 18 …[full text: IMPROVEMENT_ARCHIVE.md]
@@ -366,21 +370,9 @@ _(none)_
 
 - [x] 2026-12-28 | b57696c2 | trope_tutor.html | **P4 (NEW S839 H) A drill keeps its length when the recordings are blocked**: a 5-question drill on the Revia group had shrunk to 2; Identify questions fill the rest. | the same probe
 
-- [x] 2026-12-28 | (S838 close-out) | branch/deploy note | **S838 = K, the 40th (`50cfc4cc..859db47f`, 247 commits, 217 CSV rows): FOUND 5 (2 P3, 3 P4); 4 fixes, 1 to the maintainer.** Continuing `claude/wizardly-archimedes-p08os5`, draft PR #465. sw v1735. Decisions deferred to maintainer: the Torah Trainer's second Hebrew name (gate 2, not asked). No micro-feature. No live action.
-
-- [x] 2026-12-28 | c29b291c | torah_trainer.html, the S838 probe | **P3 (NEW S838 K, `reading-named-in-english-in-the-hebrew-ui`) The loading and failed-load lines name the parasha in Hebrew in the Hebrew UI** ("טוען Shemot — Exodus 1:1-6:1…"), and follow a switch. | probe 40 / 40 (before 20 / 40), 18 / 18 torah probes
-
-- [x] 2026-12-28 | 82703ef9 | tefillah_trainer.html, the S838 probe | **P3 (NEW S838 K) The empty card's prayer picker and the failed-load line follow a language switch.** | the same probe, 8 / 8 tefillah probes
-
-- [x] 2026-12-28 | 9f6aeb5d | privacy, reading_assignments, holiday_guide, Hebrew_Font_Maker | **P4 (NEW S838 K, `stale-html-fallback-behind-its-csv-value`) Four texts in the pages' own HTML match the CSV again**, the privacy page's class-list sentence among them (what a crawler reads). | `k838/static.py`, 4,499 sites
-
-- [x] 2026-12-28 | 369aded6 | locales/ui-strings.csv | **P4 (NEW S838 K) Four Hebrew sentences call the Trainers and the Font Maker's "Vowel slides" buttons by the names on the page.** | rendered text read back, 56 / 56 page cells
-
 ## Metrics
 
 ### Per-session log (one line per session)
-
-- 2026-12-10 | **S823** | iters: 4 | tools: hebrew_dictionary ×2, Hebrew_Font_Maker | patterns fixed: capped-window-squeezes-its-scroller (its last 2 carriers) | pass run: D (dictionary + trope; FOUND 2 + 0, FIXED 2, 2 queued) | gates: none
 
 - 2026-12-10 | **S824** | iters: 5 | tools: Hebrew_Font_Maker ×2, every page (the shared header block), hebrew_dictionary, hebrew_blend_generator, flash_cards, name_tags, torah_trainer, tefillah_trainer | patterns fixed: label-claimed-by-a-button-inside-it (NEW; 2 carriers), …[full text: IMPROVEMENT_ARCHIVE.md]
 
@@ -420,9 +412,11 @@ _(none)_
 
 - 2026-12-28 | **S842** | iters: 2 | tools: locales (parsha_emojis, trope_atlas, torah_trainer, trope_tutor) | patterns fixed: none | pass run: I (suite; FOUND 1) | gates: none
 
+- 2026-12-28 | **S843** | iters: 2 | tools: torah_trainer, tefillah_trainer | patterns fixed: none | pass run: F (suite, loading states; FOUND 1) | gates: none
+
 ### Tool coverage (last-touched date per tool)
 
-- **Snapshot S842 (2026-12-28):** locales for parsha_emojis, trope_atlas, torah_trainer, trope_tutor (pass I, suite: FOUND 1) · S841: hebrew_blend_generator (pass D on name_tags + torah_trainer: FOUND 0) · S840: hebrew_blend_generator ×2 (pass G on the generator: FOUND 3) · S839: trope_tutor ×2 (pass H on trope_tutor + letter_learner: FOUND 2) · S838: torah_trainer, tefillah_trainer, privacy, reading_assignments, holiday_guide, Hebrew_Font_Maker, sefaria_enhancement_suite (pass K, suite: FOUND 5) · S837: hebrew_blend_generator ×2, …[full text: IMPROVEMENT_ARCHIVE.md]
+- **Snapshot S843 (2026-12-28):** torah_trainer, tefillah_trainer (pass F, suite: FOUND 1) · S842: locales for parsha_emojis, trope_atlas, torah_trainer, trope_tutor (pass I, suite: FOUND 1) · S841: hebrew_blend_generator (pass D on name_tags + torah_trainer: FOUND 0) · S840: hebrew_blend_generator ×2 (pass G on the generator: FOUND 3) · S839: trope_tutor ×2 (pass H on trope_tutor + letter_learner: FOUND 2) · S838: torah_trainer, tefillah_trainer, privacy, reading_assignments, holiday_guide, Hebrew_Font_Maker, sefaria_enhancement_suite (pass …[full text: IMPROVEMENT_ARCHIVE.md]
 
 ### Pattern health (one status line per pattern — shape, owner, detection and record: docs/reference/loop-patterns.md)
 
@@ -848,6 +842,6 @@ _(none)_
 
 - E freshness/site-health: 2026-12-28 (**S837 — 45th E, `cd1a51d8..224d1c6a` (249 commits)**: `e837/` 105 pages, 6,277 refs, 20 corpora, 306 external loads, 16 account loaders, sitemap 95; 34 pages × 2 cells: 0 errors, 0 CSP violations (controls 68 / 68); the 16 TzviScript fonts = their previews. **FOUND 5** (P4), fixed. **E-next:** a delta from `224d1c6a`; `check-api-shapes --live`, the forecast …[full text: IMPROVEMENT_ARCHIVE.md]
 
-- F cross-tool consistency: 2026-12-01 (**S783 — 43rd F, share buttons and their links (S717's F-next)**: 6 carriers — the generator `#shareBtn`, the dictionary `#dictShareBtn`, Flash Cards `#copyShareLinkBtn` (+ the results' `#shareDeckBtn`, the same writer), the Torah and Tefillah Trainers' `#ttShareBtn`, `letter_discrimination.html` `#ldLinkBtn`; `f783/share.mjs` by real clicks × clipboard …[full text: IMPROVEMENT_ARCHIVE.md]
+- F cross-tool consistency: 2026-12-28 (**S843 — 44th F, loading states (S783's F-next)**: `f843/load.mjs` 13 pages × EN / HE with every data file and Sefaria held 6 s: the Dictionary, Tutor, Atlas and Parsha Emojis write a live `role=status` line, the generator its pool note; the two Trainers wrote nothing. **FOUND 1, FIXED 1** (`531794d8`). F-next: what a tool says after a delete (Undo or not).)
 
-**Next session (S843):** **Branch `claude/wizardly-archimedes-p08os5` (S837–S842, draft PR #465): open → continue; merged → fresh branch off `origin/main`.** `sw.js` **v1739**, FM **6.4**, corpus ?v=**13** (emoji ?v=3, adult file ?v=2, dictionary-only file ?v=1), catalog ?v=**9**. ⚑ drift: main=5ba8cdb sw=v1740 fm=6.4 migration=0014_saves_tool_tefillah_trainer.sql live=yes functions=eb3e7ad sdk=2.116.0 config=58edf33 keepalive=aed4e7b ⚑ Stalest next (coverage): F (S783), then H parsha_emojis + name_tags (S782). ⚑ The three `*_family.html` pages have had E only: their first N and P are due by S850 (rotation override 4), and `coverage.mjs` has no surface for them yet. ⚑ Landed outside the loop, unaudited by it: Font Maker 6.3 / 6.4 (vowel and trop side by side, kerning before marks), 6.2's space glyph, the sign-in code step. ⚑ Background `node scripts/loop/regress.mjs` at session start. ⚑ A fresh clone is shallow: `git fetch --unshallow origin` first. ⚑ Queue: the S823 P3, the S830 P4, the footer link's 0.6px (S836 P4, a shared block). ⚑ Awaiting: S838 (gate 2), S834 (gate 2), S831, S827, S681, S662, S653, S652.
+**Next session (S844):** **Branch `claude/wizardly-archimedes-p08os5` (S837–S843, draft PR #465): open → continue; merged → fresh branch off `origin/main`.** `sw.js` **v1740**, FM **6.4**, corpus ?v=**13** (emoji ?v=3, adult file ?v=2, dictionary-only file ?v=1), catalog ?v=**9**. ⚑ drift: main=5ba8cdb sw=v1740 fm=6.4 migration=0014_saves_tool_tefillah_trainer.sql live=yes functions=eb3e7ad sdk=2.116.0 config=58edf33 keepalive=aed4e7b ⚑ Stalest next (coverage): H parsha_emojis + name_tags (S782), B (S784), N letter_learner (S785). ⚑ The three `*_family.html` pages have had E only: their first N and P are due by S850 (rotation override 4), and `coverage.mjs` has no surface for them yet. ⚑ Landed outside the loop, unaudited by it: Font Maker 6.3 / 6.4 (vowel and trop side by side, kerning before marks), 6.2's space glyph, the sign-in code step. ⚑ Background `node scripts/loop/regress.mjs` at session start. ⚑ A fresh clone is shallow: `git fetch --unshallow origin` first. ⚑ Queue: the S823 P3, the S830 P4, the footer link's 0.6px (S836 P4, a shared block). ⚑ Awaiting: S838 (gate 2), S834 (gate 2), S831, S827, S681, S662, S653, S652.

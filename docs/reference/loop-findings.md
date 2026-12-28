@@ -5,6 +5,12 @@
 > by `scripts/compact-ledger.mjs`; they are records, not open work. Full history: `docs/IMPROVEMENT_ARCHIVE.md`.
 
 
+## S843 (2026-12-28) — pass F, loading states across the suite (the 44th F; FOUND 1, FIXED 1)
+
+- [ ] P4 (**NEW S843 Pass F — the loading-state census**) | the whole suite |
+  - **Harness `f843/` (scratchpad):** `load.mjs` (what is on screen 1.3 s into a load whose data is held), `l2.mjs` (the Trainers, the generator's Real Words, Flash Cards).
+  - **Census:** a live line on the Dictionary, the Trope Tutor (its cards' "Loading examples…" are plain text beside the live one), the Atlas and the Parsha Emojis; "Loading Hebrew words…" in the generator's pool note, whose Generate button stays live and draws nothing meanwhile (seen once, not pursued); the Trainers' reading itself says "Loading …". The home page, account, Letter Learner, Name Tags and the Holiday Guide fetch no data at load. The Dashboard holds one file and says nothing. Flash Cards' Words mode was not reached.
+
 ## S842 (2026-12-28) — pass I over S781 → S842 (the 44th I; FOUND 1, FIXED 1)
 
 - [ ] P4 (**NEW S842 Pass I — receipts**) | the whole suite |
