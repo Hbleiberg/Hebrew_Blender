@@ -70,6 +70,8 @@ printed/exported artifact a student receives, (3) dual-audience (Hebrew + secula
 
 - [ ] P3 (**NEW 2026-09-26**) | torah_trainer.html | **The karaoke highlight likely runs a word off in the 19 TIMING_SLIPS stretches** (Shemini 6 from Leviticus 11:8 on), where a timing file slips while its count still matches. | found 2026-09-26
 
+- [ ] P4 (**NEW S844 H — gate 3: the default sizes on small labels**) | name_tags.html | **At 30 a page the class line prints at 4.7pt on Avery 5160 and 3.9pt on plain paper** (the transliteration 6.7 / 5.6pt): every size is a share of the tag, so the defaults suit 8 a page (14.5pt); a floor would override the teacher's slider. | found S844
+
 - [ ] P4 (**NEW S840 G**) | hebrew_blend_generator.html | **"N pages to print" counts a long sheet as one page**: 13 of 20 Real Words cells, a 100-item landscape sheet and a long caller sheet print more pages than it says (2 for 4; the caller half is known in `generator.md`); Export PDF, one page a sheet, matches it. | found S840
 
 - [ ] P4 (**NEW S836 — what `6a1ce6e4` leaves**) | hebrew_blend_generator.html | **A 3-Letter Inverse sheet of 100 items still runs past the paper's side** (71px, was 127: ten long sounds are wider than ten columns): fewer columns make a second page, smaller sounds are gate 3. | found S836
@@ -266,8 +268,6 @@ printed/exported artifact a student receives, (3) dual-audience (Hebrew + secula
 
 ## Awaiting the maintainer (an action or an answer only the maintainer can give; a session that resolves one moves it to Done)
 
-- [ ] P4 (**NEW S838 K — GATE 2: a name; logged, not asked**) | locales/ui-strings.csv | **The Torah Trainer has two Hebrew names**: מאמן התורה on its own page and the home page, מאמן הקריאה בתורה in 15 strings (reading assignments, the account page, privacy, terms). | found S838
-
 - [ ] P2 (**NEW S681 H — GATE 2, a corpus content call; logged, not asked**) | data/hebrew_words.json, source-data/hebrew_dictionary_4_19_2026.csv | **3,818 of the corpus's 13,081 words have several senses in the source CSV, whose rows run in alphabetical order of their gloss, and the corpus kept each word's first row**: שָׁלוֹם reads "goodbye", בַּיִת "byte", עֵץ "heads (a coin's side)", סוּס "a …[full text: IMPROVEMENT_ARCHIVE.md]
 
 - [ ] P3 (**NEW S834 H — GATE 2, unattended: logged, not asked**) | hebrew_blend_generator.html | **Vowels Only + Bingo prints two-letter blends from the hidden Letters panel; + Gematria asks the value of א (or ו) forty times.** Proposed: those two types off under Vowels Only, or the Letters panel shown there. | found S834
@@ -346,6 +346,12 @@ _(none)_
 
 ## Done
 
+- [x] 2026-12-28 | (S844 close-out) | branch/deploy note | **S844 = H on `parsha_emojis.html` + `name_tags.html` (both S782 → S844): FOUND 3 (1 P2, 1 P3, 1 P4 queued); 2 fixed, and S838's name question answered and applied.** Same branch, draft PR #465. sw v1742. Gates: 1 asked → skip (the S834 class-editor seed stays); 2 asked → מאמן התורה everywhere. No live action.
+
+- [x] 2026-12-28 | 0d0c3571 | name_tags.html, docs/reference/name-tags.md, the S844 probe | **P2 (NEW S844 H) A new list, once named, puts the cursor in its first student's name**: it stood on the class menu, where a typed name picked another class by its first letter and was lost. | probe 24 / 24 (before 12 / 24)
+
+- [x] 2026-12-28 | 33a744cc | parsha_emojis.html, docs/reference/shared-components.md, the S844 probe | **P3 (NEW S844 H) The Name line's size works while a class list's names print** with the Name line switched off. | probe 28 / 28 (before 16 / 28)
+
 - [x] 2026-12-28 | (S843 close-out) | branch/deploy note | **S843 = F, loading states across the suite (S783's F-next): FOUND 1 (P3); fixed on both carriers.** Same branch, draft PR #465. sw v1740. Gates: none asked; no micro-feature (gate 1 not put). No live action.
 
 - [x] 2026-12-28 | 531794d8 | torah_trainer.html, tefillah_trainer.html, locales, the S843 probe | **P3 (NEW S843 F) On a slow connection the two Trainers say their list is loading**: their menus stood empty with no word until the data came (the Dictionary, the Atlas, the Tutor and the Parsha Emojis say so). | probe 32 / 32 (before 24 / 32)
@@ -364,17 +370,9 @@ _(none)_
 
 - [x] 2026-12-28 | 24c1fd3e | hebrew_blend_generator.html, the S840 probe | **P3 (NEW S840 G) A ten-row Reading, Fill Vowels or Inverse sheet (50, 60, 80, 100 items) and its key keep to one Letter page each in the web fonts** (the footer line alone took a second). | probe 44 / 44 with Google Fonts by curl (before 12 / 44); S836's 31 / 31
 
-- [x] 2026-12-28 | (S839 close-out) | branch/deploy note | **S839 = H on `trope_tutor.html` + `letter_learner.html` (S777 → S839): FOUND 2 (P3, P4), both on the Tutor's drill; 2 fixes.** Continuing `claude/wizardly-archimedes-p08os5`, draft PR #465. sw v1736. Gates: none asked; no micro-feature (gate 1 not put). No live action.
-
-- [x] 2026-12-28 | d402b08d | trope_tutor.html, locales, the S839 probe | **P3 (NEW S839 H) A running drill has an "End drill" button**: the score so far, or the start screen when nothing was answered (before, a 20-question drill was left only by answering it all or reloading). | probe 28 / 28 (before 4 / 12)
-
-- [x] 2026-12-28 | b57696c2 | trope_tutor.html | **P4 (NEW S839 H) A drill keeps its length when the recordings are blocked**: a 5-question drill on the Revia group had shrunk to 2; Identify questions fill the rest. | the same probe
-
 ## Metrics
 
 ### Per-session log (one line per session)
-
-- 2026-12-10 | **S824** | iters: 5 | tools: Hebrew_Font_Maker ×2, every page (the shared header block), hebrew_dictionary, hebrew_blend_generator, flash_cards, name_tags, torah_trainer, tefillah_trainer | patterns fixed: label-claimed-by-a-button-inside-it (NEW; 2 carriers), …[full text: IMPROVEMENT_ARCHIVE.md]
 
 - 2026-12-10 | **S825** | iters: 3 | tools: classroom_dashboard ×2 | patterns fixed: flex-item-clips-what-a-page-break-moved (NEW; 1 carrier), dark-literal-escapes-the-print-tokens (1 carrier) | pass run: G (dashboard; FOUND 2, FIXED 2, 2 P4 + 1 seed queued) | gates: none
 
@@ -414,9 +412,11 @@ _(none)_
 
 - 2026-12-28 | **S843** | iters: 2 | tools: torah_trainer, tefillah_trainer | patterns fixed: none | pass run: F (suite, loading states; FOUND 1) | gates: none
 
+- 2026-12-28 | **S844** | iters: 4 | tools: name_tags, parsha_emojis, locales | patterns fixed: none | pass run: H (parsha_emojis + name_tags; FOUND 3) | gates: 1 asked → skip; 2 asked → one name
+
 ### Tool coverage (last-touched date per tool)
 
-- **Snapshot S843 (2026-12-28):** torah_trainer, tefillah_trainer (pass F, suite: FOUND 1) · S842: locales for parsha_emojis, trope_atlas, torah_trainer, trope_tutor (pass I, suite: FOUND 1) · S841: hebrew_blend_generator (pass D on name_tags + torah_trainer: FOUND 0) · S840: hebrew_blend_generator ×2 (pass G on the generator: FOUND 3) · S839: trope_tutor ×2 (pass H on trope_tutor + letter_learner: FOUND 2) · S838: torah_trainer, tefillah_trainer, privacy, reading_assignments, holiday_guide, Hebrew_Font_Maker, sefaria_enhancement_suite (pass …[full text: IMPROVEMENT_ARCHIVE.md]
+- **Snapshot S844 (2026-12-28):** parsha_emojis, name_tags (pass H: FOUND 3) · S843: torah_trainer, tefillah_trainer (pass F, suite: FOUND 1) · S842: locales for parsha_emojis, trope_atlas, torah_trainer, trope_tutor (pass I, suite: FOUND 1) · S841: hebrew_blend_generator (pass D on name_tags + torah_trainer: FOUND 0) · S840: hebrew_blend_generator ×2 (pass G on the generator: FOUND 3) · S839: trope_tutor ×2 (pass H on trope_tutor + letter_learner: FOUND 2) · S838: torah_trainer, tefillah_trainer, privacy, reading_assignments, holiday_guide, …[full text: IMPROVEMENT_ARCHIVE.md]
 
 ### Pattern health (one status line per pattern — shape, owner, detection and record: docs/reference/loop-patterns.md)
 
@@ -838,10 +838,10 @@ _(none)_
 
 - L SEO & discoverability audit: 2026-12-01 (**S799 — 33rd L, S738 → S798 (85 commits; 9 crawler files: 4 pages' scripts, the 404's tool list, the sitemap's lastmods, 3 CSV lines — no title, description, canonical, JSON-LD or fold-out changed)**: `l799/static.py` over 103 files (102 pages + the generated `splash/apple-startup-links.html` fragment) — 91 indexable = the sitemap's 91, every one …[full text: IMPROVEMENT_ARCHIVE.md]
 
-- H teacher walkthrough / paper-cuts (one tool): 2026-12-28 (**S839 — `trope_tutor.html` (S777 → S839) + `letter_learner.html` (S777 → S839)**: `h839/` 56 drills (7 melodies × 8 mark groups) by clicks, an Esther lesson, a cursive and a vowels unit × EN light 1280 / HE dark 800, the student cell at 1366×768 and 1024×768. **FOUND 2, FIXED 2** (`d402b08d`, `b57696c2`). **H-next:** parsha_emojis + …[full text: IMPROVEMENT_ARCHIVE.md]
+- H teacher walkthrough / paper-cuts (one tool): 2026-12-28 (**S844 — `parsha_emojis.html` (S782 → S844) + `name_tags.html` (S782 → S844)**: `h844/` one class of 24 pasted from an office sheet, tags on 6 layouts, then its names on coloring sheets 1 / 2 / 4 a page × EN light 1280 / HE dark 800; no class yet; the student cell at 1366×768 and 1024×768. **FOUND 3, FIXED 2** (`0d0c3571`, `33a744cc`). …[full text: IMPROVEMENT_ARCHIVE.md]
 
 - E freshness/site-health: 2026-12-28 (**S837 — 45th E, `cd1a51d8..224d1c6a` (249 commits)**: `e837/` 105 pages, 6,277 refs, 20 corpora, 306 external loads, 16 account loaders, sitemap 95; 34 pages × 2 cells: 0 errors, 0 CSP violations (controls 68 / 68); the 16 TzviScript fonts = their previews. **FOUND 5** (P4), fixed. **E-next:** a delta from `224d1c6a`; `check-api-shapes --live`, the forecast …[full text: IMPROVEMENT_ARCHIVE.md]
 
 - F cross-tool consistency: 2026-12-28 (**S843 — 44th F, loading states (S783's F-next)**: `f843/load.mjs` 13 pages × EN / HE with every data file and Sefaria held 6 s: the Dictionary, Tutor, Atlas and Parsha Emojis write a live `role=status` line, the generator its pool note; the two Trainers wrote nothing. **FOUND 1, FIXED 1** (`531794d8`). F-next: what a tool says after a delete (Undo or not).)
 
-**Next session (S844):** **Branch `claude/wizardly-archimedes-p08os5` (S837–S843, draft PR #465): open → continue; merged → fresh branch off `origin/main`.** `sw.js` **v1740**, FM **6.4**, corpus ?v=**13** (emoji ?v=3, adult file ?v=2, dictionary-only file ?v=1), catalog ?v=**9**. ⚑ drift: main=5ba8cdb sw=v1740 fm=6.4 migration=0014_saves_tool_tefillah_trainer.sql live=yes functions=eb3e7ad sdk=2.116.0 config=58edf33 keepalive=aed4e7b ⚑ Stalest next (coverage): H parsha_emojis + name_tags (S782), B (S784), N letter_learner (S785). ⚑ The three `*_family.html` pages have had E only: their first N and P are due by S850 (rotation override 4), and `coverage.mjs` has no surface for them yet. ⚑ Landed outside the loop, unaudited by it: Font Maker 6.3 / 6.4 (vowel and trop side by side, kerning before marks), 6.2's space glyph, the sign-in code step. ⚑ Background `node scripts/loop/regress.mjs` at session start. ⚑ A fresh clone is shallow: `git fetch --unshallow origin` first. ⚑ Queue: the S823 P3, the S830 P4, the footer link's 0.6px (S836 P4, a shared block). ⚑ Awaiting: S838 (gate 2), S834 (gate 2), S831, S827, S681, S662, S653, S652.
+**Next session (S845):** **Branch `claude/wizardly-archimedes-p08os5` (S837–S844, draft PR #465): open → continue; merged → fresh branch off `origin/main`.** `sw.js` **v1742**, FM **6.4**, corpus ?v=**13** (emoji ?v=3, adult file ?v=2, dictionary-only file ?v=1), catalog ?v=**9**. ⚑ drift: main=5ba8cdb sw=v1742 fm=6.4 migration=0014_saves_tool_tefillah_trainer.sql live=yes functions=eb3e7ad sdk=2.116.0 config=58edf33 keepalive=aed4e7b ⚑ Stalest next (coverage): B (S784), N letter_learner (S785), M fontmaker + name_tags (S787). ⚑ The three `*_family.html` pages have had E only: their first N and P are due by S850 (rotation override 4), and `coverage.mjs` has no surface for them yet. ⚑ Landed outside the loop, unaudited by it: Font Maker 6.3 / 6.4 (vowel and trop side by side, kerning before marks), 6.2's space glyph, the sign-in code step. ⚑ Background `node scripts/loop/regress.mjs` at session start. ⚑ A fresh clone is shallow: `git fetch --unshallow origin` first. ⚑ Queue: the S823 P3, the S830 P4, the footer link's 0.6px (S836 P4, a shared block). ⚑ Awaiting: S834 (gate 2), S831, S827, S681, S662, S653, S652.

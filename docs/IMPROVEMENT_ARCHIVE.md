@@ -103500,3 +103500,38 @@ _(prior)_ F cross-tool consistency: 2026-12-01 (**S783 — 43rd F, share buttons
 ### from Tool coverage (last-touched date per tool)
 
 - **Snapshot S843 (2026-12-28):** torah_trainer, tefillah_trainer (pass F, suite: FOUND 1) · S842: locales for parsha_emojis, trope_atlas, torah_trainer, trope_tutor (pass I, suite: FOUND 1) · S841: hebrew_blend_generator (pass D on name_tags + torah_trainer: FOUND 0) · S840: hebrew_blend_generator ×2 (pass G on the generator: FOUND 3) · S839: trope_tutor ×2 (pass H on trope_tutor + letter_learner: FOUND 2) · S838: torah_trainer, tefillah_trainer, privacy, reading_assignments, holiday_guide, Hebrew_Font_Maker, sefaria_enhancement_suite (pass K, suite: FOUND 5) · S837: hebrew_blend_generator ×2, …[full text: IMPROVEMENT_ARCHIVE.md]
+
+
+## S844 — replaced rows, verbatim
+
+_(prior)_ **Next session (S844):** **Branch `claude/wizardly-archimedes-p08os5` (S837–S843, draft PR #465): open → continue; merged → fresh branch off `origin/main`.** `sw.js` **v1740**, FM **6.4**, corpus ?v=**13** (emoji ?v=3, adult file ?v=2, dictionary-only file ?v=1), catalog ?v=**9**. ⚑ drift: main=5ba8cdb sw=v1740 fm=6.4 migration=0014_saves_tool_tefillah_trainer.sql live=yes functions=eb3e7ad sdk=2.116.0 config=58edf33 keepalive=aed4e7b ⚑ Stalest next (coverage): H parsha_emojis + name_tags (S782), B (S784), N letter_learner (S785). ⚑ The three `*_family.html` pages have had E only: their first N and P are due by S850 (rotation override 4), and `coverage.mjs` has no surface for them yet. ⚑ Landed outside the loop, unaudited by it: Font Maker 6.3 / 6.4 (vowel and trop side by side, kerning before marks), 6.2's space glyph, the sign-in code step. ⚑ Background `node scripts/loop/regress.mjs` at session start. ⚑ A fresh clone is shallow: `git fetch --unshallow origin` first. ⚑ Queue: the S823 P3, the S830 P4, the footer link's 0.6px (S836 P4, a shared block). ⚑ Awaiting: S838 (gate 2), S834 (gate 2), S831, S827, S681, S662, S653, S652.
+
+_(prior)_ H teacher walkthrough / paper-cuts (one tool): 2026-12-28 (**S839 — `trope_tutor.html` (S777 → S839) + `letter_learner.html` (S777 → S839)**: `h839/` 56 drills (7 melodies × 8 mark groups) by clicks, an Esther lesson, a cursive and a vowels unit × EN light 1280 / HE dark 800, the student cell at 1366×768 and 1024×768. **FOUND 2, FIXED 2** (`d402b08d`, `b57696c2`). **H-next:** parsha_emojis + …[full text: IMPROVEMENT_ARCHIVE.md]
+
+_(resolved S844)_ (was) P4 (**NEW S838 K — GATE 2: a name; logged, not asked**) | locales/ui-strings.csv | **The Torah Trainer has two Hebrew names**: מאמן התורה on its own page and the home page, מאמן הקריאה בתורה in 15 strings (reading assignments, the account page, privacy, terms). | found S838
+
+
+<!-- archived by compact-ledger at the S845 boundary, 2026-12-28 -->
+## Compaction (S845, 2026-12-28) — moved verbatim from the live ledger
+
+### from Done
+
+- [x] 2026-12-28 | 43239ca7 | locales | **P4 (S838 K, gate 2 answered) The Torah Trainer has one Hebrew name**, מאמן התורה: 16 strings, 18 places. | the built locale compared key by key (16 changed, only the name); 6 pages × HE light 1280 / dark 800: the old name 0, 0 errors
+
+- [x] 2026-12-28 | (S839 close-out) | branch/deploy note | **S839 = H on `trope_tutor.html` + `letter_learner.html` (S777 → S839): FOUND 2 (P3, P4), both on the Tutor's drill; 2 fixes.** Continuing `claude/wizardly-archimedes-p08os5`, draft PR #465. sw v1736. Gates: none asked; no micro-feature (gate 1 not put). No live action.
+
+- [x] 2026-12-28 | d402b08d | trope_tutor.html, locales, the S839 probe | **P3 (NEW S839 H) A running drill has an "End drill" button**: the score so far, or the start screen when nothing was answered (before, a 20-question drill was left only by answering it all or reloading). | probe 28 / 28 (before 4 / 12)
+
+- [x] 2026-12-28 | b57696c2 | trope_tutor.html | **P4 (NEW S839 H) A drill keeps its length when the recordings are blocked**: a 5-question drill on the Revia group had shrunk to 2; Identify questions fill the rest. | the same probe
+
+### from Per-session log (one line per session)
+
+- 2026-12-10 | **S824** | iters: 5 | tools: Hebrew_Font_Maker ×2, every page (the shared header block), hebrew_dictionary, hebrew_blend_generator, flash_cards, name_tags, torah_trainer, tefillah_trainer | patterns fixed: label-claimed-by-a-button-inside-it (NEW; 2 carriers), …[full text: IMPROVEMENT_ARCHIVE.md]
+
+### from Tool coverage (last-touched date per tool)
+
+- **Snapshot S844 (2026-12-28):** parsha_emojis, name_tags (pass H: FOUND 3) · S843: torah_trainer, tefillah_trainer (pass F, suite: FOUND 1) · S842: locales for parsha_emojis, trope_atlas, torah_trainer, trope_tutor (pass I, suite: FOUND 1) · S841: hebrew_blend_generator (pass D on name_tags + torah_trainer: FOUND 0) · S840: hebrew_blend_generator ×2 (pass G on the generator: FOUND 3) · S839: trope_tutor ×2 (pass H on trope_tutor + letter_learner: FOUND 2) · S838: torah_trainer, tefillah_trainer, privacy, reading_assignments, holiday_guide, Hebrew_Font_Maker, sefaria_enhancement_suite (pass …[full text: IMPROVEMENT_ARCHIVE.md]
+
+### from Discovery-pass rotation (run one per session, stalest first)
+
+- H teacher walkthrough / paper-cuts (one tool): 2026-12-28 (**S844 — `parsha_emojis.html` (S782 → S844) + `name_tags.html` (S782 → S844)**: `h844/` one class of 24 pasted from an office sheet, tags on 6 layouts, then its names on coloring sheets 1 / 2 / 4 a page × EN light 1280 / HE dark 800; no class yet; the student cell at 1366×768 and 1024×768. **FOUND 3, FIXED 2** (`0d0c3571`, `33a744cc`). **H-next:** dashboard + fontmaker (S792).)

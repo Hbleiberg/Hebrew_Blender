@@ -5,6 +5,14 @@
 > by `scripts/compact-ledger.mjs`; they are records, not open work. Full history: `docs/IMPROVEMENT_ARCHIVE.md`.
 
 
+## S844 (2026-12-28) — pass H on `parsha_emojis.html` + `name_tags.html` (one class from the office sheet to labels and named coloring sheets; FOUND 3, FIXED 2)
+
+- [ ] P4 (**NEW S844 Pass H — the lesson and its receipts**) | name_tags.html, parsha_emojis.html |
+  - **Harness `h844/` (scratchpad):** `lesson.mjs`, `edge.mjs`, `cls.mjs`, `size.mjs`. The web fonts and the transliteration library were not loaded, so sizes are of the fallback face.
+  - **Clean:** 24 tab-separated rows (first, last, Hebrew, homeroom) land in one paste, "3B" becomes the list's own line; plain 8 / Avery 30, 8, 4 / tents 2 / bubbles 1 a page print 3, 1, 3, 6, 12, 24 pages, one print a press; names on sheets 1 / 2 / 4 a page print 24, 12, 6 pages, each child once, the child with no Hebrew name under the English one; Remove and Undo; the empty states say why nothing prints.
+  - **Refuted:** "the Name line switched off prints nameless copies" — the sheet carries the line whenever names are on (`etCsBuildSheet`); the popup's note is right.
+  - **Known:** with no class yet the popup names two pages and links neither (the S834 seed; gate 1 asked at S844: skip).
+
 ## S843 (2026-12-28) — pass F, loading states across the suite (the 44th F; FOUND 1, FIXED 1)
 
 - [ ] P4 (**NEW S843 Pass F — the loading-state census**) | the whole suite |
