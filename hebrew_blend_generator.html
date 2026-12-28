@@ -5720,7 +5720,7 @@ function applySettings(s) {
   if (s.bingoSharedBlends !== undefined) document.getElementById('bingoSharedBlends').checked = s.bingoSharedBlends;
 
   // Number Practice
-  if (s.nameTheLetter !== undefined) document.getElementById('nameTheLetterToggle').checked = s.nameTheLetter;
+  if (s.nameTheLetter !== undefined) document.getElementById('nameTheLetterToggle').checked = s.nameTheLetter && !s.realWords && !s.numberPractice;   // an older save could hold both
   updateCombosCount();   // the count goes under Name the Letter, and setBlendType() above ran before its switch was set
   if (s.ntlInverse !== undefined)    document.getElementById('ntlInverse').checked    = s.ntlInverse;
   if (s.ntlAnswerKey !== undefined)  document.getElementById('ntlAnswerKey').checked  = s.ntlAnswerKey;
@@ -8190,7 +8190,7 @@ function enforceMutex(opts) {
     // Switching to a non-blends source clears every blends-only flag.
     if (opts.source !== 'blends') {
       ['inverseToggle','fillVowelsToggle','gematriaToggle','bingoToggle',
-       'tracingToggle','matchingToggle','selfCheckToggle','answerKeyToggle'].forEach(id => set(id, false));
+       'tracingToggle','matchingToggle','nameTheLetterToggle','selfCheckToggle','answerKeyToggle'].forEach(id => set(id, false));
     }
   }
 
