@@ -5,6 +5,13 @@
 > by `scripts/compact-ledger.mjs`; they are records, not open work. Full history: `docs/IMPROVEMENT_ARCHIVE.md`.
 
 
+## S842 (2026-12-28) — pass I over S781 → S842 (the 44th I; FOUND 1, FIXED 1)
+
+- [ ] P4 (**NEW S842 Pass I — receipts**) | the whole suite |
+  - **Harness `i842/` (scratchpad):** `gates.mjs` (36 pages × 3 cells = 108, a virgin context each), `fail.mjs` (every `/data/` and `/fonts/` request refused, 18 pages × EN / HE), `empty.mjs` (the empty or signed-out states of 9 pages).
+  - **Receipts:** 99 of 108 cells clean; the other 9 are three test pages whose own text trips a gate ("null", a deliberate missing key). `gates.mjs` has a plant arm that was not fired this session.
+  - **Not covered:** the tours, and the Dictionary's no-match state (the probe's selector missed).
+
 ## S841 (2026-12-28) — pass D on `name_tags.html` (S780 → S841) + `torah_trainer.html` (S794 → S841); FOUND 0
 
 - [ ] P4 (**NEW S841 Pass D — measurements**) | name_tags.html, torah_trainer.html |

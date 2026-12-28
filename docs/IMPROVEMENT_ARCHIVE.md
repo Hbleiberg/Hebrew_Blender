@@ -103442,3 +103442,30 @@ _(prior)_ D performance (one tool): 2026-12-15 (**S832 — `flash_cards.html` + 
 ### from Tool coverage (last-touched date per tool)
 
 - **Snapshot S841 (2026-12-28):** hebrew_blend_generator (pass D on name_tags + torah_trainer: FOUND 0) · S840: hebrew_blend_generator ×2 (pass G on the generator: FOUND 3) · S839: trope_tutor ×2 (pass H on trope_tutor + letter_learner: FOUND 2) · S838: torah_trainer, tefillah_trainer, privacy, reading_assignments, holiday_guide, Hebrew_Font_Maker, sefaria_enhancement_suite (pass K, suite: FOUND 5) · S837: hebrew_blend_generator ×2, scripts/loop, docs (pass E, suite: FOUND 5) · S836: hebrew_dictionary, hebrew_blend_generator ×2, classroom_dashboard (pass C on letter_learner + parsha_emojis + dictionary + name_tags: …[full text: IMPROVEMENT_ARCHIVE.md]
+
+
+## S842 — replaced rows, verbatim
+
+_(prior)_ **Next session (S842):** **Branch `claude/wizardly-archimedes-p08os5` (S837–S841, draft PR #465): open → continue; merged → fresh branch off `origin/main`.** `sw.js` **v1738**, FM **6.4**, corpus ?v=**13** (emoji ?v=3, adult file ?v=2, dictionary-only file ?v=1), catalog ?v=**9**. ⚑ drift: main=5ba8cdb sw=v1740 fm=6.4 migration=0014_saves_tool_tefillah_trainer.sql live=yes functions=eb3e7ad sdk=2.116.0 config=58edf33 keepalive=aed4e7b ⚑ Stalest next (coverage): I (S781), F (S783), then H parsha_emojis + name_tags (S782). ⚑ The three `*_family.html` pages have had E only: their first N and P are due by S850 (rotation override 4), and `coverage.mjs` has no surface for them yet. ⚑ Landed outside the loop, unaudited by it: Font Maker 6.3 / 6.4 (vowel and trop side by side, kerning before marks), 6.2's space glyph, the sign-in code step. ⚑ Background `node scripts/loop/regress.mjs` at session start. ⚑ A fresh clone is shallow: `git fetch --unshallow origin` first. ⚑ Queue: the S823 P3, the S830 P4, the footer link's 0.6px (S836 P4, a shared block). ⚑ Awaiting: S838 (gate 2), S834 (gate 2), S831, S827, S681, S662, S653, S652.
+
+_(prior)_ I first-load & empty-state: 2026-12-01 (**S781 — 43rd I, S715 → S780 (97 commits; 9 pages and 9 CSV lines changed, no new storage key)**: `i781/gates.mjs` 29 pages (25 root + `parsha/bereshit`, `parsha/index`, `holidays/chanukah`, `holidays/index`) × EN light 1280 / HE dark 800 / EN dark 390 in a virgin context: 0 page errors, 0 same-origin ≥ 400, 0 SDK or project calls, 0 raw keys, `lang` / …[full text: IMPROVEMENT_ARCHIVE.md]
+
+
+<!-- archived by compact-ledger at the S843 boundary, 2026-12-28 -->
+## Compaction (S843, 2026-12-28) — moved verbatim from the live ledger
+
+### from Done
+
+- [x] 2026-12-28 | 9d8d06f8 | locales (parsha_emojis, trope_atlas, torah_trainer, trope_tutor) | **P4 (NEW S842 I) A failed load says what the button beside it does**: the Parsha Emojis line asked for a page reload over a Try again button, the Atlas's Hebrew line and two retry buttons used other words than the suite's, and the Tutor's cards said "index not loaded". | the data-refused arm on 18 pages × EN / HE, re-read for the Emojis, the Atlas and the Tutor; the staff's retry label by its string
+
+- [x] 2026-12-28 | (S837 close-out) | branch/deploy note | **S837 = E, the 45th (`cd1a51d8..224d1c6a`, 249 commits; the three font family pages' and the extension page's first E): FOUND 5, all P4; 4 fixes.** Fresh branch `claude/wizardly-archimedes-p08os5`, draft PR. sw v1734. Gates: none asked; no micro-feature (gate 1 not put). No live action.
+
+- [x] 2026-12-28 | 9c86da5e | README.md, docs/reference/ops.md | **P4 (NEW S837 E) The README lists the font family, extension and letter research pages; Total Torah is no longer said to hide behind `?reader=totaltorah`; `TT_DATA_V` 10.** | `e837/arms.py`
+
+### from Per-session log (one line per session)
+
+- 2026-12-09 | **S822** | iters: 4 | tools: Hebrew_Font_Maker ×2, torah_trainer, tefillah_trainer | patterns fixed: capped-window-squeezes-its-scroller (NEW; 1 of 3 carriers), dark-literal-escapes-the-print-tokens (2 carriers) | pass run: N (fontmaker; FOUND 2 + 2 queued, FIXED 2) | gates: none
+
+### from Tool coverage (last-touched date per tool)
+
+- **Snapshot S842 (2026-12-28):** locales for parsha_emojis, trope_atlas, torah_trainer, trope_tutor (pass I, suite: FOUND 1) · S841: hebrew_blend_generator (pass D on name_tags + torah_trainer: FOUND 0) · S840: hebrew_blend_generator ×2 (pass G on the generator: FOUND 3) · S839: trope_tutor ×2 (pass H on trope_tutor + letter_learner: FOUND 2) · S838: torah_trainer, tefillah_trainer, privacy, reading_assignments, holiday_guide, Hebrew_Font_Maker, sefaria_enhancement_suite (pass K, suite: FOUND 5) · S837: hebrew_blend_generator ×2, scripts/loop, docs (pass E, suite: FOUND 5) · S836: hebrew_dictionary, hebrew_blend_generator ×2, …[full text: IMPROVEMENT_ARCHIVE.md]
