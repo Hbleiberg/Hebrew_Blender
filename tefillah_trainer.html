@@ -5039,12 +5039,11 @@ async function fetchAndRender() {
     _readingLoading = false;
     syncShareBtn();
     if (!(e instanceof TextUnavailable)) console.error(e);
-    const label = resolveLabel(r);
     if (e instanceof TextUnavailable) {
       const key = 'tefillah.status.unavailable_' + (['no_open_hebrew', 'edition_gone', 'range_moved', 'opensiddur_missing'].includes(e.code) ? e.code : 'no_open_hebrew');
       setStatus(() => I18n.t(key, { label: resolveLabel(r) }), true);
     } else {
-      setStatus(() => I18n.t('tefillah.status.reading_load_failed', { label, error: e.message }) + (netDone ? '' : ' ' + I18n.t('tefillah.status.net_hint')), true);
+      setStatus(() => I18n.t('tefillah.status.reading_load_failed', { label: resolveLabel(r), error: e.message }) + (netDone ? '' : ' ' + I18n.t('tefillah.status.net_hint')), true);
     }
     // A failed load never leaves another prayer's text under this prayer's name.
     currentVerses = null; currentParts = null; currentRangeLabel = '';
@@ -8284,7 +8283,15 @@ function applyI18n() {
   try {
     // Re-translate everything JS built whose key was stashed on the element, so a live switch covers them too.
     const emptyCard = document.querySelector('#ttReading .tt-empty');
-    if (emptyCard) emptyCard.querySelectorAll('[data-i18n-key]').forEach(el => { el.textContent = I18n.t(el.dataset.i18nKey); });
+    if (emptyCard) {
+      emptyCard.querySelectorAll('[data-i18n-key]').forEach(el => { el.textContent = I18n.t(el.dataset.i18nKey); });
+      // Its prayer picker was built in the language of the moment: relabel the groups and options (values and selection unchanged).
+      const cp = emptyCard.querySelector('#ttCardPrayer');
+      if (cp && catalog) {
+        [...cp.options].forEach(o => { const p = prayerByKey.get(o.value); if (p) o.textContent = prayerOptionText(p); });
+        cp.querySelectorAll('optgroup').forEach(og => { const p = og.firstElementChild && prayerByKey.get(og.firstElementChild.value), g = p && catalog.groups.find(x => x.key === p.group); if (g) og.label = catalogName(g); });
+      }
+    }
     const st = document.getElementById('ttStatus');
     if (st && st.dataset.i18nKey) st.textContent = I18n.t(st.dataset.i18nKey);
     else if (st && _statusRender) st.textContent = _statusRender();
