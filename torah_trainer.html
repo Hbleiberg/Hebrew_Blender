@@ -4989,6 +4989,12 @@ function headerRangeLabel() {
   if (!window.I18n || I18n.lang !== 'he' || (settings.scope === 'custom' && !settings.holidayKey)) return currentRangeLabel;   // a HOLIDAY_READINGS entry has its Hebrew label (holidayLabel)
   try { const r = resolveRef(); if (!r || r.label !== currentRangeLabel) return currentRangeLabel; const h = resolveRef({ he: true }); return (h && h.label) || currentRangeLabel; } catch (e) { return currentRangeLabel; }
 }
+// The status line's name for the reading `r` it was asked to load: the header's language, resolved when the line is drawn,
+// so a switch re-words it. A typed range keeps its own label, and so does a reading no longer the one chosen.
+function statusReadingLabel(r) {
+  if (settings.scope === 'custom' && !settings.holidayKey) return r.label;
+  try { const now = resolveRef({ he: uiHe() }); return (now && now.ref === r.ref && now.label) || r.label; } catch (e) { return r.label; }
+}
 // The book a ref opens ("I Kings", "Song of Songs", "Genesis"): everything before the first digit, de-underscored.
 function bookOfRef(ref) {
   const m = String(ref || '').match(/^(.*?)\s+\d/);
@@ -7402,7 +7408,7 @@ async function fetchAndRender() {
   _readingLoading = true;
   // A builder, as the failure line below: the first reading can start before the UI strings land, and a plain
   // string would keep the raw key (and the old language after a switch) for the whole download.
-  setStatus(() => I18n.t('torah.status.loading_label', { label: r.label }), false);
+  setStatus(() => I18n.t('torah.status.loading_label', { label: statusReadingLabel(r) }), false);
   let netDone = false;   // true once every Sefaria fetch has resolved → a later throw is a render/code bug, not an outage
   try {
     // The English is fetched only when something asks for it. The copy bar's "Include
@@ -7513,7 +7519,7 @@ async function fetchAndRender() {
     // (netDone), a throw is a render/code fault — the Hebrew is often already on screen — so
     // "Sefaria API may be unreachable" would misdirect the user.
     const netHint = !netDone;
-    setStatus(() => I18n.t('torah.status.reading_load_failed', { label: r.label, error: e.message }) + (netHint ? ' ' + I18n.t('torah.status.net_hint') : ''), true);
+    setStatus(() => I18n.t('torah.status.reading_load_failed', { label: statusReadingLabel(r), error: e.message }) + (netHint ? ' ' + I18n.t('torah.status.net_hint') : ''), true);
     // A failed FIRST load (e.g. offline / Sefaria down) would otherwise leave the
     // reading pane blank — show the failed-load empty card (names the failure +
     // Try again) so the pane isn't dead and doesn't re-instruct the pick the
