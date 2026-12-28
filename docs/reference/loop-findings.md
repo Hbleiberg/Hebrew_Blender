@@ -5,6 +5,16 @@
 > by `scripts/compact-ledger.mjs`; they are records, not open work. Full history: `docs/IMPROVEMENT_ARCHIVE.md`.
 
 
+## S845 (2026-12-28) — pass B over S784 → S844 (the 45th B; FOUND 1, FIXED 1), and the family pages' first N and P (FOUND 0)
+
+- [ ] P4 (**NEW S845 Pass B — receipts and harness traps**) | the whole suite |
+  - **Harness `b845/` (scratchpad):** `crawl3.mjs` (real clicks and typing; named scenes; `PLANT=1` fires), `n.mjs`, `act.mjs`, `p.mjs`, and `lib.mjs` with a cached mirror of Sefaria, the CDNs and the web fonts.
+  - **Traps:** a crawl that presses in page order closes a drawer on its second press (the class editor was reached only once close buttons and tabs went last); a cap per kind of button must restart at each tab, or every scene presses the same first controls.
+  - **Product errors:** two, both the class editor's late `change`. The only others are the `account-test.html` harness's refused calls with no session, and `i18n-test.html`'s deliberate missing key.
+  - **Siblings read or typed (typed-value-lost-at-close):** the dashboard's drawer saves (its number field, by Escape, a moment later); the Font Maker's mark editor discards on Escape by design and its setters guard a null.
+  - **Not covered:** the Font Maker's scenes stopped at 45 s (266–291 presses each), so its later controls were not pressed; signed-in states; the tours.
+  - **The family pages on a phone:** 0 sideways overflow at 320 / 390 / 412 and landscape, EN and HE, light and dark; zips of the family and of one font; a refused font file says so; an unknown `?font=` opens Home.
+
 ## S844 (2026-12-28) — pass H on `parsha_emojis.html` + `name_tags.html` (one class from the office sheet to labels and named coloring sheets; FOUND 3, FIXED 2)
 
 - [ ] P4 (**NEW S844 Pass H — the lesson and its receipts**) | name_tags.html, parsha_emojis.html |

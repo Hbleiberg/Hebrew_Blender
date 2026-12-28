@@ -19,6 +19,13 @@
 
 ## Active, draft and guard patterns (178; newest first, as the ledger lists them)
 
+## `typed-value-lost-at-close`
+- **Status:** ACTIVE · **Owner:** B · **Consequence:** critical · **Last:** S845 · **Streak:** 0 · **Hits:** 1 · **Detector:** recipe
+- **Shape:** a window whose fields save on `change` is closed by Escape or a backdrop press while a field still has the focus, and its close clears the state first: the late `change` meets nothing and the typed text is gone. The close button hides it, because a click moves the focus first.
+- **Recipe:** list the text and number fields with a `change` handler inside a closable window; type in each with real keys, press Escape, read the store after a second; the control is the same through the close button. A window that discards on Escape by design is not a carrier.
+- **Fix:** the close blurs the focused field while the state is still live, before anything is cleared.
+- **Record (S845):** the shared class editor (`fa2503ff`), nine pages. The dashboard's drawer and the Font Maker's mark editor are not carriers.
+
 ## `late-mounted-block-has-no-label`
 - **Status:** ACTIVE · **Owner:** F · **Consequence:** normal · **Last:** S829 · **Streak:** 0 · **Hits:** 1 · **Detector:** `scripts/loop/probes/S829-class-editor-keyboard-button-named.mjs`
 - **Shape:** a shared block writes a control's label only from its controller's `applyI18n()` and from a state change (the keyboard block's `syncToggle()`, called by `applyI18n()` and `setOpen()`), never at mount. A page that mounts the block at load is covered by its own `applyI18n()` pass. A host that mounts it later — inside a window built on demand, after the page's `applyI18n()` already ran — gets a control with no text and no accessible name until it is first pressed: an empty pill.
