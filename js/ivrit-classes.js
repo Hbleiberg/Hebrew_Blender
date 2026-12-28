@@ -1663,7 +1663,10 @@
   }
   function closeEditor() {
     if (!ed) return;
-    var e = ed;
+    // A field saves on `change`, which waits for it to lose the focus. Escape and a press on the backdrop arrive with
+    // it still focused, so let go of it while the editor is live, or the name just typed is lost.
+    var a = root.document.activeElement, e = ed;
+    if (a && a.blur && e.root.contains(a)) a.blur();
     ed = null;
     root.document.removeEventListener('keydown', e.onKey, true);
     e.off();

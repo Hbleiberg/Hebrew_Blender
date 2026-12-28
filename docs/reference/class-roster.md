@@ -204,7 +204,8 @@ Tags class panel, Flash Cards' profile manager, the reading-assignments class po
   `lang="he" dir="rtl"` on the Hebrew run), so a Hebrew name beside a Latin one never shows its last mark
   first.
 - **Accessibility:** `role="dialog"`, `aria-modal`, labelled by its title; a focus trap heard on the document
-  in the capture phase; Escape closes the innermost thing first; focus returns to the opener; the grid is a
+  in the capture phase; Escape closes the innermost thing first; closing blurs the field being typed in while the
+  editor is still live (a field saves on `change`, so its text would be lost); focus returns to the opener; the grid is a
   real `<table>` with a caption and labelled inputs; every action is a button; a `forced-colors` block; its
   motion neutralized under `prefers-reduced-motion`; validation inline with `aria-live`, never an `alert()`.
   A page with a capture-phase modal handler of its own (the reading-assignments page) steps aside while
