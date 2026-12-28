@@ -5804,7 +5804,7 @@ const ICON_WARN_SM = '<svg class="hi hi-sm hi-warning" viewBox="0 0 24 24" width
 const ICON_PENCIL_SM = '<svg class="hi hi-sm hi-pencil" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21l1.35-5L14.95 5.35a2.6 2.6 0 0 1 3.7 3.7L8.05 19.65Z"/><path d="M12.85 7.5l3.65 3.65"/></svg>';
 const ICON_GEAR_SM = '<svg class="hi hi-sm hi-gear" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12.0 1.8 L14.0 2.0 L15.1 4.6 L16.4 5.3 L19.2 4.8 L20.5 6.3 L19.4 8.9 L19.8 10.4 L22.2 12.0 L22.0 14.0 L19.4 15.1 L18.7 16.4 L19.2 19.2 L17.7 20.5 L15.1 19.4 L13.6 19.8 L12.0 22.2 L10.0 22.0 L8.9 19.4 L7.6 18.7 L4.8 19.2 L3.5 17.7 L4.6 15.1 L4.2 13.6 L1.8 12.0 L2.0 10.0 L4.6 8.9 L5.3 7.6 L4.8 4.8 L6.3 3.5 L8.9 4.6 L10.4 4.2 Z"/><circle cx="12" cy="12" r="3.2"/></svg>';
 const ICON_PLAY_SM = '<svg class="hi hi-sm hi-play" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 5.4 19 12 8.5 18.6Z" fill="currentColor"/></svg>';
-const FONT_MAKER_VERSION = '6.3';   // bump on release; add a matching Changelog entry in the About tab
+const FONT_MAKER_VERSION = '6.4';   // bump on release; add a matching Changelog entry in the About tab
 const HELP_CONTENT = {
   start: `
     <h4>Welcome 👋</h4>
@@ -6047,6 +6047,7 @@ const HELP_CONTENT = {
     <div class="help-tip">💛 And a very special thank you to my wife, <strong>Emily</strong>, for letting me endlessly rant about kerning, Bézier curves, and software licenses.</div>
     <h4>Changelog</h4>
     <ul>
+      <li><strong>v6.4</strong> &mdash; <strong>Kerned letters keep their marks on iPhone and iPad.</strong> In an exported font with kerning, Apple devices could move a letter closer to its neighbor and leave its vowels, dots and trop behind, so a holam could run into the neck of a lamed. Exported fonts now apply the kerning first and place the marks after it. Your letters, kerning and mark positions are unchanged. To fix a font you made earlier, open its project and export it again. <span style="color:var(--muted);">(December 2026)</span></li>
       <li><strong>v6.3</strong> &mdash; <strong>Vowel and trop side by side.</strong> When a letter has both a vowel and a trop below it, <span class="ui">Beside</span> now puts the trop on the vowel&rsquo;s own row, just left of it, with the pair centered under the letter &mdash; the way Taamey David CLM and Taamey Ashkenaz set it. A meteg joins the row between them, and under &#1498; &#1503; &#1507; &#1509; &#1511; the pair steps aside from the long stem. It is on the trop placement step, beside <span class="ui">Stack them</span> and <span class="ui">Vowel slides</span>, and changes nothing until you pick it. The sample text in the <span class="ui">Spacing</span> tab now draws trop as well. Fixed: on imported fonts a vowel and the meteg beside it could overlap under many letters; they now keep their gap. Also fixed: opening the RommVilna starting font moved every vowel and trop to the letter&rsquo;s left edge. <span style="color:var(--muted);">(December 2026)</span></li>
       <li><strong>v6.2</strong> &mdash; <strong>Artwork in the space between words.</strong> The <span class="ui">Punctuation</span> tab now has a Space tile. Leave it blank and nothing changes, or upload, paste, trace, draw or build artwork in it: writing lines that run through every letter can now run through the gaps between words too. Its width is the <span class="ui">Word spacing</span> setting, in the Space tile and in the <span class="ui">Spacing</span> tab alike, and artwork never changes it by itself; <span class="ui">Fit width to artwork</span> sets it to the artwork&rsquo;s width and closes the gap on both sides. The space follows <span class="ui">Scale</span>, <span class="ui">Slant</span>, Width and <span class="ui">Generate Bold</span>, is drawn in the Spacing preview, and comes in with an imported font. SVG artwork made of straight lines now keeps its exact corners, in every letter. <span style="color:var(--muted);">(December 2026)</span></li>
       <li><strong>v6.1</strong> &mdash; <strong>Tips and notes without the gold stripe.</strong> The tip boxes in <span class="ui">Help</span> and <span class="ui">About</span> and the confirm bar in <span class="ui">Auto-detect letters</span> no longer have a gold stripe down one side: they sit on a soft shadow instead. The hole warning in <span class="ui">Edit points</span> keeps its gold tint, without the stripe. Nothing about making a font has changed. <span style="color:var(--muted);">(December 2026)</span></li>
@@ -6205,7 +6206,7 @@ function buildHelpTabs() {
 // Changelog version order (newest first) — the About tab renders one <li> per entry from the
 // fontmaker.changelog.* keys, so version history is translatable. On release, add the new key to the
 // CSV and prepend its token here (the static HELP_CONTENT.about is only the no-I18n fallback).
-const CHANGELOG_ORDER = ['v6_2','v6_1','v6_0','v5_60','v5_59','v5_58','v5_57','v5_56','v5_55','v5_54','v5_53','v5_52','v5_51','v5_50','v5_49','v5_48','v5_47','v5_46','v5_45','v5_44','v5_43','v5_42','v5_41','v5_40','v5_39','v5_38','v5_37','v5_36','v5_35','v5_34','v5_33','v5_32','v5_31','v5_30','v5_29','v5_28','v5_27','v5_26','v5_25','v5_24','v5_23','v5_22','v5_21','v5_20','v5_19','v5_18','v5_17','v5_16','v5_15','v5_14','v5_13','v5_12','v5_11','v5_10','v5_9','v5_8','v5_7','v5_6','v5_5','v5_4','v5_3','v5_2','v5_1','v5_0','v4_29','v4_28','v4_27','v4_26','v4_25','v4_18','v4_17','v4_16','v4_15','v4_14','v4_12','v4_11','v4_10','v4_9','v4_8','v4_7','v4_6','v4_5','v4_4','v4_3','v4_2','v4_1','v4_0','v3_8','v3_7','v3_6','v3_5','v3_4','v3_3','v3_2','v3_1','v3_0','v2_9','v2_8','v2_7','v2_6','v2_5','v2_4','v2_3','v2_2','v2_1','v2_0','v1_9','v1_8','v1_7','v1_6','v1_5','v1_4','v1_3','v1_2','v1_1','v1_0'];
+const CHANGELOG_ORDER = ['v6_3','v6_2','v6_1','v6_0','v5_60','v5_59','v5_58','v5_57','v5_56','v5_55','v5_54','v5_53','v5_52','v5_51','v5_50','v5_49','v5_48','v5_47','v5_46','v5_45','v5_44','v5_43','v5_42','v5_41','v5_40','v5_39','v5_38','v5_37','v5_36','v5_35','v5_34','v5_33','v5_32','v5_31','v5_30','v5_29','v5_28','v5_27','v5_26','v5_25','v5_24','v5_23','v5_22','v5_21','v5_20','v5_19','v5_18','v5_17','v5_16','v5_15','v5_14','v5_13','v5_12','v5_11','v5_10','v5_9','v5_8','v5_7','v5_6','v5_5','v5_4','v5_3','v5_2','v5_1','v5_0','v4_29','v4_28','v4_27','v4_26','v4_25','v4_18','v4_17','v4_16','v4_15','v4_14','v4_12','v4_11','v4_10','v4_9','v4_8','v4_7','v4_6','v4_5','v4_4','v4_3','v4_2','v4_1','v4_0','v3_8','v3_7','v3_6','v3_5','v3_4','v3_3','v3_2','v3_1','v3_0','v2_9','v2_8','v2_7','v2_6','v2_5','v2_4','v2_3','v2_2','v2_1','v2_0','v1_9','v1_8','v1_7','v1_6','v1_5','v1_4','v1_3','v1_2','v1_1','v1_0'];
 // About-tab body built from i18n keys: intro + special thanks + a translatable changelog list.
 function buildAboutBody() {
   const T = (k, p) => I18n.t(k, p);
@@ -6218,7 +6219,7 @@ function buildAboutBody() {
   // for en and THIS body for every other language, so a release written only into HELP_CONTENT.about
   // is invisible to non-English readers — which is how v5.10 and v5.11 came to be missing from the
   // Hebrew changelog while showing correctly in English.
-  const CUR_KEY = 'fontmaker.changelog.v6_3';
+  const CUR_KEY = 'fontmaker.changelog.v6_4';
   const cur = T(CUR_KEY);
   const v5li = (cur && cur !== CUR_KEY) ? '<li>' + esc(cur) + '</li>' : '';
   return '<p>' + esc(T('fontmaker.about.about_intro', { version: FONT_MAKER_VERSION })) + '</p>'
@@ -24867,6 +24868,11 @@ function buildFEA(baseGlyphNames, builtPrecomposed, nikOn, tropOn, builtPerLette
     });
   };
   if (smrOn) builtSmr.bases.forEach(l => emitSmrBaseAnchors(gname(l.codepoint), l));
+  // The kern feature is worked out near the end but written here, before every mark lookup: lookups run in the order they
+  // are written. With kerning last, HarfBuzz still carried a letter's marks along, but Apple's text engine moved the letter
+  // and left its marks behind (seen on an iPhone: the holam of a kerned lamed ran into its neck). Kerning first, each
+  // mark is attached to a letter that already stands in its final place.
+  const kernAt = f.length;
   if (markLines) f += 'feature mark {\n' + markLines + '} mark;\n\n';
   // ── vowel+trop slide mode (vowelPair): when a CENTER-halign trop shares the letter with a vowel,
   //    a chaining-contextual rule shifts the VOWEL sideways by dx; the trop then attaches to the
@@ -25098,8 +25104,8 @@ function buildFEA(baseGlyphNames, builtPrecomposed, nikOn, tropOn, builtPerLette
   //      vowel, a trop mark or a dagesh between the two letters no longer hides the pair. A flag
   //      written at FEATURE level ends with the feature block (feaLib resets it at each feature) —
   //      unlike one inside a named lookup block, which leaks into the enclosing feature (ccmp above) —
-  //      and nothing but GDEF follows this block. The marks still move with their letter when a
-  //      right-to-left pair shifts it: a mark's attachment is relative to its base's position.
+  //      so the mark features written after it are untouched. The marks still move with their letter when a
+  //      right-to-left pair shifts it, because the block stands before the mark lookups (kernAt above).
   //    · A letter typed with a mark that ccmp folds into one glyph (בּ → FB31, שׁ → FB2A, וֹ → FB4B, a
   //      letter's own mark shape, שּׁ, ײַ) is a new glyph that the shaper kerns by name, so it takes its
   //      letter's kerning — first or second in the pair, from a specific pair or a group pair alike.
@@ -25132,11 +25138,13 @@ function buildFEA(baseGlyphNames, builtPrecomposed, nikOn, tropOn, builtPerLette
     [gname(a)].concat(formsOf[a] || []).forEach(na => [gname(b)].concat(formsOf[b] || []).forEach(nb => kernLine(na, nb, v, dir)));
   });
   if (kernLines) {
-    f += '# kern: glyph pairs in logical (reading) order. A right-to-left pair moves its first glyph by the value and changes\n' +
+    const kernFea = '# kern: glyph pairs in logical (reading) order. A right-to-left pair moves its first glyph by the value and changes\n' +
          '# the advance of that glyph by the same amount (<v 0 v 0>); a left-to-right pair changes the advance alone (v).\n' +
          '# Either way only the gap between the two glyphs of the pair changes (− tightens, + loosens). Marks are skipped\n' +
-         '# over, and a composed form (letter + mark) is kerned as its letter.\n';
-    f += 'feature kern {\n  lookupflag IgnoreMarks;\n' + kernLines + '} kern;\n\n';
+         '# over, and a composed form (letter + mark) is kerned as its letter. Kept before the mark features, so marks\n' +
+         '# are attached to letters that already stand in their final place.\n' +
+         'feature kern {\n  lookupflag IgnoreMarks;\n' + kernLines + '} kern;\n\n';
+    f = f.slice(0, kernAt) + kernFea + f.slice(kernAt);
   }
   // explicit GDEF (base=1, mark=3); empty mark slot when letters-only. The CGJ/ZWJ joiner glyphs
   // (shipped whenever nikOn — see the v5.36 block in buildFontSpec) are classed as MARKS: a stray
