@@ -5,6 +5,15 @@
 > by `scripts/compact-ledger.mjs`; they are records, not open work. Full history: `docs/IMPROVEMENT_ARCHIVE.md`.
 
 
+## S839 (2026-12-28) — pass H on `trope_tutor.html` (S777 → S839) + `letter_learner.html` (S777 → S839); FOUND 2, FIXED 2
+
+- [ ] P4 (**NEW S839 Pass H — receipts, so the next H on either page walks something else**) | trope_tutor.html, letter_learner.html |
+  - **Harness `h839/` (scratchpad):** `lib.mjs` (`device()`), `t1.mjs` (an Esther lesson: Learn, Phrases, Drill, Settings), `t3.mjs` (every melody × every mark group, 5 questions answered by clicks), `l1.mjs` / `l2.mjs` (the cursive alphabet and the vowels: every tab of a card, the tips, the bulk popup from cursive, three letters printed).
+  - **Trope Tutor receipts:** 53 of 56 drills run to a results screen; the Rare marks group is refused under High Holidays, Eicha and the Megillot with its sentence (the charts print none). Every Identify and Hear question offers 4 choices, all in view at 1366×768 and 1024×768. A Melody question can offer fewer once clips fail (sandbox: every recording is blocked).
+  - **Letter Learner receipts:** the cursive cards' four tabs, a vowel card's two, PageDown to the next vowel, the address carrying mode and card; the popup opened from cursive keeps Cursive; None disables Print with "Choose the letters to print."; 3 letters = 3 pages, one print. There is no bulk button under Vowels: no vowel sheets exist. The teaching tips and stories stay English in the Hebrew UI by design.
+  - **Found:** (1) `#drillQ` had no control but the answers, and the Drill tab returns to a running session, so a wrong length or melody could only be answered through or reloaded away; (2) `startDrill`'s top-up stopped at the first question type without a playable clip.
+  - **Trap (814):** a scratch probe run from the repo root writes its relative screenshot paths into the repo: give absolute paths, and read `git status` before `git add -A`.
+
 ## S838 (2026-12-28) — pass K on `50cfc4cc..859db47f` (the 40th K; 247 commits; FOUND 5: 2 P3, 3 P4; FIXED 4)
 
 - [ ] P4 (**NEW S838 Pass K — receipts, so the next K extends them**) | repo-wide |
