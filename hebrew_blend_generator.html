@@ -5246,7 +5246,8 @@ function updateCombosCount() {
   const el = document.getElementById('combosCount');
   if (!el) return;
   const type = document.querySelector('.blend-type-btn.active[data-type]')?.dataset.type || 'two';
-  if (type === 'nikud') { el.textContent = ''; return; }
+  // No blends to count: vowels alone, or Name the Letter, whose items are the letters (it multiplied them by hidden vowels).
+  if (type === 'nikud' || (type === 'one' && document.getElementById('nameTheLetterToggle')?.checked)) { el.textContent = ''; return; }
   const VAV_VARIANTS = new Set(['וֹ','וּ']);
   const HAS_SOFIT = new Set(LETTERS.filter(l => l.sofit).map(l => l.heb));
   const focusOn = document.getElementById('focusToggle')?.checked;
@@ -5713,6 +5714,7 @@ function applySettings(s) {
 
   // Number Practice
   if (s.nameTheLetter !== undefined) document.getElementById('nameTheLetterToggle').checked = s.nameTheLetter;
+  updateCombosCount();   // the count goes under Name the Letter, and setBlendType() above ran before its switch was set
   if (s.ntlInverse !== undefined)    document.getElementById('ntlInverse').checked    = s.ntlInverse;
   if (s.ntlAnswerKey !== undefined)  document.getElementById('ntlAnswerKey').checked  = s.ntlAnswerKey;
   if (s.ntlSelfCheck !== undefined)  document.getElementById('ntlSelfCheck').checked  = s.ntlSelfCheck;
@@ -8381,6 +8383,7 @@ function setWorksheetType(type) {
 
   if (initFn) initFn();
   updateModeVisibility();
+  updateCombosCount();
   // A Class Set drawn under another type (or cleared by Bingo's or Tracing's Generate) leaves fewer versions than
   // the count asks for, and a re-render of what is held would print one sheet under "Generate Class Set (4 versions)".
   const versions = classSetApplies() ? Math.max(1, Math.min(40, parseInt(document.getElementById('classSetCount')?.value) || 1)) : 1;
@@ -8644,6 +8647,7 @@ function toggleNameTheLetterUI() {
     cwModeActive = false;
   }
   updateModeVisibility();
+  updateCombosCount();
   if (blends.length) renderWorksheet(false);
 }
 
