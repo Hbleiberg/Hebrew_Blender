@@ -1550,6 +1550,7 @@ label:has(.vh-file:focus-visible) { outline:2px solid var(--focus-ring); outline
       <div class="tu-drill-head">
         <span class="tu-drill-prog" id="qProgress"></span>
         <span class="tu-drill-streak" id="qStreak"></span>
+        <button type="button" class="btn btn-xs btn-secondary" id="qEndBtn" onclick="endDrillEarly()" data-i18n="trope.drill.end_early">End drill</button>
       </div>
       <div class="tu-qcard">
         <p class="tu-qprompt" id="qPrompt" tabindex="-1"></p>
@@ -4396,6 +4397,17 @@ function startDrill() {
   document.getElementById('drillResults').hidden = true;
   document.getElementById('drillQ').hidden = false;
   nextQuestion();
+}
+
+// "End drill": the way out of a session before its last question. The score counts the questions answered so far; with
+// none answered there is nothing to score, so the start screen comes back with its choices.
+function endDrillEarly() {
+  if (!drill.active) return;
+  drill.qs = drill.qs.slice(0, drill.results.length);
+  if (drill.qs.length) { showResults(); return; }
+  drill.active = false;
+  setMode('drill');
+  document.getElementById('drillStartBtn').focus();
 }
 
 function nextQuestion() {
