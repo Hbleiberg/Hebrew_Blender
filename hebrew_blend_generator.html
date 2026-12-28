@@ -1810,6 +1810,7 @@ header{--kin-pt:14px;--kin-pb:14px;--kin-gap:16px;}   /* this header's block pad
   /* Class Set version label */
   .ws-version-label { font-size: 0.85rem; font-weight: 700; color: var(--gold-text); letter-spacing: 0.05em; text-transform: uppercase; margin-bottom: 2px; }
   .ws-version-label[lang="he"] { letter-spacing: normal; text-transform: none; font-family: var(--heb-font); }   /* גרסה א under עברית header labels: no Latin tracking, the Hebrew face */
+  .ws-version-label.ws-version-name { letter-spacing: normal; text-transform: none; }   /* a student's name as the class list spells it */
 
   /* Crossword */
   .cw-table { border-collapse: collapse; margin: 0 auto; background: var(--white); }
@@ -11190,7 +11191,7 @@ function gnLineHTML(nm) {
 function gnVerHtml(label, i) {
   if (!label) return '';
   const nm = gnVersionName(i), he = nm ? nm.he : headerLang === 'he';
-  return '<div class="ws-version-label"' + (he ? ' lang="he"' : '') + '>' + esc(label) + '</div>';
+  return '<div class="ws-version-label' + (nm ? ' ws-version-name' : '') + '"' + (he ? ' lang="he"' : '') + '>' + esc(label) + '</div>';
 }
 // The menu, the name choice, the count it sets and its note (the menu rebuilt only when `rebuild`).
 function gnSync(rebuild) {
