@@ -2688,6 +2688,10 @@ label:has(.vh-file:focus-visible) { outline:2px solid var(--focus-ring); outline
        and the footer stay on the page the count under Print promises (ten rows were 80px too tall for a Letter page), and ten columns of
        write boxes stay inside it (the last column ran 30px off an A4 page). */
     .blends-grid:has(> .blend-cell-inv:nth-child(46)) > .blend-cell-inv { padding: 3px; gap: 2px; }
+    /* A Reading or Fill Vowels sheet that size, and its key: ten rows in the page's own fonts stood 30px too tall for a
+       Letter page, so the footer line alone took a second one. */
+    .blends-grid:has(> .blend-cell:nth-child(46)) { row-gap: 0; }
+    .blends-grid:has(> .blend-cell:nth-child(46)) > .blend-cell { gap: 0; padding-bottom: 2px; }
     body { background: white; margin: 0; }
     .btn { display: none; }
     .blend-answer.hidden { visibility: hidden; }
@@ -2698,6 +2702,9 @@ label:has(.vh-file:focus-visible) { outline:2px solid var(--focus-ring); outline
       border-top: none;
       page-break-before: always;
     }
+    /* The banner already sets a ten-row key 65px deeper than its sheet: no lead above it, so it keeps its own page. */
+    .answer-key-sheet:has(.blends-grid > :nth-child(46)) { padding-top: 0; }
+    .answer-key-sheet:has(.blends-grid > :nth-child(46)) .answer-key-banner { margin-bottom: 6px; padding-block: 3px; }
     .trace-page-break {
       margin-top: 0;
       padding-top: 0;
