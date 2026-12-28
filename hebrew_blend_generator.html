@@ -1206,6 +1206,7 @@ header{--kin-pt:14px;--kin-pb:14px;--kin-gap:16px;}   /* this header's block pad
     line-height: 1.4;
     color: var(--navy);
   }
+  .blend-hebrew.heb-root { white-space: nowrap; }
   .blend-answer {
     font-size: 0.72rem;
     color: var(--gold-text);   /* the readable gold (4.5:1 on a white cell); brand --gold read 2.75:1 */
@@ -10719,6 +10720,8 @@ function onGematriaOptionChange() {
   if (document.getElementById('gematriaToggle').checked) renderWorksheet(false);
 }
 
+// A root is spelled letter by letter (ש־ט־ח): Landscape's ten narrow columns broke it, on the sheet and in Export PDF, after a maqaf, its last letter alone on a second line.
+function isRootSpelled(w) { return /^(?:[א-ת][\u0591-\u05BD\u05BF-\u05C7]*־)+[א-ת][\u0591-\u05BD\u05BF-\u05C7]*$/.test(String(w || '')); }
 function renderGematriaSheet(ws, items, showTranslit = false, showTranslation = false, showGematriaVal = true) {
   if (!items) items = blends.map(b => ({ hebrewDisplay: b.hebrewDisplay }));
   // In real-words gematria the toggles live in the Display (Gematria Options)
@@ -10870,7 +10873,7 @@ function renderGematriaSheet(ws, items, showTranslit = false, showTranslation = 
       } else {
         cell.innerHTML = `
           <div style="font-size:0.6rem;color:var(--muted);align-self:flex-start;width:100%;padding-bottom:2px;direction:ltr;text-align:right;">${idx + 1}</div>
-          <div class="blend-hebrew" lang="he">${colorizeHebrew(b.hebrewDisplay, colorCodingMode)}</div>
+          <div class="blend-hebrew${isRootSpelled(b.hebrewDisplay) ? ' heb-root' : ''}" lang="he">${colorizeHebrew(b.hebrewDisplay, colorCodingMode)}</div>
           ${trExtra}${tnExtra}
           <div class="gematria-blank"></div>`;
       }
@@ -10915,7 +10918,7 @@ function renderGematriaSheet(ws, items, showTranslit = false, showTranslation = 
       const showTn = isRwGem ? rwTnOnKey : showTranslation;
       cell.innerHTML = `
         <div style="font-size:0.6rem;color:var(--muted);align-self:flex-start;width:100%;padding-bottom:2px;direction:ltr;text-align:right;">${idx + 1}</div>
-        <div class="blend-hebrew" lang="he">${colorizeHebrew(b.hebrewDisplay, colorCodingMode)}</div>
+        <div class="blend-hebrew${isRootSpelled(b.hebrewDisplay) ? ' heb-root' : ''}" lang="he">${colorizeHebrew(b.hebrewDisplay, colorCodingMode)}</div>
         ${showTr && b.translit ? `<div style="font-size:0.7rem;color:var(--muted);font-style:italic;direction:ltr;margin-top:2px;">${esc(b.translit)}</div>` : ''}
         ${showTn && b.translation ? `<div class="gem-tn" style="font-size:0.72rem;color:var(--gold-text);font-weight:600;direction:ltr;margin-top:2px;">${escTn(b.translation)}</div>` : ''}
         ${showGematriaVal ? `<div class="gematria-value">${val}</div>` : ''}`;
