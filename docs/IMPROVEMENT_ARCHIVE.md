@@ -103245,3 +103245,38 @@ _(prior)_ **Next session (S836):** **Branch `claude/happy-meitner-wallfq` (Font 
 ### from Discovery-pass rotation (run one per session, stalest first)
 
 - C accessibility (one tool): 2026-12-23 (**S836 — `letter_learner.html` (S774 → S836) + `parsha_emojis.html` (S774 → S836) + `hebrew_dictionary.html` (S786 → S836) + `name_tags.html` (S786 → S836)**: `c836/` × EN light 1280 / HE dark 800 / EN dark 800 / HE light 1280, and 320×256; the coloring popups with a class's names, the class editor. **FOUND 2** (1 fixed `56f0fec3`, 1 P4 queued). Control fired. **C-next:** flash + atlas (S805).)
+
+
+## S837 — replaced rows, verbatim
+
+_(prior)_ **Next session (S837):** **Fresh branch off `origin/main`: Font Maker 6.2 + S835 + S836 (PR #456) were pushed to `main` on the maintainer's in-session order, 2026-12-23.** `sw.js` **v1726**, FM **6.2**, corpus ?v=**13** (emoji ?v=3, adult file ?v=2, dictionary-only file ?v=1), catalog ?v=**9**. ⚑ drift: main=378c92f sw=v1726 fm=6.2 migration=0014_saves_tool_tefillah_trainer.sql live=yes functions=eb3e7ad sdk=2.116.0 config=58edf33 keepalive=aed4e7b ⚑ Landed outside the loop, unaudited by it: Font Maker 6.2's space glyph, the sign-in code step and its e-mail template, the Dashboard's Schedule Sync through a sign-out (#455). ⚑ Stalest next (coverage): the oldest suite pass is E (S775), then K (S776); H trope + letter_learner (S777). ⚑ Background `node scripts/loop/regress.mjs` at session start. ⚑ A fresh clone is shallow: `git fetch --unshallow origin` first. ⚑ Queue: the generator's Name the Letter count (S834 P4), the S823 P3, the S830 P4, the footer link's 0.6px (S836 P4, a shared block). ⚑ Awaiting: S834 (gate 2), S831, S827, S681, S662, S653, S652.
+
+_(prior)_ E freshness/site-health: 2026-11-30 (**S775 — 44th E, `fc7ff2d7..cd1a51d8` (87 commits, 21 files outside the ledger)**: `e775/arms.py` (52 CORE_ASSETS on disk, every indexable root page and its scripts precached, 18 busted corpora agree, 5,327 same-origin refs resolve, CSP first on 102 / 102, 16 account loaders with both origins and no other page with the project origin, 296 external loads …[full text: IMPROVEMENT_ARCHIVE.md]
+
+_(resolved S837)_ (was) P4 (**NEW S834 H**) | hebrew_blend_generator.html | **Under Name the Letter the count below the letters multiplies by the hidden vowels** ("45 possible combinations" for five letters). | found S834
+
+_(resolved S837)_ (was) P4 (**NEW S621 E — the loop's tooling**) | scripts/loop/ | **E's shape-drift arm has no fixtures or static check yet** (`scripts/loop/fixtures/` was never created; the arm has been defined in loop-passes.md since S543's jsDelivr hit): lift the smokes' canned Sefaria / Hebcal / Open-Meteo / Nominatim / Web3Forms responses with a dropped-field control and check each parser reads only fields …[full text: IMPROVEMENT_ARCHIVE.md]
+
+_(resolved S837)_ (was) P4 (**NEW S833 review — gate 2 for the sentence**) | hebrew_blend_generator.html | **Class Set names with "Name / Date line" off: the note still says "on the Name line" (the name then stands as the version label), and an English name there, as on an answer key, is drawn in capitals** (`.ws-version-label`). | found S833
+
+
+<!-- archived by compact-ledger at the S838 boundary, 2026-12-28 -->
+## Compaction (S838, 2026-12-28) — moved verbatim from the live ledger
+
+### from Done
+
+- [x] 2026-12-28 | 9c8b2211 | scripts/loop/check-api-shapes.mjs, fixtures/, closeout.mjs | **P4 (S621 E) The shape-drift arm exists: 9 endpoints, 44 field reads, a dropped-field control, `--live`.** | static 0, plant 35 / 35 reported, live 7 of 8 answered in shape (Open-Meteo forecast 429)
+
+- [x] 2026-12-15 | (S832 close-out) | branch/deploy note | **S832 = D on `flash_cards.html` + `letter_learner.html` (S771 → S832), + `parsha_emojis.html` (S780 → S832): FOUND 0 on all three; + two queued fixes and the compactor's per-session window.** Continued on `claude/stoic-thompson-1lb1jr` (draft PR #450 open, unmerged). Drift: sw v1695 → v1699 (the branch's own S831 bumps; nothing outside …[full text: IMPROVEMENT_ARCHIVE.md]
+
+### from Per-session log (one line per session)
+
+- 2026-12-04 | **S816** | iters: 2 | tools: torah_trainer | patterns fixed: none | pass run: H (torah; FOUND 1, FIXED 1) | gates: none
+
+### from Tool coverage (last-touched date per tool)
+
+- **Snapshot S837 (2026-12-28):** hebrew_blend_generator ×2, scripts/loop, docs (pass E, suite: FOUND 5) · S836: hebrew_dictionary, hebrew_blend_generator ×2, classroom_dashboard (pass C on letter_learner + parsha_emojis + dictionary + name_tags: FOUND 2) · S835: letter_learner, hebrew_blend_generator, torah_trainer, scripts/loop (pass M on letter_learner + parsha_emojis: FOUND 1) · S834: hebrew_blend_generator ×2, tefillah_trainer, scripts/loop (pass H on hebrew_blend_generator: FOUND 7 + 1 seed) · S833: name_tags, the holiday-icons block (classroom_dashboard, holiday_guide, parsha_emojis, torah_trainer, holidays/) …[full text: IMPROVEMENT_ARCHIVE.md]
+
+### from Discovery-pass rotation (run one per session, stalest first)
+
+- E freshness/site-health: 2026-12-28 (**S837 — 45th E, `cd1a51d8..224d1c6a` (249 commits)**: `e837/` 105 pages, 6,277 refs, 20 corpora, 306 external loads, 16 account loaders, sitemap 95; 34 pages × 2 cells: 0 errors, 0 CSP violations (controls 68 / 68); the 16 TzviScript fonts = their previews. **FOUND 5** (P4), fixed. **E-next:** a delta from `224d1c6a`; `check-api-shapes --live`, the forecast first.)

@@ -5,6 +5,16 @@
 > by `scripts/compact-ledger.mjs`; they are records, not open work. Full history: `docs/IMPROVEMENT_ARCHIVE.md`.
 
 
+## S837 (2026-12-28) — pass E on `cd1a51d8..224d1c6a` (the 45th E; 249 commits; FOUND 5, all P4, fixed); + 2 generator fixes from the queue
+
+- [ ] P4 (**NEW S837 Pass E — receipts, so the next E extends them**) | repo-wide |
+  - **Harness `e837/` (scratchpad):** `arms.py` (E1–E8, E16, canonicals, README rows, doc paths, block hashes), `carr.py` (each shared block's named carriers against the real ones), `rt.mjs` (34 pages × EN light 1280 / HE dark 800, planted script and image), `fam.mjs` (the three family pages by real clicks: every sample button, a keyboard key, the zip tested with `unzip -t`, the last tab).
+  - **Receipts:** 52 CORE_ASSETS on disk; 105 pages, 8 root pages noindex; 6,277 refs; 20 corpora agree; 16 account loaders; 306 external loads inside their directive; sitemap 95 = the indexable pages; carrier lists true for the blocks that name their pages (the keyboard's comment also names `index.html`, which carries none; not looked into); the generators' `--check` current; 68 cells 0 errors, 0 violations, controls 68 / 68.
+  - **Fonts:** all 16 TzviScript `.ttf` (Block 1.006, Cursive 1.003) carry every letter, vowel and trope mark and kern before mark; each `.woff2` has the same character map, GPOS, GSUB, names and widths; every name is in its `LICENSE.txt`.
+  - **By design:** the three family pages and the extension page are indexable and not precached.
+  - **Found 5:** the README without five pages; Total Torah "behind `?reader=totaltorah`" in the README and ops.md; ops.md's `TT_DATA_V` 9 for 10; the Font Maker's stale sitemap date; the missing shape-drift fixtures (S621).
+  - **Remote APIs, live from the sandbox (2026-12-28):** Sefaria texts / versions / calendars, Hebcal holidays / shabbat, Nominatim and Open-Meteo geocoding answer in the shape read; the Open-Meteo forecast said 429 (daily limit of the shared address), so its shape is unconfirmed.
+
 ## S836 (2026-12-23) — pass C on `letter_learner.html` + `parsha_emojis.html` + `hebrew_dictionary.html` + `name_tags.html`: FOUND 2; + 3 fixes from the queue
 
 - [ ] P4 (**NEW S836 Pass C — receipts, so the next C on these pages extends them**) | letter_learner.html, parsha_emojis.html, hebrew_dictionary.html, name_tags.html |
