@@ -4374,8 +4374,10 @@ function startDrill() {
   // top up if any answer had no playable example (rare)
   while (qs.length < n && tropePool.length) {
     const key = randomOf(tropePool);
-    const type = types[qs.length % types.length];
-    const ex = pickExample(key, undefined, tunes || type === 'identify', mel);
+    let type = types[qs.length % types.length];
+    let ex = pickExample(key, undefined, tunes || type === 'identify', mel);
+    // no recording left to play (the audio is blocked): an Identify question still can be asked, so the length holds
+    if (!ex && types.includes('identify')) { type = 'identify'; ex = pickExample(key, undefined, true, mel); }
     if (ex) qs.push({ type, key, ex });
     else break;
   }
