@@ -5,6 +5,14 @@
 > by `scripts/compact-ledger.mjs`; they are records, not open work. Full history: `docs/IMPROVEMENT_ARCHIVE.md`.
 
 
+## S838 (2026-12-28) — pass K on `50cfc4cc..859db47f` (the 40th K; 247 commits; FOUND 5: 2 P3, 3 P4; FIXED 4)
+
+- [ ] P4 (**NEW S838 Pass K — receipts, so the next K extends them**) | repo-wide |
+  - **Harness `k838/` (scratchpad):** `static.py` (new, changed and removed CSV rows; placeholder and tag parity; unreferenced and missing keys; every `data-i18n*` fallback against its English cell); `live.mjs` (each page cold in EN and HE, then switched the other way: **every text and label of the switched page not on the cold page of that language is a frozen string**; `LATIN=1`); `state.mjs` + `acts.mjs` (the same comparison after real use: dictionary filters and adult words, class names on three sheets and two coloring builders, family tabs and zip, extension slides, the Font Maker's Space tile, the dashboard, a drill); `recipe.mjs`.
+  - **Receipts:** 202 new, 15 changed, 2 removed rows; parity 0; missing 0; the blind arm over 8,431 added lines 0; 32 pages: 31 the same cold and switched, the Tefillah Trainer the one that differed; the 217 Hebrew cells read one by one. Light / dark labels, random sheet blends and live-region sentences differ by design.
+  - **Found 5:** the Trainer's status lines in English under Hebrew (`c29b291c`); the Tefillah card's picker and failure line frozen across a switch (`82703ef9`, the S776 twin); four stale fallbacks (`9f6aeb5d`); four Hebrew cells with a tool's or button's wrong name (`369aded6`); two Hebrew names for the Torah Trainer (Awaiting).
+  - **Not reached:** the signed-in code step and the assignment screens (no session); their strings were read, not seen.
+
 ## S837 (2026-12-28) — pass E on `cd1a51d8..224d1c6a` (the 45th E; 249 commits; FOUND 5, all P4, fixed); + 2 generator fixes from the queue
 
 - [ ] P4 (**NEW S837 Pass E — receipts, so the next E extends them**) | repo-wide |
