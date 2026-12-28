@@ -15077,10 +15077,13 @@ function applyI18n() {
   // Dynamic pieces that cache translated text at render time:
   try { renderPresets(); } catch (e) {}
   try { renderQuickStarts(); } catch (e) {}
-  try { if (_genNoteKey) _setGenerateNote(_genNoteKey, _genNoteParams); } catch (e) {}   // re-render a Generate note still on screen
   try { if (_presetNameNoteKey) _setPresetNameNote(_presetNameNoteKey); } catch (e) {}   // ditto for a preset-name note
   try { rerenderPreviewNotice(); } catch (e) {}   // and a live-preview notice ("Settings changed", "waiting for selection"…)
+  // A Generate note still on screen comes back in the new language. The count below retires any note once a vowel is
+  // chosen (right after a change of settings, not after a change of language), so it is put back after it.
+  const noteKey = _genNoteKey, noteParams = _genNoteParams;
   try { updateCombosCount(); } catch (e) {}
+  try { if (noteKey) _setGenerateNote(noteKey, noteParams); } catch (e) {}
   // MUST run after applyStaticI18n: that sweep refills #generateBtn's label from its data-i18n key, which
   // would drop the "(N versions)" a class-set build is showing. This puts the right label back.
   try { if (document.getElementById('gnFill')?.checked) { gnSync(true); rerenderCurrentSheet(); } } catch (e) {}   // the class menu's words, and a name choice that follows the header

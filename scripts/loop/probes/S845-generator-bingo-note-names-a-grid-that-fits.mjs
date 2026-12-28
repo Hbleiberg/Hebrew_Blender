@@ -4,7 +4,7 @@
 // Now it counts what "you have" and names the largest smaller grid the words fill, only when there is one.
 //   Per cell EN light 1280 / HE dark 800, a list pasted into Imported List and the page's own Generate button:
 //   8 words → 3×3 named; 16 → 4×4; 5 → no grid named; the free space off: 8 words → no grid named (3×3 then needs 9);
-//   another drill clears it; the named grid does draw cards; 0 page errors.
+//   a language switch re-renders the note; another drill clears it; the named grid does draw cards; 0 page errors.
 //
 //   node scripts/loop/probes/S845-generator-bingo-note-names-a-grid-that-fits.mjs     exit 1 on any failure
 //   ROOT=<a git archive of another tree> runs that copy
@@ -44,6 +44,8 @@ await Promise.all([['en', 'false', 1280], ['he', 'true', 800]].map(async ([lang,
   t = await run(16, '5', true); check(`${tag}: 16 words name 4×4`, counts(t, 24, 16) && names(t, 4), t);
   t = await run(5, '5', true); check(`${tag}: 5 words name no grid`, counts(t, 24, 5) && none(t), t);
   t = await run(8, '5', false); check(`${tag}: free space off, 8 words name no grid`, counts(t, 25, 8) && none(t), t);
+  await run(8, '5', true); await p.evaluate((l) => I18n.setLang(l), he ? 'en' : 'he'); await p.waitForTimeout(500);
+  t = await p.evaluate(() => document.querySelector('.gen-note').textContent); check(`${tag}: a language switch re-renders it`, t.includes(he ? 'Try a 3×3 grid' : 'נסו רשת 3×3'), t);
   await click('.rw-drill-btn[data-drill="wordsearch"]'); t = await p.evaluate(() => document.querySelector('.gen-note').textContent); check(`${tag}: another drill clears it`, t === '', t);
   t = await run(8, '3', true); const cards = await p.evaluate(() => { flushWorksheetBuild(); return document.querySelectorAll('#worksheet .bingo-card').length; });
   check(`${tag}: control, the 3×3 it names draws cards`, t === '' && cards > 0, [t, cards]);
