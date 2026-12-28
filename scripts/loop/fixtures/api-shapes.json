@@ -1,0 +1,498 @@
+{
+ "about": "The answers of the remote APIs the pages parse, trimmed to the fields the parsers read. scripts/loop/check-api-shapes.mjs reads this file.",
+ "endpoints": [
+  {
+   "id": "open-meteo-geocoding",
+   "url": "https://geocoding-api.open-meteo.com/v1/search?name=Chicago&count=1",
+   "sample": {
+    "results": [
+     {
+      "name": "Chicago",
+      "latitude": 41.85003,
+      "longitude": -87.65005,
+      "timezone": "America/Chicago",
+      "country": "United States"
+     }
+    ]
+   },
+   "readers": [
+    {
+     "file": "classroom_dashboard.html",
+     "call": "https://geocoding-api.open-meteo.com/v1/search?name=",
+     "fields": [
+      {
+       "path": "results[]",
+       "type": "object",
+       "read": "geo.results[0]"
+      },
+      {
+       "path": "results[].latitude",
+       "type": "number",
+       "read": "place.latitude"
+      },
+      {
+       "path": "results[].longitude",
+       "type": "number",
+       "read": "place.longitude"
+      },
+      {
+       "path": "results[].timezone",
+       "type": "string",
+       "read": "r.timezone"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "open-meteo-forecast",
+   "url": "https://api.open-meteo.com/v1/forecast?latitude=41.85&longitude=-87.65&current=temperature_2m,weathercode&daily=temperature_2m_max,temperature_2m_min&timezone=auto",
+   "sample": {
+    "current": {
+     "temperature_2m": 3.4,
+     "weathercode": 71
+    },
+    "daily": {
+     "temperature_2m_max": [
+      5.1
+     ],
+     "temperature_2m_min": [
+      -2.2
+     ]
+    }
+   },
+   "readers": [
+    {
+     "file": "classroom_dashboard.html",
+     "call": "https://api.open-meteo.com/v1/forecast?latitude=",
+     "fields": [
+      {
+       "path": "current.temperature_2m",
+       "type": "number",
+       "read": "data.current.temperature_2m"
+      },
+      {
+       "path": "current.weathercode",
+       "type": "number",
+       "read": "data.current.weathercode"
+      },
+      {
+       "path": "daily.temperature_2m_max[]",
+       "type": "number",
+       "read": "data.daily.temperature_2m_max?.[0]"
+      },
+      {
+       "path": "daily.temperature_2m_min[]",
+       "type": "number",
+       "read": "data.daily.temperature_2m_min?.[0]"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nominatim-reverse",
+   "url": "https://nominatim.openstreetmap.org/reverse?format=json&lat=41.85&lon=-87.65",
+   "sample": {
+    "address": {
+     "city": "Chicago",
+     "county": "Cook County",
+     "country": "United States"
+    }
+   },
+   "readers": [
+    {
+     "file": "classroom_dashboard.html",
+     "call": "https://nominatim.openstreetmap.org/reverse?format=json",
+     "fields": [
+      {
+       "path": "address.city",
+       "type": "string",
+       "read": "d.address?.city"
+      },
+      {
+       "path": "address.country",
+       "type": "string",
+       "read": "d.address?.country"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hebcal-holidays",
+   "url": "https://www.hebcal.com/hebcal?v=1&cfg=json&maj=on&min=on&mod=on&nx=off&year=now&month=x&ss=off&mf=off&c=off&geo=none&M=on&s=off",
+   "sample": {
+    "items": [
+     {
+      "title": "Tu BiShvat",
+      "date": "2026-02-02",
+      "category": "holiday",
+      "subcat": "minor",
+      "hebrew": "ט״ו בשבט"
+     },
+     {
+      "title": "Erev Purim",
+      "date": "2026-03-02",
+      "category": "holiday",
+      "subcat": "major",
+      "hebrew": "ערב פורים"
+     }
+    ]
+   },
+   "readers": [
+    {
+     "file": "classroom_dashboard.html",
+     "call": "https://www.hebcal.com/hebcal?v=1&cfg=json",
+     "fields": [
+      {
+       "path": "items[].title",
+       "type": "string",
+       "read": "next.title"
+      },
+      {
+       "path": "items[].date",
+       "type": "day",
+       "read": "it.date"
+      },
+      {
+       "path": "items[].category",
+       "type": "string",
+       "read": "it.category"
+      },
+      {
+       "path": "items[].subcat",
+       "type": "string",
+       "read": "it.subcat"
+      },
+      {
+       "path": "items[].hebrew",
+       "type": "string",
+       "read": "next.hebrew"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hebcal-shabbat",
+   "url": "https://www.hebcal.com/shabbat?cfg=json&geo=pos&latitude=41.85&longitude=-87.65&tzid=America/Chicago&b=18&M=on",
+   "sample": {
+    "items": [
+     {
+      "title": "Candle lighting: 4:12pm",
+      "date": "2027-01-01T16:12:00-06:00",
+      "category": "candles"
+     },
+     {
+      "title": "Havdalah: 5:17pm",
+      "date": "2027-01-02T17:17:00-06:00",
+      "category": "havdalah"
+     }
+    ]
+   },
+   "readers": [
+    {
+     "file": "classroom_dashboard.html",
+     "call": "https://www.hebcal.com/shabbat?cfg=json",
+     "fields": [
+      {
+       "path": "items[category=candles].date",
+       "type": "instant",
+       "read": "i.category === 'candles'"
+      },
+      {
+       "path": "items[category=havdalah].date",
+       "type": "instant",
+       "read": "i.category === 'havdalah'"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sefaria-texts",
+   "url": "https://www.sefaria.org/api/v3/texts/Genesis.1.1-3?version=hebrew&version=translation%7CThe%20Holy%20Scriptures%3A%20A%20New%20Translation%20(JPS%201917)&return_format=text_only",
+   "sample": {
+    "sections": [
+     "1",
+     "1"
+    ],
+    "versions": [
+     {
+      "language": "he",
+      "actualLanguage": "he",
+      "languageFamilyName": "hebrew",
+      "versionTitle": "Miqra according to the Masorah",
+      "versionSource": "https://he.wikisource.org/wiki/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "license": "CC-BY-SA",
+      "text": [
+       "בְּרֵאשִׁ֖ית בָּרָ֣א אֱלֹהִ֑ים אֵ֥ת הַשָּׁמַ֖יִם וְאֵ֥ת הָאָֽרֶץ׃",
+       "וְהָאָ֗רֶץ הָיְתָ֥ה תֹ֙הוּ֙ וָבֹ֔הוּ וְחֹ֖שֶׁךְ עַל־פְּנֵ֣י תְה֑וֹם וְר֣וּחַ אֱלֹהִ֔ים מְרַחֶ֖פֶת עַל־פְּנֵ֥י הַמָּֽיִם׃",
+       "וַיֹּ֥אמֶר אֱלֹהִ֖ים יְהִ֣י א֑וֹר וַֽיְהִי־אֽוֹר׃"
+      ]
+     },
+     {
+      "language": "en",
+      "actualLanguage": "en",
+      "languageFamilyName": "english",
+      "versionTitle": "The Holy Scriptures: A New Translation (JPS 1917)",
+      "versionSource": "http://opensiddur.org/2010/08/%D7%AA%D7%A0%D7%B4%D7%9A-the-holy-scriptures-a-new-translation-jps-1917/",
+      "license": "Public Domain",
+      "text": [
+       "In the beginning God created the heaven and the earth.",
+       "Now the earth was unformed and void, and darkness was upon the face of the deep; and the spirit of God hovered over the face of the waters.",
+       "And God said: ‘Let there be light.’ And there was light."
+      ]
+     }
+    ],
+    "available_versions": [
+     {
+      "language": "en",
+      "actualLanguage": "en",
+      "languageFamilyName": "english",
+      "versionTitle": "THE JPS TANAKH: Gender-Sensitive Edition",
+      "versionSource": "https://jps.org/books/the-jps-tanakh-gender-sensitive-edition/",
+      "license": "CC-BY-NC"
+     },
+     {
+      "language": "en",
+      "actualLanguage": "en",
+      "languageFamilyName": "english",
+      "versionTitle": "The Contemporary Torah, Jewish Publication Society, 2006",
+      "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH002529489/NLI",
+      "license": "CC-BY-NC"
+     }
+    ]
+   },
+   "readers": [
+    {
+     "file": "torah_trainer.html",
+     "call": "${SEFARIA_API}/v3/texts/",
+     "fields": [
+      {
+       "path": "sections[]",
+       "type": "string|number",
+       "read": "data.sections"
+      },
+      {
+       "path": "versions[language=he].text[]",
+       "type": "string",
+       "read": "heb.text"
+      },
+      {
+       "path": "versions[language=en].text[]",
+       "type": "string",
+       "read": "eng.text"
+      },
+      {
+       "path": "versions[].versionTitle",
+       "type": "string",
+       "read": "v.versionTitle"
+      },
+      {
+       "path": "versions[].license",
+       "type": "string",
+       "read": "v.license"
+      },
+      {
+       "path": "versions[].versionSource",
+       "type": "string",
+       "read": "v.versionSource"
+      },
+      {
+       "path": "versions[].actualLanguage",
+       "type": "string",
+       "read": ".actualLanguage"
+      }
+     ]
+    },
+    {
+     "file": "tefillah_trainer.html",
+     "call": "${SEFARIA_API}/v3/texts/",
+     "fields": [
+      {
+       "path": "sections[]",
+       "type": "string|number",
+       "read": "data.sections"
+      },
+      {
+       "path": "versions[language=he].text[]",
+       "type": "string",
+       "read": "heb.text"
+      },
+      {
+       "path": "versions[language=en].text[]",
+       "type": "string",
+       "read": "eng.text"
+      },
+      {
+       "path": "versions[].versionTitle",
+       "type": "string",
+       "read": "v.versionTitle"
+      },
+      {
+       "path": "versions[].license",
+       "type": "string",
+       "read": "v.license"
+      },
+      {
+       "path": "versions[].versionSource",
+       "type": "string",
+       "read": "v.versionSource"
+      },
+      {
+       "path": "versions[].actualLanguage",
+       "type": "string",
+       "read": ".actualLanguage"
+      },
+      {
+       "path": "available_versions[].versionTitle",
+       "type": "string",
+       "read": "data.available_versions"
+      },
+      {
+       "path": "available_versions[].license",
+       "type": "string",
+       "read": "isOpenLicense("
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sefaria-versions",
+   "url": "https://www.sefaria.org/api/texts/versions/Genesis",
+   "sample": [
+    {
+     "language": "en",
+     "actualLanguage": "en",
+     "languageFamilyName": "english",
+     "versionTitle": "THE JPS TANAKH: Gender-Sensitive Edition",
+     "versionSource": "https://jps.org/books/the-jps-tanakh-gender-sensitive-edition/",
+     "license": "CC-BY-NC"
+    },
+    {
+     "language": "en",
+     "actualLanguage": "en",
+     "languageFamilyName": "english",
+     "versionTitle": "The Contemporary Torah, Jewish Publication Society, 2006",
+     "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH002529489/NLI",
+     "license": "CC-BY-NC"
+    }
+   ],
+   "readers": [
+    {
+     "file": "torah_trainer.html",
+     "call": "${SEFARIA_API}/texts/versions/",
+     "fields": [
+      {
+       "path": "[].versionTitle",
+       "type": "string",
+       "read": "v.versionTitle || v.title"
+      },
+      {
+       "path": "[].language",
+       "type": "string",
+       "read": "v.language === 'en'"
+      },
+      {
+       "path": "[].license",
+       "type": "string",
+       "read": "isOpenLicense(v.license)"
+      },
+      {
+       "path": "[].actualLanguage",
+       "type": "string",
+       "read": "v.actualLanguage"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sefaria-calendars",
+   "url": "https://www.sefaria.org/api/calendars?diaspora=1",
+   "sample": {
+    "calendar_items": [
+     {
+      "title": {
+       "en": "Parashat Hashavua",
+       "he": "פרשת השבוע"
+      },
+      "displayValue": {
+       "en": "Shemot",
+       "he": "שמות"
+      },
+      "ref": "Exodus 1:1-6:1"
+     }
+    ]
+   },
+   "readers": [
+    {
+     "file": "torah_trainer.html",
+     "call": "${SEFARIA_API}/calendars",
+     "fields": [
+      {
+       "path": "calendar_items[].title.en",
+       "type": "string",
+       "read": "it.title.en"
+      },
+      {
+       "path": "calendar_items[title.en=Parashat Hashavua].displayValue.en",
+       "type": "string",
+       "read": "item.displayValue.en"
+      },
+      {
+       "path": "calendar_items[title.en=Parashat Hashavua].ref",
+       "type": "string",
+       "read": "item.ref"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "web3forms-submit",
+   "url": null,
+   "sample": {
+    "success": true,
+    "message": "Email sent successfully!"
+   },
+   "readers": [
+    {
+     "file": "contact.html",
+     "call": "https://api.web3forms.com/submit",
+     "fields": [
+      {
+       "path": "success",
+       "type": "boolean",
+       "read": "data.success"
+      },
+      {
+       "path": "message",
+       "type": "string",
+       "read": "data.message"
+      }
+     ]
+    },
+    {
+     "file": "resources.html",
+     "call": "https://api.web3forms.com/submit",
+     "fields": [
+      {
+       "path": "success",
+       "type": "boolean",
+       "read": "data.success"
+      },
+      {
+       "path": "message",
+       "type": "string",
+       "read": "data.message"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -97,10 +97,10 @@ CLAUDE.md / `docs/reference/*` accuracy. Indexability *semantics* are L's.
 **Shape-drift arm.** An endpoint that is absent, slow or erroring is B's, I's and F's; an endpoint that
 still answers but with a different shape is E's. Scope: Sefaria `v3/texts`, Hebcal `hebcal` + `shabbat`,
 Open-Meteo geocoding + forecast, Nominatim reverse, Web3Forms, the jsDelivr ESM libraries — never a
-same-origin `data/` corpus. The arm: committed fixtures (`scripts/loop/fixtures/`, lifted from the
-smokes' canned responses, with a dropped-field control) and a static check that each parser reads only
-fields its fixture has. The sandbox never sees upstream, so the live fetch-and-diff is a weekly
-workflow the maintainer enables, never a session's.
+same-origin `data/` corpus. The arm is `scripts/loop/check-api-shapes.mjs`: `fixtures/api-shapes.json` names each
+endpoint's trimmed answer and every field a parser reads; the offline check and its dropped-field control run at every
+close-out, and pass E runs `--live` (one GET per endpoint with public test values; a 429 or a refused host is a SKIP to
+record, never a pass). Web3Forms is a form post and is never sent.
 
 ## F — Cross-tool consistency (suite)
 

@@ -33,6 +33,8 @@ const steps = [
   { name: 'update-sitemap --check', cmd: [node, 'scripts/update-sitemap.mjs', '--check'], skipIf: /SHALLOW clone/ },
   { name: 'coverage --check', cmd: [node, 'scripts/loop/coverage.mjs', '--check'] },
   { name: 'build-adult-words --check', cmd: [node, 'scripts/build-adult-words.mjs', '--check'] },   // the word list every tool reads holds no hidden entry
+  { name: 'check-api-shapes --plant', cmd: [node, 'scripts/loop/check-api-shapes.mjs', '--plant'] },
+  { name: 'check-api-shapes', cmd: [node, 'scripts/loop/check-api-shapes.mjs'] },   // pass E's shape-drift arm, offline
 ];
 const detectors = existsSync(join(root, 'scripts/loop')) ? readdirSync(join(root, 'scripts/loop')).filter(f => /^detect-.*\.mjs$/.test(f)).sort() : [];
 for (const d of detectors) steps.push({ name: d + ' --plant', cmd: [node, `scripts/loop/${d}`, '--plant'] }, { name: d, cmd: [node, `scripts/loop/${d}`, '--json'] });
