@@ -4990,7 +4990,7 @@ trope.key.reset_aria,Back to the printed key,חזרה לסולם המודפס,re
 trope.key.tip,"Moves every staff and its tune up or down in half steps so it sits in your voice. The staffs are redrawn in the new key, and a printed chart follows. The recordings keep the reader's own pitch.","מעביר כל חמשה ואת המנגינה שלה למעלה או למטה בחצאי טון, כדי שתתאים לקול שלכם. החמשות מצוירות מחדש בסולם החדש, וכך גם טבלה מודפסת. ההקלטות נשארות בגובה הצליל של הקורא.",tooltip,
 trope.key.up_aria,Raise the staffs a half step,הגבהת החמשות בחצי טון,Learn key bar up button aria-label + title,aria-label only
 trope.key.valuetext,"{key}, {rel}","{key}, {rel}",Settings key slider aria-valuetext + the key bar's screen-reader announcement,do-not-translate {key} {rel}
-trope.learn.examples_unavailable,Examples unavailable (index not loaded).,הדוגמאות אינן זמינות (המפתח לא נטען).,card empty state,
+trope.learn.examples_unavailable,The examples could not be loaded.,לא ניתן היה לטעון את הדוגמאות.,card empty state,
 trope.learn.tt_examples_unavailable,"The Total Torah clips couldn't be loaded — try again, or choose another melody.",לא ניתן היה לטעון את קטעי Total Torah — נסו שוב או בחרו מנגינה אחרת.,Learn card example list when the Total Torah clip index failed to load (the Conservative melody),do-not-translate Total Torah
 trope.learn.examples_loading,Loading examples…,טוען דוגמאות…,card empty state while the trope index is still loading,
 trope.learn.families_aria,Trope clause families,משפחות הטעמים,family chip group aria,aria-label only
@@ -6781,7 +6781,7 @@ torah.staff.loading_chip,Loading the staff…,החמשה נטענת…,reading h
 torah.staff.loading_tip,The melody file is being fetched; the staff draws as soon as it arrives.,קובץ המנגינה נטען; החמשה תצויר ברגע שיגיע.,tooltip,
 torah.staff.failed_chip,Staff unavailable,החמשה לא זמינה,reading header chip when the melody file could not be loaded,
 torah.staff.failed_tip,"The melody file could not be loaded, so the words show without their notes. Check the connection and try again.","לא ניתן היה לטעון את קובץ המנגינה, ולכן המילים מוצגות בלי התווים. בדקו את החיבור ונסו שוב.",tooltip,
-torah.staff.retry,Try again,ניסיון נוסף,reading header button beside the failed chip,
+torah.staff.retry,Try again,נסו שוב,reading header button beside the failed chip,
 torah.staff.no_haftarah_chip,Tune unavailable,המנגינה אינה זמינה,reading header chip when the loaded melody file has no rows for the reading's tune (a Portnoy–Wolff chart),
 torah.staff.no_haftarah_tip,"The melody file that loaded has no rows for this reading's tune, so the words show without their notes. Reload the page to fetch the current file.","קובץ המנגינה שנטען אינו כולל את מנגינת הקריאה הזו, ולכן המילים מוצגות בלי התווים. טענו את הדף מחדש כדי לקבל את הקובץ העדכני.",tooltip,
 torah.staff.haftarah_beta_chip,Tune: unverified rows,המנגינה: שורות לא מאומתות,reading header chip while a row of the reading's tune carries the [unverified] tag (docs/tropepatterns.md; none does today),
@@ -7172,7 +7172,7 @@ emojitorah.card.sheet_btn,Print coloring sheet,הדפסת דף צביעה,"butto
 emojitorah.card.sheet_btn_aria,Print coloring sheet: {name},הדפסת דף צביעה: פרשת {name},aria-label of a card's Print coloring sheet button; {name} is the parasha's name in the UI's language,
 emojitorah.card.coloring_link_aria,Coloring page: {name},דף צביעה: פרשת {name},aria-label of a card's coloring-page link; {name} is the parasha's name in the UI's language. It opens with the link's visible words,
 emojitorah.loading,Loading the parsha emojis…,טוען את אימוג׳י הפרשות…,status line while data/parshiyot.json loads,
-emojitorah.load_failed,The parsha emojis could not load. Check your connection and reload the page.,לא ניתן היה לטעון את אימוג׳י הפרשות. בדקו את החיבור וטענו את הדף מחדש.,status line when data/parshiyot.json fails to load,
+emojitorah.load_failed,"The parsha emojis could not load. Check your internet connection, then try again.",לא ניתן היה לטעון את אימוג׳י הפרשות. בדקו את החיבור לאינטרנט ונסו שוב.,status line when data/parshiyot.json fails to load,
 nametags.a11y.skip_to_main,Skip to the class list,דילוג לרשימת הכיתה,Skip-link (a11y),aria/skip-link
 nametags.header.title,Name Tags,תגי שם,Name Tags page header title,
 nametags.header.subtitle,"Printable name tags for your class — each student's Hebrew name, its transliteration and the English name.","תגי שם להדפסה לכיתה שלכם — השם העברי של כל תלמיד, התעתיק שלו והשם באנגלית.",Name Tags page header subtitle,
@@ -7384,8 +7384,8 @@ atlas.key.option_m,{note} ({sig}),{note} ({sig}),Trope Atlas: a Key select optio
 atlas.key.no_sig,no ♯ or ♭,בלי ♯ ו־♭,"Trope Atlas: the signature of C, inside atlas.key.option_m",
 atlas.key.hint,"Moves every staff so its key note lands on the one you pick, for side-by-side comparison. The play buttons follow.","מעביר כל חמשה כך שצליל הבסיס שלה ינחת על הצליל שבוחרים, לשם השוואה זו לצד זו. כפתורי ההשמעה הולכים אחריו.",Trope Atlas: hint beside the Key select,
 atlas.status.loading,Loading the charts…,טוענים את הלוחות…,Trope Atlas: status line while the phrase file loads,
-atlas.status.failed,"The charts could not be loaded. Check your internet connection, then try again.",לא ניתן היה לטעון את הלוחות. בודקים את החיבור לאינטרנט ומנסים שוב.,Trope Atlas: status line when the phrase file failed to load,
-atlas.status.retry,Try again,ניסיון נוסף,Trope Atlas: button beside the failed-load status,
+atlas.status.failed,"The charts could not be loaded. Check your internet connection, then try again.",לא ניתן היה לטעון את הלוחות. בדקו את החיבור לאינטרנט ונסו שוב.,Trope Atlas: status line when the phrase file failed to load,
+atlas.status.retry,Try again,נסו שוב,Trope Atlas: button beside the failed-load status,
 atlas.signs.heading,The signs,הטעמים,Trope Atlas: section heading (also its contents link),
 atlas.signs.intro,"The 21 prose books share one set of signs. Each sign is either a <em>disjunctive</em> (a pause, ranked emperor, king, duke or count) or a <em>conjunctive</em> that leads into the pause after it. The sign is printed above or below the stressed syllable, except for the postpositive and prepositive signs noted below. Select a sign’s name to jump to its melodies.","כ״א הספרים חולקים מערכת טעמים אחת. כל טעם הוא <strong>מפסיק</strong> (עצירה, בדרגת קיסר, מלך, משנה או שליש) או <strong>משרת</strong> המוביל אל המפסיק שאחריו. הטעם נדפס מעל ההברה המוטעמת או מתחתיה, מלבד הטעמים המוקדמים והמאוחרים המצוינים להלן. בחירה בשם של טעם מובילה אל נגינותיו.",Trope Atlas: section intro (data-i18n-html),Hebrew has no italic: <em> becomes <strong>
 atlas.signs.col_sign,Sign,טעם,Trope Atlas: sign table column heading (also the melody table's first column),
