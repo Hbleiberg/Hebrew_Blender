@@ -2235,8 +2235,10 @@ case, since every pair is written by itself. **Pointed text kerns like plain tex
 shows it: the feature's first statement is `lookupflag IgnoreMarks;`, so a vowel, a trop mark or a
 dagesh between the two letters no longer hides the pair, and a mark attached to the first letter of
 a right-to-left pair moves with it. The flag is written at feature level, where it ends with the
-block (feaLib carries a flag out of a named lookup block, not out of a feature), and nothing but
-GDEF follows the block. A letter typed with a mark that `ccmp` folds into one glyph (בּ, שׁ, וֹ, וּ, a
+block (feaLib carries a flag out of a named lookup block, not out of a feature), so the mark features
+after it are untouched. **The `kern` block is written before the first `mark` block** (`kernAt` in
+`buildFEA`), because lookups run in the order they are written: with kerning last, HarfBuzz carried a
+letter's marks along, but Apple's text engine moved the letter and left them behind. A letter typed with a mark that `ccmp` folds into one glyph (בּ, שׁ, וֹ, וּ, a
 letter's own mark shape, שּׁ, ײַ) is a glyph the shaper kerns by its own name, so the emitter writes
 every pair of the letter for that composed glyph too, first or second in the pair; a rule written
 for the form's own code point (typed into a side as the presentation form) wins over its letter's,
