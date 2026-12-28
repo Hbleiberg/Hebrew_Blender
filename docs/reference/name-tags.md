@@ -57,6 +57,8 @@ the account chip and sync, `.ivrit` files, the AllTools registration of its keys
   `ntMoveRow` (which also keeps the on-screen keyboard on the same student and drops a remove-Undo from the old
   order), saved as one `moveStudent`. A focused grip moves its row with ↑/↓; Escape, a cancelled pointer or a re-render mid-drag (a sync's
   `onLocalChanged('list')`) puts the order back.
+- **Naming a new list puts the cursor in its first student's Hebrew name** (Save or Enter, a changed name or not), never on
+  the Class list menu: a name typed there would pick another class by its first letter. A rename, and Escape, go back to the menu.
 - **Enter in a name field moves down to the same field of the next student** (nothing in the blank last row), and a
   phone's Return key says so: every field of a real row carries `enterkeyhint="next"`, the Rename field (where Enter
   saves the name) `enterkeyhint="done"`.

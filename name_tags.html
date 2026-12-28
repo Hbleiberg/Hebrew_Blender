@@ -1683,7 +1683,9 @@ function ntOpenRename(mode) {
 function ntCommitRename() {
   const inp = document.getElementById('ntRenameInput'), note = document.getElementById('ntRenameNote');
   const name = inp.value.trim();
-  if (name === ntCur.name) { ntCloseInline(); document.getElementById('ntListSel').focus(); return; }
+  // A new list's next step is its first student; a rename goes back to the class menu (typing a name there would pick a class).
+  const done = () => ((_ntRenameMode === 'new' && document.querySelector('#ntRows input[data-f="he"]')) || document.getElementById('ntListSel')).focus();
+  if (name === ntCur.name) { ntCloseInline(); done(); return; }
   const problem = ntNameProblem(name);
   if (problem) { note.textContent = problem; inp.setAttribute('aria-invalid', 'true'); inp.focus(); return; }
   if (!ntCur.stored) {
@@ -1698,7 +1700,7 @@ function ntCommitRename() {
   ntCloseInline();
   ntRenderListPicker();
   ntListNote(_fbT('nametags.list.renamed', 'Renamed to "{name}".', { name }));
-  document.getElementById('ntListSel').focus();
+  done();
 }
 function ntNewList() {
   if (ntClasses().length >= ntMaxLists()) { ntListNote(_fbT('nametags.list.err_max_lists', 'You have {max} class lists, the most this page keeps. Delete one to start another.', { max: ntMaxLists() }), true); return; }
