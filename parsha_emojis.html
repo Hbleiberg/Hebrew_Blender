@@ -1722,8 +1722,15 @@ function etCsSyncControls() {
   ET_CS_SIZES.forEach(k => {
     const r = document.querySelector('.et-cs-size input[data-size="' + k + '"]');
     r.value = String(etCs[k]);
-    r.disabled = !!ET_CS_SIZE_PART[k] && !etCs[ET_CS_SIZE_PART[k]];
     etCsSizeLabel(r);
+  });
+  etCsSizesOff();
+}
+// A part switched off disables its size slider. The Name line is also on the sheets while names from a class list print.
+function etCsSizesOff() {
+  ET_CS_SIZES.forEach(k => {
+    const part = ET_CS_SIZE_PART[k];
+    document.querySelector('.et-cs-size input[data-size="' + k + '"]').disabled = !!part && !etCs[part] && !(part === 'showName' && etCsNamesOn());
   });
 }
 function etCsSizeLabel(r) {
@@ -1818,6 +1825,7 @@ function etCsSync() {
 function etCsRefresh() {
   if (!etCsIsOpen()) return;
   etCsPerIcons();   // they turn with the page
+  etCsSizesOff();
   document.querySelectorAll('#etCsPages .et-cs-sheet').forEach(etCsApplySizes);
   const sig = etCsSigNow();
   if (sig !== _etCsSig) {

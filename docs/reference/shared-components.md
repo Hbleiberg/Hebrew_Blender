@@ -786,7 +786,7 @@ header-icons and holiday-icons CSS blocks.
   drawn as its paper), the printed text's language (English /
   Hebrew / Both; until chosen it follows the site), six Include switches (Hebrew title, English title, verse numbers,
   synopsis, picture explanation, name line) and seven 50–150% size sliders (a slider is disabled while its part is
-  off), the account status line at the foot of the options, and a preview grid with one thumbnail per parasha and a
+  off; the Name line's works while a class list's names print, which puts the line on the sheets whatever its switch says), the account status line at the foot of the options, and a preview grid with one thumbnail per parasha and a
   `× N` badge — or, two or four to a sheet, the run's sheets of paper themselves (`etCsRenderPapers`: copies and order
   as they print, margins and cut lines included, at most 60 drawn, the rest named in the note), redrawn after each fit
   pass so the copies carry the fitted text; the pages are then kept off screen in `_etCsSheets`. Focus is trapped while it is open; Escape and the close button return focus to the opener.
