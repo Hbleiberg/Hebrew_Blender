@@ -1101,6 +1101,14 @@ was deliberately NOT staged and why.
 - Designer: Umar ben / Ben Nafi · upstream version 1.003 · added 2026-11-27
 - Upstream source: <https://github.com/aharonium/opensiddur.org/blob/master/fonts/Hatkafa/Hatkafa.zip>
 
+## Sofer Stam Sefarad Classic
+
+- Live link: <https://ivritsuite.com/Hebrew_Font_Maker.html?start=sofer-stam-sefarad-classic>
+- Snippet: `<a href="https://ivritsuite.com/Hebrew_Font_Maker.html?start=sofer-stam-sefarad-classic">Edit this font using IvritSuite</a>`
+- License: GNU GPL v2 with font exception · reserved names honored: Taamey D
+- Designer: Yoram Gnat (modified by Mordechai Shaliehsaboo/soferbooks.com) · upstream version 0.931 · added 2026-12-28
+- Upstream source: <https://github.com/aharonium/opensiddur.org/blob/master/fonts/SoferStamSefaradClassic/SoferStamSefaradClassic.zip>
+
 ## Staged on a declared license (17)
 
 These archives ship no license file. The partner declared the license, so the staged
