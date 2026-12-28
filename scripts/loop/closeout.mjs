@@ -8,13 +8,16 @@
  * mechanical stays on CLAUDE.md's checklist: sw.js VERSION (until check-sw-version lands), the
  * FONT_MAKER_VERSION bump + changelog, legal text, the backend smokes.
  *
+ * The two ledger steps run first, alone; every later step only reads, so three run at once (most of the minutes are the
+ * detectors' browsers). One that fails beside others runs once more alone, and that result counts. Printed in order.
+ *
  * Usage:
  *   node scripts/loop/closeout.mjs            # the full close-out (writes the ledger via compaction)
  *   node scripts/loop/closeout.mjs --static   # no writes: compaction dry-run, every check (CI-safe)
  *   node scripts/loop/closeout.mjs --list     # print the plan and exit
  * Exit 1 if any required step fails.
  */
-import { spawnSync } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
 import { existsSync, readdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -50,8 +53,20 @@ if (process.argv.includes('--list')) {
 
 let failed = 0;
 const pad = s => s.padEnd(30);
+const run = s => new Promise(done => {
+  const c = spawn(s.cmd[0], s.cmd.slice(1), { cwd: root, stdio: ['ignore', 'pipe', 'pipe'] });
+  let stdout = '', stderr = '';
+  c.stdout.on('data', d => { stdout += d; }); c.stderr.on('data', d => { stderr += d; });
+  c.on('error', e => done({ status: 1, stdout, stderr: String(e) }));
+  c.on('close', status => done({ status, stdout, stderr }));
+});
+const results = new Map(), ledger = steps.slice(0, 2), rest = steps.slice(2);
+for (const s of ledger) results.set(s, await run(s));
+const queue = [...rest];
+await Promise.all(Array.from({ length: 3 }, async () => { for (let s; (s = queue.shift());) results.set(s, await run(s)); }));
+for (const s of rest) if (results.get(s).status !== 0) results.set(s, await run(s));   // alone: the machine was busy, or it does fail
 for (const s of steps) {
-  const r = spawnSync(s.cmd[0], s.cmd.slice(1), { cwd: root, encoding: 'utf8', maxBuffer: 1 << 26 });
+  const r = results.get(s);
   const out = (r.stdout || '') + (r.stderr || '');
   if (r.status === 0) { console.log(`✔ ${pad(s.name)} ${s.note || ''}`.trimEnd()); continue; }
   if (s.skipIf && s.skipIf.test(out)) { console.log(`– ${pad(s.name)} skipped: ${out.split('\n')[0].trim()}`); continue; }
