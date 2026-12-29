@@ -103607,3 +103607,30 @@ _(resolved S846)_ (was) S | classroom_dashboard.html | **The groups the Group Ma
 ### from Tool coverage (last-touched date per tool)
 
 - **Snapshot S846 (2026-12-29):** letter_learner, dashboard, generator (pass N: FOUND 1) · S845: js/ivrit-classes.js, generator (pass B, suite: FOUND 1; the family pages' first N and P: 0) · S844: parsha_emojis, name_tags (pass H: FOUND 3) · S843: torah_trainer, tefillah_trainer (pass F, suite: FOUND 1) · S842: locales for parsha_emojis, trope_atlas, torah_trainer, trope_tutor (pass I, suite: FOUND 1) · S841: hebrew_blend_generator (pass D on name_tags + torah_trainer: FOUND 0) · S840: hebrew_blend_generator ×2 (pass G on the generator: FOUND 3) · S839: trope_tutor ×2 (pass H on trope_tutor + …[full text: IMPROVEMENT_ARCHIVE.md]
+
+
+## S847 — replaced rows, verbatim
+
+_(prior)_ **Next session (S847):** **Branch `claude/wizardly-archimedes-p08os5` (S837–S846, draft PR #465): open → continue; merged → fresh branch off `origin/main`.** `sw.js` **v1747**, FM **6.4**, corpus ?v=**13** (emoji ?v=3, adult file ?v=2, dictionary-only file ?v=1), catalog ?v=**9**. ⚑ drift: main=5ba8cdb sw=v1747 fm=6.4 migration=0014_saves_tool_tefillah_trainer.sql live=yes functions=eb3e7ad sdk=2.116.0 config=58edf33 keepalive=aed4e7b ⚑ Stalest next (coverage): M fontmaker + name_tags (S787), V (S788), N generator + flash (S789). ⚑ Landed outside the loop, unaudited by it: Font Maker 6.3 / 6.4 (vowel and trop side by side, kerning before marks), 6.2's space glyph, the sign-in code step. ⚑ Background `node scripts/loop/regress.mjs` at session start. ⚑ A fresh clone is shallow: `git fetch --unshallow origin` first. ⚑ Queue: the S823 P3, the S830 P4, the footer link's 0.6px (S836 P4, a shared block). ⚑ Awaiting: S834 (gate 2), S831, S827, S681, S662, S653, S652. ⚑ The three `*_family.html` pages had their first N and P at S845; `coverage.mjs` still has no surface for them, so their other passes are not tracked.
+
+_(prior)_ M aesthetics (one tool): 2026-12-23 (**S835 — `letter_learner.html` (S773 → S835) + `parsha_emojis.html` (S773 → S835)**: `m835/m.mjs` × 6 cells a page (1280 / 800 / iPhone 13), 138 shots in the real UI fonts; 0 page errors, 0 sideways overflow. **FOUND 1, FIXED 1** (`521d5d52`). **M-next:** fontmaker + name_tags (S787).)
+
+_(resolved S847)_ (was) S | tefillah_trainer.html, data/tefillah/catalog.json | **The search finds a prayer by its other common names**: "shma", "sh'ma", "ashray", "grace after meals", "bentching", "shmoneh esrei", "psalm 145" and "candles" find nothing (only the listed name, its Hebrew and its key match); an `aka` list per catalog entry, searched with the names. | found S674 H
+
+
+<!-- archived by compact-ledger at the S848 boundary, 2026-12-29 -->
+## Compaction (S848, 2026-12-29) — moved verbatim from the live ledger
+
+### from Done
+
+- [x] 2026-12-28 | (S842 close-out) | branch/deploy note | **S842 = I, the whole suite (S781 → S842): FOUND 1 (P4), copy; fixed.** Same branch, draft PR #465. sw v1739. Gates: none asked (small copy fixes); no micro-feature (gate 1 not put). No live action.
+
+- [x] 2026-12-28 | 9d8d06f8 | locales (parsha_emojis, trope_atlas, torah_trainer, trope_tutor) | **P4 (NEW S842 I) A failed load says what the button beside it does**: the Parsha Emojis line asked for a page reload over a Try again button, the Atlas's Hebrew line and two retry buttons used other words than the suite's, and the Tutor's cards said "index not loaded". | the data-refused arm on 18 …[full text: IMPROVEMENT_ARCHIVE.md]
+
+### from Per-session log (one line per session)
+
+- 2026-12-10 | **S827** | iters: 4 | tools: classroom_dashboard ×2, js/ivrit-classes.js (the shared script) | patterns fixed: horizontal-overflow-at-narrow-widths (the unbreakable-run variant) | pass run: N (dashboard; FOUND 5, FIXED 3) | gates: none asked (gate 4 logged)
+
+### from Tool coverage (last-touched date per tool)
+
+- **Snapshot S847 (2026-12-29):** fontmaker, name_tags, tefillah (pass M: FOUND 3) · S846: letter_learner, dashboard, generator (pass N: FOUND 1) · S845: js/ivrit-classes.js, generator (pass B, suite: FOUND 1; the family pages' first N and P: 0) · S844: parsha_emojis, name_tags (pass H: FOUND 3) · S843: torah_trainer, tefillah_trainer (pass F, suite: FOUND 1) · S842: locales for parsha_emojis, trope_atlas, torah_trainer, trope_tutor (pass I, suite: FOUND 1) · S841: hebrew_blend_generator (pass D on name_tags + torah_trainer: FOUND 0) · S840: hebrew_blend_generator ×2 (pass G on the generator: FOUND …[full text: IMPROVEMENT_ARCHIVE.md]

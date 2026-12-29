@@ -5,6 +5,15 @@
 > by `scripts/compact-ledger.mjs`; they are records, not open work. Full history: `docs/IMPROVEMENT_ARCHIVE.md`.
 
 
+## S847 (2026-12-29) — pass M on `Hebrew_Font_Maker.html` + `name_tags.html` (S787 → S847); FOUND 3, FIXED 2
+
+- [ ] P4 (**NEW S847 Pass M — receipts**) | Hebrew_Font_Maker.html, name_tags.html |
+  - **Harness `m847/` (scratchpad):** `m.mjs` (the views, 3 cells), `sheet.py` (contact sheets), `deliver.mjs` (before / after).
+  - **Name Tags: nothing found.** Tent pages blank in a full-page shot are probably `content-visibility:auto` on `.nt-frame` (not confirmed): scroll a page into view before shooting it.
+  - **Refuted:** white unticked checkboxes in dark mode (no `color-scheme` in the suite, S291); the dark unfilled slider track (Chromium's); Name Tags' 38 / 32px menu and button heights.
+  - **Traps:** the dark seed is `'1'`, not `'true'` (the first dark shots were light); `selectItem` takes a hex string (`'05D1'`); a mark's grid is drawn by `renderControlsNow()`, not at the click.
+  - **Search:** a query's words must all be in the prayer's own names or all in ONE `aka`; joined together, "bentching havdalah" would match by pieces.
+
 ## S846 (2026-12-29) — pass N on `letter_learner.html` (S785 → S846); FOUND 1, FIXED 1
 
 - [ ] P4 (**NEW S846 Pass N — receipts**) | letter_learner.html |
