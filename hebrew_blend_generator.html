@@ -5378,6 +5378,7 @@ function wsMetaHTML(nm) {   // nm: a Class Set version's student ({ text, he }) 
 function toggleNameDate(on) {
   const cb = document.getElementById('nameDateToggle');
   if (cb) cb.checked = !!on;
+  gnSync();   // its note says where a student's name prints
   // Same drawn items, no reshuffle: rerenderCurrentSheet routes number practice, the Real Words
   // drills and blends to their own re-renderer (setHeaderLang's renderWorksheet-only re-render
   // misses the first two). Only a .sheet carries the line, and a restore before the first Generate
@@ -11114,7 +11115,7 @@ function renderWorksheet(animate = false) {
   // Version B → Key B …; otherwise a single worksheet (+ optional answer key).
   const versions = (classSetSheets && classSetSheets.length > 1) ? classSetSheets : [blends];
   const buildVersion = (arr, vi) => {
-    const label = versions.length > 1 ? versionLabelText(vi) : null;
+    const label = versions.length > 1 || gnVersionName(vi) ? versionLabelText(vi) : null;   // a class of one keeps the name
     appendStandardBlendSheets(ws, arr, { isInverse, fillVowels, showAnswers, title, subtitle, student: gnVersionName(vi), vi }, label);
   };
   // Small/normal builds stay fully synchronous (the pre-chunking behavior, untouched).
@@ -11221,7 +11222,9 @@ function gnSync(rebuild) {
     cnt.value = String(Math.min(GN_MAX, all.length));
   } else if (_gnPrevCount !== null) { cnt.value = _gnPrevCount; _gnPrevCount = null; }
   cnt.disabled = on;
-  let text = on ? I18n.t(all.length === 1 ? 'shared.classnames.note.one' : 'shared.classnames.note.other', { count: Math.min(GN_MAX, all.length) }) : has ? '' : I18n.t('shared.classnames.empty');
+  // With the Name / Date line off a sheet has no Name line: the name stands above its title (gnVerHtml).
+  const noteKey = (document.getElementById('nameDateToggle')?.checked ?? true) ? 'shared.classnames.note' : 'worksheet.layout.class_names_top';
+  let text = on ? I18n.t(noteKey + (all.length === 1 ? '.one' : '.other'), { count: Math.min(GN_MAX, all.length) }) : has ? '' : I18n.t('shared.classnames.empty');
   if (all.length > GN_MAX) text += ' ' + I18n.t('worksheet.layout.class_names_capped', { max: GN_MAX });
   const note = document.getElementById('gnNote');
   if (note.textContent !== text) note.textContent = text;
@@ -13241,7 +13244,7 @@ function renderMatchingSheets(ws, versionsItems, opts) {
 
   versionsItems.forEach((items, v) => {
     const perm = derange(items.length);          // target row r shows items[perm[r]]
-    const verLabel = multi ? versionLabelText(v) : null;
+    const verLabel = multi || gnVersionName(v) ? versionLabelText(v) : null;
     const verHtml = gnVerHtml(verLabel, v);
     const student = gnVersionName(v), meta = wsMetaHTML(student);
 
