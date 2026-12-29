@@ -297,6 +297,7 @@ dashboard.glyphname.shva,Shva,שווא,vowel color-picker row label,glyph-name
 dashboard.glyphname.tzere,Tzere,צירה,vowel color-picker row label,glyph-name
 dashboard.glyphname.vav_holam,Vav Holam,וו חולם,vowel color-picker row label,glyph-name
 dashboard.groups.reshuffle,🔀 Reshuffle,🔀 ערבוב מחדש,group result button,leading-emoji
+dashboard.groups.print,Print,הדפסה,group result button: prints the groups on the screen as a sheet,svg-icon-in-script
 dashboard.header.home,Home,בית,header nav button,
 dashboard.header.settings_btn,Settings,הגדרות,header icon button title,
 dashboard.header.subtitle,"Live Hebrew date, time, weather, and days of the week for SmartBoards — a free Hebrew teaching dashboard.","תאריך עברי, שעה, מזג אוויר וימות השבוע בזמן אמת ללוחות חכמים — לוח מחוונים חינמי להוראת עברית.",page header subtitle,
@@ -5416,6 +5417,8 @@ worksheet.layout.title_aria,Worksheet title,כותרת דף העבודה,input a
 worksheet.layout.total_blends,Total Blends,סך הצירופים,layout option label,
 worksheet.layout.versions,versions,גרסאות,count suffix,
 worksheet.layout.class_names_capped,A Class Set holds {max} versions: the first {max} students get one.,סט כיתתי מכיל {max} גרסאות: {max} התלמידים הראשונים מקבלים גרסה.,Generator: under the class-list names note when a class has more students than a Class Set holds,
+worksheet.layout.class_names_top.one,"Prints once, with the student's name at the top of the sheet.","יודפס פעם אחת, עם שם התלמיד בראש הדף.",Class Set names: note while the Name / Date line is off,plural
+worksheet.layout.class_names_top.other,"Prints once for each of the {count} students, each with their own name at the top of the sheet.","יודפס פעם אחת לכל אחד מ־{count} התלמידים, כל דף עם שם התלמיד בראש הדף.",Class Set names: note while the Name / Date line is off,plural
 worksheet.letters.combos,{count} possible combinations,{count} צירופים אפשריים,letters panel count,
 worksheet.letters.first_letter,First Letter,אות ראשונה,lock position label,
 worksheet.letters.lock_letters,Lock Letters,נעילת אותיות,section label,

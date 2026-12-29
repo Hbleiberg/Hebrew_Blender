@@ -829,6 +829,7 @@
   @keyframes pickFlickerFade { 0%, 100% { opacity: 1; } 50% { opacity: 0.55; } }
   @keyframes pickLanded { 0% { transform: scale(0.55); opacity: 0; } 60% { transform: scale(1.08); } 100% { transform: scale(1); opacity: 1; } }
   /* Group Maker cards inside the projector overlay */
+  .pick-print-head { display: none; }   /* the printed groups' heading (printGroups) */
   .pick-groups { display: flex; flex-wrap: wrap; justify-content: center; align-content: flex-start; gap: 16px;
     width: 100%; max-width: 1400px; max-height: 74vh; max-height: 74dvh; /* dvh: the visible viewport while a phone URL bar is expanded (the hub's .ie-modal pair) */ overflow-y: auto; padding: 4px; }
   .pick-group-card { flex: 0 1 210px; min-width: 150px; background: var(--white); border: 1px solid var(--border);
@@ -2521,6 +2522,22 @@ button:focus-visible, a:focus-visible { outline:2px solid var(--focus-ring); out
     .zone-col > .dash-col { margin-block-end: 16px; }
     #videoBelowSlot > .dash-col { display: block; }
 
+    /* ── Groups sheet: `body.grp-printing` (printGroups, for one print) makes the Group Maker's result the page. */
+    body.grp-printing { min-height: 0; display: block; }
+    body.grp-printing > *:not(#pickOverlay) { display: none !important; }
+    body.grp-printing #pickOverlay { display: block !important; position: static; padding: 0; background: none; backdrop-filter: none; -webkit-backdrop-filter: none; }
+    body.grp-printing .pick-close, body.grp-printing .pick-note, body.grp-printing .pick-controls { display: none !important; }
+    body.grp-printing .pick-print-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px;
+      margin-bottom: 14px; padding-bottom: 6px; border-bottom: 1.5px solid var(--border); color: var(--text);
+      font-family: 'Source Sans 3', var(--heb-font); font-size: 11pt; }
+    body.grp-printing #pickPrintClass { font-size: 16pt; font-weight: 700; overflow-wrap: anywhere; }
+    body.grp-printing #pickPrintDate { white-space: nowrap; }
+    body.grp-printing .pick-stage { display: block; min-height: 0; }
+    body.grp-printing .pick-groups { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; max-width: none; max-height: none; overflow: visible; padding: 0; }
+    body.grp-printing .pick-group-card { min-width: 0; padding: 8px 10px; border-radius: 8px; box-shadow: none; break-inside: avoid; }
+    body.grp-printing .pick-group-title { color: var(--navy); font-size: 13pt; margin-bottom: 5px; }
+    body.grp-printing .pick-group-members { gap: 3px; }
+    body.grp-printing .pick-group-member { font-size: 13pt; overflow-wrap: anywhere; }
     /* ── Weekly-grid sheet ────────────────────────────────────────────────────────────────
        The reference artifact a teacher wants on the desk is the week itself, and the editor
        that draws it is a position:fixed modal the rule at the top of this block deliberately
@@ -2970,6 +2987,7 @@ html.dark-early body .hol-ico, body.dark .hol-ico {
 <div id="pickOverlay" role="dialog" aria-modal="true" aria-label="Student picker" data-i18n-aria-label="dashboard.picker.overlay_aria" style="display:none;">
   <button class="pick-close" type="button" onclick="closePickOverlay()" aria-label="Close" data-i18n-aria-label="dashboard.picker.close_aria"><svg class="hi hi-close" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 7.5l9 9M16.5 7.5l-9 9"/></svg></button>
   <div class="pick-note" id="pickNote"></div>
+  <div class="pick-print-head" id="pickPrintHead"><bdi id="pickPrintClass"></bdi><bdi id="pickPrintDate"></bdi></div>
   <div class="pick-stage" id="pickStage"></div>
   <div class="pick-controls" id="pickControls"></div>
 </div>
@@ -4206,6 +4224,7 @@ const ICON_DICE_SM = '<svg class="hi hi-sm hi-dice" viewBox="0 0 24 24" width="1
 const ICON_RETRY_SM = '<svg class="hi hi-sm hi-retry" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8.2 18.58 A7.6 7.6 0 1 1 15.8 18.58 M15.8 18.58 L16.96 15.39 M15.8 18.58 L19.15 19.17"/></svg>';
 const ICON_LINK_SM = '<svg class="hi hi-sm hi-link" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 13.7a4 4 0 0 0 5.7 0l3-3a4 4 0 1 0-5.7-5.7l-1.7 1.7"/><path d="M13.7 10.3a4 4 0 0 0-5.7 0l-3 3a4 4 0 1 0 5.7 5.7l1.7-1.7"/></svg>';
 const ICON_PENCIL_SM = '<svg class="hi hi-sm hi-pencil" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21l1.35-5L14.95 5.35a2.6 2.6 0 0 1 3.7 3.7L8.05 19.65Z"/><path d="M12.85 7.5l3.65 3.65"/></svg>';
+const ICON_PRINT_SM = '<svg class="hi hi-sm hi-print" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 9.2V3.6h10v5.6"/><path d="M7 9.2H5.6A2.1 2.1 0 0 0 3.5 11.3v3.6a2.1 2.1 0 0 0 2.1 2.1H7"/><path d="M17 9.2h1.4a2.1 2.1 0 0 1 2.1 2.1v3.6a2.1 2.1 0 0 1-2.1 2.1H17"/><rect x="7" y="14.2" width="10" height="6.2" rx="1.2"/><circle cx="17.6" cy="12" r="1" fill="currentColor" stroke="none"/></svg>';
 const ICON_RESET_SM = '<svg class="hi hi-sm hi-reset" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15.8 18.58 A7.6 7.6 0 1 0 8.2 18.58 M8.2 18.58 L4.85 19.17 M8.2 18.58 L7.04 15.39"/></svg>';
   const FS_ENTER = '<svg class="hi hi-fs-enter" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg>';
   const FS_EXIT = '<svg class="hi hi-fs-exit" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/></svg>';
@@ -8190,8 +8209,33 @@ function mountSidebarResize(cfg) {
     if (controls) {
       controls.innerHTML = '';
       addPickBtn(controls, I18n.t('dashboard.groups.reshuffle'), 'btn', renderGroups);
+      addPickBtn(controls, I18n.t('dashboard.groups.print'), 'btn btn-secondary', printGroups, ICON_PRINT_SM);
       addPickBtn(controls, I18n.t('dashboard.picker.close'), 'btn btn-secondary', closePickOverlay);
     }
+  }
+
+  // Print the groups on the screen as a sheet (the print CSS lives in the @media print block under body.grp-printing,
+  // worn for one print job — printWeekGrid's shape, and its reasons for the timer). The heading is the class's name and
+  // the date, in the header language like the group titles.
+  let _grpPrintArmed = false;
+  function printGroups() {
+    if (_grpPrintArmed || !document.querySelector('#pickStage .pick-groups')) return;
+    _grpPrintArmed = true;
+    const isHeb = (settings.headerLang || 'he') === 'he', cls = classesNow().byId.get(settings.activeRosterId);
+    document.getElementById('pickPrintClass').textContent = cls ? cls.name : '';
+    const date = document.getElementById('pickPrintDate');
+    date.textContent = new Date().toLocaleDateString(isHeb ? 'he-IL' : 'en-US', { year: 'numeric', month: 'long', day: 'numeric' });   // i18n-ignore: printed content follows headerLang
+    date.lang = isHeb ? 'he' : 'en';
+    document.body.classList.add('grp-printing');
+    const done = () => {
+      if (!_grpPrintArmed) return;
+      _grpPrintArmed = false;
+      document.body.classList.remove('grp-printing');
+      window.removeEventListener('afterprint', done);
+    };
+    window.addEventListener('afterprint', done);
+    setTimeout(done, 15000);
+    window.print();
   }
 
   function initStudentPicker() {

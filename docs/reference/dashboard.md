@@ -456,6 +456,10 @@ body.dark #tipFloat { background: #0a0f1c; }
   drops the rest. `resetPickerCycle()` empties `picked` ("🔄 New round"); `clearAbsences()` empties `absent`
   ("✅ Everyone's here", rendered in `#pickerProgress` only while someone is marked absent, whether or not the fair
   cycle is on). Both act on the active class only. The picker shows a class's first `PICKER_MAX` students.
+- **The groups print** (`printGroups`, the Print button on the Group Maker's result): `body.grp-printing`, worn for one
+  print job like the week editor's `swm-printing`, makes `#pickOverlay` the page — the class's name and the date (in the
+  header language, as the group titles are) over the groups as they stand on the screen, three to a row. Nothing is
+  stored, and without the class the overlay stays on the print-hide list, so a plain Ctrl+P prints the board.
 - **A student's name on the board** (the chips, the picked name, the groups) is `pickerNameHTML(id)`: the student's
   Hebrew name, English name or both, by `settings.pickerNames` (*Names shown*: `both` — Hebrew first — `he` or `en`; a
   name asked for and not there falls back to the one the student has; the setting travels like any other and rides
