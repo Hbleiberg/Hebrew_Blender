@@ -8324,6 +8324,7 @@ function setPracticeType(type) {
     }
     updateModeVisibility();
     if (typeof updateRwPoolInfo === 'function') updateRwPoolInfo();
+    ensureRwPoolCounted();
     return;
   }
   // Plain blend type — make sure we're back in the blends bucket.
@@ -11938,6 +11939,11 @@ function ensureRealWords() {
   updateRwPoolInfo();
   return _realWordsPromise;
 }
+// The Real Words button (and the way back from its Number Practice drill): the panel counts the matching words, so the
+// corpus is wanted from there on. Waiting for Generate left "0 matching words" standing, whatever the filters.
+function ensureRwPoolCounted() {
+  if (rwSource === 'all' && document.getElementById('realWordsToggle')?.checked && !REAL_WORDS.length) ensureRealWords();
+}
 let rwDrillType = 'reading';
 let matchTarget = 'translation';   // Matching drill target: 'translation' | 'emoji' | 'translit'
 let EMOJI_MAP = null;              // lazy Map<bareHeb, emojiGlyph> for the Matching emoji target
@@ -12404,6 +12410,7 @@ function setRealWordDrill(type) {
     enforceMutex({ source: 'realwords' });
     const rw = document.getElementById('realWordsToggle');
     if (rw) rw.checked = true;
+    ensureRwPoolCounted();
   }
 
   // Mix-with-blends doesn't make sense for these drills. Identify auto-mixes;
