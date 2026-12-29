@@ -6176,9 +6176,11 @@ fontmaker.draw.save_all_toast.other,Saved and traced {count} drawings.,נשמר�
 fontmaker.draw.save_all_skipped,Left for you to save one at a time (hand-edited points): {names}.,הושארו לשמירה אחד-אחד (נקודות שנערכו ידנית): {names}.,toast — appended sentence,
 fontmaker.draw.save_all_changed,Changed while saving — save again: {names}.,השתנו במהלך השמירה — שמרו שוב: {names}.,toast — appended sentence,
 fontmaker.draw.save_all_no_ink,No ink detected: {names}.,לא זוהה דיו: {names}.,toast — appended sentence,
-fontmaker.panels.align_imported_svg,Imported from SVG — set nikkud in step 3.,יובא מ-SVG — הגדירו את הניקוד בשלב 3.,Align stage caption for a vector glyph imported from an SVG,
-fontmaker.panels.align_loaded_font,Loaded from font — set nikkud in step 3.,נטען מגופן — הגדירו את הניקוד בשלב 3.,Align stage caption for a glyph imported from a font file,
-fontmaker.panels.align_no_image,No image yet — upload below.,עדיין אין תמונה — העלו למטה.,Align stage caption when the letter has no reference image yet,
+fontmaker.panels.align_imported_svg,Imported from SVG — set nikkud in step 3.,יובא מ-SVG — הגדירו את הניקוד בשלב 3.,Line under the Align stage for a vector glyph imported from an SVG,
+fontmaker.panels.align_loaded_font,Loaded from font — set nikkud in step 3.,נטען מגופן — הגדירו את הניקוד בשלב 3.,Line under the Align stage for a glyph imported from a font file,
+fontmaker.panels.align_imported_svg_only,Imported from SVG.,יובא מ-SVG.,Line under the Align stage for an SVG outline when the letter has no nikkud step,
+fontmaker.panels.align_loaded_font_only,Loaded from font.,נטען מגופן.,Line under the Align stage for a font outline when the letter has no nikkud step,
+fontmaker.panels.align_no_image,No image yet.,עדיין אין תמונה.,Align stage caption when the letter has no reference image yet,
 fontmaker.panels.loading_sheet,Loading sheet…,טוען גיליון…,Combined-sheet stage caption while the sheet image loads,REVIEW: HE draft
 fontmaker.panels.crop_select_caption,Select area for {name} {glyph} — drag a box around it,בחרו אזור עבור {name} {glyph} — גררו תיבה מסביב,"Combined-sheet stage caption while picking the crop box: {name} the letter or mark, {glyph} the character itself",do not translate {…}; REVIEW: HE draft
 fontmaker.panels.guide_letter_width,letter width,רוחב האות,on-stage reference-line caption under the letter stage,REVIEW: HE draft

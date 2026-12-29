@@ -12184,6 +12184,10 @@ function editorDeletePiece() {
   });
 }
 function setMarkDesignMode(mode) { const it = curItem(); udDo([itemScope()], 'mark mode — ' + it.name, () => { it.designMode = mode; renderGrids(); renderStage(); renderControls(); }); }
+// Does this letter have the "3 · Place Nikkud" step? (updateTabs shows the tab by it, the line under the stage names it by it)
+function nikkudStepFor(cp) {
+  return curKind === 'letter' && !isPunctItem() && !isEng(cp) && !isCyr(cp) && !isPhn(cp) && !isAram(cp) && !isSmr(cp) && !!project.font.nikkud.enabled;
+}
 function updateTabs() {
   const isMark = curKind !== 'letter';
   const isPunct = isPunctItem();   // punctuation/digits trace like letters but take no nikkud/trop
@@ -12205,7 +12209,7 @@ function updateTabs() {
     ta.style.display = (smrMarkBase(curLetter()) && smrMarksOn()) ? '' : 'none';
     ta.textContent = I18n.t('fontmaker.tabs.step_smrmarks');
   } else {
-    ta.style.display = (!isMark && !isPunct && !cyr && !phn && !aram && project.font.nikkud.enabled) ? '' : 'none';
+    ta.style.display = nikkudStepFor(curCp) ? '' : 'none';
     ta.textContent = I18n.t('fontmaker.tabs.step_nikkud');
   }
   const tt = document.getElementById('tabTrop');
@@ -12581,14 +12585,10 @@ async function renderStage() {
       // transform handles drawn after image (corners + rotate); hidden while adjusting metrics on canvas
       if (!metricAdjust) h += transformHandlesSVG(l);
     } else if (l.contours) {
-      // vector glyph (font file OR imported SVG): outline already loaded, nothing to align
-      const cap = isSpaceItem(l) ? '' : (l.source && l.source.kind === 'svg')   // the space has no step 3
-        ? _pT('align_imported_svg', 'Imported from SVG — set nikkud in step 3.')
-        : _pT('align_loaded_font', 'Loaded from font — set nikkud in step 3.');
+      // vector glyph (font file OR imported SVG): outline already loaded, nothing to align — the line under the stage says so
       h += `<path d="${contoursToPath(l.contours, l.curves)}" fill="${stageColors().ink}" fill-rule="nonzero"/>`;
-      h += `<text x="300" y="540" text-anchor="middle" fill="#9aa0aa" font-size="12">${esc(cap)}</text>`;
     } else {
-      h += `<text x="300" y="280" text-anchor="middle" fill="#9aa0aa" font-size="14">${esc(_pT('align_no_image', 'No image yet — upload below.'))}</text>`;
+      h += `<text x="300" y="280" text-anchor="middle" fill="#9aa0aa" font-size="14">${esc(_pT('align_no_image', 'No image yet.'))}</text>`;
     }
   } else if (workMode === 'draw') {
     if (isStockOutline(l)) {   // a shipped punctuation shape: show what drawing here replaces (read-only — the tracer only ever sees the strokes)
@@ -12718,6 +12718,8 @@ async function renderStage() {
   renderLegend();
   renderRulers();   // ticks follow the (possibly wide-form widened) viewBox this render just set
 }
+// Align on a letter that is only an outline (from a font file or an SVG): no image, so none of the image's handles.
+function alignVectorOnly(l) { return curKind === 'letter' && !!(l && l.contours) && !curImageUrl(); }
 function renderLegend() {
   const el = document.getElementById('stageLegend');
   if (isCropSelect(curLetter())) {
@@ -12748,6 +12750,11 @@ function renderLegend() {
       // side-panel titles use, so the class name follows the UI language with the banner.
       el.innerHTML = `<span><span class="dot" style="background:${col}"></span>${_pT('legend_anchors', 'Previewing the <b>' + anchorLabelT(c) + '</b> vowel — drag the handle, or use arrow keys (Shift = 1 unit).', { name: '<b>' + anchorLabelT(c) + '</b>' })}</span>`;
     }
+  } else if (workMode === 'align' && alignVectorOnly(curItem())) {   // an outline without an image has no box to drag
+    const l = curLetter(), svg = !!(l.source && l.source.kind === 'svg'), step3 = nikkudStepFor(curCp);
+    el.innerHTML = isSpaceItem(l) ? '' : `<span>${esc(svg
+      ? (step3 ? _pT('align_imported_svg', 'Imported from SVG — set nikkud in step 3.') : _pT('align_imported_svg_only', 'Imported from SVG.'))
+      : (step3 ? _pT('align_loaded_font', 'Loaded from font — set nikkud in step 3.') : _pT('align_loaded_font_only', 'Loaded from font.')))}</span>`;
   } else if (workMode === 'align') {
     el.innerHTML = `<span>${_pT('legend_align', 'Drag the letter to move · corner ◻ scales (keeps shape) · side ▭ squishes that direction · ● rotates.')}</span>`;
   } else if (workMode === 'nodes') {
