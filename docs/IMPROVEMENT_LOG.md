@@ -14,6 +14,8 @@ printed/exported artifact a student receives, (3) dual-audience (Hebrew + secula
 
 - [ ] P2 (**S567 P; S573 P root-caused — a shared module, not small**) | js/ivrit-saves.js | **A page write made after a hydration planned its uploads, before it ends, is not sent, and the tab's next sync downloads the account's copy over it**: the hook is not armed yet, and step 4's `snapshotNames` takes the post-write hash as the tab's seen view, so `actionFor` reads it as another tab's write. …[full text: IMPROVEMENT_ARCHIVE.md]
 
+- [ ] P3 | sw.js | Offline, a page whose crack pictures were never cached (a first visit, or any VERSION bump) shows 3–11 broken-image boxes in its header and footer: `/brand/kintsugi/*.svg` are runtime-cached only, by rule. Fix: answer a failed `/brand/kintsugi/` request with an empty transparent SVG, not `Response.error()`. | found S848
+
 - [ ] P3 (**NEW S688 N — D-shaped, the FM at the cap**) | Hebrew_Font_Maker.html | **On a phone the whole-font Width / Scale / Slant dialog freezes ~1.9 s after each settle**: `scaleAllScan` walks every glyph as one task 130 ms after the last input (1,917 / 1,951 ms @4× on FreeSans, iPhone 13 / Pixel 7); a second drag waits it out. | found S688
 
 - [ ] P3 (**NEW S676 G — not small**) | tefillah_trainer.html | **Side by side with a translation leaves a sheet up to 47% blank before a long line**: the print grid keeps a `data-long` row whole (Chrome splits a grid row only past a full sheet; Hallel Sefard on Letter). | found S676
@@ -69,6 +71,8 @@ printed/exported artifact a student receives, (3) dual-audience (Hebrew + secula
 - [ ] P3 (**NEW 2026-09-26**) | trope_tutor.html (trope_index.json) | **8 Learn example clips sit where PocketTorah's taps slip by a word** (`build-trope-phrases.mjs` TIMING_SLIPS), so each likely plays a neighbouring word; the index builder could skip those verses. **S454: not small** (findings S454). | found 2026-09-26
 
 - [ ] P3 (**NEW 2026-09-26**) | torah_trainer.html | **The karaoke highlight likely runs a word off in the 19 TIMING_SLIPS stretches** (Shemini 6 from Leviticus 11:8 on), where a timing file slips while its count still matches. | found 2026-09-26
+
+- [ ] P4 | torah_trainer.html, tefillah_trainer.html | When the parsha list or the prayer catalog itself failed to load, the empty card (`renderEmptyReading`) still says to pick one, with nothing to pick; its Try again has no gap between icon and text (`btn` without `hi-btn`). | found S848
 
 - [ ] P4 | Hebrew_Font_Maker.html | The number boxes beside the corner-radius, stroke, rotate, slant and W / H sliders (`#shapeRadius`, `#saPct`, `#nodeRotAngle`, `#nodeSlantDeg`, `#nodeScaleW/H`) wear the browser's own look: bright white in dark mode, a black border in light; `.metric-num` is the page's own. | found S847
 
@@ -163,8 +167,6 @@ printed/exported artifact a student receives, (3) dual-audience (Hebrew + secula
 - [ ] S | hebrew_blend_generator.html, parsha_emojis.html, letter_learner.html, holiday_guide.html | **"Fill in names?": make or edit a class list right there** (`IvritClasses.openEditor`, as Flash Cards does). | found S834
 
 - [ ] S | resources.html | **Resources' Links has no search box**: 46 cards filter only by category and age, so a teacher after "Chanukah", "songs" or "siddur" reads every card; a text filter over name, description and category (with the existing chips) would find them. | found S697
-
-- [ ] S | torah_trainer.html | **The weekday Chanukah readings of days 2–8 (and Rosh Chodesh Tevet's) are not offered**: the picker's holidays hold only *Chanukah — Day 1* (Numbers 7:1-17) beside the Shabbat entries, so a teacher preparing the second day's reading builds a Custom range by hand. | found S691
 
 - [ ] S | tefillah_trainer.html | **Show a paragraph one verse to a row**: Ashrei is one 173-word line in Ashkenaz and Sefard (two in Edot HaMizrach, three in Koren) and Hallel's Psalm 118 holds a 160-word line, so "the first five verses" cannot be selected, copied or printed; a display option that starts a new row after each sof pasuk (display only: the source's lines stay the addresses). | …[full text: IMPROVEMENT_ARCHIVE.md]
 
@@ -336,6 +338,14 @@ _(none)_
 
 ## Done
 
+- [x] 2026-12-29 | (S848 close-out) | branch/deploy note | **S848 = V, 5th run, S788 → S847 (258 commits): FOUND 4 (P3 / P4), 2 fixed, 2 logged; + the S691 seed built (weekday Chanukah readings).** Same branch, draft PR #465. sw v1750. Gates: 1 asked → weekday Chanukah readings; 2 asked → say the check could not load. No live action.
+
+- [x] 2026-12-29 | c1dd88d1 | hebrew_blend_generator.html, the S848 count probe | **P3 (NEW S848 V) Real Words counts its matching words without waiting for Generate** (the caption read "0 matching words", whatever the filters; a blocked list now says so there, with Try again). | probe 12 / 12 (before 6 / 12); S840, S845 probes
+
+- [x] 2026-12-29 | aa02bc4d | contact.html, locales, the S848 contact probe | **P4 (NEW S848 V, gate 2) Send says the "I'm human" check could not load** when its box is absent, and never points "below". | probe 6 / 6 (before 2 / 6)
+
+- [x] 2026-12-29 | 9de048a6 | torah_trainer.html, locales, scripts/build-leyning-data.mjs, the S848 readings probe | **Micro-feature (S691 seed, gate 1) The weekday Chanukah readings of days 2–8 are in the holiday list**, days 6 and 7 on Rosh Chodesh as two parts (no recording; not assignable). | 47 table entries agree with @hebcal/leyning; probe 24 / 24 against live Sefaria (before 2 / 24); S691 …[full text: IMPROVEMENT_ARCHIVE.md]
+
 - [x] 2026-12-29 | (S847 close-out) | branch/deploy note | **S847 = M on `Hebrew_Font_Maker.html` + `name_tags.html` (S787 → S847): FOUND 3 (2 P3, 1 P4), 2 fixed, the P4 logged; + the S674 seed built (prayer search by other names).** Same branch, draft PR #465. sw v1749, catalog ?v=10. Gates: 1 asked → prayer search; 2 asked → "No image yet." No live action.
 
 - [x] 2026-12-29 | 789c68c6 | Hebrew_Font_Maker.html, locales, the S847 align-note probe | **P3 (NEW S847 M) The Align note about a loaded outline sits in the line under the stage** (it was drawn across the frame and the "letter width" label) **and names step 3 only when the letter has it**; an empty letter reads "No image yet." (gate 2). | probe 24 / 24 (before 4 / 24); S630, S680, S688 probes
@@ -366,15 +376,9 @@ _(none)_
 
 - [x] 2026-12-28 | 33a744cc | parsha_emojis.html, docs/reference/shared-components.md, the S844 probe | **P3 (NEW S844 H) The Name line's size works while a class list's names print** with the Name line switched off. | probe 28 / 28 (before 16 / 28)
 
-- [x] 2026-12-28 | (S843 close-out) | branch/deploy note | **S843 = F, loading states across the suite (S783's F-next): FOUND 1 (P3); fixed on both carriers.** Same branch, draft PR #465. sw v1740. Gates: none asked; no micro-feature (gate 1 not put). No live action.
-
-- [x] 2026-12-28 | 531794d8 | torah_trainer.html, tefillah_trainer.html, locales, the S843 probe | **P3 (NEW S843 F) On a slow connection the two Trainers say their list is loading**: their menus stood empty with no word until the data came (the Dictionary, the Atlas, the Tutor and the Parsha Emojis say so). | probe 32 / 32 (before 24 / 32)
-
 ## Metrics
 
 ### Per-session log (one line per session)
-
-- 2026-12-10 | **S828** | iters: 5 | tools: name_tags ×2, classroom_dashboard ×2 | patterns fixed: menu-clips-the-start-of-an-other-direction-name (NEW; 2 carriers) | pass run: N (name_tags + parsha_emojis, + the extension page's first N; FOUND 0, 4 small fixes) | gates: none asked
 
 - 2026-12-11 | **S829** | iters: 5 | tools: js/ivrit-classes.js (shared script), classroom_dashboard ×2, flash_cards | patterns fixed: late-mounted-block-has-no-label (NEW), menu-clips-the-start-of-an-other-direction-name (2 carriers) | pass run: M (dashboard; FOUND 8, FIXED 3) | gates: none asked
 
@@ -414,9 +418,11 @@ _(none)_
 
 - 2026-12-29 | **S847** | iters: 5 | tools: fontmaker, name_tags, tefillah | patterns fixed: reading-named-in-english-in-the-hebrew-ui | pass run: M (fontmaker + name_tags; FOUND 3) | gates: 1 asked → prayer search; 2 asked → "No image yet."
 
+- 2026-12-29 | **S848** | iters: 5 | tools: torah_trainer, contact, generator | patterns fixed: none | pass run: V (suite; FOUND 4) | gates: 1 asked → weekday Chanukah readings; 2 asked → the check couldn't load
+
 ### Tool coverage (last-touched date per tool)
 
-- **Snapshot S847 (2026-12-29):** fontmaker, name_tags, tefillah (pass M: FOUND 3) · S846: letter_learner, dashboard, generator (pass N: FOUND 1) · S845: js/ivrit-classes.js, generator (pass B, suite: FOUND 1; the family pages' first N and P: 0) · S844: parsha_emojis, name_tags (pass H: FOUND 3) · S843: torah_trainer, tefillah_trainer (pass F, suite: FOUND 1) · S842: locales for parsha_emojis, trope_atlas, torah_trainer, trope_tutor (pass I, suite: FOUND 1) · S841: hebrew_blend_generator (pass D on name_tags + torah_trainer: FOUND 0) · S840: …[full text: IMPROVEMENT_ARCHIVE.md]
+- **Snapshot S848 (2026-12-29):** torah_trainer, contact, generator (pass V: FOUND 4) · S847: fontmaker, name_tags, tefillah (pass M: FOUND 3) · S846: letter_learner, dashboard, generator (pass N: FOUND 1) · S845: js/ivrit-classes.js, generator (pass B, suite: FOUND 1; the family pages' first N and P: 0) · S844: parsha_emojis, name_tags (pass H: FOUND 3) · S843: torah_trainer, tefillah_trainer (pass F, suite: FOUND 1) · S842: locales for parsha_emojis, trope_atlas, torah_trainer, trope_tutor (pass I, suite: FOUND 1) · S841: …[full text: IMPROVEMENT_ARCHIVE.md]
 
 ### Pattern health (one status line per pattern — shape, owner, detection and record: docs/reference/loop-patterns.md)
 
@@ -836,7 +842,7 @@ _(none)_
 
 - J metrics-informed: never run — SKIP in rotation until the impact-metrics dashboard/Worker is live (not live)
 
-- V offline & service-worker runtime (suite): 2026-12-01 (**S788 — 4th V, S722 → S787**: `v788/off.mjs` one context with a live worker (DNS-dead foreign origins, an in-process server): 52 / 52 CORE_ASSETS precached, the data cache seeded (`hebrew_words.json?v=9`, the catalog), the server stopped: all 22 precached pages open offline with their heading and 0 page errors, the dictionary's 100 cards …[full text: IMPROVEMENT_ARCHIVE.md]
+- V offline & service-worker runtime (suite): 2026-12-29 (**S848 — 5th V, S788 → S847, 258 commits**: `v848/`, one context with a live worker: 52 / 52 CORE_ASSETS precached (control: a dropped entry read 51), the 21 precached pages open offline and the unprecached six after one visit, 0 page errors; a VERSION bump swaps the worker and drops the old cache; offline flows on six pages EN + HE. …[full text: IMPROVEMENT_ARCHIVE.md]
 
 - L SEO & discoverability audit: 2026-12-01 (**S799 — 33rd L, S738 → S798 (85 commits; 9 crawler files: 4 pages' scripts, the 404's tool list, the sitemap's lastmods, 3 CSV lines — no title, description, canonical, JSON-LD or fold-out changed)**: `l799/static.py` over 103 files (102 pages + the generated `splash/apple-startup-links.html` fragment) — 91 indexable = the sitemap's 91, every one …[full text: IMPROVEMENT_ARCHIVE.md]
 
@@ -846,4 +852,4 @@ _(none)_
 
 - F cross-tool consistency: 2026-12-28 (**S843 — 44th F, loading states (S783's F-next)**: `f843/load.mjs` 13 pages × EN / HE with every data file and Sefaria held 6 s: the Dictionary, Tutor, Atlas and Parsha Emojis write a live `role=status` line, the generator its pool note; the two Trainers wrote nothing. **FOUND 1, FIXED 1** (`531794d8`). F-next: what a tool says after a delete (Undo or not).)
 
-**Next session (S848):** **Branch `claude/wizardly-archimedes-p08os5` (S837–S847, draft PR #465): open → continue; merged → fresh branch off `origin/main`.** `sw.js` **v1749**, FM **6.4**, corpus ?v=**13** (emoji ?v=3, adult file ?v=2, dictionary-only file ?v=1), catalog ?v=**10**. ⚑ drift: main=5ba8cdb sw=v1749 fm=6.4 migration=0014_saves_tool_tefillah_trainer.sql live=yes functions=eb3e7ad sdk=2.116.0 config=58edf33 keepalive=aed4e7b ⚑ Stalest next (coverage): V (S788), N generator + flash (S789), M dictionary + torah (S790). ⚑ Landed outside the loop, unaudited by it: Font Maker 6.3 / 6.4 (vowel and trop side by side, kerning before marks), 6.2's space glyph, the sign-in code step. ⚑ Background `node scripts/loop/regress.mjs` at session start. ⚑ A fresh clone is shallow: `git fetch --unshallow origin` first. ⚑ Queue: the S823 P3, the S830 P4, the footer link's 0.6px (S836 P4, a shared block). ⚑ Awaiting: S834 (gate 2), S831, S827, S681, S662, S653, S652. ⚑ The three `*_family.html` pages had their first N and P at S845; `coverage.mjs` still has no surface for them, so their other passes are not tracked.
+**Next session (S849):** **Branch `claude/wizardly-archimedes-p08os5` (S837–S848, draft PR #465): open → continue; merged → fresh branch off `origin/main`.** `sw.js` **v1750**, FM **6.4**, corpus ?v=**13** (emoji ?v=3, adult file ?v=2, dictionary-only file ?v=1), catalog ?v=**10**. ⚑ drift: main=5ba8cdb sw=v1750 fm=6.4 migration=0014_saves_tool_tefillah_trainer.sql live=yes functions=eb3e7ad sdk=2.116.0 config=58edf33 keepalive=aed4e7b ⚑ Stalest next (coverage): N generator + flash (S789), M dictionary + torah (S790). ⚑ Landed outside the loop, unaudited by it: Font Maker 6.3 / 6.4 (vowel and trop side by side, kerning before marks), 6.2's space glyph, the sign-in code step. ⚑ Background `node scripts/loop/regress.mjs` at session start. ⚑ A fresh clone is shallow: `git fetch --unshallow origin` first. ⚑ Queue: the S848 P3 (crack pictures offline, small), the S823 P3, the S830 P4, the footer link's 0.6px (S836 P4, a shared block). ⚑ Awaiting: S834 (gate 2), S831, S827, S681, S662, S653, S652. ⚑ The three `*_family.html` pages had their first N and P at S845; `coverage.mjs` still has no surface for them, so their other passes are not tracked.

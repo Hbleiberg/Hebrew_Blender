@@ -5,6 +5,16 @@
 > by `scripts/compact-ledger.mjs`; they are records, not open work. Full history: `docs/IMPROVEMENT_ARCHIVE.md`.
 
 
+## S848 (2026-12-29) — pass V, suite (S788 → S847); FOUND 4, FIXED 2
+
+- [ ] P3 (**NEW S848 Pass V — receipts**) | sw.js, the Trainers, contact, generator |
+  - **Harness `v848/` (scratchpad):** `off.mjs` (precache + offline opens), `upd.mjs` (VERSION bump), `first.mjs` (first load with sources blocked), `flow.mjs` (offline presses).
+  - **Refuted:** the old cache outliving an update: read about 3 s after `controllerchange` it was gone in 9 of 9 runs; the first read was too early.
+  - **Reversed:** S212 left the generator's "0 matching words" before Generate as informational; the count is wrong, so it was fixed.
+  - **Two-part Torah refs** ("Numbers 28:1-15; Numbers 7:42-47") load, share by `?holiday=` and save as favorites; `parseRefRange` / `parseSharedRef` answer null for them, so no recording, no narrowing, and Assign refuses with its "one verse range" note.
+  - **Not confirmed:** the dictionary's adult-words note offline (the box re-ticks itself).
+  - **Trap:** probes that seed `hebrewBlender_darkMode` with `'true'` (S845's) run light; the value is `'1'`. The S848 probes assert the theme.
+
 ## S847 (2026-12-29) — pass M on `Hebrew_Font_Maker.html` + `name_tags.html` (S787 → S847); FOUND 3, FIXED 2
 
 - [ ] P4 (**NEW S847 Pass M — receipts**) | Hebrew_Font_Maker.html, name_tags.html |

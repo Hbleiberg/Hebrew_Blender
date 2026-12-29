@@ -103634,3 +103634,36 @@ _(resolved S847)_ (was) S | tefillah_trainer.html, data/tefillah/catalog.json | 
 ### from Tool coverage (last-touched date per tool)
 
 - **Snapshot S847 (2026-12-29):** fontmaker, name_tags, tefillah (pass M: FOUND 3) · S846: letter_learner, dashboard, generator (pass N: FOUND 1) · S845: js/ivrit-classes.js, generator (pass B, suite: FOUND 1; the family pages' first N and P: 0) · S844: parsha_emojis, name_tags (pass H: FOUND 3) · S843: torah_trainer, tefillah_trainer (pass F, suite: FOUND 1) · S842: locales for parsha_emojis, trope_atlas, torah_trainer, trope_tutor (pass I, suite: FOUND 1) · S841: hebrew_blend_generator (pass D on name_tags + torah_trainer: FOUND 0) · S840: hebrew_blend_generator ×2 (pass G on the generator: FOUND …[full text: IMPROVEMENT_ARCHIVE.md]
+
+
+## S848 — replaced rows, verbatim
+
+_(prior)_ **Next session (S848):** **Branch `claude/wizardly-archimedes-p08os5` (S837–S847, draft PR #465): open → continue; merged → fresh branch off `origin/main`.** `sw.js` **v1749**, FM **6.4**, corpus ?v=**13** (emoji ?v=3, adult file ?v=2, dictionary-only file ?v=1), catalog ?v=**10**. ⚑ drift: main=5ba8cdb sw=v1749 fm=6.4 migration=0014_saves_tool_tefillah_trainer.sql live=yes functions=eb3e7ad sdk=2.116.0 config=58edf33 keepalive=aed4e7b ⚑ Stalest next (coverage): V (S788), N generator + flash (S789), M dictionary + torah (S790). ⚑ Landed outside the loop, unaudited by it: Font Maker 6.3 / 6.4 (vowel and trop side by side, kerning before marks), 6.2's space glyph, the sign-in code step. ⚑ Background `node scripts/loop/regress.mjs` at session start. ⚑ A fresh clone is shallow: `git fetch --unshallow origin` first. ⚑ Queue: the S823 P3, the S830 P4, the footer link's 0.6px (S836 P4, a shared block). ⚑ Awaiting: S834 (gate 2), S831, S827, S681, S662, S653, S652. ⚑ The three `*_family.html` pages had their first N and P at S845; `coverage.mjs` still has no surface for them, so their other passes are not tracked.
+
+_(prior)_ V offline & service-worker runtime (suite): 2026-12-01 (**S788 — 4th V, S722 → S787**: `v788/off.mjs` one context with a live worker (DNS-dead foreign origins, an in-process server): 52 / 52 CORE_ASSETS precached, the data cache seeded (`hebrew_words.json?v=9`, the catalog), the server stopped: all 22 precached pages open offline with their heading and 0 page errors, the dictionary's 100 cards …[full text: IMPROVEMENT_ARCHIVE.md]
+
+_(resolved S848)_ (was) S | torah_trainer.html | **The weekday Chanukah readings of days 2–8 (and Rosh Chodesh Tevet's) are not offered**: the picker's holidays hold only *Chanukah — Day 1* (Numbers 7:1-17) beside the Shabbat entries, so a teacher preparing the second day's reading builds a Custom range by hand. | found S691
+
+
+<!-- archived by compact-ledger at the S849 boundary, 2026-12-29 -->
+## Compaction (S849, 2026-12-29) — moved verbatim from the live ledger
+
+### from Done
+
+- [x] 2026-12-29 | 9de048a6 | torah_trainer.html, locales, scripts/build-leyning-data.mjs, the S848 readings probe | **Micro-feature (S691 seed, gate 1) The weekday Chanukah readings of days 2–8 are in the holiday list**, days 6 and 7 on Rosh Chodesh as two parts (no recording; not assignable). | 47 table entries agree with @hebcal/leyning; probe 24 / 24 against live Sefaria (before 2 / 24); S691 chip probe
+
+- [x] 2026-12-28 | (S843 close-out) | branch/deploy note | **S843 = F, loading states across the suite (S783's F-next): FOUND 1 (P3); fixed on both carriers.** Same branch, draft PR #465. sw v1740. Gates: none asked; no micro-feature (gate 1 not put). No live action.
+
+- [x] 2026-12-28 | 531794d8 | torah_trainer.html, tefillah_trainer.html, locales, the S843 probe | **P3 (NEW S843 F) On a slow connection the two Trainers say their list is loading**: their menus stood empty with no word until the data came (the Dictionary, the Atlas, the Tutor and the Parsha Emojis say so). | probe 32 / 32 (before 24 / 32)
+
+### from Per-session log (one line per session)
+
+- 2026-12-10 | **S828** | iters: 5 | tools: name_tags ×2, classroom_dashboard ×2 | patterns fixed: menu-clips-the-start-of-an-other-direction-name (NEW; 2 carriers) | pass run: N (name_tags + parsha_emojis, + the extension page's first N; FOUND 0, 4 small fixes) | gates: none asked
+
+### from Tool coverage (last-touched date per tool)
+
+- **Snapshot S848 (2026-12-29):** torah_trainer, contact, generator (pass V: FOUND 4) · S847: fontmaker, name_tags, tefillah (pass M: FOUND 3) · S846: letter_learner, dashboard, generator (pass N: FOUND 1) · S845: js/ivrit-classes.js, generator (pass B, suite: FOUND 1; the family pages' first N and P: 0) · S844: parsha_emojis, name_tags (pass H: FOUND 3) · S843: torah_trainer, tefillah_trainer (pass F, suite: FOUND 1) · S842: locales for parsha_emojis, trope_atlas, torah_trainer, trope_tutor (pass I, suite: FOUND 1) · S841: hebrew_blend_generator (pass D on name_tags + torah_trainer: FOUND 0) · S840: …[full text: IMPROVEMENT_ARCHIVE.md]
+
+### from Discovery-pass rotation (run one per session, stalest first)
+
+- V offline & service-worker runtime (suite): 2026-12-29 (**S848 — 5th V, S788 → S847, 258 commits**: `v848/`, one context with a live worker: 52 / 52 CORE_ASSETS precached (control: a dropped entry read 51), the 21 precached pages open offline and the unprecached six after one visit, 0 page errors; a VERSION bump swaps the worker and drops the old cache; offline flows on six pages EN + HE. **FOUND 4, FIXED 2** (`c1dd88d1`, `aa02bc4d`), 2 Candidates.)
