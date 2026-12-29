@@ -18703,7 +18703,7 @@ function meConfirmApply(scope) {
 function meConfirmReset() {
   if (!meActive || !meItem) return;
   askModal(I18n.t('fontmaker.modals.reset_shape_title'),
-    I18n.t('fontmaker.modals.reset_shape_body', {name: '<b>' + esc(meItem.name) + '</b>'}),
+    I18n.t('fontmaker.modals.reset_shape_body', {name: '<b>' + esc(gName(meItem.name)) + '</b>'}),
     [
       { label: I18n.t('fontmaker.modals.cancel'), cls: 'ghost' },
       { label: I18n.t('fontmaker.modals.reset_to_default'), onClick: () => meResetShape() }
@@ -21959,7 +21959,7 @@ function squareMarkBtn(cat, cp, name, activeCp, fn, forLetter, pinLetter) {
   const pl = pinLetter || forLetter;   // pinLetter: badge-only letter for grids that deliberately render the GLOBAL mark shape (trop)
   const pin = pl && markPinFor(pl, pinKeyFor(cp), cp);
   const badge = pin ? `<span class="pin-badge" title="${esc(window.I18n ? I18n.t('fontmaker.fidelity.pinned_hint') : 'Pinned')}">✎</span>` : '';
-  return `<button type="button" class="mark-sq ${activeCp===cp?'active':''}" aria-pressed="${activeCp===cp}" onclick="${fn}('${cp}')">${badge}${markTilePreviewSVG(cat,cp,forLetter)}<span>${name}</span></button>`;
+  return `<button type="button" class="mark-sq ${activeCp===cp?'active':''}" aria-pressed="${activeCp===cp}" onclick="${fn}('${cp}')">${badge}${markTilePreviewSVG(cat,cp,forLetter)}<span>${cat === 'smrmarks' ? name : esc(gName(name))}</span></button>`;   // a Samaritan tile's Unicode short name has no glyphname row
 }
 function maybeInheritAnchors(l) {
   // After one letter is left, the next letter opened in the placement step starts from those same
@@ -22536,7 +22536,7 @@ function renderAnchorLeft(L, l) {
   let grid = '';
   const editBtn = cp => `<button class="ctl-btn hi-btn" title="${esc(window.I18n ? I18n.t('fontmaker.tip.edit_mark_shape') : "Redesign this mark's shape from dots & bars (or an image), then apply it to this letter or all letters")}" onclick="openMarkEdit('nikkud','${cp}')">${ICON_PENCIL_SM}${esc(I18n.t('fontmaker.panels.edit_shape'))}</button>`;
   if (cls === 'below') {
-    const ndy = markNudgeDy(activeBelowVowel), vName = markName(activeBelowVowel);
+    const ndy = markNudgeDy(activeBelowVowel), vName = gName(markName(activeBelowVowel));
     grid = `<div class="ws-side-title">${I18n.t('fontmaker.panels.preview_under_vowel')}</div>
       <div class="mark-grid2">` + BELOW_VOWELS.map(v => squareMarkBtn('nikkud', v.cp, v.name, activeBelowVowel, 'setBelowVowel', l)).join('') + `</div>
       <hr class="ctl-divider">
@@ -22586,7 +22586,7 @@ function renderAnchorLeft(L, l) {
       <div class="ctl-row" style="justify-content:center;margin-top:4px;">${editBtn(activeCenterMark)}</div>
       <div class="hint" style="font-size:0.7rem;text-align:center;">${esc(I18n.t('fontmaker.panels.center_hint'))}</div>`;
   } else if (isTrop) {
-    const ha = tropHalign(activeTropCp), tName = TROP_NAMES[activeTropCp] || 'this mark';
+    const ha = tropHalign(activeTropCp), tName = gName(TROP_NAMES[activeTropCp]) || 'this mark';
     const halignBtns = [['left', _pT('halign_left', '◀ Left')], ['center', _pT('halign_center', 'Center')], ['right', _pT('halign_right', 'Right ▶')]].map(([h,lbl]) =>
       `<button class="ctl-btn ${ha===h?'primary':''}" onclick="setTropHalign('${h}')">${lbl}</button>`).join('');
     const tOff = project.font.tropSideOffset != null ? project.font.tropSideOffset : TROP_POS_SHIFT;
@@ -23555,7 +23555,7 @@ function qaWorstTrop(side) {
    below) paired with the worst-case trop of the matching class (center/dagesh never stacks). */
 function qaColumns(tab) {
   if (tab === 'nikkud') {
-    const cols = (project.font.nikkud.enabled ? MARK_CPS : []).map(cp => ({ kind:'nikkud', cp, side: MARK_CLASS[cp], name: markName(cp), head: '◌' + qaCh(cp) }));
+    const cols = (project.font.nikkud.enabled ? MARK_CPS : []).map(cp => ({ kind:'nikkud', cp, side: MARK_CLASS[cp], name: gName(markName(cp)), head: '◌' + qaCh(cp) }));
     // Custom marks attach via the same class anchors and export whenever Add-custom-glyphs is on
     // (independent of built-in nikkud — mirrors buildFEA's markClass gate), so QA checks them here.
     // They are deliberately absent from Pairs/Stacked: the export emits no mkmk for custom marks,
@@ -23568,7 +23568,7 @@ function qaColumns(tab) {
     });
     return cols;
   }
-  if (tab === 'trop')   return (project.font.trop.enabled   ? TROP_CPS : []).map(cp => ({ kind:'trop',   cp, side: TROP_CLASS[cp], name: markName(cp), head: '◌' + qaCh(cp) }));
+  if (tab === 'trop')   return (project.font.trop.enabled   ? TROP_CPS : []).map(cp => ({ kind:'trop',   cp, side: TROP_CLASS[cp], name: gName(markName(cp)), head: '◌' + qaCh(cp) }));
   if (tab === 'smrmarks') {   // the Samaritan family: one column per drawn mark, then three cross-column pair cells
     const marks = smrShipList().marks;   // family on + drawn: exactly the marks the font ships
     const cols = marks.map(cp => { const key = smrMarkKey(cp), m = SMR_MARK_BY_CP[cp];
@@ -23592,7 +23592,7 @@ function qaColumns(tab) {
     // dot pair would paint a wall of false reds. The שׁ/שׂ synth rows already cover the real dot
     // interactions faithfully.
     if (qaPairA === '05C1' || qaPairA === '05C2') qaPairA = '05BC';   // stale in-session pick of a now-excluded dot
-    return MARK_CPS.filter(cp => cp !== qaPairA && cp !== '05C1' && cp !== '05C2').map(cp => ({ kind:'pair', cp, a: qaPairA, side: MARK_CLASS[cp], name: markName(qaPairA) + ' + ' + markName(cp), head: '◌' + qaCh(qaPairA) + qaCh(cp) }));
+    return MARK_CPS.filter(cp => cp !== qaPairA && cp !== '05C1' && cp !== '05C2').map(cp => ({ kind:'pair', cp, a: qaPairA, side: MARK_CLASS[cp], name: gName(markName(qaPairA)) + ' + ' + gName(markName(cp)), head: '◌' + qaCh(qaPairA) + qaCh(cp) }));
   }
   if (!(project.font.nikkud.enabled && project.font.trop.enabled)) return [];
   const wa = qaWorstTrop('above'), wb = qaWorstTrop('below');
@@ -23601,7 +23601,7 @@ function qaColumns(tab) {
   return MARK_CPS.filter(cp => MARK_CLASS[cp] !== 'center' && cp !== '05BD').map(cp => {
     const side = MARK_CLASS[cp], trop = side === 'above' ? wa : wb;
     if (!trop) return null;
-    return { kind:'stack', cp, trop, side, name: markName(cp) + ' + ' + markName(trop), head: '◌' + qaCh(cp) + qaCh(trop) };
+    return { kind:'stack', cp, trop, side, name: gName(markName(cp)) + ' + ' + gName(markName(trop)), head: '◌' + qaCh(cp) + qaCh(trop) };
   }).filter(Boolean);
 }
 /* QA/preview anchor read: a fidelity pin (key-matched, on the real letter) wins over the — possibly
@@ -23972,7 +23972,7 @@ function qaSyncFilterUI(shown, total) {
 function setQaPairA(cp) { qaPairA = cp; qaBuild(); qaRenderTabs(); qaRenderGrid(); }   // recount + redraw the Two-marks tab for the new fixed mark
 function qaPairControlHtml() {
   const marks = (project.font.nikkud.enabled ? MARK_CPS : []).filter(cp => cp !== '05C1' && cp !== '05C2');   // dots live only in the FB2A/FB2B ligature — see qaColumns('pairs')
-  const opts = marks.map(cp => `<option value="${cp}"${cp === qaPairA ? ' selected' : ''}>${esc(markName(cp))}</option>`).join('');
+  const opts = marks.map(cp => `<option value="${cp}"${cp === qaPairA ? ' selected' : ''}>${esc(gName(markName(cp)))}</option>`).join('');
   return `<div style="margin-bottom:10px;font-size:0.82rem;display:flex;align-items:flex-start;gap:8px;flex-wrap:wrap;">
     <label>${I18n.t('fontmaker.qa.pair_stack')} <select onchange="setQaPairA(this.value)" style="font-size:0.82rem;">${opts}</select> ${I18n.t('fontmaker.qa.pair_with')}</label>
     <span style="color:var(--muted);flex:1;min-width:220px;">${I18n.t('fontmaker.qa.pair_hint')}</span>
