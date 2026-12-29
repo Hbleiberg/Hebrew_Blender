@@ -76,8 +76,6 @@ printed/exported artifact a student receives, (3) dual-audience (Hebrew + secula
 
 - [ ] P4 (**NEW S836 C — the shared header-icons block, every page**) | every page's footer | **At 800px one 22.7px footer link sits 0.6px too near the wrapped link above it for WCAG 2.5.8's spacing** ("Jewish holiday coloring pages", "Hebrew classroom dis…", "Hebrew word lookup"; English only). | found S836
 
-- [ ] P4 (**NEW S833 review — gate 2, a sentence; its capitals FIXED S837 `c69ee754`**) | hebrew_blend_generator.html | **Class Set names with "Name / Date line" off: the note still says "on the Name line"** (the name then stands as the version label). | found S833
-
 - [ ] P4 (**NEW S830 G**) | letter_learner.html | **On a portrait coloring sheet the "Main picture" slider does nothing above about 85%** at the default text sizes: the letter already has all the room the words leave (34 of 40cqmin). | found S830
 
 - [ ] P4 (**S684 G, re-found S813 — not small**) | torah_trainer.html | **A printed reading can end on a sheet holding only the credits strip** (34 verses in Line by line on Letter, 36 on A4; Page view 36–40: the credits add a sheet in 5 of 40 fixture cells; findings S813): flattening `main`, `.tt-page` and `#ttReading` with the footer's `break-before:avoid` saved 4, cost 2 others and widened the …[full text: IMPROVEMENT_ARCHIVE.md]
@@ -161,8 +159,6 @@ printed/exported artifact a student receives, (3) dual-audience (Hebrew + secula
 ## Feature seeds (micro-features only; see the Micro-feature track in the session prompt)
 
 - [ ] S | hebrew_blend_generator.html, parsha_emojis.html, letter_learner.html, holiday_guide.html | **"Fill in names?": make or edit a class list right there** (`IvritClasses.openEditor`, as Flash Cards does). | found S834
-
-- [ ] S | classroom_dashboard.html | **The groups the Group Maker made cannot be printed**: its overlay (`#pickOverlay`) is on the print-hide list, so a teacher who split the class into groups copies them out by hand; a Print button on the overlay with a one-sheet list of the groups would carry them to paper. | found S825
 
 - [ ] S | resources.html | **Resources' Links has no search box**: 46 cards filter only by category and age, so a teacher after "Chanukah", "songs" or "siddur" reads every card; a text filter over name, description and category (with the existing chips) would find them. | found S697
 
@@ -340,6 +336,14 @@ _(none)_
 
 ## Done
 
+- [x] 2026-12-29 | (S846 close-out) | branch/deploy note | **S846 = N on `letter_learner.html` (S785 → S846): FOUND 1 (P3), fixed; + the S825 seed built (print the class groups) + the S833 note corrected.** Same branch, draft PR #465. sw v1747. Gates: 1 asked → print the class groups; 2 asked → correct the names note. No live action.
+
+- [x] 2026-12-29 | db1c374d | letter_learner.html, the S846 voice probe | **P3 (NEW S846 N) A long Hebrew voice name shortens its menu instead of pushing the page sideways**: Edge's two voices scrolled the page 9–31px, on a phone and at 1280. | probe 40 / 40 (before 22 / 40)
+
+- [x] 2026-12-29 | b7bce41f | classroom_dashboard.html, docs/reference/dashboard.md, locales, the S846 groups probe | **Micro-feature (S825 seed, gate 1) Print on the Group Maker's result**: the groups as they stand, under the class's name and the date, one sheet. | probe 39 / 39 with real PDFs, Letter and A4, 24 students in fours and 40 in pairs; S565 probe
+
+- [x] 2026-12-29 | 9b144ab5 | hebrew_blend_generator.html, the S846 names probe | **P4 (S833, gate 2 answered) The class-names note says "at the top of the sheet" while the Name / Date line is off**, and a class of one prints its name there (it printed none). | probe 12 / 12 (before 6 / 12); S837, S845 probes
+
 - [x] 2026-12-28 | (S845 close-out) | branch/deploy note | **S845 = B over S784 → S844 (the 45th B): FOUND 1 (P2), fixed; + the first N and P of the three `*_family.html` pages (rotation override 4): FOUND 0; + two generator note fixes.** Same branch, draft PR #465. sw v1745. Gates: 2 asked twice → the small-label sizes stay as they are; the Bingo note names a grid that fits. No live action.
 
 - [x] 2026-12-28 | fa2503ff | js/ivrit-classes.js, docs/reference/class-roster.md, the S845 class-editor probe | **P2 (NEW S845 B) The class editor saves the name typed just before Escape or a click on the backdrop** (a student's, the class's, the extra line; nine pages): closing cleared its state before the field's `change`, which met a null. | probe 28 / 28 (before 14 / 28); smoke-classes 20 / …[full text: IMPROVEMENT_ARCHIVE.md]
@@ -362,15 +366,9 @@ _(none)_
 
 - [x] 2026-12-28 | 9d8d06f8 | locales (parsha_emojis, trope_atlas, torah_trainer, trope_tutor) | **P4 (NEW S842 I) A failed load says what the button beside it does**: the Parsha Emojis line asked for a page reload over a Try again button, the Atlas's Hebrew line and two retry buttons used other words than the suite's, and the Tutor's cards said "index not loaded". | the data-refused arm on 18 …[full text: IMPROVEMENT_ARCHIVE.md]
 
-- [x] 2026-12-28 | (S841 close-out) | branch/deploy note | **S841 = D on `name_tags.html` (S780 → S841) + `torah_trainer.html` (S794 → S841): FOUND 0; 2 fixes, one from S840's queue and one of the loop's own tooling.** Same branch, draft PR #465. sw v1738. Gates: none asked; no micro-feature (gate 1 not put). No live action.
-
-- [x] 2026-12-28 | 5bf795cf | hebrew_blend_generator.html, the S841 probe | **P4 (S840 G) A root spelled letter by letter (ש־ט־ח) keeps to one line of a Gematria sheet and its key**: Landscape's ten columns dropped its last letter to a second line on the sheet and in Export PDF. | probe 32 / 32 (before 30 / 32)
-
 ## Metrics
 
 ### Per-session log (one line per session)
-
-- 2026-12-10 | **S826** | iters: 5 | tools: index ×2, classroom_dashboard ×2 | patterns fixed: flex-item-clips-what-a-page-break-moved (1 carrier: the picker's body) | pass run: H (chrome; FOUND 2, FIXED 2; + the two S825 dashboard print P4s) | gates: none
 
 - 2026-12-10 | **S827** | iters: 4 | tools: classroom_dashboard ×2, js/ivrit-classes.js (the shared script) | patterns fixed: horizontal-overflow-at-narrow-widths (the unbreakable-run variant) | pass run: N (dashboard; FOUND 5, FIXED 3) | gates: none asked (gate 4 logged)
 
@@ -410,9 +408,11 @@ _(none)_
 
 - 2026-12-28 | **S845** | iters: 4 | tools: js/ivrit-classes.js, generator | patterns fixed: typed-value-lost-at-close (new) | pass run: B (suite; FOUND 1) + first N and P of the family pages (FOUND 0) | gates: 2 asked twice → leave the label sizes; reword the Bingo note
 
+- 2026-12-29 | **S846** | iters: 5 | tools: letter_learner, dashboard, generator | patterns fixed: horizontal-overflow-at-narrow-widths | pass run: N (letter_learner; FOUND 1) | gates: 1 asked → print the groups; 2 asked → correct the note
+
 ### Tool coverage (last-touched date per tool)
 
-- **Snapshot S845 (2026-12-28):** js/ivrit-classes.js, generator (pass B, suite: FOUND 1; the family pages' first N and P: 0) · S844: parsha_emojis, name_tags (pass H: FOUND 3) · S843: torah_trainer, tefillah_trainer (pass F, suite: FOUND 1) · S842: locales for parsha_emojis, trope_atlas, torah_trainer, trope_tutor (pass I, suite: FOUND 1) · S841: hebrew_blend_generator (pass D on name_tags + torah_trainer: FOUND 0) · S840: hebrew_blend_generator ×2 (pass G on the generator: FOUND 3) · S839: trope_tutor ×2 (pass H on trope_tutor + …[full text: IMPROVEMENT_ARCHIVE.md]
+- **Snapshot S846 (2026-12-29):** letter_learner, dashboard, generator (pass N: FOUND 1) · S845: js/ivrit-classes.js, generator (pass B, suite: FOUND 1; the family pages' first N and P: 0) · S844: parsha_emojis, name_tags (pass H: FOUND 3) · S843: torah_trainer, tefillah_trainer (pass F, suite: FOUND 1) · S842: locales for parsha_emojis, trope_atlas, torah_trainer, trope_tutor (pass I, suite: FOUND 1) · S841: hebrew_blend_generator (pass D on name_tags + torah_trainer: FOUND 0) · S840: hebrew_blend_generator ×2 (pass G on the generator: FOUND …[full text: IMPROVEMENT_ARCHIVE.md]
 
 ### Pattern health (one status line per pattern — shape, owner, detection and record: docs/reference/loop-patterns.md)
 
@@ -716,7 +716,7 @@ _(none)_
 
 - `i18n cross-column parity (placeholders, plurals, inline markup)` | ACTIVE | owner K | det: recipe | last S838 | streak 4 | hits 0
 
-- `horizontal-overflow-at-narrow-widths` | ACTIVE | owner N | det: recipe | last S827 | streak 0 | hits 8
+- `horizontal-overflow-at-narrow-widths` | ACTIVE | owner N | det: recipe | last S846 | streak 0 | hits 9
 
 - `fixed-columns-crush-a-narrow-sheet` | ACTIVE | owner N | det: scripts/loop/probes/S572-generator-realwords-narrow-cards.mjs | last S572 | streak 0 | hits 1
 
@@ -812,7 +812,7 @@ _(none)_
 
 - O deslop — AI-design-tell sweep (one surface): SKIP since S403 — the sandbox refuses to execute the third-party detector ("Code from External"); runs again once the maintainer commits a `.claude/settings.json` permission rule for it (`docs/reference/deslop-detector.md`). Last run 2026-09-08 (S346, `flash_cards.html`, 6th O; the S399/S403 refusals are in the archive).
 
-- N mobile & touch (one tool): 2026-12-28 (**S845 — the three family pages' first N** (no surface of their own): `b845/n.mjs` 4 descriptors, 7 cells a page, three views each, plus downloads, My Fonts, samples and a refused download by taps: FOUND 0. Before it S828. **N-next:** letter_learner (S785), then generator + flash (S789).)
+- N mobile & touch (one tool): 2026-12-29 (**S846 — `letter_learner.html` (S785 → S846)**: `n846/n.mjs` iPhone SE at 320 / iPhone 13 / Pixel 7 / landscape × EN / HE, 54 views each by taps (six cards × every tab, vowels, cursive, the options with two Hebrew voices, Print several with a class of long names, the tour): **FOUND 1, FIXED 1** (`db1c374d`). **N-next:** generator + flash (S789).)
 
 - M aesthetics (one tool): 2026-12-23 (**S835 — `letter_learner.html` (S773 → S835) + `parsha_emojis.html` (S773 → S835)**: `m835/m.mjs` × 6 cells a page (1280 / 800 / iPhone 13), 138 shots in the real UI fonts; 0 page errors, 0 sideways overflow. **FOUND 1, FIXED 1** (`521d5d52`). **M-next:** fontmaker + name_tags (S787).)
 
@@ -842,4 +842,4 @@ _(none)_
 
 - F cross-tool consistency: 2026-12-28 (**S843 — 44th F, loading states (S783's F-next)**: `f843/load.mjs` 13 pages × EN / HE with every data file and Sefaria held 6 s: the Dictionary, Tutor, Atlas and Parsha Emojis write a live `role=status` line, the generator its pool note; the two Trainers wrote nothing. **FOUND 1, FIXED 1** (`531794d8`). F-next: what a tool says after a delete (Undo or not).)
 
-**Next session (S846):** **Branch `claude/wizardly-archimedes-p08os5` (S837–S845, draft PR #465): open → continue; merged → fresh branch off `origin/main`.** `sw.js` **v1745**, FM **6.4**, corpus ?v=**13** (emoji ?v=3, adult file ?v=2, dictionary-only file ?v=1), catalog ?v=**9**. ⚑ drift: main=5ba8cdb sw=v1745 fm=6.4 migration=0014_saves_tool_tefillah_trainer.sql live=yes functions=eb3e7ad sdk=2.116.0 config=58edf33 keepalive=aed4e7b ⚑ Stalest next (coverage): N letter_learner (S785), M fontmaker + name_tags (S787), V (S788). ⚑ Landed outside the loop, unaudited by it: Font Maker 6.3 / 6.4 (vowel and trop side by side, kerning before marks), 6.2's space glyph, the sign-in code step. ⚑ Background `node scripts/loop/regress.mjs` at session start. ⚑ A fresh clone is shallow: `git fetch --unshallow origin` first. ⚑ Queue: the S823 P3, the S830 P4, the footer link's 0.6px (S836 P4, a shared block). ⚑ Awaiting: S834 (gate 2), S831, S827, S681, S662, S653, S652. ⚑ The three `*_family.html` pages had their first N and P at S845; `coverage.mjs` still has no surface for them, so their other passes are not tracked.
+**Next session (S847):** **Branch `claude/wizardly-archimedes-p08os5` (S837–S846, draft PR #465): open → continue; merged → fresh branch off `origin/main`.** `sw.js` **v1747**, FM **6.4**, corpus ?v=**13** (emoji ?v=3, adult file ?v=2, dictionary-only file ?v=1), catalog ?v=**9**. ⚑ drift: main=5ba8cdb sw=v1747 fm=6.4 migration=0014_saves_tool_tefillah_trainer.sql live=yes functions=eb3e7ad sdk=2.116.0 config=58edf33 keepalive=aed4e7b ⚑ Stalest next (coverage): M fontmaker + name_tags (S787), V (S788), N generator + flash (S789). ⚑ Landed outside the loop, unaudited by it: Font Maker 6.3 / 6.4 (vowel and trop side by side, kerning before marks), 6.2's space glyph, the sign-in code step. ⚑ Background `node scripts/loop/regress.mjs` at session start. ⚑ A fresh clone is shallow: `git fetch --unshallow origin` first. ⚑ Queue: the S823 P3, the S830 P4, the footer link's 0.6px (S836 P4, a shared block). ⚑ Awaiting: S834 (gate 2), S831, S827, S681, S662, S653, S652. ⚑ The three `*_family.html` pages had their first N and P at S845; `coverage.mjs` still has no surface for them, so their other passes are not tracked.

@@ -103578,3 +103578,32 @@ _(resolved S845)_ (was) P4 | hebrew_blend_generator.html | Real Words Bingo's to
 ### from Discovery-pass rotation (run one per session, stalest first)
 
 - B console/error audit: 2026-12-28 (**S845 — 45th B, S784 → S844 (251 commits; S784's B-next: the Font Maker's wizard, the dictionary's word window)**: `b845/crawl3.mjs` 32 root pages and 29 deep scenes (the Font Maker with a starting font loaded, on each tab; every drawer tab) × EN light 1280 / HE dark 800 by real clicks, about 9,000 presses: 0 console errors, 0 same-origin failures. **FOUND 1, FIXED 1** (`fa2503ff`). B-next: the Font Maker's later controls (its scenes ran out of time) and the signed-in pages.)
+
+
+## S846 — replaced rows, verbatim
+
+_(prior)_ **Next session (S846):** **Branch `claude/wizardly-archimedes-p08os5` (S837–S845, draft PR #465): open → continue; merged → fresh branch off `origin/main`.** `sw.js` **v1745**, FM **6.4**, corpus ?v=**13** (emoji ?v=3, adult file ?v=2, dictionary-only file ?v=1), catalog ?v=**9**. ⚑ drift: main=5ba8cdb sw=v1745 fm=6.4 migration=0014_saves_tool_tefillah_trainer.sql live=yes functions=eb3e7ad sdk=2.116.0 config=58edf33 keepalive=aed4e7b ⚑ Stalest next (coverage): N letter_learner (S785), M fontmaker + name_tags (S787), V (S788). ⚑ Landed outside the loop, unaudited by it: Font Maker 6.3 / 6.4 (vowel and trop side by side, kerning before marks), 6.2's space glyph, the sign-in code step. ⚑ Background `node scripts/loop/regress.mjs` at session start. ⚑ A fresh clone is shallow: `git fetch --unshallow origin` first. ⚑ Queue: the S823 P3, the S830 P4, the footer link's 0.6px (S836 P4, a shared block). ⚑ Awaiting: S834 (gate 2), S831, S827, S681, S662, S653, S652. ⚑ The three `*_family.html` pages had their first N and P at S845; `coverage.mjs` still has no surface for them, so their other passes are not tracked.
+
+_(prior)_ N mobile & touch (one tool): 2026-12-28 (**S845 — the three family pages' first N** (no surface of their own): `b845/n.mjs` 4 descriptors, 7 cells a page, three views each, plus downloads, My Fonts, samples and a refused download by taps: FOUND 0. Before it S828. **N-next:** letter_learner (S785), then generator + flash (S789).)
+
+_(resolved S846)_ (was) P4 (**NEW S833 review — gate 2, a sentence; its capitals FIXED S837 `c69ee754`**) | hebrew_blend_generator.html | **Class Set names with "Name / Date line" off: the note still says "on the Name line"** (the name then stands as the version label). | found S833
+
+_(resolved S846)_ (was) S | classroom_dashboard.html | **The groups the Group Maker made cannot be printed**: its overlay (`#pickOverlay`) is on the print-hide list, so a teacher who split the class into groups copies them out by hand; a Print button on the overlay with a one-sheet list of the groups would carry them to paper. | found S825
+
+
+<!-- archived by compact-ledger at the S847 boundary, 2026-12-29 -->
+## Compaction (S847, 2026-12-29) — moved verbatim from the live ledger
+
+### from Done
+
+- [x] 2026-12-28 | (S841 close-out) | branch/deploy note | **S841 = D on `name_tags.html` (S780 → S841) + `torah_trainer.html` (S794 → S841): FOUND 0; 2 fixes, one from S840's queue and one of the loop's own tooling.** Same branch, draft PR #465. sw v1738. Gates: none asked; no micro-feature (gate 1 not put). No live action.
+
+- [x] 2026-12-28 | 5bf795cf | hebrew_blend_generator.html, the S841 probe | **P4 (S840 G) A root spelled letter by letter (ש־ט־ח) keeps to one line of a Gematria sheet and its key**: Landscape's ten columns dropped its last letter to a second line on the sheet and in Export PDF. | probe 32 / 32 (before 30 / 32)
+
+### from Per-session log (one line per session)
+
+- 2026-12-10 | **S826** | iters: 5 | tools: index ×2, classroom_dashboard ×2 | patterns fixed: flex-item-clips-what-a-page-break-moved (1 carrier: the picker's body) | pass run: H (chrome; FOUND 2, FIXED 2; + the two S825 dashboard print P4s) | gates: none
+
+### from Tool coverage (last-touched date per tool)
+
+- **Snapshot S846 (2026-12-29):** letter_learner, dashboard, generator (pass N: FOUND 1) · S845: js/ivrit-classes.js, generator (pass B, suite: FOUND 1; the family pages' first N and P: 0) · S844: parsha_emojis, name_tags (pass H: FOUND 3) · S843: torah_trainer, tefillah_trainer (pass F, suite: FOUND 1) · S842: locales for parsha_emojis, trope_atlas, torah_trainer, trope_tutor (pass I, suite: FOUND 1) · S841: hebrew_blend_generator (pass D on name_tags + torah_trainer: FOUND 0) · S840: hebrew_blend_generator ×2 (pass G on the generator: FOUND 3) · S839: trope_tutor ×2 (pass H on trope_tutor + …[full text: IMPROVEMENT_ARCHIVE.md]

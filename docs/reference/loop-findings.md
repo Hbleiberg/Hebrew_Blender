@@ -5,6 +5,15 @@
 > by `scripts/compact-ledger.mjs`; they are records, not open work. Full history: `docs/IMPROVEMENT_ARCHIVE.md`.
 
 
+## S846 (2026-12-29) — pass N on `letter_learner.html` (S785 → S846); FOUND 1, FIXED 1
+
+- [ ] P4 (**NEW S846 Pass N — receipts**) | letter_learner.html |
+  - **Harness `n846/` (scratchpad):** `n.mjs` (8 phone cells, 54 views each, 432 clean after the fix; `PLANT=1` fires), `voice.mjs` (five real voice names × 5 widths × EN / HE), `sib.mjs` (a long option in every select of 15 pages), contact sheets.
+  - **Why S785 missed it:** headless Chromium has no Hebrew voice, so the voice menu (shown from two voices up) was never on screen. Stub `speechSynthesis.getVoices` in any pass on this page.
+  - **Refuted:** "SPILL tourBtn" is the one-time pulse ring of the Tour button; the Copies field under a half-height window is out of view only because the harness shrinks the window without the browser's own scroll to the field.
+  - **Trap:** headless `page.pdf()` fires a real `afterprint`, so a page that dresses itself for one print is undressed before a second PDF.
+  - **Not covered:** a real phone's keyboard and voices.
+
 ## S845 (2026-12-28) — pass B over S784 → S844 (the 45th B; FOUND 1, FIXED 1), and the family pages' first N and P (FOUND 0)
 
 - [ ] P4 (**NEW S845 Pass B — receipts and harness traps**) | the whole suite |
