@@ -22,7 +22,7 @@ maintainer, never fixed. The fixture smoke builds its texts from ordinary vocabu
 
 ## The catalog — `data/tefillah/catalog.json`
 
-A curated list, not the Sefaria tree. Fetched as `data/tefillah/catalog.json?v=9` (`CATALOG_URL`); `sw.js` precaches
+A curated list, not the Sefaria tree. Fetched as `data/tefillah/catalog.json?v=10` (`CATALOG_URL`); `sw.js` precaches
 that exact URL (`DATA_PRECACHE`), so **an edit bumps the `?v=` in both places**; once the new copy is in, the
 install step drops the path's older `?v=` copies (`precacheData` — the fetch handler's own eviction runs only on a
 cache miss, which a precached file never is).
@@ -34,6 +34,7 @@ cache miss, which a precached file never is).
   "groups":  [ { "key": "morning-waking", "nameKey": "tefillah.group.morning_waking", "en": "…", "he": "…" } ],
   "prayers": [ { "key": "modeh-ani", "nameKey": "tefillah.prayer.modeh_ani", "en": "Modeh Ani", "he": "…",
                  "group": "morning-waking", "service": ["shacharit"], "days": ["weekday", "shabbat"],
+                 "aka": ["modah ani"],   // optional: other names the search finds it by (a group may carry one too)
                  "sources": { "ashkenaz": …, "koren": …, "sefard": …, "edot": …, "torah": …, "opensiddur": … } } ] }
 ```
 
@@ -286,6 +287,12 @@ Hebrew UI. It prints with the reading and the handout (the handout credits only 
 - `saves.tool` names `TefillahTrainer` through `db/migrations/0014_saves_tool_tefillah_trainer.sql`.
 
 ## The picker while a search is typed
+
+The search finds a prayer by its own names or by an `aka` of it or of its group (`prayerMatchesSearch`): every typed
+word is in the prayer's names, or every one is in the same `aka`. Nikkud, apostrophes and gershayim are dropped and a
+hyphen is a space on both sides (`_findText`), so an `aka` is written plain, without variants of those. An `aka` is
+searched, never shown, and never repeats a name the entry already has
+(`scripts/loop/probes/S847-tefillah-search-by-other-names.mjs`).
 
 The prayer list is a `<select>`, as wide as its longest option, and `populatePrayerPicker` rebuilds its options on
 every key, so while the list is narrowed (a search or a filter in force) it keeps the width it had with every prayer

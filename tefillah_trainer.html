@@ -4461,7 +4461,7 @@ function tokenizeTranslit(translitText, firstTwi, hebWordCount) {
    Nothing a URL, a saved favorite or a cloud row carries ever reaches Sefaria: a reading is always
    looked up here by its key, and a ref this page does not recognise is not offered at all.
    ══════════════════════════════════════════════════════ */
-const CATALOG_URL = 'data/tefillah/catalog.json?v=9';
+const CATALOG_URL = 'data/tefillah/catalog.json?v=10';
 const NUSACH_IDS = ['ashkenaz', 'koren', 'sefard', 'edot', 'opensiddur', 'torah'];
 // A leaf of one of the siddurim this page may ask Sefaria for: its three own, and three whole published siddurim
 // whose Hebrew and English stand line against line (scripts/tefillah-sefaria.mjs → SIDDUR_BY_NUSACH lists the same
@@ -4526,6 +4526,8 @@ function catalogSource(src, nusach) {
   const list = (Array.isArray(src) ? src : [src]).map(p => catalogPart(p, nusach === 'torah'));
   return (list.length && list.length <= 40 && list.every(Boolean)) ? list : null;   // one part this page cannot read and the source is not offered
 }
+// The other names a prayer (or a whole group) is looked for by: searched, never shown.
+const akaList = a => (Array.isArray(a) ? a.filter(s => typeof s === 'string' && s && s.length <= 60).slice(0, 16) : []);
 function normalizeCatalog(raw) {
   const out = { groups: [], prayers: [], hebrewPreference: [], versesEnglish: [] };
   if (!raw || typeof raw !== 'object') return out;
@@ -4536,7 +4538,7 @@ function normalizeCatalog(raw) {
   for (const g of (Array.isArray(raw.groups) ? raw.groups : [])) {
     if (!g || typeof g.key !== 'string' || !PRAYER_KEY_RE.test(g.key) || groupKeys.has(g.key)) continue;
     groupKeys.add(g.key);
-    out.groups.push({ key: g.key, nameKey: String(g.nameKey || ''), en: String(g.en || g.key), he: String(g.he || '') });
+    out.groups.push({ key: g.key, nameKey: String(g.nameKey || ''), en: String(g.en || g.key), he: String(g.he || ''), aka: akaList(g.aka) });
   }
   for (const p of (Array.isArray(raw.prayers) ? raw.prayers : [])) {
     if (!p || typeof p.key !== 'string' || !PRAYER_KEY_RE.test(p.key) || seen.has(p.key) || !groupKeys.has(p.group)) continue;
@@ -4544,7 +4546,7 @@ function normalizeCatalog(raw) {
     NUSACH_IDS.forEach(n => { const s = catalogSource(p.sources ? p.sources[n] : null, n); if (s) sources[n] = s; });
     seen.add(p.key);
     out.prayers.push({
-      key: p.key, nameKey: String(p.nameKey || ''), en: String(p.en || p.key), he: String(p.he || ''), group: p.group,
+      key: p.key, nameKey: String(p.nameKey || ''), en: String(p.en || p.key), he: String(p.he || ''), group: p.group, aka: akaList(p.aka),
       service: (Array.isArray(p.service) ? p.service : [p.service]).filter(s => typeof s === 'string'),
       days: (Array.isArray(p.days) ? p.days : []).filter(s => typeof s === 'string'),
       sources
@@ -7861,11 +7863,15 @@ function prayerOptionText(p) {
   const name = catalogName(p);
   return (p.he && name !== p.he) ? `${name} · ${p.he}` : name;
 }
-const _bareHe = s => String(s || '').replace(/[\u0591-\u05C7]/g, '');
+// A name as the search compares it: no nikkud, no apostrophes or gershayim ("sh'ma" is "shma"), a hyphen or maqaf a space.
+const _findText = s => String(s || '').replace(/[-\u2010-\u2015\u05BE]/g, ' ').replace(/[\u0591-\u05C7'’‘`´"”“\u05F3\u05F4]/g, '').toLowerCase().replace(/\s+/g, ' ').trim();
 function prayerMatchesSearch(p, q) {
   if (!q) return true;
-  const hay = [p.en, catalogName(p), _bareHe(p.he), p.key.replace(/-/g, ' ')].join(' ').toLowerCase();
-  return _bareHe(q).toLowerCase().split(/\s+/).filter(Boolean).every(w => hay.includes(w));
+  // Every typed word is in the prayer's own names, or every one is in the same other name of it or of its group.
+  const group = catalog && catalog.groups.find(g => g.key === p.group);
+  const words = _findText(q).split(' ').filter(Boolean);
+  const own = [p.en, catalogName(p), p.he, p.key].map(_findText).join(' ');
+  return words.every(w => own.includes(w)) || [...p.aka, ...(group ? group.aka : [])].some(a => { const t = _findText(a); return words.every(w => t.includes(w)); });
 }
 function filterValue(id, allowed) {
   const v = settings[id];

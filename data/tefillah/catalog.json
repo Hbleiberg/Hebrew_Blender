@@ -6,7 +6,7 @@
     { "key": "morning-waking", "nameKey": "tefillah.group.morning_waking", "en": "Waking and morning blessings", "he": "הַשְׁכָּמַת הַבֹּקֶר וּבִרְכוֹת הַשַּׁחַר" },
     { "key": "pesukei-dzimra", "nameKey": "tefillah.group.pesukei_dzimra", "en": "Pesukei D'Zimra", "he": "פְּסוּקֵי דְזִמְרָה" },
     { "key": "shema", "nameKey": "tefillah.group.shema", "en": "Shema and its blessings", "he": "קְרִיאַת שְׁמַע וּבִרְכוֹתֶיהָ" },
-    { "key": "amidah", "nameKey": "tefillah.group.amidah", "en": "Amidah", "he": "עֲמִידָה" },
+    { "key": "amidah", "nameKey": "tefillah.group.amidah", "en": "Amidah", "he": "עֲמִידָה", "aka": ["shmoneh esrei","shemoneh esrei","shmone esre","shemona esrei","silent prayer","standing prayer","עמידה","שמונה עשרה"] },
     { "key": "concluding", "nameKey": "tefillah.group.concluding", "en": "Concluding prayers", "he": "סִיּוּם הַתְּפִלָּה" },
     { "key": "torah-service", "nameKey": "tefillah.group.torah_service", "en": "Torah service", "he": "סֵדֶר קְרִיאַת הַתּוֹרָה" },
     { "key": "shabbat-holidays", "nameKey": "tefillah.group.shabbat_holidays", "en": "Shabbat and holidays", "he": "שַׁבָּת וּמוֹעֲדִים" },
@@ -16,6 +16,7 @@
   "prayers": [
     { "key": "modeh-ani", "nameKey": "tefillah.prayer.modeh_ani", "en": "Modeh Ani", "he": "מוֹדֶה אֲנִי",
       "group": "morning-waking", "service": "shacharit", "days": ["weekday","shabbat"],
+      "aka": ["modah ani","mode ani","moda ani"],
       "sources": {
         "ashkenaz": "Siddur Ashkenaz, Weekday, Shacharit, Preparatory Prayers, Modeh Ani",
         "koren": { "ref": "The Koren Shalem Siddur; Ashkenaz, Weekdays, On Waking:3", "he": "Hebrew Edition; Koren Publishers Jerusalem, 2017", "from": "מודהמודה אני", "to": "רבה אמונתך" },
@@ -26,6 +27,7 @@
       } },
     { "key": "netilat-yadayim", "nameKey": "tefillah.prayer.netilat_yadayim", "en": "Netilat Yadayim", "he": "נְטִילַת יָדַיִם",
       "group": "morning-waking", "service": "shacharit", "days": ["weekday","shabbat"],
+      "aka": ["netilas yadayim","al netilat","hand washing","washing hands"],
       "sources": {
         "ashkenaz": "Siddur Ashkenaz, Weekday, Shacharit, Preparatory Prayers, Netilat Yadayim",
         "koren": { "ref": "The Koren Shalem Siddur; Ashkenaz, Weekdays, On Waking:5", "he": "Hebrew Edition; Koren Publishers Jerusalem, 2017", "from": "ברוך אתה", "to": "נטילת ידים" },
@@ -36,6 +38,7 @@
       } },
     { "key": "asher-yatzar", "nameKey": "tefillah.prayer.asher_yatzar", "en": "Asher Yatzar", "he": "אֲשֶׁר יָצַר",
       "group": "morning-waking", "service": "shacharit", "days": ["weekday","shabbat"],
+      "aka": ["asher yotzar","bathroom blessing"],
       "sources": {
         "ashkenaz": "Siddur Ashkenaz, Weekday, Shacharit, Preparatory Prayers, Asher Yatzar",
         "koren": { "ref": "The Koren Shalem Siddur; Ashkenaz, Weekdays, On Waking:6", "he": "Hebrew Edition; Koren Publishers Jerusalem, 2017", "from": "ברוך אתה", "to": "ומפליא לעשות" },
@@ -46,6 +49,7 @@
       } },
     { "key": "elohai-neshama", "nameKey": "tefillah.prayer.elohai_neshama", "en": "Elohai Neshama", "he": "אֱלֹהַי נְשָׁמָה",
       "group": "morning-waking", "service": "shacharit", "days": ["weekday","shabbat"],
+      "aka": ["elokai neshama","neshamah","my soul"],
       "sources": {
         "ashkenaz": "Siddur Ashkenaz, Weekday, Shacharit, Preparatory Prayers, Elokai Neshama",
         "koren": { "ref": "The Koren Shalem Siddur; Ashkenaz, Weekdays, On Waking:7", "he": "Hebrew Edition; Koren Publishers Jerusalem, 2017", "from": "אלהי נשמה", "to": "לפגרים מתים" },
@@ -56,6 +60,7 @@
       } },
     { "key": "birchot-hatorah", "nameKey": "tefillah.prayer.birchot_hatorah", "en": "Birchot HaTorah", "he": "בִּרְכוֹת הַתּוֹרָה",
       "group": "morning-waking", "service": "shacharit", "days": ["weekday","shabbat"],
+      "aka": ["birkat hatorah","birkot hatorah","birchos hatorah","blessings over the torah"],
       "sources": {
         "ashkenaz": "Siddur Ashkenaz, Weekday, Shacharit, Preparatory Prayers, Torah Blessings",
         "koren": { "ref": "The Koren Shalem Siddur; Ashkenaz, Weekdays, Blessings Over the Torah:2-3", "he": "Hebrew Edition; Koren Publishers Jerusalem, 2017", "from": "ברוך אתה", "to": "נותן התורה" },
@@ -66,6 +71,7 @@
       } },
     { "key": "birchot-hashachar", "nameKey": "tefillah.prayer.birchot_hashachar", "en": "Birchot HaShachar", "he": "בִּרְכוֹת הַשַּׁחַר",
       "group": "morning-waking", "service": "shacharit", "days": ["weekday","shabbat"],
+      "aka": ["birkot hashachar","birchos hashachar","morning blessings"],
       "sources": {
         "ashkenaz": "Siddur Ashkenaz, Weekday, Shacharit, Preparatory Prayers, Morning Blessings",
         "koren": { "ref": "The Koren Shalem Siddur; Ashkenaz, Weekdays, Morning Blessings:2-17", "he": "Hebrew Edition; Koren Publishers Jerusalem, 2017", "from": "ברוך אתה", "to": "בן ברית" },
@@ -76,6 +82,7 @@
       } },
     { "key": "ma-tovu", "nameKey": "tefillah.prayer.ma_tovu", "en": "Ma Tovu", "he": "מַה טֹּבוּ",
       "group": "morning-waking", "service": "shacharit", "days": ["weekday","shabbat"],
+      "aka": ["mah tovu"],
       "sources": {
         "ashkenaz": "Siddur Ashkenaz, Weekday, Shacharit, Preparatory Prayers, Ma Tovu",
         "koren": { "ref": "The Koren Shalem Siddur; Ashkenaz, Weekdays, Preparation for Prayer:2-4", "he": "Hebrew Edition; Koren Publishers Jerusalem, 2017", "from": "מה טבו", "to": "באמת ישעך" },
@@ -106,6 +113,7 @@
       } },
     { "key": "baruch-sheamar", "nameKey": "tefillah.prayer.baruch_sheamar", "en": "Baruch She'amar", "he": "בָּרוּךְ שֶׁאָמַר",
       "group": "pesukei-dzimra", "service": "shacharit", "days": ["weekday","shabbat"],
+      "aka": ["barukh sheamar","boruch sheomar"],
       "sources": {
         "ashkenaz": "Siddur Ashkenaz, Weekday, Shacharit, Pesukei Dezimra, Barukh She'amar",
         "koren": { "ref": "The Koren Shalem Siddur; Ashkenaz, Weekdays, Pesukei DeZimra:3-5", "he": "Hebrew Edition; Koren Publishers Jerusalem, 2017", "from": "ברוך שאמר", "to": "מהלל בתשבחות" },
@@ -116,6 +124,7 @@
       } },
     { "key": "ashrei", "nameKey": "tefillah.prayer.ashrei", "en": "Ashrei", "he": "אַשְׁרֵי",
       "group": "pesukei-dzimra", "service": ["shacharit","mincha"], "days": ["weekday","shabbat"],
+      "aka": ["ashray","ashrey","psalm 145","tehillah ledavid","תהלה לדוד","תהילה לדוד","תהלים קמה"],
       "sources": {
         "ashkenaz": "Siddur Ashkenaz, Weekday, Shacharit, Pesukei Dezimra, Ashrei",
         "koren": { "ref": "The Koren Shalem Siddur; Ashkenaz, Weekdays, Pesukei DeZimra:15-17", "he": "Hebrew Edition; Koren Publishers Jerusalem, 2017", "from": "אשרי יושבי", "to": "עולם הללויה" },
@@ -126,6 +135,7 @@
       } },
     { "key": "psalm-150", "nameKey": "tefillah.prayer.psalm_150", "en": "Psalm 150", "he": "מִזְמוֹר ק״נ",
       "group": "pesukei-dzimra", "service": "shacharit", "days": ["weekday","shabbat"],
+      "aka": ["hallelujah","halleluyah","kol haneshama","הללויה","כל הנשמה","תהלים קנ"],
       "sources": {
         "ashkenaz": "Siddur Ashkenaz, Weekday, Shacharit, Pesukei Dezimra, Psalm 150",
         "koren": { "ref": "The Koren Shalem Siddur; Ashkenaz, Weekdays, Pesukei DeZimra:22", "he": "Hebrew Edition; Koren Publishers Jerusalem, 2017", "from": "הללויה הללו", "to": "יה הללויה" },
@@ -146,6 +156,7 @@
       } },
     { "key": "barchu", "nameKey": "tefillah.prayer.barchu", "en": "Barchu", "he": "בָּרְכוּ",
       "group": "shema", "service": ["shacharit","maariv"], "days": ["weekday","shabbat"],
+      "aka": ["borchu","barechu","bar'chu","call to prayer"],
       "sources": {
         "ashkenaz": "Siddur Ashkenaz, Weekday, Shacharit, Blessings of the Shema, Barchu",
         "koren": { "ref": "The Koren Shalem Siddur; Ashkenaz, Weekdays, Blessings of the Shema:2-4", "he": "Hebrew Edition; Koren Publishers Jerusalem, 2017", "from": "ברכו את", "to": "לעולם ועד" },
@@ -166,6 +177,7 @@
       } },
     { "key": "ahavah-rabbah", "nameKey": "tefillah.prayer.ahavah_rabbah", "en": "Ahavah Rabbah", "he": "אַהֲבָה רַבָּה",
       "group": "shema", "service": "shacharit", "days": ["weekday","shabbat"],
+      "aka": ["ahava raba"],
       "sources": {
         "ashkenaz": "Siddur Ashkenaz, Weekday, Shacharit, Blessings of the Shema, Second Blessing before Shema",
         "koren": { "ref": "The Koren Shalem Siddur; Ashkenaz, Weekdays, Blessings of the Shema:17-19", "he": "Hebrew Edition; Koren Publishers Jerusalem, 2017", "from": "אהבה רבה", "to": "ישראל באהבה" },
@@ -176,6 +188,7 @@
       } },
     { "key": "shema", "nameKey": "tefillah.prayer.shema", "en": "Shema", "he": "שְׁמַע",
       "group": "shema", "service": ["shacharit","maariv"], "days": ["weekday","shabbat"],
+      "aka": ["shma","krias shma","kriat shma","hear o israel","קריאת שמע"],
       "sources": {
         "ashkenaz": "Siddur Ashkenaz, Weekday, Shacharit, Blessings of the Shema, Shema",
         "koren": { "ref": "The Koren Shalem Siddur; Ashkenaz, Weekdays, Blessings of the Shema:21-33", "he": "Hebrew Edition; Koren Publishers Jerusalem, 2017", "from": "אל מלך", "to": "אלהיכם אמת" },
@@ -193,6 +206,7 @@
       } },
     { "key": "vahavta", "nameKey": "tefillah.prayer.vahavta", "en": "V'ahavta", "he": "וְאָהַבְתָּ",
       "group": "shema", "service": ["shacharit","maariv"], "days": ["weekday","shabbat"],
+      "aka": ["veahavta","vohavta","you shall love"],
       "sources": {
         "ashkenaz": { "ref": "Siddur Ashkenaz, Weekday, Shacharit, Blessings of the Shema, Shema:6", "he": "The Metsudah siddur, 1981", "from": "ואהבת את", "to": "ביתך ובשעריך" },
         "koren": { "ref": "The Koren Shalem Siddur; Ashkenaz, Weekdays, Blessings of the Shema:26", "he": "Hebrew Edition; Koren Publishers Jerusalem, 2017", "from": "ואהבת את", "to": "ביתך ובשעריך" },
@@ -205,6 +219,7 @@
       } },
     { "key": "emet-vyatziv", "nameKey": "tefillah.prayer.emet_vyatziv", "en": "Emet V'yatziv", "he": "אֱמֶת וְיַצִּיב",
       "group": "shema", "service": "shacharit", "days": ["weekday","shabbat"],
+      "aka": ["emes vyatziv"],
       "sources": {
         "ashkenaz": "Siddur Ashkenaz, Weekday, Shacharit, Blessings of the Shema, Blessing after Shema",
         "koren": { "ref": "The Koren Shalem Siddur; Ashkenaz, Weekdays, Blessings of the Shema:34-50", "he": "Hebrew Edition; Koren Publishers Jerusalem, 2017", "from": "ויציב ונכון", "to": "גאל ישראל" },
@@ -215,6 +230,7 @@
       } },
     { "key": "mi-chamocha", "nameKey": "tefillah.prayer.mi_chamocha", "en": "Mi Chamocha", "he": "מִי כָמֹכָה",
       "group": "shema", "service": ["shacharit","maariv"], "days": ["weekday","shabbat"],
+      "aka": ["mi chamoicha","mi kamocha","mi khamokha"],
       "sources": {
         "ashkenaz": { "ref": "Siddur Ashkenaz, Weekday, Shacharit, Blessings of the Shema, Blessing after Shema:6-8", "he": "The Metsudah siddur, 1981", "from": "מי כמכה", "to": "לעולם ועד" },
         "koren": { "ref": "The Koren Shalem Siddur; Ashkenaz, Weekdays, Blessings of the Shema:46-48", "he": "Hebrew Edition; Koren Publishers Jerusalem, 2017", "from": "תהלות לאל", "to": "לעלם ועד" },
@@ -225,6 +241,7 @@
       } },
     { "key": "amidah-avot", "nameKey": "tefillah.prayer.amidah_avot", "en": "Amidah — Avot", "he": "אָבוֹת",
       "group": "amidah", "service": ["shacharit","mincha","maariv"], "days": ["weekday","shabbat"],
+      "aka": ["avos","patriarchs","ancestors"],
       "sources": {
         "ashkenaz": { "ref": "Siddur Ashkenaz, Weekday, Shacharit, Amidah, Patriarchs:2-6", "he": "The Metsudah siddur, 1981", "from": "אדני שפתי", "to": "מגן אברהם" },
         "koren": { "ref": "The Koren Shalem Siddur; Ashkenaz, Weekdays, The Amida:2-6", "he": "Hebrew Edition; Koren Publishers Jerusalem, 2017", "from": "אדני שפתי", "to": "מגן אברהם", "en": { "v": "English Edition; Koren Publishers Jerusalem, 2017", "from": "o lord open", "to": "shield of abraham" } },
@@ -255,6 +272,7 @@
       } },
     { "key": "amidah-kedusha", "nameKey": "tefillah.prayer.amidah_kedusha", "en": "Amidah — Kedusha", "he": "קְדֻשָּׁה",
       "group": "amidah", "service": ["shacharit","mincha"], "days": ["weekday","shabbat"],
+      "aka": ["kedushah"],
       "sources": {
         "ashkenaz": "Siddur Ashkenaz, Weekday, Shacharit, Amidah, Kedushah",
         "koren": { "ref": "The Koren Shalem Siddur; Ashkenaz, Weekdays, The Amida:17-20", "he": "Hebrew Edition; Koren Publishers Jerusalem, 2017", "from": "נקדש את", "to": "המלך הקדוש", "en": { "v": "English Edition; Koren Publishers Jerusalem, 2017", "from": "cong then leader", "to": "the holy king" } },
@@ -305,6 +323,7 @@
       } },
     { "key": "amidah-refuah", "nameKey": "tefillah.prayer.amidah_refuah", "en": "Amidah — Refuah", "he": "רְפוּאָה",
       "group": "amidah", "service": ["shacharit","mincha","maariv"], "days": ["weekday"],
+      "aka": ["healing"],
       "sources": {
         "ashkenaz": "Siddur Ashkenaz, Weekday, Shacharit, Amidah, Healing",
         "koren": { "ref": "The Koren Shalem Siddur; Ashkenaz, Weekdays, The Amida:36-38", "he": "Hebrew Edition; Koren Publishers Jerusalem, 2017", "from": "רפאנו יהוה", "to": "עמו ישראל", "en": { "v": "English Edition; Koren Publishers Jerusalem, 2017", "from": "heal us lord", "to": "his people israel" } },
@@ -395,6 +414,7 @@
       } },
     { "key": "amidah-avodah", "nameKey": "tefillah.prayer.amidah_avodah", "en": "Amidah — Avodah", "he": "עֲבוֹדָה",
       "group": "amidah", "service": ["shacharit","mincha","maariv"], "days": ["weekday","shabbat"],
+      "aka": ["retzei","רצה"],
       "sources": {
         "ashkenaz": "Siddur Ashkenaz, Weekday, Shacharit, Amidah, Temple Service",
         "koren": { "ref": "The Koren Shalem Siddur; Ashkenaz, Weekdays, The Amida:58-60", "he": "Hebrew Edition; Koren Publishers Jerusalem, 2017", "from": "רצה יהוה", "to": "שכינתו לציון", "en": { "v": "English Edition; Koren Publishers Jerusalem, 2017", "from": "find favor lord", "to": "presence to zion" } },
@@ -405,6 +425,7 @@
       } },
     { "key": "amidah-hodaah", "nameKey": "tefillah.prayer.amidah_hodaah", "en": "Amidah — Hodaah", "he": "הוֹדָאָה",
       "group": "amidah", "service": ["shacharit","mincha","maariv"], "days": ["weekday","shabbat"],
+      "aka": ["modim","thanksgiving","מודים"],
       "sources": {
         "ashkenaz": "Siddur Ashkenaz, Weekday, Shacharit, Amidah, Thanksgiving",
         "koren": { "ref": "The Koren Shalem Siddur; Ashkenaz, Weekdays, The Amida:63-69", "he": "Hebrew Edition; Koren Publishers Jerusalem, 2017", "from": "מודים אנחנו", "to": "נאה להודות", "en": { "v": "English Edition; Koren Publishers Jerusalem, 2017", "from": "we give thanks", "to": "thanks are due" } },
@@ -415,6 +436,7 @@
       } },
     { "key": "amidah-shalom", "nameKey": "tefillah.prayer.amidah_shalom", "en": "Amidah — Shalom", "he": "שָׁלוֹם",
       "group": "amidah", "service": ["shacharit","mincha","maariv"], "days": ["weekday","shabbat"],
+      "aka": ["sim shalom","shalom rav","peace","שים שלום","שלום רב"],
       "sources": {
         "ashkenaz": "Siddur Ashkenaz, Weekday, Shacharit, Amidah, Peace",
         "koren": { "ref": "The Koren Shalem Siddur; Ashkenaz, Weekdays, The Amida:72-75", "he": "Hebrew Edition; Koren Publishers Jerusalem, 2017", "from": "שים שלום", "to": "עושה השלום", "en": { "v": "English Edition; Koren Publishers Jerusalem, 2017", "from": "grant peace goodness", "to": "who makes peace" } },
@@ -458,6 +480,7 @@
       } },
     { "key": "elohai-netzor", "nameKey": "tefillah.prayer.elohai_netzor", "en": "Elohai Netzor", "he": "אֱלֹהַי נְצוֹר",
       "group": "amidah", "service": ["shacharit","mincha","maariv"], "days": ["weekday","shabbat"],
+      "aka": ["elokai netzor"],
       "sources": {
         "ashkenaz": { "ref": "Siddur Ashkenaz, Weekday, Shacharit, Amidah, Concluding Passage:2", "he": "The Metsudah siddur, 1981", "from": "אלהי נצור", "to": "צורי וגואלי" },
         "koren": { "ref": "The Koren Shalem Siddur; Ashkenaz, Weekdays, The Amida:78", "he": "Hebrew Edition; Koren Publishers Jerusalem, 2017", "from": "אלהי נצר", "to": "צורי וגאלי", "en": { "v": "English Edition; Koren Publishers Jerusalem, 2017", "from": "my god guard", "to": "rock and redeemer" } },
@@ -468,6 +491,7 @@
       } },
     { "key": "oseh-shalom", "nameKey": "tefillah.prayer.oseh_shalom", "en": "Oseh Shalom", "he": "עוֹשֶׂה שָׁלוֹם",
       "group": "amidah", "service": ["shacharit","mincha","maariv"], "days": ["weekday","shabbat"],
+      "aka": ["osei shalom","oseh sholom","peace"],
       "sources": {
         "ashkenaz": { "ref": "Siddur Ashkenaz, Weekday, Shacharit, Amidah, Concluding Passage:3", "he": "The Metsudah siddur, 1981", "from": "עשה השלום", "to": "ואמרו אמן" },
         "koren": { "ref": "The Koren Shalem Siddur; Ashkenaz, Weekdays, The Amida:80", "he": "Hebrew Edition; Koren Publishers Jerusalem, 2017", "from": "עשה שלוםבעשרת", "to": "ואמרו אמן", "en": { "v": "English Edition; Koren Publishers Jerusalem, 2017", "from": "may he who", "to": "and say amen" } },
@@ -478,6 +502,7 @@
       } },
     { "key": "aleinu", "nameKey": "tefillah.prayer.aleinu", "en": "Aleinu", "he": "עָלֵינוּ",
       "group": "concluding", "service": ["shacharit","mincha","maariv"], "days": ["weekday","shabbat"],
+      "aka": ["alenu","oleinu"],
       "sources": {
         "ashkenaz": "Siddur Ashkenaz, Weekday, Shacharit, Concluding Prayers, Alenu",
         "koren": { "ref": "The Koren Shalem Siddur; Ashkenaz, Weekdays, Conclusion of the Service:31-32", "he": "Hebrew Edition; Koren Publishers Jerusalem, 2017", "from": "עלינו לשבח", "to": "ושמו אחד" },
@@ -488,6 +513,7 @@
       } },
     { "key": "mourners-kaddish", "nameKey": "tefillah.prayer.mourners_kaddish", "en": "Mourner's Kaddish", "he": "קַדִּישׁ יָתוֹם",
       "group": "concluding", "service": ["shacharit","mincha","maariv"], "days": ["weekday","shabbat"],
+      "aka": ["kaddish yatom","kadish"],
       "sources": {
         "ashkenaz": "Siddur Ashkenaz, Weekday, Shacharit, Concluding Prayers, Mourner's Kaddish",
         "koren": { "ref": "The Koren Shalem Siddur; Ashkenaz, Weekdays, Conclusion of the Service:37-42", "he": "Hebrew Edition; Koren Publishers Jerusalem, 2017", "from": "יתגדל ויתקדש", "to": "ואמרו אמן" },
@@ -498,6 +524,7 @@
       } },
     { "key": "chatzi-kaddish", "nameKey": "tefillah.prayer.chatzi_kaddish", "en": "Chatzi Kaddish", "he": "חֲצִי קַדִּישׁ",
       "group": "concluding", "service": ["shacharit","mincha","maariv"], "days": ["weekday","shabbat"],
+      "aka": ["half kaddish","hatzi kaddish","kadish"],
       "sources": {
         "ashkenaz": "Siddur Ashkenaz, Weekday, Shacharit, Pesukei Dezimra, Half Kaddish",
         "koren": { "ref": "The Koren Shalem Siddur; Ashkenaz, Weekdays, Pesukei DeZimra:36-38", "he": "Hebrew Edition; Koren Publishers Jerusalem, 2017", "from": "יתגדל ויתקדש", "to": "אמן אמן" },
@@ -508,6 +535,7 @@
       } },
     { "key": "ein-keloheinu", "nameKey": "tefillah.prayer.ein_keloheinu", "en": "Ein Keloheinu", "he": "אֵין כֵּאלֹהֵינוּ",
       "group": "concluding", "service": ["shacharit","shabbat"], "days": ["weekday","shabbat"],
+      "aka": ["ein kelokeinu","ain kelohenu"],
       "sources": {
         "ashkenaz": { "ref": "Siddur Ashkenaz, Weekday, Shacharit, Concluding Prayers, Korbanot (Israel), Ein Kelohenu:2-3", "he": "The Metsudah siddur, 1981", "from": "אין כאלהינו", "to": "קטרת הסמים" },
         "koren": { "ref": "The Koren Shalem Siddur; Ashkenaz, Shabbat, Musaf for Shabbat:100-101", "he": "Hebrew Edition; Koren Publishers Jerusalem, 2017", "from": "אין כאלהינו", "to": "קטרת הסמים" },
@@ -518,6 +546,7 @@
       } },
     { "key": "vayehi-binsoa", "nameKey": "tefillah.prayer.vayehi_binsoa", "en": "Vayehi Binsoa", "he": "וַיְהִי בִּנְסֹעַ",
       "group": "torah-service", "service": "shacharit", "days": ["weekday","shabbat"],
+      "aka": ["vayhi binsoa","opening the ark"],
       "sources": {
         "ashkenaz": "Siddur Ashkenaz, Weekday, Shacharit, Torah Reading, Removing the Torah from Ark, Vayehi Binsoa",
         "koren": { "ref": "The Koren Shalem Siddur; Ashkenaz, Weekdays, Reading of the Torah:6", "he": "Hebrew Edition; Koren Publishers Jerusalem, 2017", "from": "ויהי בנסע", "to": "ישראל בקדשתו", "en": { "v": "English Edition; Koren Publishers Jerusalem, 2017", "from": "whenever the ark", "to": "his people israel" } },
@@ -528,6 +557,7 @@
       } },
     { "key": "shema-echad", "nameKey": "tefillah.prayer.shema_echad", "en": "Shema / Echad (Torah service)", "he": "שְׁמַע · אֶחָד",
       "group": "torah-service", "service": ["shacharit","shabbat"], "days": ["shabbat"],
+      "aka": ["shma"],
       "sources": {
         "ashkenaz": { "ref": "The Koren Shalem Siddur; Ashkenaz, Shabbat, Reading of the Torah:22-26", "he": "Hebrew Edition; Koren Publishers Jerusalem, 2017", "from": "שמע ישראל", "to": "שמו יחדו" },
         "koren": { "ref": "The Koren Shalem Siddur; Ashkenaz, Shabbat, Reading of the Torah:22-26", "he": "Hebrew Edition; Koren Publishers Jerusalem, 2017", "from": "שמע ישראל", "to": "שמו יחדו" },
@@ -538,6 +568,7 @@
       } },
     { "key": "birchot-hatorah-aliyah", "nameKey": "tefillah.prayer.birchot_hatorah_aliyah", "en": "Birchot HaTorah for an aliyah", "he": "בִּרְכוֹת הַתּוֹרָה לָעוֹלֶה",
       "group": "torah-service", "service": "shacharit", "days": ["weekday","shabbat"],
+      "aka": ["birkat hatorah","birkot hatorah","birchos hatorah","torah blessings"],
       "sources": {
         "ashkenaz": "Siddur Ashkenaz, Weekday, Shacharit, Torah Reading, Reading from Sefer, Birkat HaTorah",
         "koren": { "ref": "The Koren Shalem Siddur; Ashkenaz, Weekdays, Reading of the Torah:22-27", "he": "Hebrew Edition; Koren Publishers Jerusalem, 2017", "from": "ברכו את", "to": "נותן התורה", "en": { "v": "English Edition; Koren Publishers Jerusalem, 2017", "from": "oleh bless the", "to": "of the torah", "instructions": true } },
@@ -548,6 +579,7 @@
       } },
     { "key": "etz-chayim-hi", "nameKey": "tefillah.prayer.etz_chayim_hi", "en": "Etz Chayim Hi", "he": "עֵץ חַיִּים הִיא",
       "group": "torah-service", "service": "shacharit", "days": ["weekday","shabbat"],
+      "aka": ["etz chaim","eitz chaim","tree of life"],
       "sources": {
         "ashkenaz": "Siddur Ashkenaz, Weekday, Shacharit, Torah Reading, Returning Sefer to Aron, Uvenucho Yomar",
         "koren": { "ref": "The Koren Shalem Siddur; Ashkenaz, Weekdays, Reading of the Torah:60", "he": "Hebrew Edition; Koren Publishers Jerusalem, 2017", "from": "ובנחה יאמר", "to": "ימינו כקדם", "en": { "v": "English Edition; Koren Publishers Jerusalem, 2017", "from": "when the ark", "to": "as of old" } },
@@ -558,6 +590,7 @@
       } },
     { "key": "candle-lighting", "nameKey": "tefillah.prayer.candle_lighting", "en": "Candle lighting", "he": "הַדְלָקַת נֵרוֹת",
       "group": "shabbat-holidays", "service": "shabbat", "days": ["shabbat"],
+      "aka": ["candles","shabbat candles","hadlakat nerot","hadlakas neiros","lichtbentchen","נרות שבת"],
       "sources": {
         "ashkenaz": { "ref": "The Koren Shalem Siddur; Ashkenaz, Shabbat, Candle Lighting:2", "he": "Hebrew Edition; Koren Publishers Jerusalem, 2017", "from": "ברוך אתה", "to": "של שבת" },
         "koren": { "ref": "The Koren Shalem Siddur; Ashkenaz, Shabbat, Candle Lighting:2", "he": "Hebrew Edition; Koren Publishers Jerusalem, 2017", "from": "ברוך אתה", "to": "של שבת" },
@@ -568,6 +601,7 @@
       } },
     { "key": "shalom-aleichem", "nameKey": "tefillah.prayer.shalom_aleichem", "en": "Shalom Aleichem", "he": "שָׁלוֹם עֲלֵיכֶם",
       "group": "shabbat-holidays", "service": "shabbat", "days": ["shabbat"],
+      "aka": ["sholom aleichem"],
       "sources": {
         "ashkenaz": "Siddur Ashkenaz, Shabbat, Shabbat Evening, Shalom Aleichem",
         "koren": { "ref": "The Koren Shalem Siddur; Ashkenaz, Shabbat, Kiddush and Zemirot for Shabbat Evening:9-13", "he": "Hebrew Edition; Koren Publishers Jerusalem, 2017", "from": "שלום עליכם", "to": "ועד עולם" },
@@ -578,6 +612,7 @@
       } },
     { "key": "lecha-dodi", "nameKey": "tefillah.prayer.lecha_dodi", "en": "Lecha Dodi", "he": "לְכָה דוֹדִי",
       "group": "shabbat-holidays", "service": "shabbat", "days": ["shabbat"],
+      "aka": ["lcha dodi","lekha dodi"],
       "sources": {
         "ashkenaz": "Siddur Ashkenaz, Shabbat, Kabbalat Shabbat, Lekha Dodi",
         "koren": { "ref": "The Koren Shalem Siddur; Ashkenaz, Shabbat, Kabbalat Shabbat:12-32", "he": "Hebrew Edition; Koren Publishers Jerusalem, 2017", "from": "לכה דודי", "to": "שבת נקבלה" },
@@ -588,6 +623,7 @@
       } },
     { "key": "kiddush-friday-night", "nameKey": "tefillah.prayer.kiddush_friday_night", "en": "Kiddush (Friday night)", "he": "קִדּוּשׁ לְלֵיל שַׁבָּת",
       "group": "shabbat-holidays", "service": "shabbat", "days": ["shabbat"],
+      "aka": ["shabbat evening","wine","grape juice"],
       "sources": {
         "ashkenaz": "Siddur Ashkenaz, Shabbat, Shabbat Evening, Kiddush",
         "koren": { "ref": "The Koren Shalem Siddur; Ashkenaz, Shabbat, Kiddush and Zemirot for Shabbat Evening:23-27", "he": "Hebrew Edition; Koren Publishers Jerusalem, 2017", "from": "ויהי ערב", "to": "מקדש השבת" },
@@ -598,6 +634,7 @@
       } },
     { "key": "havdalah", "nameKey": "tefillah.prayer.havdalah", "en": "Havdalah", "he": "הַבְדָּלָה",
       "group": "shabbat-holidays", "service": "shabbat", "days": ["shabbat"],
+      "aka": ["havdala","hamavdil"],
       "sources": {
         "ashkenaz": "Siddur Ashkenaz, Shabbat, Havdalah",
         "koren": { "ref": "The Koren Shalem Siddur; Ashkenaz, Shabbat, Havdala at Home:2-11", "he": "Hebrew Edition; Koren Publishers Jerusalem, 2017", "from": "הנה אל", "to": "קדש לחל" },
@@ -711,6 +748,7 @@
       } },
     { "key": "hamotzi", "nameKey": "tefillah.prayer.hamotzi", "en": "Hamotzi", "he": "הַמּוֹצִיא",
       "group": "blessings", "service": "blessings", "days": ["weekday","shabbat"],
+      "aka": ["motzi","bread","לחם"],
       "sources": {
         "ashkenaz": { "ref": "Siddur Ashkenaz, Berachot, Birkat Hanehenin, Eating, Barachot Rishonot:2", "he": "Daat Siddur Ashkenaz", "from": "ברוך אתה", "to": "מן הארץ", "en": { "v": "Sefaria Community Translation", "from": "praised are you", "to": "from the earth" } },
         "koren": { "ref": "The Koren Shalem Siddur; Ashkenaz, Giving Thanks, Birkat HaMazon; Grace after Meals:4", "he": "Hebrew Edition; Koren Publishers Jerusalem, 2017", "from": "ברוך אתה", "to": "מן הארץ" },
@@ -721,6 +759,7 @@
       } },
     { "key": "mezonot", "nameKey": "tefillah.prayer.mezonot", "en": "Mezonot", "he": "מְזוֹנוֹת",
       "group": "blessings", "service": "blessings", "days": ["weekday","shabbat"],
+      "aka": ["mezonos","borei minei","cake","מיני מזונות"],
       "sources": {
         "ashkenaz": { "ref": "The Koren Shalem Siddur; Ashkenaz, Giving Thanks, Birkat HaMazon; Grace after Meals:74", "he": "Hebrew Edition; Koren Publishers Jerusalem, 2017", "from": "ברוך אתה", "to": "מיני מזונות" },
         "koren": { "ref": "The Koren Shalem Siddur; Ashkenaz, Giving Thanks, Birkat HaMazon; Grace after Meals:74", "he": "Hebrew Edition; Koren Publishers Jerusalem, 2017", "from": "ברוך אתה", "to": "מיני מזונות" },
@@ -731,6 +770,7 @@
       } },
     { "key": "hagafen", "nameKey": "tefillah.prayer.hagafen", "en": "Hagafen", "he": "הַגָּפֶן",
       "group": "blessings", "service": "blessings", "days": ["weekday","shabbat"],
+      "aka": ["borei pri","wine","grape juice","פרי הגפן"],
       "sources": {
         "ashkenaz": { "ref": "The Koren Shalem Siddur; Ashkenaz, Giving Thanks, Birkat HaMazon; Grace after Meals:76", "he": "Hebrew Edition; Koren Publishers Jerusalem, 2017", "from": "ברוך אתה", "to": "פרי הגפן" },
         "koren": { "ref": "The Koren Shalem Siddur; Ashkenaz, Giving Thanks, Birkat HaMazon; Grace after Meals:76", "he": "Hebrew Edition; Koren Publishers Jerusalem, 2017", "from": "ברוך אתה", "to": "פרי הגפן" },
@@ -741,6 +781,7 @@
       } },
     { "key": "haetz", "nameKey": "tefillah.prayer.haetz", "en": "Ha'etz", "he": "הָעֵץ",
       "group": "blessings", "service": "blessings", "days": ["weekday","shabbat"],
+      "aka": ["borei pri","fruit","פרי העץ"],
       "sources": {
         "ashkenaz": { "ref": "The Koren Shalem Siddur; Ashkenaz, Giving Thanks, Birkat HaMazon; Grace after Meals:78", "he": "Hebrew Edition; Koren Publishers Jerusalem, 2017", "from": "ברוך אתה", "to": "פרי העץ" },
         "koren": { "ref": "The Koren Shalem Siddur; Ashkenaz, Giving Thanks, Birkat HaMazon; Grace after Meals:78", "he": "Hebrew Edition; Koren Publishers Jerusalem, 2017", "from": "ברוך אתה", "to": "פרי העץ" },
@@ -751,6 +792,7 @@
       } },
     { "key": "haadamah", "nameKey": "tefillah.prayer.haadamah", "en": "Ha'adamah", "he": "הָאֲדָמָה",
       "group": "blessings", "service": "blessings", "days": ["weekday","shabbat"],
+      "aka": ["borei pri","vegetables","פרי האדמה"],
       "sources": {
         "ashkenaz": { "ref": "The Koren Shalem Siddur; Ashkenaz, Giving Thanks, Birkat HaMazon; Grace after Meals:80", "he": "Hebrew Edition; Koren Publishers Jerusalem, 2017", "from": "ברוך אתה", "to": "פרי האדמה" },
         "koren": { "ref": "The Koren Shalem Siddur; Ashkenaz, Giving Thanks, Birkat HaMazon; Grace after Meals:80", "he": "Hebrew Edition; Koren Publishers Jerusalem, 2017", "from": "ברוך אתה", "to": "פרי האדמה" },
@@ -761,6 +803,7 @@
       } },
     { "key": "shehakol", "nameKey": "tefillah.prayer.shehakol", "en": "Shehakol", "he": "שֶׁהַכֹּל",
       "group": "blessings", "service": "blessings", "days": ["weekday","shabbat"],
+      "aka": ["שהכל נהיה"],
       "sources": {
         "ashkenaz": { "ref": "The Koren Shalem Siddur; Ashkenaz, Giving Thanks, Birkat HaMazon; Grace after Meals:82", "he": "Hebrew Edition; Koren Publishers Jerusalem, 2017", "from": "ברוך אתה", "to": "נהיה בדברו" },
         "koren": { "ref": "The Koren Shalem Siddur; Ashkenaz, Giving Thanks, Birkat HaMazon; Grace after Meals:82", "he": "Hebrew Edition; Koren Publishers Jerusalem, 2017", "from": "ברוך אתה", "to": "נהיה בדברו" },
@@ -771,6 +814,7 @@
       } },
     { "key": "shehecheyanu", "nameKey": "tefillah.prayer.shehecheyanu", "en": "Shehecheyanu", "he": "שֶׁהֶחֱיָנוּ",
       "group": "blessings", "service": "blessings", "days": ["weekday","shabbat"],
+      "aka": ["shehechiyanu","new things"],
       "sources": {
         "ashkenaz": { "ref": "The Koren Shalem Siddur; Ashkenaz, Giving Thanks, Birkat HaMazon; Grace after Meals:84", "he": "Hebrew Edition; Koren Publishers Jerusalem, 2017", "from": "ברוך אתה", "to": "לזמן הזה" },
         "koren": { "ref": "The Koren Shalem Siddur; Ashkenaz, Giving Thanks, Birkat HaMazon; Grace after Meals:84", "he": "Hebrew Edition; Koren Publishers Jerusalem, 2017", "from": "ברוך אתה", "to": "לזמן הזה" },
@@ -781,6 +825,7 @@
       } },
     { "key": "birkat-hamazon", "nameKey": "tefillah.prayer.birkat_hamazon", "en": "Birkat HaMazon", "he": "בִּרְכַּת הַמָּזוֹן",
       "group": "blessings", "service": "blessings", "days": ["weekday","shabbat"],
+      "aka": ["birkas hamazon","birchas hamazon","grace after meals","bentching","benching","bentsching","בענטשן"],
       "sources": {
         "ashkenaz": "Siddur Ashkenaz, Berachot, Birkat HaMazon",
         "koren": { "ref": "The Koren Shalem Siddur; Ashkenaz, Giving Thanks, Birkat HaMazon; Grace after Meals:7-70", "he": "Hebrew Edition; Koren Publishers Jerusalem, 2017", "from": "על נהרות", "to": "עמו בשלום" },
@@ -791,6 +836,7 @@
       } },
     { "key": "birkat-hamazon-short", "nameKey": "tefillah.prayer.birkat_hamazon_short", "en": "Birkat HaMazon (short)", "he": "בִּרְכַּת הַמָּזוֹן (קְצָרָה)",
       "group": "blessings", "service": "blessings", "days": ["weekday","shabbat"],
+      "aka": ["birkas hamazon","birchas hamazon","grace after meals","bentching","benching","bentsching","בענטשן"],
       "sources": {
         "ashkenaz": null,
         "koren": null,
@@ -801,6 +847,7 @@
       } },
     { "key": "shema-al-hamitah", "nameKey": "tefillah.prayer.shema_al_hamitah", "en": "Shema al HaMitah", "he": "קְרִיאַת שְׁמַע עַל הַמִּטָּה",
       "group": "bedtime", "service": "maariv", "days": ["weekday","shabbat"],
+      "aka": ["shma","krias shma","bedtime","קריאת שמע"],
       "sources": {
         "ashkenaz": "Siddur Ashkenaz, Weekday, Maariv, Keri'at Shema al Hamita",
         "koren": "The Koren Shalem Siddur; Ashkenaz, Weekdays, Shema before Sleep at Night",
