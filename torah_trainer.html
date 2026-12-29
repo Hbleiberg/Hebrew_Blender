@@ -4864,9 +4864,10 @@ function lookupOpen() {
 
 /* ══════════════════════════════════════════════════════
    HOLIDAY AND SPECIAL-SHABBAT READINGS (HOLIDAY_READINGS)
-   One table, two kinds. kind:'holiday' (17): a Torah reading that sits inside one weekly parsha, so it can be
+   One table, two kinds. kind:'holiday' (25): a Torah reading that sits inside one weekly parsha, so it can be
    displayed (custom scope) and chanted by mapping back to that parsha's PocketTorah aliyot — Diaspora readings; the
-   day-2 festival readings use the weekday portion (the longer Shabbat variant is a superset) — and, where the day has
+   day-2 festival readings use the weekday portion (the longer Shabbat variant is a superset) — or, for Chanukah on Rosh
+   Chodesh, two parts from two scrolls joined by "; " (in no one parsha, so no recording) — and, where the day has
    one, its haftarah (`haftarah`; two parts are joined by "; "). kind:'special' (the special Shabbatot): the maftir
    (`ref`, where the day has one) and the haftarah that replace the weekly parasha's own — the four parshiyot,
    HaGadol, Shuva (its haftarah by the parasha), the Shabbatot of Chanukah (the day's nasi), Rosh Chodesh (Masei's
@@ -4900,6 +4901,14 @@ const HOLIDAY_READINGS = [
   { key:'shavuot-1',        kind:'holiday', name:'Shavuot — Day 1',        nameKey:'torah.reading.name_shavuot_1',        ref:'Exodus 19:1-20:23',         haftarah:'Ezekiel 1:1-28; Ezekiel 3:12',               hebcal:'Shavuot I' },
   { key:'shavuot-2',        kind:'holiday', name:'Shavuot — Day 2',        nameKey:'torah.reading.name_shavuot_2',        ref:'Deuteronomy 15:19-16:17',   haftarah:'Habakkuk 3:1-19',                            hebcal:'Shavuot II' },
   { key:'chanukah-1',       kind:'holiday', name:'Chanukah — Day 1',       nameKey:'torah.reading.name_chanukah_1',       ref:'Numbers 7:1-17',                                                                   hebcal:'Chanukah Day 1' },
+  { key:'chanukah-2',       kind:'holiday', name:'Chanukah — Day 2',               nameKey:'torah.reading.name_chanukah_2',                ref:'Numbers 7:18-29',                                                                  hebcal:'Chanukah Day 2' },
+  { key:'chanukah-3',       kind:'holiday', name:'Chanukah — Day 3',               nameKey:'torah.reading.name_chanukah_3',                ref:'Numbers 7:24-35',                                                                  hebcal:'Chanukah Day 3' },
+  { key:'chanukah-4',       kind:'holiday', name:'Chanukah — Day 4',               nameKey:'torah.reading.name_chanukah_4',                ref:'Numbers 7:30-41',                                                                  hebcal:'Chanukah Day 4' },
+  { key:'chanukah-5',       kind:'holiday', name:'Chanukah — Day 5',               nameKey:'torah.reading.name_chanukah_5',                ref:'Numbers 7:36-47',                                                                  hebcal:'Chanukah Day 5' },
+  { key:'chanukah-6',       kind:'holiday', name:'Chanukah — Day 6 (Rosh Chodesh)',nameKey:'torah.reading.name_chanukah_6',                ref:'Numbers 28:1-15; Numbers 7:42-47',                                                 hebcal:'Chanukah Day 6' },
+  { key:'chanukah-7',       kind:'holiday', name:'Chanukah — Day 7',               nameKey:'torah.reading.name_chanukah_7',                ref:'Numbers 7:48-59',                                                                  hebcal:'Chanukah Day 7' },
+  { key:'chanukah-7-rosh-chodesh',kind:'holiday', name:'Chanukah — Day 7 (Rosh Chodesh)',nameKey:'torah.reading.name_chanukah_7_rosh_chodesh',   ref:'Numbers 28:1-15; Numbers 7:48-53',                                                 hebcal:'Chanukah Day 7 (on Rosh Chodesh)' },
+  { key:'chanukah-8',       kind:'holiday', name:'Chanukah — Day 8',               nameKey:'torah.reading.name_chanukah_8',                ref:'Numbers 7:54-8:4',                                                                 hebcal:'Chanukah Day 8' },
   { key:'purim',            kind:'holiday', name:'Purim',                  nameKey:'torah.reading.name_purim',            ref:'Exodus 17:8-16',                                                                   hebcal:'Purim' },
   { key:'tisha-bav',        kind:'holiday', name:"Tisha B'Av — Morning",   nameKey:'torah.reading.name_tisha_bav',        ref:'Deuteronomy 4:25-40',       haftarah:'Jeremiah 8:13-9:23',                         hebcal:"Tish'a B'Av",      tunes:['eicha', 'haftarah'] },
   // the special Shabbatot — a maftir where the day has one, and the haftarah (specialShabbat's keys, with shabbat- in front)
@@ -11509,7 +11518,7 @@ function updateScopeSelectState() {
     scopeSel.title = '';
   }
 }
-/* The 17 holiday readings already existed — as an <optgroup> 54 parshiyot down a closed
+/* The holiday readings already existed — as an <optgroup> 54 parshiyot down a closed
    <select>, with the word "holiday" appearing nowhere on the page. This surfaces the same list
    as the Holiday Torah readings section of the settings drawer's Calendar tab; it adds no state and no storage key, and both
    entry points now go through one apply path rather than two copies of the same four writes. */
@@ -13442,7 +13451,7 @@ function practiceLinkURL() {
   const selRef = selectionSpanRef();
   if (selRef) return refLinkURL(u, selRef);
   if (settings.scope === 'custom') {
-    // A holiday reading is one of the 17 HOLIDAY_READINGS keys, so it keeps its own short
+    // A holiday reading is one of the HOLIDAY_READINGS keys, so it keeps its own short
     // ?holiday=<key> form — the link teachers already hold. Any other custom range spells its
     // verses out as ?ref=, rebuilt by parseSharedRef so only a ref this page could have composed
     // ever leaves here (and only one it can re-validate ever comes back).

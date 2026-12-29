@@ -1401,7 +1401,7 @@ became **seven tabs of flat sections**, the Trope Tutor's Settings-tab idiom ins
     `docs/reference/shared-components.md` → Holiday icons — while the `<optgroup>` stays text). The Custom
     range is not here: it sits in the toolbar (below).
   - **The readings table** (`HOLIDAY_READINGS`, one entry `{ key, kind, name, nameKey, ref, haftarah?, hebcal,
-    melody?, tunes? }`): `kind:'holiday'` is one of the seventeen holiday Torah readings, a range inside one
+    melody?, tunes? }`): `kind:'holiday'` is one of the 25 holiday Torah readings, a range inside one
     weekly parsha, with the day's haftarah where it has one; `kind:'special'` is one of the twenty-two special
     Shabbatot — the four parshiyot, HaGadol, Shuva (one entry per parasha it falls with), the Shabbatot of
     Chanukah (one per day that falls on a Shabbat, the Rosh Chodesh one apart), Rosh Chodesh (Masei's own

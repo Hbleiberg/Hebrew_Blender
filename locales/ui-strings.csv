@@ -90,7 +90,8 @@ contact.donate.tab_venmo,Venmo,Venmo,donation tab,
 contact.donate.tab_zelle,Zelle,Zelle,donation tab,
 contact.donate.zelle_qr_alt,Zelle QR code for donating to IvritSuite,קוד QR של Zelle לתרומה ל-IvritSuite,image alt,aria/alt
 contact.donate.zelle_scan_note,Scan with your bank's Zelle feature,סרקו באמצעות תכונת Zelle של הבנק שלכם,zelle panel caption,
-contact.form.captcha_required,Please complete the “I’m human” check below before sending.,אנא השלימו את בדיקת “אני אדם” שלמטה לפני השליחה.,form status,
+contact.form.captcha_required,Please complete the “I’m human” check before sending.,אנא השלימו את בדיקת “אני אדם” לפני השליחה.,form status,
+contact.form.captcha_unavailable,The “I’m human” check couldn’t load — it may be blocked on this network.,בדיקת “אני אדם” לא נטענה — ייתכן שהיא חסומה ברשת זו.,form status — shown instead of captcha_required when the hCaptcha box never loaded; the email line follows,mirrors resources.suggest.captcha_unavailable
 contact.form.email_fallback,Prefer your own email app? Write to {email}.,מעדיפים את אפליקציית האימייל שלכם? כתבו אל {email}.,below form,template; html
 contact.form.email_label,Your email,האימייל שלכם,form label,
 contact.form.error_email_suffix,You can also email {email}.,תוכלו גם לכתוב אל {email}.,form status suffix,template; html
@@ -4408,6 +4409,14 @@ torah.reading.name_pesach_8,Passover — Day 8,פסח — יום ח׳,"a HOLIDAY
 torah.reading.name_shavuot_1,Shavuot — Day 1,שבועות — יום א׳,"a HOLIDAY_READINGS entry's name (the parsha picker, the Calendar tab, the reading header, favorites)",
 torah.reading.name_shavuot_2,Shavuot — Day 2,שבועות — יום ב׳,"a HOLIDAY_READINGS entry's name (the parsha picker, the Calendar tab, the reading header, favorites)",
 torah.reading.name_chanukah_1,Chanukah — Day 1,חנוכה — יום א׳,"a HOLIDAY_READINGS entry's name (the parsha picker, the Calendar tab, the reading header, favorites)",
+torah.reading.name_chanukah_2,Chanukah — Day 2,חנוכה — יום ב׳,"a HOLIDAY_READINGS entry's name (the parsha picker, the Calendar tab, the reading header, favorites)",
+torah.reading.name_chanukah_3,Chanukah — Day 3,חנוכה — יום ג׳,"a HOLIDAY_READINGS entry's name (the parsha picker, the Calendar tab, the reading header, favorites)",
+torah.reading.name_chanukah_4,Chanukah — Day 4,חנוכה — יום ד׳,"a HOLIDAY_READINGS entry's name (the parsha picker, the Calendar tab, the reading header, favorites)",
+torah.reading.name_chanukah_5,Chanukah — Day 5,חנוכה — יום ה׳,"a HOLIDAY_READINGS entry's name (the parsha picker, the Calendar tab, the reading header, favorites)",
+torah.reading.name_chanukah_6,Chanukah — Day 6 (Rosh Chodesh),חנוכה — יום ו׳ (ראש חודש),"a HOLIDAY_READINGS entry's name (the parsha picker, the Calendar tab, the reading header, favorites)",
+torah.reading.name_chanukah_7,Chanukah — Day 7,חנוכה — יום ז׳,"a HOLIDAY_READINGS entry's name (the parsha picker, the Calendar tab, the reading header, favorites)",
+torah.reading.name_chanukah_7_rosh_chodesh,Chanukah — Day 7 (Rosh Chodesh),חנוכה — יום ז׳ (ראש חודש),"a HOLIDAY_READINGS entry's name (the parsha picker, the Calendar tab, the reading header, favorites)",
+torah.reading.name_chanukah_8,Chanukah — Day 8,חנוכה — יום ח׳,"a HOLIDAY_READINGS entry's name (the parsha picker, the Calendar tab, the reading header, favorites)",
 torah.reading.name_purim,Purim,פורים,"a HOLIDAY_READINGS entry's name (the parsha picker, the Calendar tab, the reading header, favorites)",
 torah.reading.name_tisha_bav,Tisha B'Av — Morning,תשעה באב — שחרית,"a HOLIDAY_READINGS entry's name (the parsha picker, the Calendar tab, the reading header, favorites)",
 torah.reading.name_shabbat_shekalim,Shabbat Shekalim,שבת שקלים,"a HOLIDAY_READINGS entry's name (the parsha picker, the Calendar tab, the reading header, favorites)",

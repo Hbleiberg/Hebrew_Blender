@@ -133,7 +133,11 @@ const torahOf = (e, maftirOnly) => {
   const fk = e.fullkriyah || {}, parts = [];
   let book = null;
   for (const k of (maftirOnly ? ['M'] : ['1', '2', '3', '4', '5', '6', '7', 'M'])) { const a = fk[k]; if (!a) continue; if (book === null) book = a.k; if (a.k !== book) break; parts.push(a); }
-  return parts.length ? `${BOOKS[book]} ${span(parts[0].b, parts[parts.length - 1].e)}` : null;
+  // Chanukah on Rosh Chodesh goes back from Numbers 28 to Numbers 7 (two scrolls): a new part, joined by "; "
+  const at = (cv) => { const [c, v] = cv.split(':').map(Number); return c * 1000 + v; };
+  const spans = [];
+  for (const a of parts) { const last = spans[spans.length - 1]; if (last && at(a.b) >= at(last.b)) last.e = a.e; else spans.push({ b: a.b, e: a.e }); }
+  return spans.length ? spans.map((x) => `${BOOKS[book]} ${span(x.b, x.e)}`).join('; ') : null;
 };
 const tt = readFileSync(join(root, 'torah_trainer.html'), 'utf8');
 const table = tt.match(/const HOLIDAY_READINGS = \[([\s\S]*?)\n\];/);
@@ -150,6 +154,6 @@ for (const entry of table[1].match(/\{[^{}]*\}/g)) {
   assert.equal(field(entry, 'haftarah'), wantHaft, `${key}: haftarah ${JSON.stringify(field(entry, 'haftarah'))}, but holiday-readings.json ("${hebcal}") gives ${JSON.stringify(wantHaft)}`);
   checked++;
 }
-assert.ok(checked >= 39, `${checked} HOLIDAY_READINGS entries checked against holiday-readings.json`);
+assert.ok(checked >= 47, `${checked} HOLIDAY_READINGS entries checked against holiday-readings.json`);
 console.log(`  ${checked} torah_trainer.html HOLIDAY_READINGS entries agree with holiday-readings.json`);
 console.log('build-leyning-data: ok');

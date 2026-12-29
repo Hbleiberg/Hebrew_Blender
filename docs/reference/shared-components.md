@@ -655,7 +655,7 @@ Simchat Torah (open Torah), Chanukah (chanukiah), Tu BiShvat (fruit tree), Yom H
 Guide's drawings, moved here when the countdown began to name those days —, Purim (mask), Pesach (matzah), Shavuot (two tablets),
 Tish'a B'Av (Kotel) and `generic` (a calendar page, for any title the matcher does not know). Carriers:
 `classroom_dashboard` (the holiday countdown line, and the parsha line on a festival Shabbat) and `torah_trainer`
-(the Calendar tab's seventeen `HOLIDAY_READINGS` buttons, the loaded reading's `.tt-ref-hdr` and the date lookup's
+(the Calendar tab's `HOLIDAY_READINGS` buttons, the loaded reading's `.tt-ref-hdr` and the date lookup's
 festival line); `parsha_emojis` carries the CSS block only, for its parasha cards, and so do `holiday_guide` and the
 generated `holidays/` pages (copied from it by `scripts/build-holiday-pages.mjs`), for the Holiday Guide's drawings.
 The weekly parasha icons reuse the CSS block's `.hol-ico` and palette (*Parasha icons* below). **The Holiday Guide
